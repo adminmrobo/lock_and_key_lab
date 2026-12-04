@@ -52,5 +52,5 @@ canvas.ulam{max-width:480px;width:100%;image-rendering:pixelated;border:1px soli
 .mission h3{margin-top:0}
 @media(max-width:700px){.gg,.cw{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-@media(max-width:700px){.top{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;gap:14px;-webkit-overflow-scrolling:touch}.top .brand{margin-right:8px}}
+@media(max-width:700px){.top{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;white-space:nowrap;gap:14px;-webkit-overflow-scrolling:touch;scrollbar-width:none}.top::-webkit-scrollbar{display:none}.top>*{flex:0 0 auto;min-width:max-content}.top .brand{margin-right:8px}}
 .fig.scene{margin:12px 0 18px}.fig.scene img{image-rendering:pixelated;aspect-ratio:16/9;object-fit:cover}
