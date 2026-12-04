@@ -56,13 +56,13 @@ function select(box, label, opts, cb) {
 }
 // 막대(로그 축 선택)
 function bars(items, { log = false, unit = '', max } = {}) {
-  const W = 560, h = 24, H = items.length * (h + 12) + 12;
+  const W = 460, h = 24, H = items.length * (h + 12) + 12;
   const tr = v => log ? Math.log10(Math.max(v, 1)) : v;
   const m = max != null ? tr(max) : Math.max(...items.map(i => tr(Math.abs(i[1]))), 1e-9);
   return `<svg class="g" viewBox="0 0 ${W} ${H}" role="img" aria-label="막대 그래프">` + items.map(([lab, v, col, txt], i) => {
     const w = Math.max(2, tr(Math.abs(v)) / m * (W - 290));
     const y = 12 + i * (h + 12);
-    return `<text x="8" y="${y + 17}" font-size="13" fill="#3b4450">${esc(lab)}</text><rect x="170" y="${y}" width="${w}" height="${h}" rx="4" fill="${col || '#3d63c9'}"/><text x="${176 + w}" y="${y + 17}" font-size="12.5" fill="#1d2430">${txt != null ? esc(txt) : nf(v) + unit}</text>`;
+    return `<text x="6" y="${y + 17}" font-size="13" fill="#3b4450">${esc(String(lab).length > 12 ? String(lab).slice(0, 12) + "…" : lab)}<title>${esc(lab)}</title></text><rect x="150" y="${y}" width="${w}" height="${h}" rx="4" fill="${col || '#3d63c9'}"/><text x="${156 + w}" y="${y + 17}" font-size="12.5" fill="#1d2430">${txt != null ? esc(txt) : nf(v) + unit}</text>`;
   }).join('') + '</svg>';
 }
 
@@ -133,9 +133,12 @@ function view3d(box, cfg) {
     if (best >= 0) { const p = st.pts[best]; info.innerHTML = `<b>${esc(p.l || '점')}</b> · ${esc(ax3(cfg.axes, p))}${p.n ? '<br>' + esc(p.n) : ''}`; }
   });
   const ax3 = (a, p) => `${a ? a[0] : 'x'} ${nf(p.x, 2)}, ${a ? a[1] : 'y'} ${nf(p.y, 2)}, ${a ? a[2] : 'z'} ${nf(p.z, 2)}`;
+  const alt = el('details', 'v3t'); box.appendChild(alt);
+  const fillAlt = () => { const named = st.pts.length > 60 ? [] : st.pts.filter(p => p.l); alt.innerHTML = `<summary>점 목록을 표로 보기(${named.length || st.pts.length}개)</summary>` + (named.length ? `<table class="parts"><tr><th>점</th><th>${esc((cfg.axes||['x'])[0])}</th><th>${esc((cfg.axes||['','y'])[1])}</th><th>${esc((cfg.axes||['','','z'])[2])}</th><th>설명</th></tr>` + named.map(p => `<tr><td>${esc(p.l)}</td><td>${nf(p.x, 2)}</td><td>${nf(p.y, 2)}</td><td>${nf(p.z, 2)}</td><td>${esc(p.n || '')}</td></tr>`).join('') + '</table>' : '<p class="mute">이름 없는 점들로 모양을 보여 주는 그림입니다.</p>') + (cfg.meshLabel ? `<p class="mute">${esc(cfg.meshLabel)}</p>` : ''); };
+  fillAlt();
   const ro = new ResizeObserver(() => { size(); draw(); }); ro.observe(wrap);
   size(); draw();
-  return { set(pts) { st.pts = pts; st.sel = -1; draw(); }, draw, st };
+  return { set(pts) { st.pts = pts; st.sel = -1; draw(); fillAlt(); }, draw, st };
 }
 
 const W = {};
