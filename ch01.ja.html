@@ -1,0 +1,246 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch01.html", "en": "ch01.en.html", "zh": "ch01.zh.html", "ja": "ch01.ja.html", "uz": "ch01.uz.html", "ru": "ch01.ru.html", "vi": "ch01.vi.html"}, "cur": "ja", "auto": true, "key": "lock_key_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher --><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第1章 私のパスワードはどこにどうあるのか · 錠と鍵の研究室</title><meta name="description" content="会社は私のパスワードを知っているのか？ 漏れたら何が漏れるのか？">
+<meta property="og:title" content="第1章 私のパスワードはどこにどうあるのか · 錠と鍵の研究室"><meta property="og:description" content="会社は私のパスワードを知っているのか？ 漏れたら何が漏れるのか？">
+<meta property="og:image" content="https://adminmrobo.github.io/lock_and_key_lab/assets/lineup.webp"><meta property="og:url" content="https://adminmrobo.github.io/lock_and_key_lab/ch01.html"><meta property="og:type" content="article">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="assets/lab.css"><link rel="stylesheet" href="assets/lk.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "1장 내 비밀번호는 어디에 어떻게 있나", "description": "잘 만든 서비스는 내 비밀번호가 아니라 그 **지문(해시)**만 갖고 있다.", "inLanguage": "ko", "isPartOf": {"@type": "CreativeWorkSeries", "name": "자물쇠와 열쇠 연구실", "url": "https://adminmrobo.github.io/lock_and_key_lab/"}, "author": {"@type": "Person", "name": "Ahn Sangsun", "url": "https://adminmrobo.github.io/who_am_i/who_am_i.html"}, "dateModified": "2026-12-04", "teaches": ["평문", "해시", "눈사태 효과", "레인보우 테이블", "솔트", "느린 해시", "비용 계수", "페퍼(비밀 키)", "크리덴셜 스터핑"], "educationalLevel": "입문", "url": "https://adminmrobo.github.io/lock_and_key_lab/ch01.html", "about": ["crypt:password-hashing", "crypt:salt", "crypt:pepper", "crypt:avalanche-effect", "crime:expected-utility-crime", "geom:continuity-topology", "geom:coordinates"], "license": "https://creativecommons.org/licenses/by-nc/4.0/deed.ja"}</script><link rel="alternate" hreflang="ko" href="ch01.html"><link rel="alternate" hreflang="en" href="ch01.en.html"><link rel="alternate" hreflang="zh-CN" href="ch01.zh.html"><link rel="alternate" hreflang="ja" href="ch01.ja.html"><link rel="alternate" hreflang="uz" href="ch01.uz.html"><link rel="alternate" hreflang="ru" href="ch01.ru.html"><link rel="alternate" hreflang="vi" href="ch01.vi.html"><link rel="alternate" hreflang="x-default" href="ch01.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+</head><body>
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="top"><a class="brand" href="index.html">🔐 錠と鍵の研究室</a>
+<a href="index.html#chapters">目次</a><a href="practice/index.html">実践練習帳</a><a href="signals.html">リスク指標ボード</a><a href="reports/index.html">レポート検証</a><a href="ontology.html">オントロジー地図</a><a href="glossary.html">用語辞典</a><a href="teach.html">講師ガイド</a><a href="workbook.html">統合作業本</a><a href="references.html">参考文献</a><a href="data.html">模擬データ</a></header><div class="wrap"><nav class="toc" aria-label="このページの目次"><b>第1章</b><a href='#three'>はじめての方へ</a><a href='#cast'>登場人物</a><a href='#why'>なぜこのテーマか</a><a href="#s1">ステップ1 · 平文の台帳 — 1台のサーバーが</a><a href="#s2">ステップ2 · 指紋 — ハッシュは元に戻せない</a><a href="#s3">ステップ3 · 塩 — 事前に作った答案集を</a><a href="#s4">ステップ4 · わざと遅いハッシュと秘密鍵</a><a href="#s5">ステップ5 · 攻撃者の計算書 — 全部解く</a><a href="#s6">ステップ6 · 量子時代にも比較的強い理由</a><a href="#duel">対決 · 量子コンピュータが来たら自分のパスワード</a><a href="#outro">アウトロ · 次は人と組織</a><a href='#wrap'>まとめ</a><a href='#kg'>知識索引</a><a href='#src'>出典</a><a href='#export'>パッケージ</a></nav><main id="main"><section class="hero"><div><div class="no">第1章 <span class="lb" style="background:#d6453d">2次</span></div><h1>私のパスワードはどこにどうあるのか</h1><p class="sub">会社は私のパスワードを知っているのか？ 漏れたら何が漏れるのか？</p><div class="meta">リスク層: 2次（身元と関門） · 分析ツール: 取引コスト · 空間座標<br>進行: ハル、アバボット、X2 · アンカー: 研究室: 盗まれた指紋の台帳 · 基準日 2026-12-04</div></div><figure class="cvf"><img class="cover" src="assets/img/cover_ch01.webp" alt="開かれた台帳に指紋の模様が押されていて、X2とX3のシルエットが台帳をのぞき込む間に、ハルが虫眼鏡で指紋を指し、アバボットが見守る場面" width="1600" height="900"></figure></section><div class="nums" aria-label="数字で見る要約"><div class="num"><b>3,260万</b><span>2009年に平文で流出したRockYouのアカウント数</span><small>報道 B</small></div><div class="num"><b>86%</b><span>1979年のUNIXサンプルのうち簡単に推測されたパスワード</span><small>論文 A</small></div><div class="num"><b>15文字</b><span>パスワードだけを使う場合のNISTの最小長</span><small>原文 A</small></div><div class="num"><b>32ビット</b><span>NISTが求める最小のソルト長</span><small>原文 A</small></div><div class="num"><b>約9,000万倍</b><span>MD5と比べてbcrypt（コスト12）が攻撃者を遅らせる倍数</span><small>計算</small></div></div><section class="three" id="three"><h2>はじめての方へ — この編を3行で</h2><ol><li>よくできたサービスは、私のパスワードではなく、その<strong>指紋（ハッシュ）</strong>だけを持っています。</li><li>指紋だけでは不十分です。<strong>ソルトと低速ハッシュ</strong>は、攻撃者の照合速度を数千万分の1に落とします。</li><li>この防御は量子時代にも大きくは揺らぎません。本当の弱点は<strong>短いパスワードと使い回し</strong>です。</li></ol><p class="note">数式やコードはわからなくても大丈夫です。わからない言葉は下の「新しい言葉」を開くか、<a href="glossary.html">用語辞典</a>で探してください。</p><details><summary>この編の新しい言葉 9個</summary><ul><li><b>平文</b> — 人が読める元の文字そのまま</li><li><b>ハッシュ</b> — 入力を固定長の指紋に変える、元に戻せない関数</li><li><b>雪崩効果</b> — 入力が1文字変わるだけで出力がまったく変わる性質</li><li><b>レインボーテーブル</b> — よくあるパスワードのハッシュを事前に計算して圧縮しておいた答案集</li><li><b>ソルト</b> — 人ごとに異なるものを付けるランダムな値。隠す値ではない</li><li><b>低速ハッシュ</b> — わざと計算を繰り返したり、メモリを多く使ったりするようにしたパスワードハッシュ方式（bcrypt・Argon2）</li><li><b>コスト係数</b> — bcryptで1上げるごとに計算が2倍になるつまみ</li><li><b>ペッパー（秘密鍵）</b> — データベースの外に別に保管する秘密の値</li><li><b>クレデンシャルスタッフィング</b> — ほかの場所で漏れたID・パスワードをそのまま入れてみる攻撃</li></ul></details></section><h2 id="cast" style="margin-top:30px">登場人物</h2><div class="cast"><figure><img src="assets/chars/doctor/E07.webp" alt="博士" loading="lazy" width="72" height="72"><b>博士</b><span>解説・判定</span></figure><figure><img src="assets/chars/haru/E10.webp" alt="助手のハル" loading="lazy" width="72" height="72"><b>助手のハル</b><span>防御設計</span></figure><figure><img src="assets/chars/sia/E09.webp" alt="インターンのシア" loading="lazy" width="72" height="72"><b>インターンのシア</b><span>現場の事例</span></figure><figure><img src="assets/chars/moa/E07.webp" alt="インターンのモア" loading="lazy" width="72" height="72"><b>インターンのモア</b><span>制度・法・期限</span></figure><figure><img src="assets/chars/jupanbot/E16.webp" alt="アバボット" loading="lazy" width="72" height="72"><b>アバボット</b><span>防御側の計算</span></figure><figure><img src="assets/chars/fruitfly/E09.webp" alt="ショウジョウバエ研究員" loading="lazy" width="72" height="72"><b>ショウジョウバエ研究員</b><span>攻撃側の分析（原理まで）</span></figure><figure><img src="assets/chars/x1/E13.webp" alt="X1" loading="lazy" width="72" height="72"><b>X1</b><span>代役 · 詐欺・なりすまし</span></figure><figure><img src="assets/chars/x2/E13.webp" alt="X2" loading="lazy" width="72" height="72"><b>X2</b><span>代役 · 自動化攻撃</span></figure><figure><img src="assets/chars/x3/E13.webp" alt="X3" loading="lazy" width="72" height="72"><b>X3</b><span>代役 · 情報ブローカー・資金洗浄</span></figure></div><p class="mute">X1〜X3は実在の犯罪者ではなく、役を演じる代役です。代役は攻撃の「計算」と「動機」だけを語り、手順は語りません。</p><section class="why" id="why"><h2>なぜこのテーマか</h2>
+<div class="say left"><img src="assets/chars/sia/E09.webp" alt="インターンのシア" loading="lazy" width="58" height="58"><div class="bub"><div class="who">インターンのシア<span>現場の事例</span></div><div class="txt">博士、昨日ショッピングサイトで「パスワードを忘れた」を押したら、<strong>元のパスワードがそのままメールで</strong>届いたんです。親切ですよね？</div></div></div>
+<div class="say left"><img src="assets/chars/doctor/E03.webp" alt="博士" loading="lazy" width="58" height="58"><div class="bub"><div class="who">博士<span>解説・判定</span></div><div class="txt">親切に見えますが、そのサービスがシアさんのパスワードを<strong>読める形で持っている</strong>ということです。よくできたサービスは元のパスワードを見せられません。新しく設定させるだけです。</div></div></div>
+<div class="say right x"><img src="assets/chars/x2/E16.webp" alt="X2" loading="lazy" width="58" height="58"><div class="bub"><div class="who">X2<span>代役 · 自動化攻撃</span></div><div class="txt">私はそういうサービスが好きだ。サーバーを1台開けるだけで、全員の鍵が一度に手に入るからな。</div></div></div>
+<div class="say left"><img src="assets/chars/haru/E04.webp" alt="助手のハル" loading="lazy" width="58" height="58"><div class="bub"><div class="who">助手のハル<span>防御設計</span></div><div class="txt">じゃあ、よくできたサービスはパスワードをいったいどんな形で持っているんですか？</div></div></div>
+<div class="say left"><img src="assets/chars/doctor/E10.webp" alt="博士" loading="lazy" width="58" height="58"><div class="bub"><div class="who">博士<span>解説・判定</span></div><div class="txt">今日はそれをたどっていきます。平文の台帳 → 指紋（ハッシュ） → 塩（ソルト） → わざと遅いハッシュ → 攻撃者の計算書の順です。最後には「量子コンピュータが来たら、まずパスワードを替えるべきか？」で対決もします。</div></div></div>
+</section><section class="big"><h3>全体像 — 今どのあたりか</h3><div class="bigrow"><div><small>前回</small>序章: 「暗号」という言葉の3つの顔とリスクの3つの層</div><div class="now"><small>この編</small>パスワードはサーバーにどんな形であり、漏れたらどれだけ速く解かれるのか</div><div><small>次回</small>第2章: 技術が完璧でも人と組織から漏れたら？</div></div><p class="mute">ここで一度立ち止まっても大丈夫です。リスクの3つの層（1次 技術 · 2次 身元と関門 · 3次 制度と市場）は<a href="index.html#layers">ハブの表</a>にあります。</p></section><section class="step" id="s1"><div class="lab">ステップ1</div><h2>① 平文の台帳 — 1台のサーバーがすべての鍵になるとき</h2><span class="tag">事例: UNIX 1979 · RockYou 2009 · SKT 2025</span><figure class="fig scene"><img src="assets/img/ch01_s1.webp" alt="サーバーの上の平文の台帳から鍵束があふれ出してX2がつかみ取り、シアが鍵の入ったメール封筒を掲げる場面" width="1200" height="675" loading="lazy"><figcaption>サーバーの上の平文の台帳から鍵束があふれ出してX2がつかみ取り、シアが鍵の入ったメール封筒を掲げる場面</figcaption></figure><div class="say left"><img src="assets/chars/doctor/E07.webp" alt="博士" loading="lazy" width="58" height="58"><div class="bub"><div class="who">博士<span>解説・判定</span></div><div class="txt">出発点は平文でした。初期のUNIXはパスワードファイルに原文をそのまま置き、そのファイルを読めないようにすることで守っていました。モリスとトンプソンは1979年の論文で、これを暗号化された形に変えた過程を残しています。</div></div></div>
+<aside class="box fact" style="background:#f4f7fd;border-color:#3d63c9"><div class="bt" style="color:#3d63c9">事実カード · RockYou, 2009</div><div class="fm">基準: 2009年の報道 · 集計主体: 報道機関 · 資料の性格: 事件報道 · 等級 B</div><p>古い脆弱性ひとつで、約<strong>3,260万件</strong>のアカウントのパスワードが平文のまま流出しました。会社側は、パスワードを元に戻せないハッシュで保存しておらず、データベースも暗号化していなかったと認めました。このリストはその後、ほかで漏れたハッシュを照合する<strong>単語帳</strong>として広まりました。1つのサービスの事故が、すべてのサービスの攻撃コストを下げたわけです。</p></aside>
+<div class="say left"><img src="assets/chars/sia/E09.webp" alt="インターンのシア" loading="lazy" width="58" height="58"><div class="bub"><div class="who">インターンのシア<span>現場の事例</span></div><div class="txt">韓国にもあります。2025年のSKテレコムの調査では、マルウェアに感染したサーバーに<strong>ほかのサーバーのアカウント情報（ID・パスワード）が平文で</strong>保存されていて、攻撃者がそれを使ってほかのサーバーに侵入したとみられています。流出規模はUSIM情報25種類、IMSI基準で約2,696万件でした。</div></div></div>
+<div class="say left"><img src="assets/chars/moa/E07.webp" alt="インターンのモア" loading="lazy" width="58" height="58"><div class="bub"><div class="who">インターンのモア<span>制度・法・期限</span></div><div class="txt">顧客のパスワードではなく<strong>管理者の鍵</strong>が平文だった点が重要です。これは第2章「組織」でまた見ます。法律も求めています。個人情報保護法施行令は安全性確保措置として「パスワードの一方向暗号化保存」を挙げ、細かい基準は個人情報保護委員会の告示が定めています。</div></div></div>
+<aside class="box analogy" style="background:#fffaf0;border-color:#c98318"><div class="bt" style="color:#c98318">事実とたとえ<span class="stamp">図式</span></div><p>法令の「一方向暗号化」は、技術用語では<strong>ハッシュ</strong>です。暗号化は鍵で元に戻せなければならないので、このシリーズでは「ハッシュ」と呼びます。個人情報保護委員会の質疑応答集（2024.12）は、パスワードのような認証情報を保存するときの暗号化義務を『個人情報の安全性確保措置基準』<strong>第7条（個人情報の暗号化）第1項</strong>として案内しています。2025年の改正予告以降、最新の告示の項番号は国家法令情報センターの原文でもう一度確認します。</p></aside>
+<div class="pair"><div><b>研究室では</b>平文の台帳は、サーバー1台が破られた瞬間に全員の鍵が一度に流出します。</div><div><b>犯罪者の計算書では</b>盗むコスト1回で数千万の鍵を手に入れます。1件あたりのコストcがほぼ0です。</div></div>
+<div class="quiz" data-a="1"><div class="q">確認クイズ · 「パスワードを忘れた」を押したら元のパスワードがメールで届いた。これは何を意味するか？</div><button type="button">① メールが暗号化されている</button><button type="button">② サービスがパスワードを元に戻せる形で持っている</button><button type="button">③ サービスがハッシュで安全に保存している</button><div class="ex" hidden><b></b>よくできたサービスは元のパスワードを知らないので見せることができず、新しく設定させるだけです。</div></div></section><section class="step" id="s2"><div class="lab">ステップ2</div><h2>② 指紋 — ハッシュは元に戻せない</h2><span class="tag">道具: 空間座標（たとえ） · 位相（不連続）</span><figure class="fig scene"><img src="assets/img/ch01_s2.webp" alt="パスワードカードが機械を通って指紋の模様になり、点が1つだけ違う2枚のカードの指紋がまったく異なることをハルが比べる場面" width="1200" height="675" loading="lazy"><figcaption>パスワードカードが機械を通って指紋の模様になり、点が1つだけ違う2枚のカードの指紋がまったく異なることをハルが比べる場面</figcaption></figure><div class="say left"><img src="assets/chars/haru/E04.webp" alt="助手のハル" loading="lazy" width="58" height="58"><div class="bub"><div class="who">助手のハル<span>防御設計</span></div><div class="txt">ハッシュが「指紋」というのはどういう意味ですか？</div></div></div>
+<div class="say left"><img src="assets/chars/doctor/E10.webp" alt="博士" loading="lazy" width="58" height="58"><div class="bub"><div class="who">博士<span>解説・判定</span></div><div class="txt">指紋で人を確認することはできますが、指紋から顔を描き出すことはできませんよね。ハッシュも同じ入力には常に同じ値を出しますが、その値から入力を逆算する道はありません。</div></div></div>
+<p><strong>ログインは照合です。</strong>登録するとき、サーバーはパスワードのハッシュだけを残します。ログインするときは入力値をもう一度ハッシュして残しておいた値と比べ、同じか違うかだけがわかります。</p>
+<div class="panel"><h4>実験: 1文字変えてハッシュを比較（SHA-256）</h4><div data-w="hashcmp" data-c="{}"></div></div>
+<div class="say left"><img src="assets/chars/jupanbot/E16.webp" alt="アバボット" loading="lazy" width="58" height="58"><div class="bub"><div class="who">アバボット<span>防御側の計算</span></div><div class="txt">確認しました！ 3つの性質が見えます。① 同じ入力は同じ出力 ② 1文字変えるだけでまったく違う出力（雪崩） ③ 入力が長くても短くても出力の長さは固定。</div></div></div>
+<div class="say left"><img src="assets/chars/fruitfly/E09.webp" alt="ショウジョウバエ研究員" loading="lazy" width="58" height="58"><div class="bub"><div class="who">ショウジョウバエ研究員<span>攻撃側の分析（原理まで）</span></div><div class="txt">でも、逆算はできなくても<strong>推測してハッシュして照合する</strong>ことはできるよ。1979年の調査では、パスワード3,289個のうち2,831個（86%）が短いか辞書にある類いで、約5分の辞書検索で3分の1が見つかったって。</div></div></div>
+<aside class="box analogy" style="background:#fffaf0;border-color:#c98318"><div class="bt" style="color:#c98318">事実とたとえ<span class="stamp">図式</span></div><p>「指紋」はたとえです。実際のハッシュには、異なる入力が同じ出力になる衝突が数学的に存在しますが、よいハッシュでは見つけることが事実上不可能です。位相数学で言えば、ハッシュは<strong>わざと連続でないようにした関数</strong>です。近い入力が遠い出力へ行きます（第8章で3Dでまた見ます）。</p></aside>
+<div class="quiz" data-a="1"><div class="q">確認クイズ · ハッシュと暗号化の最大の違いは？</div><button type="button">① 暗号化は出力の長さが固定である</button><button type="button">② ハッシュには元に戻す鍵がない</button><button type="button">③ ハッシュのほうが速い</button><div class="ex" hidden><b></b>暗号化は鍵で再び開けられなければなりません。ハッシュは最初から元に戻す道のない指紋です。</div></div></section><section class="step" id="s3"><div class="lab">ステップ3</div><h2>③ 塩 — 事前に作った答案集を役立たずに</h2><span class="tag">道具: 空間座標 · 取引コスト（固定費）</span><figure class="fig scene"><img src="assets/img/ch01_s3.webp" alt="ソルトを振る前は1点に重なっていた灰色の点が、ハルが塩をまくと散らばる — ショウジョウバエの答案集が役に立たなくなる場面" width="1200" height="675" loading="lazy"><figcaption>ソルトを振る前は1点に重なっていた灰色の点が、ハルが塩をまくと散らばる — ショウジョウバエの答案集が役に立たなくなる場面</figcaption></figure><div class="say left"><img src="assets/chars/fruitfly/E09.webp" alt="ショウジョウバエ研究員" loading="lazy" width="58" height="58"><div class="bub"><div class="who">ショウジョウバエ研究員<span>攻撃側の分析（原理まで）</span></div><div class="txt">攻撃者は事前に計算しておくんだ。よくあるパスワード数億個のハッシュを作っておけば、盗んだハッシュは<strong>調べるだけ</strong>で済むからね。計算は1回、活用は無限回。</div></div></div>
+<div class="say left"><img src="assets/chars/doctor/E07.webp" alt="博士" loading="lazy" width="58" height="58"><div class="bub"><div class="who">博士<span>解説・判定</span></div><div class="txt">その表を、保存容量と計算時間を引き換えにして圧縮したのがレインボーテーブルです。原理は「チェーンの終点だけを保存する」という一文までにしておきます。</div></div></div>
+<aside class="box fact" style="background:#f4f7fd;border-color:#3d63c9"><div class="bt" style="color:#3d63c9">事実カード · LinkedIn, 2012</div><div class="fm">基準: 2016年の報道 · 資料の性格: 事件報道 · 等級 B</div><p>ソルトなしのSHA-1で保存された約1億1,700万件が2016年に丸ごと売りに出され、ソルトがなかったため数十万件がすぐに解読されたと報じられました。同じパスワードは同じハッシュなので、<strong>1つ解けば、そのパスワードを使った全員がまとめて</strong>解けてしまいます。</p></aside>
+<div class="panel"><h4>実験: ソルトのスイッチをオン・オフする（模擬会員16人）</h4><div data-w="salt" data-c="{}"></div></div>
+<div class="say left"><img src="assets/chars/haru/E01.webp" alt="助手のハル" loading="lazy" width="58" height="58"><div class="bub"><div class="who">助手のハル<span>防御設計</span></div><div class="txt">ソルトをオンにしたら、重なっていた点が散らばりました！</div></div></div>
+<div class="say left"><img src="assets/chars/doctor/E10.webp" alt="博士" loading="lazy" width="58" height="58"><div class="bub"><div class="who">博士<span>解説・判定</span></div><div class="txt">それが1979年の発明です。モリスとトンプソンは時計から取り出した<strong>12ビットの乱数</strong>をパスワードに付けました。同じパスワードでも4,096通りに違う形で保存され、辞書攻撃の作業量が4,096倍になりました。今日の基準ははるかに長いです。NISTは最低<strong>32ビット</strong>、IETFのドラフトはランダム部分<strong>16バイト（128ビット）</strong>以上を勧めています。</div></div></div>
+<div class="say left"><img src="assets/chars/moa/E09.webp" alt="インターンのモア" loading="lazy" width="58" height="58"><div class="bub"><div class="who">インターンのモア<span>制度・法・期限</span></div><div class="txt">ソルトは秘密ではありません。ハッシュの隣にそのまま保存してかまいません。隠すことではなく、<strong>人ごとに別々に計算させること</strong>が目的です。</div></div></div>
+<aside class="box crime" style="background:#f4f4f6;border-color:#2b2b33"><div class="bt" style="color:#2b2b33">犯罪者の計算書では</div><p>固定費を1回払って答案集を作れば、1件あたりのコストcが0に近づきます。ソルトはその固定費を<strong>会員の数だけ</strong>もう一度払わせます。</p></aside>
+<div class="say left"><img src="assets/chars/fruitfly/E09.webp" alt="ショウジョウバエ研究員" loading="lazy" width="58" height="58"><div class="bub"><div class="who">ショウジョウバエ研究員<span>攻撃側の分析（原理まで）</span></div><div class="txt">それでもソルトは事前計算を防ぐだけだよ。1人のハッシュを集中攻撃するのは防げない。よくあるパスワードは、ソルトを振ってもすぐ当てられちゃう。</div></div></div>
+<div class="quiz" data-a="1"><div class="q">確認クイズ · ソルトが防ぐものは？</div><button type="button">① パスワードの使い回し</button><button type="button">② 事前に計算しておいた答案集（レインボーテーブル）の再利用</button><button type="button">③ 1人のハッシュを集中して照合すること</button><div class="ex" hidden><b></b>ソルトは人ごとに計算を別々にさせ、事前に作った表を無力化します。集中攻撃と使い回しは防げません。</div></div>
+<div class="quiz" data-a="0"><div class="q">確認クイズ · ソルトは必ず秘密にして隠さなければならない。</div><button type="button">① いいえ。ハッシュの隣に保存してかまわない</button><button type="button">② はい。漏れたら役に立たない</button><button type="button">③ ソルトはユーザーが覚えておく必要がある</button><div class="ex" hidden><b></b>ソルトの目的は隠すことではなく、計算を人ごとに別々にさせることです。</div></div></section><section class="step" id="s4"><div class="lab">ステップ4</div><h2>④ わざと遅いハッシュと秘密鍵</h2><span class="tag">道具: 取引コスト · 対数の棒グラフ</span><figure class="fig scene"><img src="assets/img/ch01_s4.webp" alt="稲妻のように速い車輪と、砂時計の付いた重い歯車（低速ハッシュ）の対比、離れた金庫でペッパーの鍵を守るモア" width="1200" height="675" loading="lazy"><figcaption>稲妻のように速い車輪と、砂時計の付いた重い歯車（低速ハッシュ）の対比、離れた金庫でペッパーの鍵を守るモア</figcaption></figure><div class="say left"><img src="assets/chars/jupanbot/E16.webp" alt="アバボット" loading="lazy" width="58" height="58"><div class="bub"><div class="who">アバボット<span>防御側の計算</span></div><div class="txt">速いハッシュのほうがいいんじゃないんですか？ 速いほどいいでしょう！</div></div></div>
+<div class="say left"><img src="assets/chars/doctor/E03.webp" alt="博士" loading="lazy" width="58" height="58"><div class="bub"><div class="who">博士<span>解説・判定</span></div><div class="txt">ほかの場面ではそうです。でもパスワードでは、その速さが<strong>攻撃者の味方</strong>になります。ゲーム用GPU 1枚（RTX 5090）がMD5を毎秒約2,195億回、SHA-256を約277億回計算するという測定があります。</div></div></div>
+<div class="panel"><h4>ハッシュ方式別の毎秒試行回数（GPU 1枚、対数軸）</h4><div data-w="bars" data-c="{&quot;log&quot;: true, &quot;items&quot;: [[&quot;MD5&quot;, 219500000000, &quot;#d6453d&quot;, &quot;約2195億/秒&quot;], [&quot;SHA-256&quot;, 27700000000, &quot;#f08a5d&quot;, &quot;約277億/秒&quot;], [&quot;bcrypt コスト 5&quot;, 304800, &quot;#3d63c9&quot;, &quot;約30万/秒&quot;], [&quot;bcrypt コスト 12&quot;, 2381, &quot;#1f8a5b&quot;, &quot;約 2,400/秒（計算）&quot;]], &quot;note&quot;: &quot;出典：hashcat 計測（Specops、B）。bcrypt コスト 12 はコスト 5 の 1/128 として計算。棒は対数軸で1目盛りが10倍です。&quot;}"></div></div>
+<div class="say left"><img src="assets/chars/haru/E04.webp" alt="助手のハル" loading="lazy" width="58" height="58"><div class="bub"><div class="who">助手のハル<span>防御設計</span></div><div class="txt">bcryptはどうしてそんなに遅いんですか？</div></div></div>
+<div class="say left"><img src="assets/chars/doctor/E10.webp" alt="博士" loading="lazy" width="58" height="58"><div class="bub"><div class="who">博士<span>解説・判定</span></div><div class="txt">bcrypt（1999）は<strong>コスト係数</strong>を1上げるたびに計算が2倍になります。コンピュータが速くなれば係数を上げればいいだけの、未来に合わせて伸ばせる設計です。Argon2はさらに一歩進んで、<strong>メモリ</strong>を大量に使わせます。GPU・専用チップは計算は安いけれど、メモリは高いからです。RFC 9106はArgon2idを基本とし、一般環境では2GiB、メモリ制約のある環境では64MiBの設定を勧めています。</div></div></div>
+<div class="say left"><img src="assets/chars/moa/E07.webp" alt="インターンのモア" loading="lazy" width="58" height="58"><div class="bub"><div class="who">インターンのモア<span>制度・法・期限</span></div><div class="txt">もう一つあります。<strong>ペッパー（秘密鍵）</strong>です。ソルトはハッシュの隣に置きますが、ペッパーはデータベースの外に別に置きます。NISTは検証者だけが知る秘密鍵でもう一度処理するよう勧め、使う場合は鍵を別に保管し、可能ならハードウェア保護領域（HSM）に置くよう求めています。DBだけを盗んだ攻撃者は、照合を始めることさえできません。</div></div></div>
+<table>
+<thead>
+<tr>
+<th>勧告</th>
+<th>NIST SP 800-63B-4</th>
+<th>IETF パスワード保存ドラフト第13版</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ソルト</td>
+<td>必須、32ビット以上</td>
+<td>ユーザーごと、ランダム部分16バイト以上</td>
+</tr>
+<tr>
+<td>ハッシュ方式</td>
+<td>適切なパスワードハッシュ方式（必須）</td>
+<td>Argon2id推奨、不可ならscrypt</td>
+</tr>
+<tr>
+<td>bcrypt</td>
+<td>—</td>
+<td>新システムには非推奨、既存はコスト12以上</td>
+</tr>
+<tr>
+<td>コスト係数</td>
+<td>できるだけ高く、時間とともに引き上げ</td>
+<td>ハードウェアの進歩に合わせて引き上げ</td>
+</tr>
+<tr>
+<td>秘密鍵（ペッパー）</td>
+<td>推奨、別途保管</td>
+<td>16バイト以上、鍵ストア・HSMに別途保管</td>
+</tr>
+</tbody>
+</table>
+<aside class="box analogy" style="background:#fffaf0;border-color:#c98318"><div class="bt" style="color:#c98318">事実とたとえ<span class="stamp">図式</span></div><p>「低速ハッシュ」は、ハッシュ関数がもともと遅いのではなく、同じ計算を数千回繰り返したり、メモリを大量に使わせたりする<strong>パスワードハッシュ方式</strong>です。NISTの文書は「ペッパー」という言葉を使わず、「秘密鍵」と書いています。</p></aside>
+<details class="fold dev"><summary>開発者ボックス · bcryptからArgon2idに移行するとき</summary><p>一度にまとめて再ハッシュすることはできないので（元のパスワードを知らないため）、<strong>次回ログイン時</strong>に入力されたパスワードを新しい方式で保存し直します。それまでは2つの方式を併用して確認します。コードは実践練習帳の上級ステップに置いてあります。</p></details>
+<div class="quiz" data-a="2"><div class="q">確認クイズ · パスワード保存用のハッシュがわざと遅い理由は？</div><button type="button">① ログインをわざと遅くするため</button><button type="button">② サーバーの電気代を節約するため</button><button type="button">③ 数十億回照合する攻撃者にだけ大きなコストになるように</button><div class="ex" hidden><b></b>1回のログインでは気づかない程度ですが、大量に照合する攻撃者には試行回数の分だけコストが積み重なります。</div></div></section><section class="step" id="s5"><div class="lab">ステップ5</div><h2>⑤ 攻撃者の計算書 — 全部解くのにどれだけかかるか</h2><span class="tag">道具: 取引コスト · ベッカーモデルのお試し</span><figure class="fig scene"><img src="assets/img/ch01_s5.webp" alt="アバボットが計算書を印刷し、短いパスワードの横の小さな時計と、長いパスワードの横に高く積まれたカレンダーを見てX2が顔をしかめる場面" width="1200" height="675" loading="lazy"><figcaption>アバボットが計算書を印刷し、短いパスワードの横の小さな時計と、長いパスワードの横に高く積まれたカレンダーを見てX2が顔をしかめる場面</figcaption></figure><div class="say left"><img src="assets/chars/jupanbot/E16.webp" alt="アバボット" loading="lazy" width="58" height="58"><div class="bub"><div class="who">アバボット<span>防御側の計算</span></div><div class="txt">オレが計算してみるよ！ 全部照合する時間 = <strong>ありうるパスワードの数 ÷ 毎秒の試行回数</strong>。防御側が動かせるつまみはこの2つだけさ。</div></div></div>
+<div class="panel"><h4>アバボットの計算機: すべての組み合わせを照合する時間</h4><div data-w="crack" data-c="{}"></div></div>
+<table>
+<thead>
+<tr>
+<th>パスワードの種類</th>
+<th>組み合わせ数</th>
+<th>MD5</th>
+<th>bcrypt コスト5</th>
+<th>bcrypt コスト12</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8文字 小文字+数字</td>
+<td>2.8×10¹²</td>
+<td>13秒</td>
+<td>107日</td>
+<td>約38年</td>
+</tr>
+<tr>
+<td>8文字、95種類の文字</td>
+<td>6.6×10¹⁵</td>
+<td>8.4時間</td>
+<td>約690年</td>
+<td>約88,000年</td>
+</tr>
+<tr>
+<td>12文字 小文字</td>
+<td>9.5×10¹⁶</td>
+<td>5日</td>
+<td>約1万年</td>
+<td>約127万年</td>
+</tr>
+<tr>
+<td>15文字 小文字（NIST最小）</td>
+<td>1.7×10²¹</td>
+<td>約240年</td>
+<td>約1.7億年</td>
+<td>約220億年</td>
+</tr>
+</tbody>
+</table>
+<div class="say left"><img src="assets/chars/haru/E02.webp" alt="助手のハル" loading="lazy" width="58" height="58"><div class="bub"><div class="who">助手のハル<span>防御設計</span></div><div class="txt">同じ8文字のパスワードなのに、サービスがMD5なら13秒、bcryptコスト12なら約38年だって！ オレがパスワードを変えなくても、<strong>サービスの保存方式</strong>で数千万倍の差がつくんだな。</div></div></div>
+<div class="say left"><img src="assets/chars/doctor/E10.webp" alt="博士" loading="lazy" width="58" height="58"><div class="bub"><div class="who">博士<span>解説・判定</span></div><div class="txt">そして<strong>長さが勝ちます。</strong>最悪の保存（MD5）でも、15文字の小文字なら約240年かかります。文字の種類を増やすより長さを増やすほうが効果が大きいのです。NISTが組み合わせルールの代わりに長さを求める理由です。パスワードだけなら15文字以上、多要素認証と併用なら8文字以上、組み合わせルールと定期変更の強制は禁止、漏えいの記録があるときだけ変更させます。</div></div></div>
+<div class="say left"><img src="assets/chars/haru/E04.webp" alt="助手のハル" loading="lazy" width="58" height="58"><div class="bub"><div class="who">助手のハル<span>防御設計</span></div><div class="txt">式で書くとどうなりますか？ 記号を一つずつ読んでください。</div></div></div>
+<div class="say left"><img src="assets/chars/doctor/E10.webp" alt="博士" loading="lazy" width="58" height="58"><div class="bub"><div class="who">博士<span>解説・判定</span></div><div class="txt">Tは時間、Nはありうるパスワードの数、Rは1秒に照合する回数です。「割り算ひとつ」がすべてです。</div></div></div>
+<details class="fold math"><summary>数式で見ると（わからなくても大丈夫です） · 全部解く時間の式</summary><p>T = N ÷ R。N = （文字の種類）^（長さ）、R = 毎秒の試行回数 × GPUの台数。例: 8文字 小文字+数字 → N = 36⁸ ≈ 2.8×10¹²。MD5（R ≈ 2.2×10¹¹/秒）ならT ≈ 13秒、bcryptコスト12（R ≈ 2,400/秒）ならT ≈ 1.2×10⁹秒 ≈ 38年。平均はこの時間の半分です。</p></details>
+<div class="say left"><img src="assets/chars/fruitfly/E09.webp" alt="ショウジョウバエ研究員" loading="lazy" width="58" height="58"><div class="bub"><div class="who">ショウジョウバエ研究員<span>攻撃側の分析（原理まで）</span></div><div class="txt">ただし、表は<strong>上限</strong>だよ。人はランダムには選ばない。Yahoo!ユーザー約7,000万人の分布を分析したボノーの研究は、人が選んだパスワードはオンライン推測に対して10ビットにも満たない強度だと推定した。10回推測するだけでアカウントの1%が破られるという要約も出たし。</div></div></div>
+<div class="say right x"><img src="assets/chars/x2/E16.webp" alt="X2" loading="lazy" width="58" height="58"><div class="bub"><div class="who">X2<span>代役 · 自動化攻撃</span></div><div class="txt">それに私は、ハッシュを解く必要さえないことが多い。ほかで漏れたパスワードをそのまま使う人がいるからな。</div></div></div>
+<div class="say left"><img src="assets/chars/doctor/E07.webp" alt="博士" loading="lazy" width="58" height="58"><div class="bub"><div class="who">博士<span>解説・判定</span></div><div class="txt">それがクレデンシャルスタッフィングです。この場合、サービスの低速ハッシュも役に立ちません。原理だけを話し、道具と手順は扱いません（第3章・第13章）。</div></div></div>
+<aside class="box crime" style="background:#f4f4f6;border-color:#2b2b33"><div class="bt" style="color:#2b2b33">犯罪者の計算書では · ベッカーモデルのお試し</div><p>犯罪者は期待利益（π·g）と期待コスト（p·f + c）を比べます。<strong>低速ハッシュはcを、多要素認証は成功確率πを</strong>変えます。使い回しはcを再び0にします。→ 第13章</p></aside>
+<aside class="box daily" style="background:#fff4f2;border-color:#d6453d"><div class="bt" style="color:#d6453d">自分の日常に移すと — 今日やること</div><ol>
+<li>「パスワードを忘れた」を押すと元のパスワードを送ってくるサービスに心当たりがあれば、そこのパスワードはほかでは使いません。</li>
+<li>メール・金融のアカウントから<strong>15文字以上のフレーズ型</strong>パスワードに替えます。</li>
+<li>同じパスワードを2か所以上で使っているなら、1つずつ替えます（パスワードマネージャーとパスキーは第3章）。</li>
+</ol></aside>
+<div class="quiz" data-a="0"><div class="q">確認クイズ · 同じ労力でパスワードをより強くできるのはどちら？</div><button type="button">① 長さを増やす</button><button type="button">② 特殊文字を1つ入れる</button><button type="button">③ 3か月ごとに変える</button><div class="ex" hidden><b></b>組み合わせ数は長さに対して指数的に増えます。NISTは組み合わせルールと定期変更の強制を禁止しています。</div></div>
+<div class="quiz" data-a="0"><div class="q">確認クイズ · 使い回したパスワードの前で、サービスの低速ハッシュは？</div><button type="button">① 役に立たない。攻撃者はすでに原文を知っている</button><button type="button">② さらに遅くなって防ぐ</button><button type="button">③ ソルトが代わりに防ぐ</button><div class="ex" hidden><b></b>ほかで漏れた原文をそのまま入れれば、ハッシュを解く必要はありません。</div></div></section><section class="step" id="s6"><div class="lab">ステップ6</div><h2>⑥ 量子時代にも比較的強い理由</h2><span class="tag">道具: 事実とたとえの区別</span><figure class="fig scene"><img src="assets/img/ch01_s6.webp" alt="量子装置を持ったショウジョウバエが金庫の扉を押してもびくともせず、博士は同じ鍵1本で複数の扉を開けるX3のシルエットを指さす場面" width="1200" height="675" loading="lazy"><figcaption>量子装置を持ったショウジョウバエが金庫の扉を押してもびくともせず、博士は同じ鍵1本で複数の扉を開けるX3のシルエットを指さす場面</figcaption></figure><div class="say left"><img src="assets/chars/sia/E09.webp" alt="インターンのシア" loading="lazy" width="58" height="58"><div class="bub"><div class="who">インターンのシア<span>現場の事例</span></div><div class="txt">12月第1週のニュースは全部「暗号が破られる」でしたけど、私のパスワードもですか？</div></div></div>
+<div class="say left"><img src="assets/chars/doctor/E10.webp" alt="博士" loading="lazy" width="58" height="58"><div class="bub"><div class="who">博士<span>解説・判定</span></div><div class="txt">そのニュースの「暗号」は主に<strong>公開鍵暗号（鍵交換・署名）</strong>の話です。パスワードのハッシュは別の錠です。ショアのアルゴリズムは、素因数分解・離散対数のように数学的な周期がある問題を解きます。ハッシュはそういう構造がないように設計されています。</div></div></div>
+<div class="say left"><img src="assets/chars/fruitfly/E04.webp" alt="ショウジョウバエ研究員" loading="lazy" width="58" height="58"><div class="bub"><div class="who">ショウジョウバエ研究員<span>攻撃側の分析（原理まで）</span></div><div class="txt">グローバーは？ 候補N個を約√N回で見つけるって聞いたけど。</div></div></div>
+<div class="say left"><img src="assets/chars/doctor/E07.webp" alt="博士" loading="lazy" width="58" height="58"><div class="bub"><div class="who">博士<span>解説・判定</span></div><div class="txt">理論上はそうです。しかし量子誤り訂正のコストが大きく、複数の装置に分けて動かすと、装置ごとの時間が期待ほど減りません。2026年のビットコイン・イーサリアムの量子脅威評価は、誤り訂正を含めたSHA-256の原像攻撃は単純計算よりはるかに高コストだとして、「ハッシュは弱い環ではない」とまとめました。bcrypt・Argon2のようにわざと重くした関数は量子回路で動かすのがさらに難しいと考えるのが合理的ですが、これは<strong>現在知られている推定では</strong>と限定しておきます。</div></div></div>
+<aside class="box analogy" style="background:#fffaf0;border-color:#c98318"><div class="bt" style="color:#c98318">事実とたとえ<span class="stamp">図式</span></div><p>「平方根の分だけ減る」は、試行回数で見た理論上の限界です。実際のコストは回路の深さ・誤り訂正・並列化を含めて考える必要があり、そうすると利点ははるかに小さくなります。</p></aside>
+<div class="say left"><img src="assets/chars/moa/E09.webp" alt="インターンのモア" loading="lazy" width="58" height="58"><div class="bub"><div class="who">インターンのモア<span>制度・法・期限</span></div><div class="txt">対策も簡単です。長さを伸ばし、コスト係数を上げればいいのです。公開鍵暗号のようにアルゴリズムを丸ごと入れ替える必要はありません。NISTも、キー入力の盗み取り・フィッシング・ソーシャルエンジニアリングは長く複雑なパスワードにも同じように通用すると記しています。だから次は組織（第2章）、本人確認（第3章）です。</div></div></div>
+<div class="quiz" data-a="1"><div class="q">確認クイズ · ショアのアルゴリズムはパスワードのハッシュをすぐに破るか？</div><button type="button">① はい。ハッシュが真っ先に破られる</button><button type="button">② いいえ。ショアは周期構造のある問題（素因数分解・離散対数）を狙う</button><button type="button">③ はい。すべての暗号を破る</button><div class="ex" hidden><b></b>ハッシュはそうした構造がないように設計されています。グローバーの利点も、実際のコストを考えるとはるかに小さくなります。</div></div></section><section class="step" id="duel"><div class="lab">対決</div><h2>対決 — 量子コンピュータが来たら、まず自分のパスワードを替えるべきだ</h2><figure class="fig scene"><img src="assets/img/ch01_duel.webp" alt="対決の舞台 — 量子装置のプラカードを持つショウジョウバエ・X2と、長い鍵のプラカードを持つアバボット・ハル、中央に博士" width="1200" height="675" loading="lazy"><figcaption>対決の舞台 — 量子装置のプラカードを持つショウジョウバエ・X2と、長い鍵のプラカードを持つアバボット・ハル、中央に博士</figcaption></figure><div class="duel"><div class="dt">対決テーマ · 「量子コンピュータが来たら、まず自分のパスワードを替えるべきだ」</div><div class="vs"><div class="side xs"><div class="sl">賛成チーム</div><div class="sd"><img src="assets/chars/fruitfly/E04.webp" alt="ショウジョウバエ研究員" loading="lazy" width="48" height="48"><div><b>ショウジョウバエ研究員</b> グローバーのアルゴリズムなら照合が平方根に減るよ。備えは早いほどいい。</div></div><div class="sd"><img src="assets/chars/x2/E16.webp" alt="X2" loading="lazy" width="48" height="48"><div><b>X2</b> 恐怖は私の味方だ。「量子対策パスワード点検」というメッセージを送れば、クリックする人がいる。</div></div></div><div class="v">VS</div><div class="side ts"><div class="sl">反対チーム</div><div class="sd"><img src="assets/chars/jupanbot/E16.webp" alt="アバボット" loading="lazy" width="48" height="48"><div><b>アバボット</b> 平方根は理論上の限界さ。誤り訂正・並列化を入れると利点はずっと小さいし、ハッシュは弱い環じゃないって評価もある。</div></div><div class="sd"><img src="assets/chars/haru/E10.webp" alt="助手のハル" loading="lazy" width="48" height="48"><div><b>助手のハル</b> 今すぐ替えるべき理由は別にあります。短いパスワードと使い回しです。</div></div></div></div><div class="verdict"><img src="assets/chars/doctor/E10.webp" alt="博士" loading="lazy" width="52" height="52"><div>判定 · 博士<br><span style="font-weight:400">反対チームの勝ち。今パスワードを替える理由は量子ではなく<strong>使い回しと長さ</strong>です。ただし賛成チームのX2が言うとおり、量子への恐怖をエサにしたなりすましメッセージは本当の危険です（序章・第13章）。</span></div></div></div></section><section class="step" id="outro"><div class="lab">アウトロ</div><h2>アウトロ — 次は人と組織</h2><div class="say left"><img src="assets/chars/haru/E01.webp" alt="助手のハル" loading="lazy" width="58" height="58"><div class="bub"><div class="who">助手のハル<span>防御設計</span></div><div class="txt">まとめると、よくできたサービスは指紋だけを持ち、塩を振り、わざとゆっくり照合させます。</div></div></div>
+<div class="say left"><img src="assets/chars/jupanbot/E15.webp" alt="アバボット" loading="lazy" width="58" height="58"><div class="bub"><div class="who">アバボット<span>防御側の計算</span></div><div class="txt">それに長さ1文字で計算書が数十倍変わるんだ！</div></div></div>
+<div class="say left"><img src="assets/chars/moa/E07.webp" alt="インターンのモア" loading="lazy" width="58" height="58"><div class="bub"><div class="who">インターンのモア<span>制度・法・期限</span></div><div class="txt">でもSKTの事例は、顧客のパスワードではなく管理者の鍵が平文でしたよね。技術が完璧でも、人とルールから漏れたら？</div></div></div>
+<div class="say left"><img src="assets/chars/doctor/E10.webp" alt="博士" loading="lazy" width="58" height="58"><div class="bub"><div class="who">博士<span>解説・判定</span></div><div class="txt">それが第2章「技術の外の錠、組織」です。次の編で会いましょう。</div></div></div></section><section class="step" id="wrap"><div class="lab">まとめ</div><h2>この編で持ち帰ること</h2><table><tr><th>言葉</th><th>ひと言の意味</th></tr><tr><td><b>平文</b></td><td>人が読める元の文字そのまま</td></tr><tr><td><b>ハッシュ</b></td><td>入力を固定長の指紋に変える、元に戻せない関数</td></tr><tr><td><b>雪崩効果</b></td><td>入力が1文字変わるだけで出力がまったく変わる性質</td></tr><tr><td><b>レインボーテーブル</b></td><td>よくあるパスワードのハッシュを事前に計算して圧縮しておいた答案集</td></tr><tr><td><b>ソルト</b></td><td>人ごとに異なるものを付けるランダムな値。隠す値ではない</td></tr><tr><td><b>低速ハッシュ</b></td><td>わざと計算を繰り返したり、メモリを多く使ったりするようにしたパスワードハッシュ方式（bcrypt・Argon2）</td></tr><tr><td><b>コスト係数</b></td><td>bcryptで1上げるごとに計算が2倍になるつまみ</td></tr><tr><td><b>ペッパー（秘密鍵）</b></td><td>データベースの外に別に保管する秘密の値</td></tr><tr><td><b>クレデンシャルスタッフィング</b></td><td>ほかの場所で漏れたID・パスワードをそのまま入れてみる攻撃</td></tr></table><details class="fold lecture"><summary>講義用 · 学習目標と討論の問い</summary><h4>学習目標</h4><ol><li>平文・ハッシュ・ソルト+低速ハッシュによる保存の違いを図で説明する</li><li>長さとハッシュ速度から攻撃時間を見積もる</li><li>サービスがパスワードをどう扱っているかを、外に現れるサインから判断する</li></ol><h4>討論の問い</h4><ol><li>低速ハッシュはサービスのサーバーコストも上げる。防御側と攻撃側のコスト比はどう変わるか？</li><li>法律がハッシュ方式の名前を指定するのと、「復号不可」という結果だけを求めるのとでは、どちらがよいか？</li></ol></details></section><section class="step kg" id="kg"><div class="lab">知識索引</div><h2>この編の概念ノード</h2><p class="mute">分野:IDはahnboatオントロジーのノードです。<code>crypt:</code>はこのシリーズが新たに提案する暗号学分野パックで、<code>crime:</code>ノードは<a href="https://adminmrobo.github.io/ai_crime_lab/ontology.html">AI犯罪研究室</a>と共有しています。全体の地図は<a href="ontology.html">オントロジー地図</a>へ。</p><table><tr><th>ノード</th><th>名前</th><th>意味</th><th>あわせて読む編</th></tr><tr><td><code>crypt:password-hashing</code></td><td>パスワードハッシュ化</td><td>低速ハッシュでパスワードを保存する方式</td><td><a href="ch01.html">第1章</a> <a href="ch02.html">第2章</a> <a href="ch08.html">第8章</a></td></tr><tr><td><code>crypt:salt</code></td><td>ソルト</td><td>人ごとに異なるランダムな値</td><td><a href="ch01.html">第1章</a> <a href="ch02.html">第2章</a></td></tr><tr><td><code>crypt:pepper</code></td><td>ペッパー（秘密鍵）</td><td>DBの外に置く秘密の値</td><td><a href="ch01.html">第1章</a> <a href="ch02.html">第2章</a></td></tr><tr><td><code>crypt:avalanche-effect</code></td><td>アバランチ効果</td><td>わざと連続でないようにした関数</td><td><a href="ch01.html">第1章</a> <a href="ch08.html">第8章</a></td></tr><tr><td><code>crime:expected-utility-crime</code></td><td>犯罪の期待効用</td><td>低速ハッシュが攻撃コストcを上げる</td><td><a href="ch01.html">第1章</a> <a href="ch13.html">第13章</a></td></tr><tr><td><code>geom:continuity-topology</code></td><td>連続と位相</td><td>ハッシュは近い入力を遠い出力へ送る（たとえ）</td><td><a href="ch01.html">第1章</a> <a href="ch08.html">第8章</a></td></tr><tr><td><code>geom:coordinates</code></td><td>座標</td><td>ハッシュ値を座標にプロットするソルトの図</td><td><a href="ch01.html">第1章</a> <a href="ch04.html">第4章</a></td></tr></table></section><section class="step" id="src"><div class="lab">出典</div><h2>この編の出典と確認等級</h2><p class="mute">A 原文・公式ページで確認 · B 引用報道で確認 · C 標準書誌 · D 未確認。未確認の事実は本文に数字で書いていません。</p><table><tr><th>事実</th><th>出典</th><th>等級</th></tr><tr><td>モリス・トンプソン 1979、86%・ソルト12ビット</td><td>Morris &amp; Thompson, Password Security (CACM 1979)</td><td><span class="badge gA">A</span></td></tr><tr><td>RockYou 3,260万件の平文流出</td><td>TechCrunch・bit-tech 2009 報道</td><td><span class="badge gB">B</span></td></tr><tr><td>SKT サーバーのアカウント情報を平文保存</td><td><a href="https://m.seoul.co.kr/news/2025/07/04/20250704500152" target="_blank" rel="noopener">ソウル新聞 2025-07-04</a></td><td><span class="badge gB">B</span></td></tr><tr><td>SKT USIM 25種類・IMSI 約2,696万件</td><td><a href="https://www.segye.com/newsView/20250704510430" target="_blank" rel="noopener">世界日報 2025-07-04</a></td><td><span class="badge gB">B</span></td></tr><tr><td>NIST 15文字・ソルト32ビット・組み合わせルール禁止</td><td><a href="https://pages.nist.gov/800-63-4/sp800-63b/authenticators" target="_blank" rel="noopener">NIST SP 800-63B-4</a></td><td><span class="badge gA">A</span></td></tr><tr><td>Argon2id推奨・bcryptコスト12以上・ソルト16バイト</td><td>IETF パスワード保存ドラフト第13版（2026-08-07）</td><td><span class="badge gA">A</span></td></tr><tr><td>Argon2idのデフォルト値（RFC 9106）</td><td><a href="https://www.rfc-editor.org/rfc/rfc9106" target="_blank" rel="noopener">RFC 9106 (2021)</a></td><td><span class="badge gA">A</span></td></tr><tr><td>RTX 5090 MD5 219.5 GH/s・SHA-256 約277億/秒</td><td><a href="https://specopssoft.com/blog/gpu-password-cracking-nvidia-amd/" target="_blank" rel="noopener">Specops hashcat 測定</a></td><td><span class="badge gB">B</span></td></tr><tr><td>GPUハッシュ速度のクロスチェック</td><td><a href="https://www.bleepingcomputer.com/news/security/is-a-30-000-gpu-good-at-password-cracking/amp/" target="_blank" rel="noopener">BleepingComputer</a></td><td><span class="badge gB">B</span></td></tr><tr><td>LinkedIn ソルトなしSHA-1 約1億1,700万件</td><td>TechCrunch・Krebs 2016 報道</td><td><span class="badge gB">B</span></td></tr><tr><td>人が選んだパスワードは10ビット未満</td><td>Bonneau 2012, IEEE S&amp;P</td><td><span class="badge gA">A</span></td></tr><tr><td>ハッシュは量子に対しても弱い環ではない</td><td><a href="https://arxiv.org/pdf/2606.14484" target="_blank" rel="noopener">arXiv:2606.14484</a></td><td><span class="badge gC">C</span></td></tr><tr><td>グローバーの並列化コスト</td><td><a href="https://arxiv.org/abs/1902.02332" target="_blank" rel="noopener">arXiv:1902.02332</a></td><td><span class="badge gC">C</span></td></tr><tr><td>パスワードの暗号化 = 告示第7条第1項</td><td><a href="https://www.nepla.ai/wiki/it-정보-방송통신/개인정보-위치정보-신용정보/-일문일답-어떤-개인정보를-암호화해야-할까-rv5n72qx08zm" target="_blank" rel="noopener">個人情報保護委員会 質疑応答集（2024.12）の引用</a></td><td><span class="badge gB">B</span></td></tr><tr><td>施行令第30条（安全性確保措置）</td><td><a href="https://law.go.kr/LSW/lsLinkCommonInfo.do?lspttninfSeq=66999" target="_blank" rel="noopener">国家法令情報センター</a></td><td><span class="badge gA">A</span></td></tr></table></section><section class="step export" id="export"><div class="lab">パッケージ</div><h2>オントロジー・書誌パッケージ</h2><p class="mute">講義資料や知識グラフに移すときに使ってください。</p><details><summary>JSON-LD (schema.org)</summary><button class="copy" data-t="jl-ch01">コピー</button><pre id="jl-ch01">{
+ &quot;@context&quot;: &quot;https://schema.org&quot;,
+ &quot;@type&quot;: &quot;LearningResource&quot;,
+ &quot;name&quot;: &quot;第1章 私のパスワードはどこにどうあるのか&quot;,
+ &quot;description&quot;: &quot;よくできたサービスは、私のパスワードではなく、その**指紋（ハッシュ）**だけを持っている。&quot;,
+ &quot;inLanguage&quot;: &quot;ko&quot;,
+ &quot;isPartOf&quot;: {
+  &quot;@type&quot;: &quot;CreativeWorkSeries&quot;,
+  &quot;name&quot;: &quot;錠と鍵の研究室&quot;,
+  &quot;url&quot;: &quot;https://adminmrobo.github.io/lock_and_key_lab/&quot;
+ },
+ &quot;author&quot;: {
+  &quot;@type&quot;: &quot;Person&quot;,
+  &quot;name&quot;: &quot;Ahn Sangsun&quot;,
+  &quot;url&quot;: &quot;https://adminmrobo.github.io/who_am_i/who_am_i.html&quot;
+ },
+ &quot;dateModified&quot;: &quot;2026-12-04&quot;,
+ &quot;teaches&quot;: [
+  &quot;平文&quot;,
+  &quot;ハッシュ&quot;,
+  &quot;雪崩効果&quot;,
+  &quot;レインボーテーブル&quot;,
+  &quot;ソルト&quot;,
+  &quot;低速ハッシュ&quot;,
+  &quot;コスト係数&quot;,
+  &quot;ペッパー（秘密鍵）&quot;,
+  &quot;クレデンシャルスタッフィング&quot;
+ ],
+ &quot;educationalLevel&quot;: &quot;入門&quot;,
+ &quot;url&quot;: &quot;https://adminmrobo.github.io/lock_and_key_lab/ch01.html&quot;,
+ &quot;about&quot;: [
+  &quot;crypt:password-hashing&quot;,
+  &quot;crypt:salt&quot;,
+  &quot;crypt:pepper&quot;,
+  &quot;crypt:avalanche-effect&quot;,
+  &quot;crime:expected-utility-crime&quot;,
+  &quot;geom:continuity-topology&quot;,
+  &quot;geom:coordinates&quot;
+ ],
+ &quot;license&quot;: &quot;https://creativecommons.org/licenses/by-nc/4.0/deed.ja&quot;
+}</pre></details><details><summary>BibTeX</summary><button class="copy" data-t="bib-ch01">コピー</button><pre id="bib-ch01">@misc{ahn2026lock_ch01,
+  author = {Ahn Sangsun},
+  title = {錠と鍵の研究室 — 第1章 私のパスワードはどこにどうあるのか},
+  howpublished = {Web連載},
+  year = {2026},
+  note = {v0.3 (Web連載初版, 2026-12-04)},
+  url = {https://adminmrobo.github.io/lock_and_key_lab/ch01.html}
+}</pre></details><details><summary>RIS</summary><button class="copy" data-t="ris-ch01">コピー</button><pre id="ris-ch01">TY  - ELEC
+AU  - Ahn Sangsun
+TI  - 錠と鍵の研究室 — 第1章 私のパスワードはどこにどうあるのか
+PY  - 2026
+UR  - https://adminmrobo.github.io/lock_and_key_lab/ch01.html
+LA  - ko
+ER  - </pre></details><details><summary>知識索引 CSV</summary><button class="copy" data-t="csv-ch01">コピー</button><pre id="csv-ch01">node,name,meaning,chapters
+&quot;crypt:password-hashing&quot;,&quot;パスワードハッシュ化&quot;,&quot;低速ハッシュでパスワードを保存する方式&quot;,&quot;ch01 ch02 ch08&quot;
+&quot;crypt:salt&quot;,&quot;ソルト&quot;,&quot;人ごとに異なるランダムな値&quot;,&quot;ch01 ch02&quot;
+&quot;crypt:pepper&quot;,&quot;ペッパー（秘密鍵）&quot;,&quot;DBの外に置く秘密の値&quot;,&quot;ch01 ch02&quot;
+&quot;crypt:avalanche-effect&quot;,&quot;雪崩効果&quot;,&quot;わざと連続でないようにした関数&quot;,&quot;ch01 ch08&quot;
+&quot;crime:expected-utility-crime&quot;,&quot;犯罪の期待効用&quot;,&quot;低速ハッシュが攻撃コストcを上げる&quot;,&quot;ch01 ch13&quot;
+&quot;geom:continuity-topology&quot;,&quot;連続と位相&quot;,&quot;ハッシュは近い入力を遠い出力へ送る（たとえ）&quot;,&quot;ch01 ch08&quot;
+&quot;geom:coordinates&quot;,&quot;座標&quot;,&quot;ハッシュ値を座標にプロットするソルトの図&quot;,&quot;ch01 ch04&quot;</pre></details></section><div class="pn"><a href="ch00.html">← 序章 「暗号」という言葉の3つの顔</a><a href="ch02.html">第2章 技術の外の錠、組織 →</a></div><footer class="foot">文 · Ahn Sangsun (株式会社M-Robo 代表) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">著者紹介</a> · v0.3（Web連載初版、2026-12-04）<br>『錠と鍵』のWeb連載版です。原本は1つの書籍原稿で、Web版はその原稿に対話・実験・知識索引を重ねて作っています。「模擬値」・「モデル」と表示した数値は説明用の仮の値で、実際の統計ではありません。X1〜X3は実在の犯罪者ではなく、役を演じる代役です。攻撃は「なぜ通用するのか」までしか扱わず、手順は書きません。実験の入力値はサーバーに送りません。 · <a href="references.html">参考文献</a> · <a href="data.html">模擬データ</a> · <a href="https://adminmrobo.github.io/ai_crime_lab/">姉妹シリーズ: AI犯罪研究室</a><br>本文 © 2026 Ahn Sangsun, <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.ja">CC BY-NC 4.0</a></footer></main></div><script src="assets/lk.ja.js"></script></body></html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch08.html", "en": "ch08.en.html", "zh": "ch08.zh.html", "ja": "ch08.ja.html", "uz": "ch08.uz.html", "ru": "ch08.ru.html", "vi": "ch08.vi.html"}, "cur": "zh", "auto": true, "key": "lock_key_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher --><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第8章 哈希与签名——指纹与印章 · 锁与钥匙研究室</title><meta name="description" content="比特币中什么牢固、什么薄弱？">
+<meta property="og:title" content="第8章 哈希与签名——指纹与印章 · 锁与钥匙研究室"><meta property="og:description" content="比特币中什么牢固、什么薄弱？">
+<meta property="og:image" content="https://adminmrobo.github.io/lock_and_key_lab/assets/lineup.webp"><meta property="og:url" content="https://adminmrobo.github.io/lock_and_key_lab/ch08.html"><meta property="og:type" content="article">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="assets/lab.css"><link rel="stylesheet" href="assets/lk.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "8장 해시와 서명 — 지문과 도장", "description": "블록은 **해시(지문)**로 사슬처럼 묶이고, 코인의 주인은 **전자서명(도장)**으로 자신을 증명한다.", "inLanguage": "ko", "isPartOf": {"@type": "CreativeWorkSeries", "name": "자물쇠와 열쇠 연구실", "url": "https://adminmrobo.github.io/lock_and_key_lab/"}, "author": {"@type": "Person", "name": "Ahn Sangsun", "url": "https://adminmrobo.github.io/who_am_i/who_am_i.html"}, "dateModified": "2026-12-04", "teaches": ["블록", "해시 사슬", "작업증명", "머클 트리", "개인키·공개키·주소", "역상 저항성", "충돌 저항성", "브레인 월렛", "주소 재사용", "BIP", "슨노르 서명", "외부효과"], "educationalLevel": "입문", "url": "https://adminmrobo.github.io/lock_and_key_lab/ch08.html", "about": ["fin:bitcoin", "fin:blockchain-consensus", "crime:crypto-theft", "crypt:hash-chain", "crypt:digital-signatures", "geom:continuity-topology", "ai:gnn"], "license": "https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hans"}</script><link rel="alternate" hreflang="ko" href="ch08.html"><link rel="alternate" hreflang="en" href="ch08.en.html"><link rel="alternate" hreflang="zh-CN" href="ch08.zh.html"><link rel="alternate" hreflang="ja" href="ch08.ja.html"><link rel="alternate" hreflang="uz" href="ch08.uz.html"><link rel="alternate" hreflang="ru" href="ch08.ru.html"><link rel="alternate" hreflang="vi" href="ch08.vi.html"><link rel="alternate" hreflang="x-default" href="ch08.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+</head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="top"><a class="brand" href="index.html">🔐 锁与钥匙实验室</a>
+<a href="index.html#chapters">目录</a><a href="practice/index.html">实战练习场</a><a href="signals.html">风险指标看板</a><a href="reports/index.html">报告核查</a><a href="ontology.html">本体地图</a><a href="glossary.html">术语词典</a><a href="teach.html">讲师指南</a><a href="workbook.html">综合工作本</a><a href="references.html">参考文献</a><a href="data.html">模拟数据</a></header><div class="wrap"><nav class="toc" aria-label="本页目录"><b>第8章</b><a href='#three'>初次来访</a><a href='#cast'>登场人物</a><a href='#why'>为何是这个主题</a><a href="#s1">步骤 1 · 区块与哈希链</a><a href="#s2">步骤 2 · 数字签名与椭圆曲线</a><a href="#s3">步骤 3 · 脑钱包——第1章的密</a><a href="#s4">步骤 4 · 地址是公钥的哈希——暴露</a><a href="#s5">步骤 5 · BIP-360·361与以太</a><a href="#s6">步骤 6 · 纠正常见误解</a><a href="#duel">对决 · 量子计算机会独占比特币挖矿</a><a href="#outro">尾声 · 无法下令的系统</a><a href='#wrap'>小结</a><a href='#kg'>知识索引</a><a href='#src'>出处</a><a href='#export'>资料包</a></nav><main id="main"><section class="hero"><div><div class="no">第8章 <span class="lb" style="background:#7a5bd1">第1层</span><span class="lb" style="background:#d6453d">第2层</span></div><h1>哈希与签名 — 指纹与印章</h1><p class="sub">比特币中什么牢固、什么薄弱？</p><div class="meta">风险层：一阶·二阶 · 分析工具：空间坐标 · 外部性 · 工作量证明<br>主持：Haru，X2 · 锚点：记录：哈希链账本 · 基准日 2026-12-04</div></div><figure class="cvf"><img class="cover" src="assets/img/cover_ch08.webp" alt="实习生茉雅展开五颜六色的账本卡片，桌下X2的剪影盯着挂有句子纸条的钱包的场景" width="1600" height="900"></figure></section><div class="nums" aria-label="数字摘要"><div class="num"><b>884个</b><span>研究发现的脑钱包（2011~2015）</span><small>论文 A</small></div><div class="num"><b>21个</b><span>其中未被盗空的钱包</span><small>论文 A</small></div><div class="num"><b>约1,200~1,450</b><span>攻破256比特椭圆曲线所需的逻辑量子比特（2026.3估计）</span><small>报道 B · 交叉一致</small></div><div class="num"><b>约1/20</b><span>相比之前估计减少后的资源</span><small>报道 B · 交叉一致</small></div><div class="num"><b>64字节</b><span>Schnorr签名大小</span><small>标准文件</small></div></div><section class="three" id="three"><h2>初次来访 — 用3句话了解本篇</h2><ol><li>区块用<strong>哈希（指纹）</strong>像链条一样串起来，币的主人用<strong>数字签名（印章）</strong>证明自己。</li><li>哈希在量子时代也相对牢固，但<strong>椭圆曲线签名对肖尔很脆弱。</strong></li><li>实际损失比数学更早地出现在<strong>人挑的弱秘密（脑钱包）和地址重复使用</strong>上。</li></ol><p class="note">不懂公式和代码也没关系。不认识的词可以展开下面的“新词”，或在<a href="glossary.html">术语词典</a>里查找。</p><details><summary>本章新词12个</summary><ul><li><b>区块</b>——打包交易记录的一页账本</li><li><b>哈希链</b>——每个区块包含前一区块的哈希而连接起来的结构</li><li><b>工作量证明</b>——要生成区块就得付出哈希计算成本，使修改记录变得昂贵的机制</li><li><b>默克尔树</b>——把交易哈希两两组合再哈希，用最顶端一个值代表全部的树</li><li><b>私钥·公钥·地址</b>——私钥→（椭圆曲线）→公钥→（哈希）→地址。反向两步都很难</li><li><b>抗原像性</b>——难以从哈希输出找到输入的性质</li><li><b>抗碰撞性</b>——难以找到产生相同输出的两个输入的性质</li><li><b>脑钱包</b>——把人挑的句子哈希后用作私钥的方式</li><li><b>地址重复使用</b>——一直使用同一个地址。公钥会长期暴露</li><li><b>BIP</b>——比特币改进提案文件</li><li><b>Schnorr签名</b>——2021年Taproot之后使用的64字节签名</li><li><b>外部性</b>——一个人的选择未反映在价格中却影响他人</li></ul></details></section><h2 id="cast" style="margin-top:30px">登场人物</h2><div class="cast"><figure><img src="assets/chars/doctor/E07.webp" alt="博士" loading="lazy" width="72" height="72"><b>博士</b><span>讲解·判定</span></figure><figure><img src="assets/chars/haru/E10.webp" alt="助手Haru" loading="lazy" width="72" height="72"><b>助手Haru</b><span>防御设计</span></figure><figure><img src="assets/chars/sia/E09.webp" alt="实习生西娅" loading="lazy" width="72" height="72"><b>实习生西娅</b><span>现场案例</span></figure><figure><img src="assets/chars/moa/E07.webp" alt="实习生茉雅" loading="lazy" width="72" height="72"><b>实习生茉雅</b><span>制度·法律·截止期限</span></figure><figure><img src="assets/chars/jupanbot/E16.webp" alt="算盘宝" loading="lazy" width="72" height="72"><b>算盘宝</b><span>防守方计算</span></figure><figure><img src="assets/chars/fruitfly/E09.webp" alt="果蝇研究员" loading="lazy" width="72" height="72"><b>果蝇研究员</b><span>攻击方分析（仅限原理）</span></figure><figure><img src="assets/chars/x1/E13.webp" alt="X1" loading="lazy" width="72" height="72"><b>X1</b><span>替身 · 诈骗·冒充</span></figure><figure><img src="assets/chars/x2/E13.webp" alt="X2" loading="lazy" width="72" height="72"><b>X2</b><span>替身 · 自动化攻击</span></figure><figure><img src="assets/chars/x3/E13.webp" alt="X3" loading="lazy" width="72" height="72"><b>X3</b><span>替身 · 信息掮客·洗钱</span></figure></div><p class="mute">X1~X3不是真正的犯罪者，而是扮演角色的替身。替身只讲攻击的“算计”和“动机”，不讲具体步骤。</p><section class="why" id="why"><h2>为什么是这个主题</h2>
+<div class="say left"><img src="assets/chars/haru/E04.webp" alt="助手Haru" loading="lazy" width="58" height="58"><div class="bub"><div class="who">助手Haru<span>防御设计</span></div><div class="txt">大家都说比特币是“被密码锁住的钱”。到底锁在哪里？</div></div></div>
+<div class="say left"><img src="assets/chars/doctor/E07.webp" alt="博士" loading="lazy" width="58" height="58"><div class="bub"><div class="who">博士<span>讲解·判定</span></div><div class="txt">这是流传很广的说法，但不准确。比特币有两种工具。<strong>哈希是指纹</strong>，证明记录没有被改动；<strong>签名是印章</strong>，证明币的主人。守护所有权的不是哈希，而是签名。</div></div></div>
+<div class="say right x"><img src="assets/chars/x2/E16.webp" alt="X2" loading="lazy" width="58" height="58"><div class="bub"><div class="who">X2<span>替身 · 自动化攻击</span></div><div class="txt">我不破解数学。我找人挑的印章。</div></div></div>
+<div class="say left"><img src="assets/chars/doctor/E10.webp" alt="博士" loading="lazy" width="58" height="58"><div class="bub"><div class="who">博士<span>讲解·判定</span></div><div class="txt">今天先用表格把牢固的和薄弱的分开再开始。</div></div></div>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>是什么</th>
+<th>面对量子</th>
+<th>面对人</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>哈希链</td>
+<td>记录的完整性</td>
+<td>相对牢固</td>
+<td>牢固</td>
+</tr>
+<tr>
+<td>签名（椭圆曲线）</td>
+<td>所有权证明</td>
+<td>对肖尔脆弱</td>
+<td>取决于私钥管理</td>
+</tr>
+<tr>
+<td>地址</td>
+<td>公钥的哈希</td>
+<td>公钥暴露后变弱</td>
+<td>重复使用则变弱</td>
+</tr>
+<tr>
+<td>人挑的钥匙</td>
+<td>脑钱包</td>
+<td>—</td>
+<td>非常薄弱</td>
+</tr>
+</tbody>
+</table></section><section class="big"><h3>全局图 — 现在走到哪里了</h3><div class="bigrow"><div><small>上一篇</small>第7章：三把数学锁——肖尔瞄准椭圆曲线</div><div class="now"><small>本篇</small>比特币的指纹（哈希）与印章（签名）——牢固的与薄弱的</div><div><small>下一篇</small>第9章：无人能下令的系统如何升级</div></div><p class="mute">在这里停一下也没关系。风险的三层（第1层 技术 · 第2层 身份与关口 · 第3层 制度与市场）见<a href="index.html#layers">主页的表格</a>。</p></section><section class="step" id="s1"><div class="lab">步骤 1</div><h2>① 区块与哈希链</h2><span class="tag">仪表盘：哈希链游乐场</span><figure class="fig scene"><img src="assets/img/ch08_s1.webp" alt="用链条相连的五本账本，改掉中间一个字后，后面的账本全都发出红光的场景" width="1200" height="675" loading="lazy"><figcaption>用链条相连的五本账本，改掉中间一个字后，后面的账本全都发出红光的场景</figcaption></figure><div class="say left"><img src="assets/chars/doctor/E07.webp" alt="博士" loading="lazy" width="58" height="58"><div class="bub"><div class="who">博士<span>讲解·判定</span></div><div class="txt">每个区块都包含<strong>前一区块的哈希</strong>。改动中间的记录，后面所有指纹都会变，篡改就暴露了（中本聪 2008）。</div></div></div>
+<div class="panel"><h4>实验：改动一个区块里的一个字（浏览器 SHA-256）</h4><div data-w="chain" data-c="{}"></div></div>
+<div class="say left"><img src="assets/chars/sia/E01.webp" alt="实习生西娅" loading="lazy" width="58" height="58"><div class="bub"><div class="who">实习生西娅<span>现场案例</span></div><div class="txt">改了一个，后面一串都变红了！</div></div></div>
+<div class="say left"><img src="assets/chars/doctor/E10.webp" alt="博士" loading="lazy" width="58" height="58"><div class="bub"><div class="who">博士<span>讲解·判定</span></div><div class="txt">想隐藏就得重新计算后面所有区块，而<strong>工作量证明</strong>让这个成本变得昂贵。用经济学的话说，这是“用成本买信任”的设计。</div></div></div>
+<div class="say left"><img src="assets/chars/jupanbot/E04.webp" alt="算盘宝" loading="lazy" width="58" height="58"><div class="bub"><div class="who">算盘宝<span>防守方计算</span></div><div class="txt">量子计算机要是独占挖矿呢？</div></div></div>
+<div class="say left"><img src="assets/chars/doctor/E07.webp" alt="博士" loading="lazy" width="58" height="58"><div class="bub"><div class="who">博士<span>讲解·判定</span></div><div class="txt">根据不足。2026年的评估认为，加入纠错后的SHA-256原像攻击比单纯计算昂贵得多，并总结说<strong>哈希不是薄弱环节</strong>。</div></div></div>
+<div class="panel"><h4>3D哈希点：每次只差一个字的输入会散落到哪里</h4><div data-w="avalanche3d" data-c="{}"></div></div>
+<div class="quiz" data-a="0"><div class="q">确认测验 · 改动区块中间的记录会发生什么？</div><button type="button">① 之后所有区块的指纹都与账本对不上</button><button type="button">② 什么也不会发生</button><button type="button">③ 只有那个区块变红</button><div class="ex" hidden><b></b>每个区块都包含前一区块的哈希，所以变化会沿着链条扩散。</div></div></section><section class="step" id="s2"><div class="lab">步骤 2</div><h2>② 数字签名与椭圆曲线</h2><span class="tag">第7章复习 · 第10章预告</span><figure class="fig scene"><img src="assets/img/ch08_s2.webp" alt="只有个人印章才能打开的宝箱、用公开放大镜验证印章的人们，以及远处觊觎印章的量子装置" width="1200" height="675" loading="lazy"><figcaption>只有个人印章才能打开的宝箱、用公开放大镜验证印章的人们，以及远处觊觎印章的量子装置</figcaption></figure><div class="say left"><img src="assets/chars/doctor/E07.webp" alt="博士" loading="lazy" width="58" height="58"><div class="bub"><div class="who">博士<span>讲解·判定</span></div><div class="txt">发送币时<strong>用私钥签名</strong>，网络<strong>用公钥验证</strong>。2021年Taproot之后也使用Schnorr签名（64字节）。</div></div></div>
+<aside class="box fact" style="background:#f4f7fd;border-color:#3d63c9"><div class="bt" style="color:#3d63c9">事实卡 · 2026年3月，所需量子资源的估计下降了</div><div class="fm">出处：Google Research · IEEE Spectrum · 等级 A·B</div><p>谷歌量子AI估计，攻破256比特椭圆曲线只需<strong>约1,200~1,450个逻辑量子比特、不到50万个物理量子比特</strong>。比之前的估计减少到约<strong>二十分之一</strong>。逻辑与物理量子比特的区别在第10章介绍。</p></aside>
+<aside class="box analogy" style="background:#fffaf0;border-color:#c98318"><div class="bt" style="color:#c98318">事实与比喻<span class="stamp">示意</span></div><p>“指纹与印章”是比喻。印章可以复制，但<strong>数字签名每条消息都不同</strong>，无法剪贴挪用。这种差异正是数字签名比纸质印章更牢固的原因。</p></aside>
+<div class="quiz" data-a="2"><div class="q">确认测验 · 比特币中证明币的主人的是？</div><button type="button">① 哈希链</button><button type="button">② 工作量证明</button><button type="button">③ 数字签名</button><div class="ex" hidden><b></b>哈希负责记录的完整性，签名负责所有权。</div></div></section><section class="step" id="s3"><div class="lab">步骤 3</div><h2>③ 脑钱包——第1章的密码问题又回来了</h2><span class="tag">案例研究</span><figure class="fig scene"><img src="assets/img/ch08_s3.webp" alt="X2翻着词典，转眼就清空了系着简单句子纸条的钱包，架子上的钱包大多已经空了的场景" width="1200" height="675" loading="lazy"><figcaption>X2翻着词典，转眼就清空了系着简单句子纸条的钱包，架子上的钱包大多已经空了的场景</figcaption></figure><div class="say left"><img src="assets/chars/haru/E02.webp" alt="助手Haru" loading="lazy" width="58" height="58"><div class="bub"><div class="who">助手Haru<span>防御设计</span></div><div class="txt">脑钱包是什么？</div></div></div>
+<div class="say left"><img src="assets/chars/doctor/E07.webp" alt="博士" loading="lazy" width="58" height="58"><div class="bub"><div class="who">博士<span>讲解·判定</span></div><div class="txt">把人挑的句子哈希后<strong>用作私钥</strong>的方式。容易记，很方便。但第1章的密码问题原样回来了。</div></div></div>
+<aside class="box fact" style="background:#f4f7fd;border-color:#3d63c9"><div class="bt" style="color:#3d63c9">事实卡 · 脑钱包研究（2011~2015）</div><div class="fm">出处：学术论文（Springer） · 等级 A</div><p>研究人员找到了2011~2015年使用的脑钱包<strong>884个</strong>（约10万美元），报告称<strong>除21个外全部被清空</strong>，大多在24小时内、常常在几分钟内就被清空。句子越弱，被盗得越快。</p></aside>
+<div class="panel"><h4>脑钱包的命运（汇总统计）</h4><div data-w="bars" data-c="{&quot;items&quot;: [[&quot;被清空的钱包&quot;, 863, &quot;#d6453d&quot;, &quot;863个&quot;], [&quot;剩余钱包&quot;, 21, &quot;#1f8a5b&quot;, &quot;21个&quot;]], &quot;note&quot;: &quot;仅使用研究的汇总统计。不显示实际文案和地址。&quot;}"></div></div>
+<div class="say right x"><img src="assets/chars/x2/E16.webp" alt="X2" loading="lazy" width="58" height="58"><div class="bub"><div class="who">X2<span>替身 · 自动化攻击</span></div><div class="txt">人挑的句子都在词典里。我把词典预先哈希好。</div></div></div>
+<aside class="box crime" style="background:#f4f4f6;border-color:#2b2b33"><div class="bt" style="color:#2b2b33">用犯罪者的账单来看</div><p>和第1章是同一张账单。人挑的候选很少，算好一次的词典可以用于所有钱包。区别只有一个——密码可以改，但被盗的币<strong>无法追回。</strong></p></aside>
+<div class="quiz" data-a="2"><div class="q">确认测验 · 脑钱包很快被盗的原因是？</div><button type="button">① 因为椭圆曲线弱</button><button type="button">② 因为量子计算机</button><button type="button">③ 因为人挑的句子候选少，可以用词典去比对</button><div class="ex" hidden><b></b>和第1章的密码问题一样。弱的不是数学，而是挑选钥匙的方式。</div></div></section><section class="step" id="s4"><div class="lab">步骤 4</div><h2>④ 地址是公钥的哈希——暴露与重复使用</h2><span class="tag">练习：用地址开头看类型</span><figure class="fig scene"><img src="assets/img/ch08_s4.webp" alt="钥匙藏起来的信箱、用过一次后钥匙挂在外面的信箱、一开始就看得见钥匙的透明信箱，以及用线把它们串起来做聚类的果蝇" width="1200" height="675" loading="lazy"><figcaption>钥匙藏起来的信箱、用过一次后钥匙挂在外面的信箱、一开始就看得见钥匙的透明信箱，以及用线把它们串起来做聚类的果蝇</figcaption></figure><div class="say left"><img src="assets/chars/doctor/E07.webp" alt="博士" loading="lazy" width="58" height="58"><div class="bub"><div class="who">博士<span>讲解·判定</span></div><div class="txt">旧式地址是公钥的哈希，所以<strong>从未发送过的地址，公钥是隐藏的。</strong>发送一次后，公钥就会随签名留在记录中。Taproot地址从一开始就暴露公钥。</div></div></div>
+<div class="panel"><h4>练习（入门）：只输入自己地址的开头来判断类型</h4><div data-w="addr" data-c="{}"></div></div>
+<div class="say left"><img src="assets/chars/sia/E09.webp" alt="实习生西娅" loading="lazy" width="58" height="58"><div class="bub"><div class="who">实习生西娅<span>现场案例</span></div><div class="txt">有报道称，截至2026年3月，34%以上的比特币处于公钥暴露的状态。</div></div></div>
+<div class="say left"><img src="assets/chars/doctor/E10.webp" alt="博士" loading="lazy" width="58" height="58"><div class="bub"><div class="who">博士<span>讲解·判定</span></div><div class="txt">这个数字是<strong>单一出处</strong>，在确认原始出处（链上分析）之前，我只记作“有报道”。一直用同一个地址，公钥会长期暴露，而且早在量子之前就会暴露交易关联性，削弱隐私。这和第1章的“重复使用”是同一原理。</div></div></div>
+<div class="say left"><img src="assets/chars/fruitfly/E09.webp" alt="果蝇研究员" loading="lazy" width="58" height="58"><div class="bub"><div class="who">果蝇研究员<span>攻击方分析（仅限原理）</span></div><div class="txt">调查机构和分析公司会用<strong>地址聚类</strong>，把交易图中一起使用的地址归为同一主人。这是图学习技术。说明匿名性比想象的弱。</div></div></div>
+<aside class="box crime" style="background:#f4f4f6;border-color:#2b2b33"><div class="bt" style="color:#2b2b33">用犯罪者的账单来看</div><p>公钥暴露的币越多，量子风险就越不是一个人的问题，而是整个网络的问题。重复使用是把成本转嫁给他人的<strong>外部性</strong>（第9章）。</p></aside>
+<div class="quiz" data-a="2"><div class="q">确认测验 · 旧式地址的公钥何时会在记录中暴露？</div><button type="button">① 第一次收款时</button><button type="button">② 永远不会暴露</button><button type="button">③ 从该地址发送一次时</button><div class="ex" hidden><b></b>发送时公钥会随签名被记录。所以推荐每次收款都使用新地址的钱包。</div></div></section><section class="step" id="s5"><div class="lab">步骤 5</div><h2>⑤ BIP-360·361与以太坊的迁移计划</h2><span class="tag">时间线</span><figure class="fig scene"><img src="assets/img/ch08_s5.webp" alt="挡住通往旧信箱之路的门、被冰冻住的门、凭证明词元通过的狭窄恢复小路——手持没有日期的草案地图的茉雅" width="1200" height="675" loading="lazy"><figcaption>挡住通往旧信箱之路的门、被冰冻住的门、凭证明词元通过的狭窄恢复小路——手持没有日期的草案地图的茉雅</figcaption></figure><div class="say left"><img src="assets/chars/moa/E07.webp" alt="实习生茉雅" loading="lazy" width="58" height="58"><div class="bub"><div class="who">实习生茉雅<span>制度·法律·截止期限</span></div><div class="txt">有应对提案。<strong>BIP-360（P2MR）</strong>提出了抗量子的新输出格式，于2026年2月合并进官方仓库。<strong>BIP-361</strong>于2026年2月11日获得编号，4月15日公开草案。两个日期要分开记。</div></div></div>
+<table>
+<thead>
+<tr>
+<th>BIP-361 阶段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第1阶段</td>
+<td>激活后约3年（16万个区块）禁止向易受攻击的地址发送</td>
+</tr>
+<tr>
+<td>第2阶段</td>
+<td>再过2年冻结使用旧签名的币</td>
+</tr>
+<tr>
+<td>恢复</td>
+<td>保留利用零知识证明的恢复路径</td>
+</tr>
+</tbody>
+</table>
+<div class="say left"><img src="assets/chars/doctor/E10.webp" alt="博士" loading="lazy" width="58" height="58"><div class="bub"><div class="who">博士<span>讲解·判定</span></div><div class="txt">目前还<strong>只是草案，没有激活日期。</strong>以太坊则有以2029年为目标的抗量子路线图。“冻结还是被盗”的争论在第9章讨论。</div></div></div>
+<aside class="box daily" style="background:#fff4f2;border-color:#d6453d"><div class="bt" style="color:#d6453d">落到我的日常 — 今日待办</div><p>如果持有加密货币，确认钱包是否<strong>每次收款都使用新地址</strong>，并且<strong>不使用以人编的句子作钥匙的钱包。</strong></p></aside>
+<div class="quiz" data-a="1"><div class="q">确认测验 · BIP-361目前的状态是？</div><button type="button">① 已废弃</button><button type="button">② 是草案，没有激活日期</button><button type="button">③ 已激活，币已被冻结</button><div class="ex" hidden><b></b>处于2026年4月草案公开的状态。日期要把编号分配和草案公开分开记。</div></div></section><section class="step" id="s6"><div class="lab">步骤 6</div><h2>⑥ 纠正常见误解</h2><span class="tag">事实与比喻</span><figure class="fig scene"><img src="assets/img/ch08_s6.webp" alt="把贴在记录上的指纹卡（完整性）和盖在硬币上的印章（所有权）并排放着，博士在指纹→硬币的箭头上打叉的场景" width="1200" height="675" loading="lazy"><figcaption>把贴在记录上的指纹卡（完整性）和盖在硬币上的印章（所有权）并排放着，博士在指纹→硬币的箭头上打叉的场景</figcaption></figure><div class="say left"><img src="assets/chars/sia/E09.webp" alt="实习生西娅" loading="lazy" width="58" height="58"><div class="bub"><div class="who">实习生西娅<span>现场案例</span></div><div class="txt">我在新闻里看到“比特币是用哈希这种密码锁住的”的说法。</div></div></div>
+<div class="say left"><img src="assets/chars/doctor/E10.webp" alt="博士" loading="lazy" width="58" height="58"><div class="bub"><div class="who">博士<span>讲解·判定</span></div><div class="txt">这是错的。<strong>哈希是指纹（记录的完整性），守护所有权的是签名。</strong>量子风险也不在哈希，而在签名这边。仅凭这一区分，就能过滤掉大部分恐慌报道。</div></div></div>
+<div class="quiz" data-a="1"><div class="q">确认测验 · “量子计算机会攻破比特币哈希来偷币”这句话的问题是？</div><button type="button">① 量子计算机已经攻破了哈希</button><button type="button">② 守护所有权的不是哈希而是签名，量子风险也在签名这边</button><button type="button">③ 比特币不使用哈希</button><div class="ex" hidden><b></b>哈希相对牢固，肖尔瞄准的是椭圆曲线签名。</div></div></section><section class="step" id="duel"><div class="lab">对决</div><h2>对决——量子计算机会独占比特币挖矿</h2><figure class="fig scene"><img src="assets/img/ch08_duel.webp" alt="对决舞台——举着“量子镐”牌子的X2·算盘宝，与举着“印章”牌子的Haru·果蝇" width="1200" height="675" loading="lazy"><figcaption>对决舞台——举着“量子镐”牌子的X2·算盘宝，与举着“印章”牌子的Haru·果蝇</figcaption></figure><div class="duel"><div class="dt">对决主题 · “量子计算机会独占比特币挖矿”</div><div class="vs"><div class="side xs"><div class="sl">正方</div><div class="sd"><img src="assets/chars/x2/E16.webp" alt="X2" loading="lazy" width="48" height="48"><div><b>X2</b> 量子要是能快速计算哈希，账本就能随便写。</div></div><div class="sd"><img src="assets/chars/jupanbot/E04.webp" alt="算盘宝" loading="lazy" width="48" height="48"><div><b>算盘宝</b> 不是说格罗弗能快上平方根那么多嘛。</div></div></div><div class="v">VS</div><div class="side ts"><div class="sl">反方</div><div class="sd"><img src="assets/chars/haru/E10.webp" alt="助手Haru" loading="lazy" width="48" height="48"><div><b>助手Haru</b> 有评估指出，加入纠错后SHA-256攻击要昂贵得多。哈希不是薄弱环节。</div></div><div class="sd"><img src="assets/chars/fruitfly/E09.webp" alt="果蝇研究员" loading="lazy" width="48" height="48"><div><b>果蝇研究员</b> 真正薄弱的是公钥已暴露的签名。还有比那更早的，人挑的钥匙。</div></div></div></div><div class="verdict"><img src="assets/chars/doctor/E10.webp" alt="博士" loading="lazy" width="52" height="52"><div>判定 · 博士<br><span style="font-weight:400">反方胜。量子风险的焦点不是挖矿（哈希），而是签名。而且眼下的实际损失，最先出现在脑钱包和重复使用这类人的一侧。</span></div></div></div></section><section class="step" id="outro"><div class="lab">尾声</div><h2>尾声——无法下令的系统</h2><div class="say left"><img src="assets/chars/haru/E01.webp" alt="助手Haru" loading="lazy" width="58" height="58"><div class="bub"><div class="who">助手Haru<span>防御设计</span></div><div class="txt">指纹牢固，印章怕量子，人挑的钥匙最薄弱。</div></div></div>
+<div class="say left"><img src="assets/chars/moa/E07.webp" alt="实习生茉雅" loading="lazy" width="58" height="58"><div class="bub"><div class="who">实习生茉雅<span>制度·法律·截止期限</span></div><div class="txt">可是BIP谁也没法强制。谁来下令更换呢？</div></div></div>
+<div class="say right x"><img src="assets/chars/x3/E16.webp" alt="X3" loading="lazy" width="58" height="58"><div class="bub"><div class="who">X3<span>替身 · 信息掮客·洗钱</span></div><div class="txt">而且账本牢固的话，我就去账本的出入口。</div></div></div>
+<div class="say left"><img src="assets/chars/doctor/E10.webp" alt="博士" loading="lazy" width="58" height="58"><div class="bub"><div class="who">博士<span>讲解·判定</span></div><div class="txt">在第9章“去中心化的交易成本与关口风险”里两个都看。</div></div></div></section><section class="step" id="wrap"><div class="lab">总结</div><h2>本篇要带走的内容</h2><table><tr><th>词语</th><th>一句话含义</th></tr><tr><td><b>区块</b></td><td>打包交易记录的一页账本</td></tr><tr><td><b>哈希链</b></td><td>每个区块包含前一区块的哈希而连接起来的结构</td></tr><tr><td><b>工作量证明</b></td><td>要生成区块就得付出哈希计算成本，使修改记录变得昂贵的机制</td></tr><tr><td><b>默克尔树</b></td><td>把交易哈希两两组合再哈希，用最顶端一个值代表全部的树</td></tr><tr><td><b>私钥·公钥·地址</b></td><td>私钥→（椭圆曲线）→公钥→（哈希）→地址。反向两步都很难</td></tr><tr><td><b>抗原像性</b></td><td>难以从哈希输出找到输入的性质</td></tr><tr><td><b>抗碰撞性</b></td><td>难以找到产生相同输出的两个输入的性质</td></tr><tr><td><b>脑钱包</b></td><td>把人挑的句子哈希后用作私钥的方式</td></tr><tr><td><b>地址重复使用</b></td><td>一直使用同一个地址。公钥会长期暴露</td></tr><tr><td><b>BIP</b></td><td>比特币改进提案文件</td></tr><tr><td><b>Schnorr签名</b></td><td>2021年Taproot之后使用的64字节签名</td></tr><tr><td><b>外部性</b></td><td>一个人的选择未反映在价格中却影响他人</td></tr></table><details class="fold lecture"><summary>教学用 · 学习目标与讨论问题</summary><h4>学习目标</h4><ol><li>说明哈希链如何暴露记录篡改</li><li>按地址类型区分公钥暴露</li><li>说明脑钱包与第1章的密码问题相同</li></ol><h4>讨论问题</h4><ol><li>冻结无主的币与任其被盗，哪个更好？</li><li>区块链的“不可更改性”是优点还是弱点？</li></ol></details></section><section class="step kg" id="kg"><div class="lab">知识索引</div><h2>本篇的概念节点</h2><p class="mute">领域:ID 是 ahnboat 本体节点。<code>crypt:</code> 是本系列新提议的密码学领域包，<code>crime:</code> 节点与<a href="https://adminmrobo.github.io/ai_crime_lab/ontology.html">AI犯罪实验室</a>共用。完整地图见<a href="ontology.html">本体地图</a>。</p><table><tr><th>节点</th><th>名称</th><th>含义</th><th>相关篇章</th></tr><tr><td><code>fin:bitcoin</code></td><td>比特币</td><td>用签名证明所有权</td><td><a href="ch00.html">序章</a> <a href="ch08.html">第8章</a> <a href="ch09.html">第9章</a> <a href="ch14.html">第14章</a></td></tr><tr><td><code>fin:blockchain-consensus</code></td><td>区块链共识</td><td>工作量证明用成本买信任</td><td><a href="ch08.html">第8章</a> <a href="ch09.html">第9章</a></td></tr><tr><td><code>crime:crypto-theft</code></td><td>加密资产盗窃</td><td>脑钱包·关口攻击</td><td><a href="ch08.html">第8章</a> <a href="ch09.html">第9章</a> <a href="ch13.html">第13章</a></td></tr><tr><td><code>crypt:hash-chain</code></td><td>哈希链</td><td>暴露篡改的账本</td><td><a href="ch08.html">第8章</a></td></tr><tr><td><code>crypt:digital-signatures</code></td><td>数字签名</td><td>比特币所有权的依据</td><td><a href="ch03.html">第3章</a> <a href="ch06.html">第6章</a> <a href="ch08.html">第8章</a></td></tr><tr><td><code>geom:continuity-topology</code></td><td>连续与拓扑</td><td>哈希有意的不连续</td><td><a href="ch01.html">第1章</a> <a href="ch08.html">第8章</a></td></tr><tr><td><code>ai:gnn</code></td><td>图学习</td><td>用地址聚类追踪交易</td><td><a href="ch08.html">第8章</a> <a href="ch09.html">第9章</a></td></tr></table></section><section class="step" id="src"><div class="lab">出处</div><h2>本篇的出处与核实等级</h2><p class="mute">A 已核对原文·官方页面 · B 经引用报道确认 · C 标准书目 · D 未核实。未核实的事实没有以数字写入正文。</p><table><tr><th>事实</th><th>出处</th><th>等级</th></tr><tr><td>脑钱包884个，约10万美元，除21个外全部被盗</td><td><a href="https://link.springer.com/content/pdf/10.1007%2F978-3-662-54970-4_36.pdf" target="_blank" rel="noopener">Springer（FC 2017论文）</a></td><td><span class="badge gA">A</span></td></tr><tr><td>同一事实交叉核实</td><td><a href="https://securityaffairs.com/44532/cyber-crime/103k-stolen-brain-wallets-attacks.html" target="_blank" rel="noopener">Security Affairs</a></td><td><span class="badge gB">B</span></td></tr><tr><td>谷歌：ECC-256逻辑量子比特约1,200个，物理不到50万</td><td><a href="https://research.google/blog/safeguarding-cryptocurrency-by-disclosing-quantum-vulnerabilities-responsibly/" target="_blank" rel="noopener">Google Research</a></td><td><span class="badge gA">A</span></td></tr><tr><td>同一事实交叉核实</td><td><a href="https://spectrum.ieee.org/google-quantum-cryptography-zero-knowledge" target="_blank" rel="noopener">IEEE Spectrum</a></td><td><span class="badge gB">B</span></td></tr><tr><td>减少至约二十分之一</td><td><a href="https://securityweek.com/google-slashes-quantum-resource-requirements-for-breaking-cryptocurrency-encryption/" target="_blank" rel="noopener">SecurityWeek</a></td><td><span class="badge gB">B</span></td></tr><tr><td>BIP-361 三个阶段</td><td><a href="https://raw.githubusercontent.com/bitcoin/bips/master/bip-0361.mediawiki" target="_blank" rel="noopener">BIP 原文</a></td><td><span class="badge gA">A</span></td></tr><tr><td>同一事实交叉核实</td><td><a href="https://decrypt.co/364450" target="_blank" rel="noopener">Decrypt</a></td><td><span class="badge gB">B</span></td></tr><tr><td>BIP-361 编号分配 2026-02-11，草案公开 2026-04-15</td><td><a href="https://bips.dev/361/" target="_blank" rel="noopener">bips.dev</a></td><td><span class="badge gB">B</span></td></tr><tr><td>哈希不是薄弱环节</td><td><a href="https://arxiv.org/pdf/2606.14484" target="_blank" rel="noopener">arXiv:2606.14484</a></td><td><span class="badge gC">C</span></td></tr><tr><td>比特币34%以上公钥暴露</td><td><a href="https://www.kucoin.com/news/flash/bitcoin-proposal-bip-361-aims-to-protect-exposed-wallets-from-quantum-threats" target="_blank" rel="noopener">KuCoin — 单一出处</a></td><td><span class="badge gB">B</span></td></tr><tr><td>比特币白皮书</td><td>Nakamoto 2008</td><td><span class="badge gA">A</span></td></tr></table></section><section class="step export" id="export"><div class="lab">资料包</div><h2>本体·文献包</h2><p class="mute">迁移到教学资料或知识图谱时使用。</p><details><summary>JSON-LD (schema.org)</summary><button class="copy" data-t="jl-ch08">复制</button><pre id="jl-ch08">{
+ &quot;@context&quot;: &quot;https://schema.org&quot;,
+ &quot;@type&quot;: &quot;LearningResource&quot;,
+ &quot;name&quot;: &quot;第8章 哈希与签名——指纹与印章&quot;,
+ &quot;description&quot;: &quot;区块用**哈希（指纹）**像链条一样串起来，币的主人用**数字签名（印章）**证明自己。&quot;,
+ &quot;inLanguage&quot;: &quot;ko&quot;,
+ &quot;isPartOf&quot;: {
+  &quot;@type&quot;: &quot;CreativeWorkSeries&quot;,
+  &quot;name&quot;: &quot;锁与钥匙研究室&quot;,
+  &quot;url&quot;: &quot;https://adminmrobo.github.io/lock_and_key_lab/&quot;
+ },
+ &quot;author&quot;: {
+  &quot;@type&quot;: &quot;Person&quot;,
+  &quot;name&quot;: &quot;Ahn Sangsun&quot;,
+  &quot;url&quot;: &quot;https://adminmrobo.github.io/who_am_i/who_am_i.html&quot;
+ },
+ &quot;dateModified&quot;: &quot;2026-12-04&quot;,
+ &quot;teaches&quot;: [
+  &quot;区块&quot;,
+  &quot;哈希链&quot;,
+  &quot;工作量证明&quot;,
+  &quot;默克尔树&quot;,
+  &quot;私钥·公钥·地址&quot;,
+  &quot;抗原像性&quot;,
+  &quot;抗碰撞性&quot;,
+  &quot;脑钱包&quot;,
+  &quot;地址重复使用&quot;,
+  &quot;BIP&quot;,
+  &quot;Schnorr签名&quot;,
+  &quot;外部性&quot;
+ ],
+ &quot;educationalLevel&quot;: &quot;入门&quot;,
+ &quot;url&quot;: &quot;https://adminmrobo.github.io/lock_and_key_lab/ch08.html&quot;,
+ &quot;about&quot;: [
+  &quot;fin:bitcoin&quot;,
+  &quot;fin:blockchain-consensus&quot;,
+  &quot;crime:crypto-theft&quot;,
+  &quot;crypt:hash-chain&quot;,
+  &quot;crypt:digital-signatures&quot;,
+  &quot;geom:continuity-topology&quot;,
+  &quot;ai:gnn&quot;
+ ],
+ &quot;license&quot;: &quot;https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hans&quot;
+}</pre></details><details><summary>BibTeX</summary><button class="copy" data-t="bib-ch08">复制</button><pre id="bib-ch08">@misc{ahn2026lock_ch08,
+  author = {Ahn Sangsun},
+  title = {锁与钥匙研究室 — 第8章 哈希与签名——指纹与印章},
+  howpublished = {网络连载},
+  year = {2026},
+  note = {v0.3 (网络连载初版, 2026-12-04)},
+  url = {https://adminmrobo.github.io/lock_and_key_lab/ch08.html}
+}</pre></details><details><summary>RIS</summary><button class="copy" data-t="ris-ch08">复制</button><pre id="ris-ch08">TY  - ELEC
+AU  - Ahn Sangsun
+TI  - 锁与钥匙研究室 — 第8章 哈希与签名——指纹与印章
+PY  - 2026
+UR  - https://adminmrobo.github.io/lock_and_key_lab/ch08.html
+LA  - ko
+ER  - </pre></details><details><summary>知识索引 CSV</summary><button class="copy" data-t="csv-ch08">复制</button><pre id="csv-ch08">node,name,meaning,chapters
+&quot;fin:bitcoin&quot;,&quot;比特币&quot;,&quot;用签名证明所有权&quot;,&quot;ch00 ch08 ch09 ch14&quot;
+&quot;fin:blockchain-consensus&quot;,&quot;区块链共识&quot;,&quot;工作量证明用成本买信任&quot;,&quot;ch08 ch09&quot;
+&quot;crime:crypto-theft&quot;,&quot;加密资产盗窃&quot;,&quot;脑钱包·关口攻击&quot;,&quot;ch08 ch09 ch13&quot;
+&quot;crypt:hash-chain&quot;,&quot;哈希链&quot;,&quot;暴露篡改的账本&quot;,&quot;ch08&quot;
+&quot;crypt:digital-signatures&quot;,&quot;数字签名&quot;,&quot;比特币所有权的依据&quot;,&quot;ch03 ch06 ch08&quot;
+&quot;geom:continuity-topology&quot;,&quot;连续与拓扑&quot;,&quot;哈希有意的不连续&quot;,&quot;ch01 ch08&quot;
+&quot;ai:gnn&quot;,&quot;图学习&quot;,&quot;用地址聚类追踪交易&quot;,&quot;ch08 ch09&quot;</pre></details></section><div class="pn"><a href="ch07.html">← 第7章 三把数学锁</a><a href="ch09.html">第9章 去中心化的交易成本与关口风险 →</a></div><footer class="foot">文 · Ahn Sangsun（M-Robo 公司 CEO） · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">作者介绍</a> · v0.3（网络连载初版，2026-12-04）<br>这是《锁与钥匙》的网络连载版。原本是一份书稿，网络版是在书稿基础上加入对话·实验·知识索引制作而成。标为“模拟值”·“模型”的数值是用于说明的假想值，并非真实统计。X1~X3不是真正的犯罪者，而是扮演角色的替身。攻击只讲到“为什么能得逞”，不写具体步骤。实验输入值不会发送到服务器。 · <a href="references.html">参考文献</a> · <a href="data.html">模拟数据</a> · <a href="https://adminmrobo.github.io/ai_crime_lab/">姊妹系列：AI犯罪实验室</a><br>正文 © 2026 Ahn Sangsun，<a href="https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hans">CC BY-NC 4.0</a></footer></main></div><script src="assets/lk.zh.js"></script></body></html>

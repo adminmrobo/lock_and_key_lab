@@ -1,0 +1,231 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch15.html", "en": "ch15.en.html", "zh": "ch15.zh.html", "ja": "ch15.ja.html", "uz": "ch15.uz.html", "ru": "ch15.ru.html", "vi": "ch15.vi.html"}, "cur": "en", "auto": true, "key": "lock_key_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher --><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Epilogue: Locks change, but people hold the keys · Lock and Key Lab</title><meta name="description" content="In an era of changing cryptography, what should individuals, organizations, and society each keep hold of?">
+<meta property="og:title" content="Epilogue: Locks change, but people hold the keys · Lock and Key Lab"><meta property="og:description" content="In an era of changing cryptography, what should individuals, organizations, and society each keep hold of?">
+<meta property="og:image" content="https://adminmrobo.github.io/lock_and_key_lab/assets/lineup.webp"><meta property="og:url" content="https://adminmrobo.github.io/lock_and_key_lab/ch15.html"><meta property="og:type" content="article">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="assets/lab.css"><link rel="stylesheet" href="assets/lk.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "종장 자물쇠는 바뀌어도 열쇠는 사람이 쥔다", "description": "**자물쇠(알고리즘)는 계속 바뀐다.** 해시 → 공개키 → 양자내성암호, 그리고 그다음도 있다.", "inLanguage": "ko", "isPartOf": {"@type": "CreativeWorkSeries", "name": "자물쇠와 열쇠 연구실", "url": "https://adminmrobo.github.io/lock_and_key_lab/"}, "author": {"@type": "Person", "name": "Ahn Sangsun", "url": "https://adminmrobo.github.io/who_am_i/who_am_i.html"}, "dateModified": "2026-12-04", "teaches": ["자물쇠", "열쇠", "민첩성", "확인 절차", "네 가지 도구"], "educationalLevel": "입문", "url": "https://adminmrobo.github.io/lock_and_key_lab/ch15.html", "about": ["crypt:crypto-agility", "crypt:passkey", "crime:expected-utility-crime", "crime:area/위험 전망", "econ:scarcity"], "license": "https://creativecommons.org/licenses/by-nc/4.0/deed.en"}</script><link rel="alternate" hreflang="ko" href="ch15.html"><link rel="alternate" hreflang="en" href="ch15.en.html"><link rel="alternate" hreflang="zh-CN" href="ch15.zh.html"><link rel="alternate" hreflang="ja" href="ch15.ja.html"><link rel="alternate" hreflang="uz" href="ch15.uz.html"><link rel="alternate" hreflang="ru" href="ch15.ru.html"><link rel="alternate" hreflang="vi" href="ch15.vi.html"><link rel="alternate" hreflang="x-default" href="ch15.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif}</style>
+</head><body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="top"><a class="brand" href="index.html">🔐 Lock and Key Lab</a>
+<a href="index.html#chapters">Contents</a><a href="practice/index.html">Practice workbook</a><a href="signals.html">Risk indicator dashboard</a><a href="reports/index.html">Report checks</a><a href="ontology.html">Ontology map</a><a href="glossary.html">Glossary</a><a href="teach.html">Instructor guide</a><a href="workbook.html">Combined workbook</a><a href="references.html">References</a><a href="data.html">Mock data</a></header><div class="wrap"><nav class="toc" aria-label="Contents of this page"><b>Epilogue</b><a href='#three'>New here?</a><a href='#cast'>Cast</a><a href='#why'>Why this topic</a><a href="#s1">Step 1 · Locks change</a><a href="#s2">Step 2 · People hold the keys</a><a href="#s3">Step 3 · The four tools revisited</a><a href="#s4">Step 4 · What each role should do</a><a href="#s5">Step 5 · My key checklist</a><a href="#s6">Step 6 · Open questions</a><a href="#duel">Showdown · Switch to post-quantum cryptography and we're done</a><a href="#outro">Outro · Turning off the lab lights</a><a href='#wrap'>Summary</a><a href='#kg'>Knowledge index</a><a href='#src'>Sources</a><a href='#export'>Bundle</a></nav><main id="main"><section class="hero"><div><div class="no">Epilogue <span class="lb" style="background:#1d2430">Synthesis</span></div><h1>The locks may change, but people hold the keys</h1><p class="sub">In an era of changing cryptography, what should individuals, organizations, and society each keep hold of?</p><div class="meta">Risk layer: all three layers · Analysis tools: the four tools revisited<br>Hosts: everyone · Anchor: Lab: wrap-up meeting · As of 2026-12-04</div></div><figure class="cvf"><img class="cover" src="assets/img/cover_ch15.webp" alt="Pixel-art scene: the Doctor, Haru, Sia, and Moa share out a bundle of keys while AbaBot and the Fruit Fly Researcher look on, and the silhouettes of X1–X3 turn away outside the back window" width="1600" height="900"></figure></section><div class="nums" aria-label="Key numbers"><div class="num"><b>16 chapters</b><span>From Prologue to Epilogue</span><small>This series</small></div><div class="num"><b>4 tools</b><span>Spatial coordinates · Transaction costs/scarcity · Bayesian · Topology</span><small>This series' tools</small></div><div class="num"><b>No separate category</b><span>IC3 2025 loss categories have no separate “cryptanalysis” item</span><small>Ch. 13</small></div><div class="num"><b>2029·2030·2031·2035</b><span>Companies · US key exchange · signatures · NIST ban</span><small>Ch. 12</small></div><div class="num"><b>10 items</b><span>My key checklist</span><small>This chapter's exercise</small></div></div><section class="three" id="three"><h2>New here? This chapter in 3 lines</h2><ol><li><strong>Locks (algorithms) keep changing.</strong> Hashes → public keys → post-quantum cryptography, and there will be something after that too.</li><li>Most of the damage came not from locks but from <strong>keys (passwords, private keys, verification steps, human judgment)</strong>.</li><li>So you need both a habit of keeping up with what changes (<strong>agility</strong>) and a habit of guarding what doesn't (<strong>verification steps</strong>).</li></ol><p class="note">You don't need to know any formulas or code. For unfamiliar words, open “New words” below or look them up in the <a href="glossary.html">glossary</a>.</p><details><summary>5 new terms in this chapter</summary><ul><li><b>Lock</b> — algorithms (hashes, public keys, post-quantum cryptography) — changed by experts</li><li><b>Key</b> — passwords, private keys, verification steps, human judgment — held by people</li><li><b>Agility</b> — the habit of designing so you can keep up with changing locks</li><li><b>Verification step</b> — the habit of hanging up and checking again before moving money or keys</li><li><b>Four tools</b> — spatial coordinates · transaction costs/scarcity · Bayesian · topology</li></ul></details></section><h2 id="cast" style="margin-top:30px">Cast</h2><div class="cast"><figure><img src="assets/chars/doctor/E07.webp" alt="Doctor" loading="lazy" width="72" height="72"><b>Doctor</b><span>Explanations and verdicts</span></figure><figure><img src="assets/chars/haru/E10.webp" alt="Assistant Haru" loading="lazy" width="72" height="72"><b>Assistant Haru</b><span>Defense design</span></figure><figure><img src="assets/chars/sia/E09.webp" alt="Intern Sia" loading="lazy" width="72" height="72"><b>Intern Sia</b><span>Field cases</span></figure><figure><img src="assets/chars/moa/E07.webp" alt="Intern Moa" loading="lazy" width="72" height="72"><b>Intern Moa</b><span>Institutions, law, deadlines</span></figure><figure><img src="assets/chars/jupanbot/E16.webp" alt="AbaBot" loading="lazy" width="72" height="72"><b>AbaBot</b><span>Defense-side math</span></figure><figure><img src="assets/chars/fruitfly/E09.webp" alt="Fruit Fly Researcher" loading="lazy" width="72" height="72"><b>Fruit Fly Researcher</b><span>Attack-side analysis (principles only)</span></figure><figure><img src="assets/chars/x1/E13.webp" alt="X1" loading="lazy" width="72" height="72"><b>X1</b><span>Stand-in · fraud and impersonation</span></figure><figure><img src="assets/chars/x2/E13.webp" alt="X2" loading="lazy" width="72" height="72"><b>X2</b><span>Stand-in · automated attacks</span></figure><figure><img src="assets/chars/x3/E13.webp" alt="X3" loading="lazy" width="72" height="72"><b>X3</b><span>Stand-in · data broker and laundering</span></figure></div><p class="mute">X1~X3 are not real criminals but stand-ins playing roles. They talk only about the “math” and “motives” of an attack, never the procedures.</p><section class="why" id="why"><h2>Why this topic</h2>
+<div class="say left"><img src="assets/chars/doctor/E07.webp" alt="Doctor" loading="lazy" width="58" height="58"><div class="bub"><div class="who">Doctor<span>Explanations and verdicts</span></div><div class="txt">Today is our wrap-up meeting. No new facts — we'll only reuse numbers confirmed across the sixteen chapters.</div></div></div>
+<div class="say left"><img src="assets/chars/haru/E01.webp" alt="Assistant Haru" loading="lazy" width="58" height="58"><div class="bub"><div class="who">Assistant Haru<span>Defense design</span></div><div class="txt">We started from password storage and made it all the way to post-quantum deadlines.</div></div></div>
+<div class="say right x"><img src="assets/chars/x1/E13.webp" alt="X1" loading="lazy" width="58" height="58"><div class="bub"><div class="who">X1<span>Stand-in · fraud and impersonation</span></div><div class="txt">And in all that time, I never once broke a lock.</div></div></div>
+<div class="say left"><img src="assets/chars/doctor/E10.webp" alt="Doctor" loading="lazy" width="58" height="58"><div class="bub"><div class="who">Doctor<span>Explanations and verdicts</span></div><div class="txt">That's the conclusion of this series. The order: how locks evolved → where the damage comes from → what each role should do → my key checklist → book map → open questions.</div></div></div>
+</section><section class="big"><h3>The big picture — where are we now?</h3><div class="bigrow"><div><small>Previously</small>Ch. 14: three layers and the amplification loop, scenarios and indicators</div><div class="now"><small>This chapter</small>Sixteen chapters on one page — the keys individuals, organizations, and society should hold</div><div><small>Next</small>Continues in the Practice Lab and on the risk indicator dashboard</div></div><p class="mute">Feel free to pause here. The three tiers of risk (Tier 1 technology · Tier 2 identity and gateways · Tier 3 institutions and markets) are in the <a href="index.html#layers">table on the hub</a>.</p></section><section class="step" id="s1"><div class="lab">Step 1</div><h2>① Locks change</h2><span class="tag">Timeline</span><figure class="fig scene"><img src="assets/img/ch15_s1.webp" alt="A display case of locks through the ages — from a plaintext ledger to a lattice lock, with a question-mark spotlight on the last pedestal" width="1200" height="675" loading="lazy"><figcaption>A display case of locks through the ages — from a plaintext ledger to a lattice lock, with a question-mark spotlight on the last pedestal</figcaption></figure><table>
+<thead>
+<tr>
+<th>Period</th>
+<th>Lock</th>
+<th>What drove the change</th>
+<th>Chapters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1979</td>
+<td>Plaintext → hash + 12-bit salt</td>
+<td>Dictionary attacks on Unix</td>
+<td>Ch. 1</td>
+</tr>
+<tr>
+<td>1976~1978</td>
+<td>Symmetric key → public key (Diffie–Hellman, RSA)</td>
+<td>Transaction cost of key delivery</td>
+<td>Ch. 6</td>
+</tr>
+<tr>
+<td>1985~</td>
+<td>RSA → elliptic curves (smaller keys)</td>
+<td>Size and speed</td>
+<td>Ch. 7</td>
+</tr>
+<tr>
+<td>1999~2021</td>
+<td>Fast hashes → slow hashes (bcrypt, Argon2)</td>
+<td>GPU speed</td>
+<td>Ch. 1</td>
+</tr>
+<tr>
+<td>2024~2035</td>
+<td>Public key → post-quantum cryptography (ML-KEM·ML-DSA·SLH-DSA, KpqC)</td>
+<td>Shor and qubit estimates</td>
+<td>Ch. 10, 12</td>
+</tr>
+<tr>
+<td>What's next</td>
+<td>?</td>
+<td>As the November lattice result shows, new locks don't last forever either</td>
+<td>Ch. 11</td>
+</tr>
+</tbody>
+</table>
+<div class="say left"><img src="assets/chars/moa/E07.webp" alt="Intern Moa" loading="lazy" width="58" height="58"><div class="bub"><div class="who">Intern Moa<span>Institutions, law, deadlines</span></div><div class="txt">Locks are changed by experts and standards bodies. That's why you need <strong>agility</strong> — designing things so they can be swapped (Chapter 12).</div></div></div>
+<div class="quiz" data-a="2"><div class="q">Check quiz · Why does this series say “agility” is needed?</div><button type="button">① Because locks no longer change</button><button type="button">② Because people don't hold the keys</button><button type="button">③ Because new locks don't last forever either and may need replacing again</button><div class="ex" hidden><b></b>As with the November lattice result, theoretical attacks appear against new locks too.</div></div></section><section class="step" id="s2"><div class="lab">Step 2</div><h2>② People hold the keys</h2><span class="tag">Chapter 13 revisited</span><figure class="fig scene"><img src="assets/img/ch15_s2.webp" alt="The sturdy lock is untouched, yet the lab members hand keys to X1, and AbaBot points not at the lock but at the hands passing the keys" width="1200" height="675" loading="lazy"><figcaption>The sturdy lock is untouched, yet the lab members hand keys to X1, and AbaBot points not at the lock but at the hands passing the keys</figcaption></figure><div class="say left"><img src="assets/chars/jupanbot/E16.webp" alt="AbaBot" loading="lazy" width="58" height="58"><div class="bub"><div class="who">AbaBot<span>Defense-side math</span></div><div class="txt">Of the roughly $20.88 billion in reported US losses in 2025, <strong>no category was classified as cryptanalysis.</strong> The big shares were investment fraud and impersonation (Chapter 13).</div></div></div>
+<div class="say left"><img src="assets/chars/doctor/E10.webp" alt="Doctor" loading="lazy" width="58" height="58"><div class="bub"><div class="who">Doctor<span>Explanations and verdicts</span></div><div class="txt">That's because <strong>getting the key handed over is far cheaper</strong> than breaking the lock. Reuse in Chapter 1, cookies and account recovery in Chapter 3, the fragmented self in Chapter 4, brain wallets in Chapter 8, the Bybit screen in Chapter 9, impersonation texts in Chapter 13. Every one of them was on the key side.</div></div></div>
+<aside class="box analogy" style="background:#fffaf0;border-color:#c98318"><div class="bt" style="color:#c98318">Fact vs. analogy<span class="stamp">Diagram</span></div><p>“People hold the keys” is a metaphor. In practice, keys are often generated and stored by machines, but <strong>who gets the authority to use a key, and when, is decided by procedures people set.</strong></p></aside>
+<div class="quiz" data-a="0"><div class="q">Check quiz · What does the absence of a “cryptanalysis” loss category in the IC3 2025 statistics mean?</div><button type="button">① Criminals choose the cheap route of getting the key handed over rather than breaking the lock</button><button type="button">② There were no cryptocurrency losses</button><button type="button">③ The statistics were wrong</button><div class="ex" hidden><b></b>In the Becker model, fraud and impersonation cost far less than cryptanalysis.</div></div></section><section class="step" id="s3"><div class="lab">Step 3</div><h2>③ The four tools revisited</h2><span class="tag">Concept review</span><figure class="fig scene"><img src="assets/img/ch15_s3.webp" alt="Four tool cards on a table — a coordinate box, a tollbooth with coins, a scale adding weights bit by bit, and a donut with a loop" width="1200" height="675" loading="lazy"><figcaption>Four tool cards on a table — a coordinate box, a tollbooth with coins, a scale adding weights bit by bit, and a donut with a loop</figcaption></figure><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Where this series used it</th>
+<th>In one line</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Spatial coordinates</td>
+<td>Ch. 1 salt scatter plot, Ch. 4 attribute space, Ch. 7 lattice</td>
+<td>A key is one point in a vast space, and an attack is the work of shrinking that space</td>
+</tr>
+<tr>
+<td>Transaction costs and scarcity</td>
+<td>Ch. 1 slow hashes, Ch. 5 primes, Ch. 6 key delivery, Ch. 9 fees, Ch. 13 Becker model</td>
+<td>Defense means raising the cost of attack, and criminals pick the cheapest path</td>
+</tr>
+<tr>
+<td>Bayesian</td>
+<td>Prologue rumors, Ch. 4 identity inference, Ch. 11 four verification steps, Ch. 14 scenarios</td>
+<td>Don't flip your judgment on one piece of news; adjust it little by little</td>
+</tr>
+<tr>
+<td>Topology</td>
+<td>Ch. 1, 8 discontinuity of hashes, Ch. 7 torus, Ch. 14 loops (metaphor)</td>
+<td>What's connected to what determines where the weak spots are</td>
+</tr>
+</tbody>
+</table>
+<div class="say left"><img src="assets/chars/fruitfly/E09.webp" alt="Fruit Fly Researcher" loading="lazy" width="58" height="58"><div class="bub"><div class="who">Fruit Fly Researcher<span>Attack-side analysis (principles only)</span></div><div class="txt">The manuscript outline had slightly different chapter numbers per tool, so I fixed them to match the web series.</div></div></div>
+<div class="panel"><h4>3D book map: risk layer × tool × reader role — click a point</h4><div data-w="scatter3d" data-c="{&quot;axes&quot;: [&quot;Risk layer (1~3)&quot;, &quot;Tools (1 coordinates 2 cost 3 Bayes 4 topology)&quot;, &quot;Reader role (1 individual 2 organization 3 society)&quot;], &quot;range&quot;: [[0.5, 3.5], [0.5, 4.5], [0.5, 3.5]], &quot;pts&quot;: [{&quot;x&quot;: 3, &quot;y&quot;: 3, &quot;z&quot;: 3, &quot;l&quot;: &quot;Prologue&quot;, &quot;c&quot;: &quot;#c98318&quot;, &quot;n&quot;: &quot;Three faces of “crypto”&quot;}, {&quot;x&quot;: 2, &quot;y&quot;: 2, &quot;z&quot;: 1, &quot;l&quot;: &quot;Ch. 1&quot;, &quot;c&quot;: &quot;#d6453d&quot;, &quot;n&quot;: &quot;Password storage&quot;}, {&quot;x&quot;: 2, &quot;y&quot;: 2, &quot;z&quot;: 2, &quot;l&quot;: &quot;Ch. 2&quot;, &quot;c&quot;: &quot;#d6453d&quot;, &quot;n&quot;: &quot;Organization&quot;}, {&quot;x&quot;: 2, &quot;y&quot;: 2, &quot;z&quot;: 1.2, &quot;l&quot;: &quot;Ch. 3&quot;, &quot;c&quot;: &quot;#d6453d&quot;, &quot;n&quot;: &quot;Identity verification&quot;}, {&quot;x&quot;: 2.2, &quot;y&quot;: 3, &quot;z&quot;: 1, &quot;l&quot;: &quot;Ch. 4&quot;, &quot;c&quot;: &quot;#d6453d&quot;, &quot;n&quot;: &quot;The fragmented me&quot;}, {&quot;x&quot;: 1, &quot;y&quot;: 2, &quot;z&quot;: 2, &quot;l&quot;: &quot;Ch. 5&quot;, &quot;c&quot;: &quot;#7a5bd1&quot;, &quot;n&quot;: &quot;Prime&quot;}, {&quot;x&quot;: 1, &quot;y&quot;: 2, &quot;z&quot;: 3, &quot;l&quot;: &quot;Ch. 6&quot;, &quot;c&quot;: &quot;#7a5bd1&quot;, &quot;n&quot;: &quot;Public key&quot;}, {&quot;x&quot;: 1, &quot;y&quot;: 1, &quot;z&quot;: 2.2, &quot;l&quot;: &quot;Ch. 7&quot;, &quot;c&quot;: &quot;#7a5bd1&quot;, &quot;n&quot;: &quot;Mathematical locks&quot;}, {&quot;x&quot;: 1.5, &quot;y&quot;: 4, &quot;z&quot;: 1, &quot;l&quot;: &quot;Ch. 8&quot;, &quot;c&quot;: &quot;#7a5bd1&quot;, &quot;n&quot;: &quot;Hashes and signatures&quot;}, {&quot;x&quot;: 2.5, &quot;y&quot;: 2, &quot;z&quot;: 2, &quot;l&quot;: &quot;Ch. 9&quot;, &quot;c&quot;: &quot;#d6453d&quot;, &quot;n&quot;: &quot;Gateway&quot;}, {&quot;x&quot;: 1, &quot;y&quot;: 3, &quot;z&quot;: 2, &quot;l&quot;: &quot;Ch. 10&quot;, &quot;c&quot;: &quot;#7a5bd1&quot;, &quot;n&quot;: &quot;Mosca&quot;}, {&quot;x&quot;: 1, &quot;y&quot;: 3, &quot;z&quot;: 3, &quot;l&quot;: &quot;Ch. 11&quot;, &quot;c&quot;: &quot;#7a5bd1&quot;, &quot;n&quot;: &quot;AI and math&quot;}, {&quot;x&quot;: 2.8, &quot;y&quot;: 2, &quot;z&quot;: 2.4, &quot;l&quot;: &quot;Ch. 12&quot;, &quot;c&quot;: &quot;#c98318&quot;, &quot;n&quot;: &quot;Standards and deadlines&quot;}, {&quot;x&quot;: 2.5, &quot;y&quot;: 2, &quot;z&quot;: 1.5, &quot;l&quot;: &quot;Ch. 13&quot;, &quot;c&quot;: &quot;#d6453d&quot;, &quot;n&quot;: &quot;The criminal's calculus&quot;}, {&quot;x&quot;: 3, &quot;y&quot;: 3, &quot;z&quot;: 2.6, &quot;l&quot;: &quot;Ch. 14&quot;, &quot;c&quot;: &quot;#c98318&quot;, &quot;n&quot;: &quot;Three layers and links&quot;}, {&quot;x&quot;: 2, &quot;y&quot;: 2.5, &quot;z&quot;: 2, &quot;l&quot;: &quot;Epilogue&quot;, &quot;c&quot;: &quot;#1d2430&quot;, &quot;n&quot;: &quot;People hold the keys&quot;}], &quot;aria&quot;: &quot;Map placing 16 episodes on three axes: risk layer, tool, reader role&quot;}"></div></div>
+<div class="quiz" data-a="0"><div class="q">Check quiz · “Don't flip your judgment on one piece of news; adjust it a little at a time” is the one-line summary of which tool?</div><button type="button">① Bayesian</button><button type="button">② Spatial coordinates</button><button type="button">③ Topology</button><div class="ex" hidden><b></b>Bayesian updating adjusts beliefs a little with each piece of evidence.</div></div></section><section class="step" id="s4"><div class="lab">Step 4</div><h2>④ What each role should do</h2><span class="tag">Individuals · Organizations · Society</span><figure class="fig scene"><img src="assets/img/ch15_s4.webp" alt="Street scene — Sia hanging up on a suspicious call and calling back, Moa writing a list by the office window, the Doctor pinning a calendar to the plaza bulletin board" width="1200" height="675" loading="lazy"><figcaption>Street scene — Sia hanging up on a suspicious call and calling back, Moa writing a list by the office window, the Doctor pinning a calendar to the plaza bulletin board</figcaption></figure><table>
+<thead>
+<tr>
+<th>Role</th>
+<th>To do</th>
+<th>Chapters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Individuals</td>
+<td>Password manager and passkeys · Hang up and call back on any request to move money · A verification question agreed on with family</td>
+<td>Ch. 1, 3, 4, 13</td>
+</tr>
+<tr>
+<td>Organizations</td>
+<td>Cryptographic inventory · Priorities by data lifetime · Hybrid adoption · Design for agility · Supply-chain requirements</td>
+<td>Ch. 10, 12</td>
+</tr>
+<tr>
+<td>Society</td>
+<td>Official schedules and fact-checking · Publishing loss statistics · Easy reporting · Prevention tailored to older adults</td>
+<td>Ch. 13, 14</td>
+</tr>
+</tbody>
+</table>
+<div class="say left"><img src="assets/chars/moa/E07.webp" alt="Intern Moa" loading="lazy" width="58" height="58"><div class="bub"><div class="who">Intern Moa<span>Institutions, law, deadlines</span></div><div class="txt">The deadlines are <strong>end of 2030 for key exchange and end of 2031 for signatures</strong> under US federal rules, and a <strong>2035 ban</strong> under NIST; large companies have set <strong>2029</strong> (Chapter 12).</div></div></div>
+<div class="say left"><img src="assets/chars/sia/E01.webp" alt="Intern Sia" loading="lazy" width="58" height="58"><div class="bub"><div class="who">Intern Sia<span>Field cases</span></div><div class="txt">The three to-dos for individuals <strong>reduce harm today</strong>, whether or not quantum computers ever arrive.</div></div></div>
+<div class="quiz" data-a="1"><div class="q">Check quiz · Which of these is NOT something this chapter lists as reducing individual harm today, regardless of quantum computers?</div><button type="button">① Hang up and call back on requests to move money</button><button type="button">② Wait until 2035</button><button type="button">③ Turn on passkeys</button><div class="ex" hidden><b></b>Managing your own keys and verification steps works right now.</div></div></section><section class="step" id="s5"><div class="lab">Step 5</div><h2>⑤ My key checklist</h2><span class="tag">Practice (beginner): 10 items</span><figure class="fig scene"><img src="assets/img/ch15_s5.webp" alt="Haru just checking off one item on a ten-row icon checklist (long key, safe, passkey, router, family, and more)" width="1200" height="675" loading="lazy"><figcaption>Haru just checking off one item on a ten-row icon checklist (long key, safe, passkey, router, family, and more)</figcaption></figure><div class="panel"><h4>My key checklist — turn each one into a “yes”</h4><div data-w="checklist" data-c="{&quot;items&quot;: [&quot;Email and financial passwords are passphrases of 15+ characters (Ch. 1)&quot;, &quot;Never use the same password in two or more places (Ch. 1)&quot;, &quot;Use a password manager (Ch. 1·3)&quot;, &quot;Passkeys turned on where supported (Ch. 3)&quot;, &quot;Account recovery email and number are still mine (Ch. 3)&quot;, &quot;Don't reveal birth date, school and neighborhood together on social media (Ch. 4)&quot;, &quot;Keep router and NAS firmware up to date (Ch. 5)&quot;, &quot;Hang up on anyone asking you to move money or coins; re-check via official channels (Ch. 13)&quot;, &quot;Agreed on verification questions with family (Ch. 13)&quot;, &quot;Check “encryption is broken” news in four steps before sharing (Ch. 11)&quot;]}"></div></div>
+<aside class="box daily" style="background:#fff4f2;border-color:#d6453d"><div class="bt" style="color:#d6453d">Bringing it into your life — today's to-do</div><p>On the 10-item key checklist, turn <strong>one “no” into a “yes” today</strong>. If you're responsible for an organization, download the 90-day plan template (30-day inventory · 60-day priorities · 90-day hybrid pilot) from the <a href="practice/index.html">Practice Lab</a>.</p></aside>
+<div class="quiz" data-a="2"><div class="q">Check quiz · Where are the checklist results stored?</div><button type="button">① On a server</button><button type="button">② Sent to the author</button><button type="button">③ Only in this browser; never sent anywhere</button><div class="ex" hidden><b></b>The experiments in this series never send your inputs to a server.</div></div></section><section class="step" id="s6"><div class="lab">Step 6</div><h2>⑥ Open questions</h2><span class="tag">Continued in the web series</span><figure class="fig scene"><img src="assets/img/ch15_s6.webp" alt="The whole lab at the window, gazing at a dawn horizon dotted with question-mark balloons" width="1200" height="675" loading="lazy"><figcaption>The whole lab at the window, gazing at a dawn horizon dotted with question-mark balloons</figcaption></figure><div class="say left"><img src="assets/chars/doctor/E07.webp" alt="Doctor" loading="lazy" width="58" height="58"><div class="bub"><div class="who">Doctor<span>Explanations and verdicts</span></div><div class="txt">Let me also note down what this series couldn't answer.</div></div></div>
+<ul>
+<li>How much further will qubit estimates fall? (Ch. 10)</li>
+<li>Will lattice cryptography hold up? (Ch. 7, 11)</li>
+<li>How much will AI research agents change the pace of cryptography research? (Ch. 11)</li>
+<li>What triggered the December 2 NSA advisory? What will primary sources say about the December 3 market figures? (Ch. 11, 14)</li>
+</ul>
+<div class="say left"><img src="assets/chars/doctor/E10.webp" alt="Doctor" loading="lazy" width="58" height="58"><div class="bub"><div class="who">Doctor<span>Explanations and verdicts</span></div><div class="txt">In the web series, these questions keep getting updated on the <a href="signals.html">risk indicator dashboard</a>, and new events go first to <a href="reports/index.html">Report verification</a>.</div></div></div>
+<div class="quiz" data-a="1"><div class="q">Check quiz · What has this series not yet confirmed, and therefore not written as a number?</div><button type="button">① IC3 2025 total losses</button><button type="button">② Bitcoin's decline on December 3</button><button type="button">③ The deadlines of Executive Order 14412</button><div class="ex" hidden><b></b>Figures without primary documents or cross-checks were not written as numbers in the text.</div></div></section><section class="step" id="duel"><div class="lab">Showdown</div><h2>Showdown — Switch to post-quantum cryptography and we're done</h2><figure class="fig scene"><img src="assets/img/ch15_duel.webp" alt="Showdown stage — a “new lock, finish line” signpost versus a “swappable lock, key in hand” signpost" width="1200" height="675" loading="lazy"><figcaption>Showdown stage — a “new lock, finish line” signpost versus a “swappable lock, key in hand” signpost</figcaption></figure><div class="duel"><div class="dt">Showdown topic · “Switch to post-quantum cryptography and we're done”</div><div class="vs"><div class="side xs"><div class="sl">Pro team</div><div class="sd"><img src="assets/chars/jupanbot/E04.webp" alt="AbaBot" loading="lazy" width="48" height="48"><div><b>AbaBot</b> Swap everything for the new locks and there's nothing left to worry about, right!</div></div><div class="sd"><img src="assets/chars/x1/E16.webp" alt="X1" loading="lazy" width="48" height="48"><div><b>X1</b> Go ahead, believe that. When people relax, I send one more text.</div></div></div><div class="v">VS</div><div class="side ts"><div class="sl">Con team</div><div class="sd"><img src="assets/chars/fruitfly/E09.webp" alt="Fruit Fly Researcher" loading="lazy" width="48" height="48"><div><b>Fruit Fly Researcher</b> New locks got hit with theoretical attacks too. And the damage never came from the locks anyway.</div></div><div class="sd"><img src="assets/chars/haru/E10.webp" alt="Assistant Haru" loading="lazy" width="48" height="48"><div><b>Assistant Haru</b> Change the locks, but keep them changeable — and guard the keys every single day.</div></div></div></div><div class="verdict"><img src="assets/chars/doctor/E10.webp" alt="Doctor" loading="lazy" width="52" height="52"><div>Verdict · Doctor<br><span style="font-weight:400">The opposing team wins. Locks change, but people hold the keys. Experts change the locks, but every time, people decide whom to hand the keys to. The four tools of this series are there to help with that judgment.</span></div></div></div></section><section class="step" id="outro"><div class="lab">Outro</div><h2>Outro — Turning off the lab lights</h2><div class="say left"><img src="assets/chars/sia/E01.webp" alt="Intern Sia" loading="lazy" width="58" height="58"><div class="bub"><div class="who">Intern Sia<span>Field cases</span></div><div class="txt">We started by telling apart three kinds of “crypto,” and in the end it was a story about people.</div></div></div>
+<div class="say left"><img src="assets/chars/moa/E07.webp" alt="Intern Moa" loading="lazy" width="58" height="58"><div class="bub"><div class="who">Intern Moa<span>Institutions, law, deadlines</span></div><div class="txt">Deadlines go on the calendar; the inventory starts from line one.</div></div></div>
+<div class="say left"><img src="assets/chars/jupanbot/E15.webp" alt="AbaBot" loading="lazy" width="58" height="58"><div class="bub"><div class="who">AbaBot<span>Defense-side math</span></div><div class="txt">The knobs that flip the criminal's ledger: π, c, and p!</div></div></div>
+<div class="say left"><img src="assets/chars/fruitfly/E09.webp" alt="Fruit Fly Researcher" loading="lazy" width="58" height="58"><div class="bub"><div class="who">Fruit Fly Researcher<span>Attack-side analysis (principles only)</span></div><div class="txt">When news comes in, run it through the four steps.</div></div></div>
+<div class="say left"><img src="assets/chars/haru/E10.webp" alt="Assistant Haru" loading="lazy" width="58" height="58"><div class="bub"><div class="who">Assistant Haru<span>Defense design</span></div><div class="txt">And today, turn one checklist item into a “yes.”</div></div></div>
+<div class="say left"><img src="assets/chars/doctor/E10.webp" alt="Doctor" loading="lazy" width="58" height="58"><div class="bub"><div class="who">Doctor<span>Explanations and verdicts</span></div><div class="txt">Thanks for coming this far with us. See you in the Practice Lab.</div></div></div></section><section class="step" id="wrap"><div class="lab">Wrap-up</div><h2>Takeaways from this chapter</h2><table><tr><th>Term</th><th>In one line</th></tr><tr><td><b>Lock</b></td><td>Algorithms (hashes, public keys, post-quantum cryptography) — changed by experts</td></tr><tr><td><b>Key</b></td><td>Passwords, private keys, verification steps, human judgment — held by people</td></tr><tr><td><b>Agility</b></td><td>The habit of designing so you can keep up with changing locks</td></tr><tr><td><b>Verification step</b></td><td>The habit of hanging up and checking again before moving money or keys</td></tr><tr><td><b>Four tools</b></td><td>Spatial coordinates · Transaction costs/scarcity · Bayesian · Topology</td></tr></table><details class="fold lecture"><summary>For instructors · learning objectives and discussion questions</summary><h4>Learning objectives</h4><ol><li>Summarize the book's four tools in a single table</li><li>Pick three to-dos for your role (individual, organization, society)</li></ol><h4>Discussion questions</h4><ol><li>Between locks and keys, which is currently weaker in our organization?</li><li>Of this series' four tools, which is most useful for reading the next incident?</li></ol></details></section><section class="step kg" id="kg"><div class="lab">Knowledge index</div><h2>Concept nodes in this chapter</h2><p class="mute">Field:ID entries are ahnboat ontology nodes. <code>crypt:</code> is the new cryptography domain pack proposed by this series, and <code>crime:</code> nodes are shared with the <a href="https://adminmrobo.github.io/ai_crime_lab/ontology.html">AI Crime Lab</a>. For the full map, see the <a href="ontology.html">ontology map</a>.</p><table><tr><th>Nodes</th><th>Name</th><th>Meaning</th><th>See also</th></tr><tr><td><code>crypt:crypto-agility</code></td><td>Crypto agility</td><td>Keeping up with changing locks</td><td><a href="ch07.html">Ch. 7</a> <a href="ch12.html">Ch. 12</a> <a href="ch15.html">Epilogue</a></td></tr><tr><td><code>crypt:passkey</code></td><td>Passkey</td><td>The gateway key an individual holds</td><td><a href="ch03.html">Ch. 3</a> <a href="ch15.html">Epilogue</a></td></tr><tr><td><code>crime:expected-utility-crime</code></td><td>Expected utility of crime</td><td>Keys are cheaper than locks</td><td><a href="ch01.html">Ch. 1</a> <a href="ch13.html">Ch. 13</a> <a href="ch15.html">Epilogue</a></td></tr><tr><td><code>crime:area/risk-outlook</code></td><td>Risk outlook</td><td>Update open questions through indicators</td><td><a href="ch14.html">Ch. 14</a> <a href="ch15.html">Epilogue</a></td></tr><tr><td><code>econ:scarcity</code></td><td>Scarcity</td><td>A key space that is scarce yet abundant</td><td><a href="ch05.html">Ch. 5</a> <a href="ch15.html">Final chapter</a></td></tr></table></section><section class="step" id="src"><div class="lab">Sources</div><h2>Sources and verification grades for this chapter</h2><p class="mute">A checked against the original or official page · B confirmed via cited reporting · C standard bibliography · D unverified. Unverified facts are not given as numbers in the main text.</p><table><tr><th>Fact</th><th>Sources</th><th>Grade</th></tr><tr><td>This chapter adds no new facts</td><td>Numbers follow the cross-check tables in Ch. 12 (deadlines) and Ch. 13 (IC3 2025)</td><td><span class="badge gC">C</span></td></tr></table></section><section class="step export" id="export"><div class="lab">Package</div><h2>Ontology & bibliography package</h2><p class="mute">Use this when moving the content into course materials or a knowledge graph.</p><details><summary>JSON-LD (schema.org)</summary><button class="copy" data-t="jl-ch15">Copy</button><pre id="jl-ch15">{
+ &quot;@context&quot;: &quot;https://schema.org&quot;,
+ &quot;@type&quot;: &quot;LearningResource&quot;,
+ &quot;name&quot;: &quot;Epilogue: Locks change, but people hold the keys&quot;,
+ &quot;description&quot;: &quot;**Locks (algorithms) keep changing.** Hashes → public keys → post-quantum cryptography, and there will be something after that too.&quot;,
+ &quot;inLanguage&quot;: &quot;ko&quot;,
+ &quot;isPartOf&quot;: {
+  &quot;@type&quot;: &quot;CreativeWorkSeries&quot;,
+  &quot;name&quot;: &quot;Lock and Key Lab&quot;,
+  &quot;url&quot;: &quot;https://adminmrobo.github.io/lock_and_key_lab/&quot;
+ },
+ &quot;author&quot;: {
+  &quot;@type&quot;: &quot;Person&quot;,
+  &quot;name&quot;: &quot;Ahn Sangsun&quot;,
+  &quot;url&quot;: &quot;https://adminmrobo.github.io/who_am_i/who_am_i.html&quot;
+ },
+ &quot;dateModified&quot;: &quot;2026-12-04&quot;,
+ &quot;teaches&quot;: [
+  &quot;Lock&quot;,
+  &quot;Key&quot;,
+  &quot;Agility&quot;,
+  &quot;Verification step&quot;,
+  &quot;Four tools&quot;
+ ],
+ &quot;educationalLevel&quot;: &quot;Beginner&quot;,
+ &quot;url&quot;: &quot;https://adminmrobo.github.io/lock_and_key_lab/ch15.html&quot;,
+ &quot;about&quot;: [
+  &quot;crypt:crypto-agility&quot;,
+  &quot;crypt:passkey&quot;,
+  &quot;crime:expected-utility-crime&quot;,
+  &quot;crime:area/risk-outlook&quot;,
+  &quot;econ:scarcity&quot;
+ ],
+ &quot;license&quot;: &quot;https://creativecommons.org/licenses/by-nc/4.0/deed.en&quot;
+}</pre></details><details><summary>BibTeX</summary><button class="copy" data-t="bib-ch15">Copy</button><pre id="bib-ch15">@misc{ahn2026lock_ch15,
+  author = {Ahn Sangsun},
+  title = {Lock and Key Lab — Epilogue: Locks change, but people hold the keys},
+  howpublished = {Web series},
+  year = {2026},
+  note = {v0.3 (first web edition, 2026-12-04)},
+  url = {https://adminmrobo.github.io/lock_and_key_lab/ch15.html}
+}</pre></details><details><summary>RIS</summary><button class="copy" data-t="ris-ch15">Copy</button><pre id="ris-ch15">TY  - ELEC
+AU  - Ahn Sangsun
+TI  - Lock and Key Lab — Epilogue: Locks change, but people hold the keys
+PY  - 2026
+UR  - https://adminmrobo.github.io/lock_and_key_lab/ch15.html
+LA  - ko
+ER  - </pre></details><details><summary>Knowledge index CSV</summary><button class="copy" data-t="csv-ch15">Copy</button><pre id="csv-ch15">node,name,meaning,chapters
+&quot;crypt:crypto-agility&quot;,&quot;Crypto agility&quot;,&quot;Keeping up with changing locks&quot;,&quot;ch07 ch12 ch15&quot;
+&quot;crypt:passkey&quot;,&quot;Passkey&quot;,&quot;The gateway key an individual holds&quot;,&quot;ch03 ch15&quot;
+&quot;crime:expected-utility-crime&quot;,&quot;Expected utility of crime&quot;,&quot;Keys are cheaper than locks&quot;,&quot;ch01 ch13 ch15&quot;
+&quot;crime:area/risk-outlook&quot;,&quot;Risk outlook&quot;,&quot;Update open questions through indicators&quot;,&quot;ch14 ch15&quot;
+&quot;econ:scarcity&quot;,&quot;Scarcity&quot;,&quot;A key space that is scarce yet abundant&quot;,&quot;ch05 ch15&quot;</pre></details></section><div class="pn"><a href="ch14.html">← Ch. 14 Three layers of risk and the amplification loop</a><a href="practice/index.html">Practice Lab →</a></div><footer class="foot">By Ahn Sangsun (CEO, M-Robo Inc.) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">About the author</a> · v0.3 (web series first edition, 2026-12-04)<br>This is the web series edition of “Lock and Key.” The source is a single book manuscript, and each web chapter adds conversations, experiments, and a Knowledge index on top of it. Figures labeled 'mock value' or 'model' are hypothetical values for explanation, not real statistics. X1~X3 are not real criminals but stand-ins playing roles. Attacks are covered only up to 'why they work,' and no procedures are given. Experiment inputs are not sent to a server. · <a href="references.html">References</a> · <a href="data.html">Mock data</a> · <a href="https://adminmrobo.github.io/ai_crime_lab/">Sister series: AI Crime Lab</a><br>Text © 2026 Ahn Sangsun, <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.en">CC BY-NC 4.0</a></footer></main></div><script src="assets/lk.en.js"></script></body></html>

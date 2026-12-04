@@ -1,0 +1,231 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch15.html", "en": "ch15.en.html", "zh": "ch15.zh.html", "ja": "ch15.ja.html", "uz": "ch15.uz.html", "ru": "ch15.ru.html", "vi": "ch15.vi.html"}, "cur": "zh", "auto": true, "key": "lock_key_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher --><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>终章 锁会变，钥匙仍握在人手中 · 锁与钥匙研究室</title><meta name="description" content="在密码不断更替的时代，个人、组织和社会各自应当握住什么？">
+<meta property="og:title" content="终章 锁会变，钥匙仍握在人手中 · 锁与钥匙研究室"><meta property="og:description" content="在密码不断更替的时代，个人、组织和社会各自应当握住什么？">
+<meta property="og:image" content="https://adminmrobo.github.io/lock_and_key_lab/assets/lineup.webp"><meta property="og:url" content="https://adminmrobo.github.io/lock_and_key_lab/ch15.html"><meta property="og:type" content="article">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="assets/lab.css"><link rel="stylesheet" href="assets/lk.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "종장 자물쇠는 바뀌어도 열쇠는 사람이 쥔다", "description": "**자물쇠(알고리즘)는 계속 바뀐다.** 해시 → 공개키 → 양자내성암호, 그리고 그다음도 있다.", "inLanguage": "ko", "isPartOf": {"@type": "CreativeWorkSeries", "name": "자물쇠와 열쇠 연구실", "url": "https://adminmrobo.github.io/lock_and_key_lab/"}, "author": {"@type": "Person", "name": "Ahn Sangsun", "url": "https://adminmrobo.github.io/who_am_i/who_am_i.html"}, "dateModified": "2026-12-04", "teaches": ["자물쇠", "열쇠", "민첩성", "확인 절차", "네 가지 도구"], "educationalLevel": "입문", "url": "https://adminmrobo.github.io/lock_and_key_lab/ch15.html", "about": ["crypt:crypto-agility", "crypt:passkey", "crime:expected-utility-crime", "crime:area/위험 전망", "econ:scarcity"], "license": "https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hans"}</script><link rel="alternate" hreflang="ko" href="ch15.html"><link rel="alternate" hreflang="en" href="ch15.en.html"><link rel="alternate" hreflang="zh-CN" href="ch15.zh.html"><link rel="alternate" hreflang="ja" href="ch15.ja.html"><link rel="alternate" hreflang="uz" href="ch15.uz.html"><link rel="alternate" hreflang="ru" href="ch15.ru.html"><link rel="alternate" hreflang="vi" href="ch15.vi.html"><link rel="alternate" hreflang="x-default" href="ch15.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+</head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="top"><a class="brand" href="index.html">🔐 锁与钥匙实验室</a>
+<a href="index.html#chapters">目录</a><a href="practice/index.html">实战练习场</a><a href="signals.html">风险指标看板</a><a href="reports/index.html">报告核查</a><a href="ontology.html">本体地图</a><a href="glossary.html">术语词典</a><a href="teach.html">讲师指南</a><a href="workbook.html">综合工作本</a><a href="references.html">参考文献</a><a href="data.html">模拟数据</a></header><div class="wrap"><nav class="toc" aria-label="本页目录"><b>终章</b><a href='#three'>初次来访</a><a href='#cast'>登场人物</a><a href='#why'>为什么是这个主题</a><a href="#s1">步骤 1 · 锁会变</a><a href="#s2">步骤 2 · 钥匙握在人手中</a><a href="#s3">步骤 3 · 回顾四种工具</a><a href="#s4">步骤 4 · 各角色要做的事</a><a href="#s5">步骤 5 · 我的钥匙检查表</a><a href="#s6">步骤 6 · 遗留的问题</a><a href="#duel">对决 · 换成抗量子密码就万事大吉</a><a href="#outro">尾声 · 关掉研究室的灯</a><a href='#wrap'>总结</a><a href='#kg'>知识索引</a><a href='#src'>出处</a><a href='#export'>资料包</a></nav><main id="main"><section class="hero"><div><div class="no">终章 <span class="lb" style="background:#1d2430">综合</span></div><h1>锁会换，钥匙仍握在人手里</h1><p class="sub">在密码不断更替的时代，个人、组织和社会各自应当握住什么？</p><div class="meta">风险层：全部三层 · 分析工具：回顾四种工具<br>主持：全员 · 锚点：研究室：收尾会议 · 基准日 2026-12-04</div></div><figure class="cvf"><img class="cover" src="assets/img/cover_ch15.webp" alt="博士、Haru、西娅、茉雅分拿着一串串钥匙，算盘宝和果蝇研究员在一旁看着，后方窗外 X1~X3 的剪影转身离去的像素画场景" width="1600" height="900"></figure></section><div class="nums" aria-label="数字摘要"><div class="num"><b>16篇</b><span>从序章到终章</span><small>本系列</small></div><div class="num"><b>4种</b><span>空间坐标 · 交易成本·稀缺性 · 贝叶斯 · 拓扑</span><small>本系列的工具</small></div><div class="num"><b>无单独条目</b><span>IC3 2025 损失分类中没有单独的“密码破解”条目</span><small>第13章</small></div><div class="num"><b>2029·2030·2031·2035</b><span>企业·美国密钥交换·签名·NIST 禁用</span><small>第12章</small></div><div class="num"><b>10题</b><span>我的钥匙检查表</span><small>本篇实践</small></div></div><section class="three" id="three"><h2>初次来访 — 用3句话了解本篇</h2><ol><li><strong>锁（算法）会不断变化。</strong>哈希 → 公钥 → 抗量子密码，之后还会有下一代。</li><li>大部分损失不是来自锁，而是来自<strong>钥匙（密码、密钥、确认流程、人的判断）</strong>。</li><li>所以要同时养成两种习惯：跟上变化的习惯（<strong>敏捷性</strong>）和守住不变之物的习惯（<strong>确认流程</strong>）。</li></ol><p class="note">不懂公式和代码也没关系。不认识的词可以展开下面的“新词”，或在<a href="glossary.html">术语词典</a>里查找。</p><details><summary>本篇的 5 个新词</summary><ul><li><b>锁</b>——算法（哈希·公钥·抗量子密码）——由专家更换</li><li><b>钥匙</b>——密码·私钥·确认流程·人的判断——握在人手中</li><li><b>敏捷性</b>——在设计上让系统能跟上不断更换的锁的习惯</li><li><b>确认流程</b>——转移钱和钥匙之前先挂断、重新确认的习惯</li><li><b>四种工具</b>——空间坐标 · 交易成本·稀缺性 · 贝叶斯 · 拓扑</li></ul></details></section><h2 id="cast" style="margin-top:30px">登场人物</h2><div class="cast"><figure><img src="assets/chars/doctor/E07.webp" alt="博士" loading="lazy" width="72" height="72"><b>博士</b><span>讲解·判定</span></figure><figure><img src="assets/chars/haru/E10.webp" alt="助手Haru" loading="lazy" width="72" height="72"><b>助手Haru</b><span>防御设计</span></figure><figure><img src="assets/chars/sia/E09.webp" alt="实习生西娅" loading="lazy" width="72" height="72"><b>实习生西娅</b><span>现场案例</span></figure><figure><img src="assets/chars/moa/E07.webp" alt="实习生茉雅" loading="lazy" width="72" height="72"><b>实习生茉雅</b><span>制度·法律·截止期限</span></figure><figure><img src="assets/chars/jupanbot/E16.webp" alt="算盘宝" loading="lazy" width="72" height="72"><b>算盘宝</b><span>防守方计算</span></figure><figure><img src="assets/chars/fruitfly/E09.webp" alt="果蝇研究员" loading="lazy" width="72" height="72"><b>果蝇研究员</b><span>攻击方分析（仅限原理）</span></figure><figure><img src="assets/chars/x1/E13.webp" alt="X1" loading="lazy" width="72" height="72"><b>X1</b><span>替身 · 诈骗·冒充</span></figure><figure><img src="assets/chars/x2/E13.webp" alt="X2" loading="lazy" width="72" height="72"><b>X2</b><span>替身 · 自动化攻击</span></figure><figure><img src="assets/chars/x3/E13.webp" alt="X3" loading="lazy" width="72" height="72"><b>X3</b><span>替身 · 信息掮客·洗钱</span></figure></div><p class="mute">X1~X3不是真正的犯罪者，而是扮演角色的替身。替身只讲攻击的“算计”和“动机”，不讲具体步骤。</p><section class="why" id="why"><h2>为什么是这个主题</h2>
+<div class="say left"><img src="assets/chars/doctor/E07.webp" alt="博士" loading="lazy" width="58" height="58"><div class="bub"><div class="who">博士<span>讲解·判定</span></div><div class="txt">今天是收尾会议。不加入新事实，只重写十六篇中确认过的数字。</div></div></div>
+<div class="say left"><img src="assets/chars/haru/E01.webp" alt="助手Haru" loading="lazy" width="58" height="58"><div class="bub"><div class="who">助手Haru<span>防御设计</span></div><div class="txt">我们从密码存储开始，一路走到了抗量子密码的截止期限。</div></div></div>
+<div class="say right x"><img src="assets/chars/x1/E13.webp" alt="X1" loading="lazy" width="58" height="58"><div class="bub"><div class="who">X1<span>替身 · 诈骗·冒充</span></div><div class="txt">这期间我一次也没有破过锁。</div></div></div>
+<div class="say left"><img src="assets/chars/doctor/E10.webp" alt="博士" loading="lazy" width="58" height="58"><div class="bub"><div class="who">博士<span>讲解·判定</span></div><div class="txt">这就是本系列的结论。顺序是：锁的变迁 → 损失从何而来 → 各角色要做的事 → 我的钥匙检查表 → 全书地图 → 遗留的问题。</div></div></div>
+</section><section class="big"><h3>全局图 — 现在走到哪里了</h3><div class="bigrow"><div><small>前情</small>第14章：三层与放大循环、情景与指标</div><div class="now"><small>本篇</small>把十六篇浓缩成一张——个人、组织、社会要握住的钥匙</div><div><small>接下来</small>继续前往实战练习场和风险指标看板</div></div><p class="mute">在这里停一下也没关系。风险的三层（第1层 技术 · 第2层 身份与关口 · 第3层 制度与市场）见<a href="index.html#layers">主页的表格</a>。</p></section><section class="step" id="s1"><div class="lab">步骤 1</div><h2>① 锁会变</h2><span class="tag">年表</span><figure class="fig scene"><img src="assets/img/ch15_s1.webp" alt="各时代的锁陈列柜——从明文账本到格密码锁，最后一个底座上打着问号的灯光" width="1200" height="675" loading="lazy"><figcaption>各时代的锁陈列柜——从明文账本到格密码锁，最后一个底座上打着问号的灯光</figcaption></figure><table>
+<thead>
+<tr>
+<th>时期</th>
+<th>锁</th>
+<th>是什么促成了改变</th>
+<th>章</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1979</td>
+<td>明文 → 哈希 + 12位盐</td>
+<td>Unix 的字典攻击</td>
+<td>第1章</td>
+</tr>
+<tr>
+<td>1976~1978</td>
+<td>对称密钥 → 公钥（迪菲·赫尔曼、RSA）</td>
+<td>密钥配送的交易成本</td>
+<td>第6章</td>
+</tr>
+<tr>
+<td>1985~</td>
+<td>RSA → 椭圆曲线（小密钥）</td>
+<td>大小·速度</td>
+<td>第7章</td>
+</tr>
+<tr>
+<td>1999~2021</td>
+<td>快速哈希 → 慢速哈希（bcrypt·Argon2）</td>
+<td>GPU 的速度</td>
+<td>第1章</td>
+</tr>
+<tr>
+<td>2024~2035</td>
+<td>公钥 → 抗量子密码（ML-KEM·ML-DSA·SLH-DSA、KpqC）</td>
+<td>肖尔算法与量子比特估算</td>
+<td>第10·12章</td>
+</tr>
+<tr>
+<td>下一代</td>
+<td>?</td>
+<td>正如11月的格密码结果所示，新锁也不是永恒的</td>
+<td>第11章</td>
+</tr>
+</tbody>
+</table>
+<div class="say left"><img src="assets/chars/moa/E07.webp" alt="实习生茉雅" loading="lazy" width="58" height="58"><div class="bub"><div class="who">实习生茉雅<span>制度·法律·截止期限</span></div><div class="txt">锁由专家和标准机构来更换。所以需要在设计上留出可更换性的<strong>敏捷性</strong>（第12章）。</div></div></div>
+<div class="quiz" data-a="2"><div class="q">确认测验 · 本系列所说的“敏捷性”为什么必要？</div><button type="button">① 因为锁不会再变了</button><button type="button">② 因为人不握钥匙</button><button type="button">③ 因为新锁也不是永恒的，可能还要再换</button><div class="ex" hidden><b></b>就像11月的格密码结果，新锁同样会出现理论攻击。</div></div></section><section class="step" id="s2"><div class="lab">步骤 2</div><h2>② 钥匙握在人手中</h2><span class="tag">回顾第13章</span><figure class="fig scene"><img src="assets/img/ch15_s2.webp" alt="坚固的锁原封不动，研究室成员却把钥匙递给 X1，算盘宝指的不是锁，而是递钥匙的手" width="1200" height="675" loading="lazy"><figcaption>坚固的锁原封不动，研究室成员却把钥匙递给 X1，算盘宝指的不是锁，而是递钥匙的手</figcaption></figure><div class="say left"><img src="assets/chars/jupanbot/E16.webp" alt="算盘宝" loading="lazy" width="58" height="58"><div class="bub"><div class="who">算盘宝<span>防守方计算</span></div><div class="txt">2025年美国申报的损失约 208.8 亿美元中，<strong>没有一项被归类为密码破解。</strong>大头是投资诈骗和冒充（第13章）。</div></div></div>
+<div class="say left"><img src="assets/chars/doctor/E10.webp" alt="博士" loading="lazy" width="58" height="58"><div class="bub"><div class="who">博士<span>讲解·判定</span></div><div class="txt">因为比起破锁，<strong>骗到钥匙要便宜得多</strong>。第1章的密码重复使用、第3章的 Cookie 与账号找回、第4章碎片化的我、第8章的脑钱包、第9章的 Bybit 界面、第13章的冒充短信，全都在钥匙这一侧。</div></div></div>
+<aside class="box analogy" style="background:#fffaf0;border-color:#c98318"><div class="bt" style="color:#c98318">事实与比喻<span class="stamp">示意</span></div><p>“钥匙握在人手中”是一个比喻。实际上密钥多由机器生成和保管，但<strong>把使用密钥的权限在何时交给谁，是由人制定的流程决定的。</strong></p></aside>
+<div class="quiz" data-a="0"><div class="q">确认测验 · IC3 2025 统计中没有“密码破解”损失条目，这意味着什么？</div><button type="button">① 犯罪者比起破锁，更会选择骗取钥匙这条便宜的路</button><button type="button">② 没有发生加密货币损失</button><button type="button">③ 统计有误</button><div class="ex" hidden><b></b>用贝克尔模型来看，诈骗和冒充的成本远比破解便宜。</div></div></section><section class="step" id="s3"><div class="lab">步骤 3</div><h2>③ 回顾四种工具</h2><span class="tag">概念整理</span><figure class="fig scene"><img src="assets/img/ch15_s3.webp" alt="桌上的四张工具卡——坐标盒、收费站与硬币、一点点加砝码的天平、甜甜圈与圆环" width="1200" height="675" loading="lazy"><figcaption>桌上的四张工具卡——坐标盒、收费站与硬币、一点点加砝码的天平、甜甜圈与圆环</figcaption></figure><table>
+<thead>
+<tr>
+<th>工具</th>
+<th>本系列中的用处</th>
+<th>一句话概括</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>空间坐标</td>
+<td>第1章盐值散点图、第4章属性空间、第7章格</td>
+<td>钥匙是巨大空间中的一个点，攻击就是缩小这个空间</td>
+</tr>
+<tr>
+<td>交易成本·稀缺性</td>
+<td>第1章慢速哈希、第5章素数、第6章密钥配送、第9章手续费、第13章贝克尔模型</td>
+<td>防御就是抬高攻击成本，犯罪者会选最便宜的路</td>
+</tr>
+<tr>
+<td>贝叶斯</td>
+<td>序章谣言、第4章身份推断、第11章验证四步、第14章情景</td>
+<td>不要因为一条新消息就推翻判断，而是一点点修正</td>
+</tr>
+<tr>
+<td>拓扑学</td>
+<td>第1·8章哈希的不连续性、第7章环面、第14章循环（比喻）</td>
+<td>由“什么与什么相连”来确定薄弱之处</td>
+</tr>
+</tbody>
+</table>
+<div class="say left"><img src="assets/chars/fruitfly/E09.webp" alt="果蝇研究员" loading="lazy" width="58" height="58"><div class="bub"><div class="who">果蝇研究员<span>攻击方分析（仅限原理）</span></div><div class="txt">原稿大纲里各工具对应的篇号有点不一样，我按网络连载的篇章结构改过来了。</div></div></div>
+<div class="panel"><h4>3D 全书地图：风险层 × 工具 × 读者角色——点击各点查看</h4><div data-w="scatter3d" data-c="{&quot;axes&quot;: [&quot;风险层（1~3）&quot;, &quot;工具（1坐标 2成本 3贝叶斯 4拓扑）&quot;, &quot;读者角色（1个人 2组织 3社会）&quot;], &quot;range&quot;: [[0.5, 3.5], [0.5, 4.5], [0.5, 3.5]], &quot;pts&quot;: [{&quot;x&quot;: 3, &quot;y&quot;: 3, &quot;z&quot;: 3, &quot;l&quot;: &quot;序章&quot;, &quot;c&quot;: &quot;#c98318&quot;, &quot;n&quot;: &quot;“密码”的三副面孔&quot;}, {&quot;x&quot;: 2, &quot;y&quot;: 2, &quot;z&quot;: 1, &quot;l&quot;: &quot;第1章&quot;, &quot;c&quot;: &quot;#d6453d&quot;, &quot;n&quot;: &quot;密码存储&quot;}, {&quot;x&quot;: 2, &quot;y&quot;: 2, &quot;z&quot;: 2, &quot;l&quot;: &quot;第2章&quot;, &quot;c&quot;: &quot;#d6453d&quot;, &quot;n&quot;: &quot;组织&quot;}, {&quot;x&quot;: 2, &quot;y&quot;: 2, &quot;z&quot;: 1.2, &quot;l&quot;: &quot;第3章&quot;, &quot;c&quot;: &quot;#d6453d&quot;, &quot;n&quot;: &quot;身份确认&quot;}, {&quot;x&quot;: 2.2, &quot;y&quot;: 3, &quot;z&quot;: 1, &quot;l&quot;: &quot;第4章&quot;, &quot;c&quot;: &quot;#d6453d&quot;, &quot;n&quot;: &quot;碎片化的我&quot;}, {&quot;x&quot;: 1, &quot;y&quot;: 2, &quot;z&quot;: 2, &quot;l&quot;: &quot;第5章&quot;, &quot;c&quot;: &quot;#7a5bd1&quot;, &quot;n&quot;: &quot;素数&quot;}, {&quot;x&quot;: 1, &quot;y&quot;: 2, &quot;z&quot;: 3, &quot;l&quot;: &quot;第6章&quot;, &quot;c&quot;: &quot;#7a5bd1&quot;, &quot;n&quot;: &quot;公钥&quot;}, {&quot;x&quot;: 1, &quot;y&quot;: 1, &quot;z&quot;: 2.2, &quot;l&quot;: &quot;第7章&quot;, &quot;c&quot;: &quot;#7a5bd1&quot;, &quot;n&quot;: &quot;数学之锁&quot;}, {&quot;x&quot;: 1.5, &quot;y&quot;: 4, &quot;z&quot;: 1, &quot;l&quot;: &quot;第8章&quot;, &quot;c&quot;: &quot;#7a5bd1&quot;, &quot;n&quot;: &quot;哈希与签名&quot;}, {&quot;x&quot;: 2.5, &quot;y&quot;: 2, &quot;z&quot;: 2, &quot;l&quot;: &quot;第9章&quot;, &quot;c&quot;: &quot;#d6453d&quot;, &quot;n&quot;: &quot;关口&quot;}, {&quot;x&quot;: 1, &quot;y&quot;: 3, &quot;z&quot;: 2, &quot;l&quot;: &quot;第10章&quot;, &quot;c&quot;: &quot;#7a5bd1&quot;, &quot;n&quot;: &quot;Mosca&quot;}, {&quot;x&quot;: 1, &quot;y&quot;: 3, &quot;z&quot;: 3, &quot;l&quot;: &quot;第11章&quot;, &quot;c&quot;: &quot;#7a5bd1&quot;, &quot;n&quot;: &quot;AI 与数学&quot;}, {&quot;x&quot;: 2.8, &quot;y&quot;: 2, &quot;z&quot;: 2.4, &quot;l&quot;: &quot;第12章&quot;, &quot;c&quot;: &quot;#c98318&quot;, &quot;n&quot;: &quot;标准与截止期限&quot;}, {&quot;x&quot;: 2.5, &quot;y&quot;: 2, &quot;z&quot;: 1.5, &quot;l&quot;: &quot;第13章&quot;, &quot;c&quot;: &quot;#d6453d&quot;, &quot;n&quot;: &quot;犯罪者的算盘&quot;}, {&quot;x&quot;: 3, &quot;y&quot;: 3, &quot;z&quot;: 2.6, &quot;l&quot;: &quot;第14章&quot;, &quot;c&quot;: &quot;#c98318&quot;, &quot;n&quot;: &quot;三层与环&quot;}, {&quot;x&quot;: 2, &quot;y&quot;: 2.5, &quot;z&quot;: 2, &quot;l&quot;: &quot;终章&quot;, &quot;c&quot;: &quot;#1d2430&quot;, &quot;n&quot;: &quot;钥匙在人手中&quot;}], &quot;aria&quot;: &quot;将 16 篇置于风险层·工具·读者角色三轴上的地图&quot;}"></div></div>
+<div class="quiz" data-a="0"><div class="q">确认测验 · “不因一条新消息就推翻判断，而是一点点修正”是哪种工具的一句话总结？</div><button type="button">① 贝叶斯</button><button type="button">② 空间坐标</button><button type="button">③ 拓扑学</button><div class="ex" hidden><b></b>贝叶斯更新会随着每条证据一点点修正信念。</div></div></section><section class="step" id="s4"><div class="lab">步骤 4</div><h2>④ 各角色要做的事</h2><span class="tag">个人 · 组织 · 社会</span><figure class="fig scene"><img src="assets/img/ch15_s4.webp" alt="街头场景——挂断可疑电话后回拨的西娅、在办公室窗边写清单的茉雅、在广场布告栏上贴日历的博士" width="1200" height="675" loading="lazy"><figcaption>街头场景——挂断可疑电话后回拨的西娅、在办公室窗边写清单的茉雅、在广场布告栏上贴日历的博士</figcaption></figure><table>
+<thead>
+<tr>
+<th>角色</th>
+<th>要做的事</th>
+<th>依据篇章</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>个人</td>
+<td>密码管理器与通行密钥 · 要求转钱的联系先挂断再回拨 · 与家人约定的确认问题</td>
+<td>第1·3·4·13章</td>
+</tr>
+<tr>
+<td>组织</td>
+<td>密码清单 · 按数据寿命排优先级 · 引入混合方案 · 敏捷性设计 · 对供应链提出要求</td>
+<td>第10·12章</td>
+</tr>
+<tr>
+<td>社会</td>
+<td>官方时间表与事实核查 · 公开损失统计 · 简化举报 · 面向老年人的预防</td>
+<td>第13·14章</td>
+</tr>
+</tbody>
+</table>
+<div class="say left"><img src="assets/chars/moa/E07.webp" alt="实习生茉雅" loading="lazy" width="58" height="58"><div class="bub"><div class="who">实习生茉雅<span>制度·法律·截止期限</span></div><div class="txt">截止期限按美国联邦标准为<strong>密钥交换 2030年底、签名 2031年底</strong>，按 NIST 标准为<strong>2035年禁用</strong>，大企业则定在<strong>2029年</strong>（第12章）。</div></div></div>
+<div class="say left"><img src="assets/chars/sia/E01.webp" alt="实习生西娅" loading="lazy" width="58" height="58"><div class="bub"><div class="who">实习生西娅<span>现场案例</span></div><div class="txt">个人要做的三件事，无论量子计算机来不来，都能<strong>减少今天的损失。</strong></div></div></div>
+<div class="quiz" data-a="1"><div class="q">确认测验 · 下列哪一项不是本篇列举的、与量子计算机无关且能减少今天个人损失的事？</div><button type="button">① 要求转钱的联系先挂断再回拨</button><button type="button">② 等到2035年</button><button type="button">③ 开启通行密钥</button><div class="ex" hidden><b></b>个人的钥匙管理和确认流程现在就能见效。</div></div></section><section class="step" id="s5"><div class="lab">步骤 5</div><h2>⑤ 我的钥匙检查表</h2><span class="tag">实践（入门）：10题</span><figure class="fig scene"><img src="assets/img/ch15_s5.webp" alt="Haru 正在十行图标检查清单（长钥匙、保险箱、通行密钥、路由器、家人等）上勾选一项的场景" width="1200" height="675" loading="lazy"><figcaption>Haru 正在十行图标检查清单（长钥匙、保险箱、通行密钥、路由器、家人等）上勾选一项的场景</figcaption></figure><div class="panel"><h4>我的钥匙检查表——一项一项变成“是”</h4><div data-w="checklist" data-c="{&quot;items&quot;: [&quot;邮箱·金融账户密码为 15 字符以上的短语式（第1章）&quot;, &quot;同一密码不在两处以上使用（第1章）&quot;, &quot;使用密码管理器（第1·3章）&quot;, &quot;在支持的服务中开启了通行密钥（第3章）&quot;, &quot;账户恢复邮箱·号码仍归我所有（第3章）&quot;, &quot;不在社交媒体上同时公开生日·学校·住处（第4章）&quot;, &quot;路由器·NAS 固件保持最新（第5章）&quot;, &quot;要求转移钱·币的联系一律挂断，经官方渠道重新确认（第13章）&quot;, &quot;与家人约定了确认问题（第13章）&quot;, &quot;“密码被破解”的新闻经四步核实后再分享（第11章）&quot;]}"></div></div>
+<aside class="box daily" style="background:#fff4f2;border-color:#d6453d"><div class="bt" style="color:#d6453d">落到我的日常 — 今日待办</div><p>把我的钥匙检查表 10 题中的<strong>一个“否”在今天变成“是”</strong>。如果你是组织负责人，请到<a href="practice/index.html">实战练习场</a>下载 90 天计划模板（30天清单 · 60天优先级 · 90天混合试点）。</p></aside>
+<div class="quiz" data-a="2"><div class="q">确认测验 · 检查表的结果保存在哪里？</div><button type="button">① 保存在服务器上</button><button type="button">② 发送给作者</button><button type="button">③ 只留在这个浏览器里，不会发送到任何地方</button><div class="ex" hidden><b></b>本系列的实验不会把输入值发送到服务器。</div></div></section><section class="step" id="s6"><div class="lab">步骤 6</div><h2>⑥ 遗留的问题</h2><span class="tag">网络连载继续</span><figure class="fig scene"><img src="assets/img/ch15_s6.webp" alt="研究室全员在窗边眺望飘着问号气球的黎明地平线" width="1200" height="675" loading="lazy"><figcaption>研究室全员在窗边眺望飘着问号气球的黎明地平线</figcaption></figure><div class="say left"><img src="assets/chars/doctor/E07.webp" alt="博士" loading="lazy" width="58" height="58"><div class="bub"><div class="who">博士<span>讲解·判定</span></div><div class="txt">本系列没能回答的问题，我也记下来。</div></div></div>
+<ul>
+<li>量子比特估算还会降多少？（第10章）</li>
+<li>格密码能撑得住吗？（第7·11章）</li>
+<li>AI 研究智能体会把密码研究的速度改变多少？（第11章）</li>
+<li>是什么触发了12月2日的 NSA 建议？12月3日的市场数字在一手资料中说明了什么？（第11·14章）</li>
+</ul>
+<div class="say left"><img src="assets/chars/doctor/E10.webp" alt="博士" loading="lazy" width="58" height="58"><div class="bub"><div class="who">博士<span>讲解·判定</span></div><div class="txt">在网络连载中，这些问题会通过<a href="signals.html">风险指标看板</a>持续更新，新事件会先发到<a href="reports/index.html">报告核查</a>。</div></div></div>
+<div class="quiz" data-a="1"><div class="q">确认测验 · 本系列因尚未确认而没有写成数字的是哪一项？</div><button type="button">① IC3 2025 总损失</button><button type="button">② 12月3日比特币跌幅</button><button type="button">③ 第14412号行政命令的截止期限</button><div class="ex" hidden><b></b>没有一手文件或交叉核实的数值，正文不写成数字。</div></div></section><section class="step" id="duel"><div class="lab">对决</div><h2>对决——换成抗量子密码就万事大吉</h2><figure class="fig scene"><img src="assets/img/ch15_duel.webp" alt="对决舞台——新锁·终点线牌子，与更换中的锁·手握钥匙牌子" width="1200" height="675" loading="lazy"><figcaption>对决舞台——新锁·终点线牌子，与更换中的锁·手握钥匙牌子</figcaption></figure><div class="duel"><div class="dt">对决主题 · “换成抗量子密码就万事大吉”</div><div class="vs"><div class="side xs"><div class="sl">正方</div><div class="sd"><img src="assets/chars/jupanbot/E04.webp" alt="算盘宝" loading="lazy" width="48" height="48"><div><b>算盘宝</b> 全都换成新锁，就不用再操心了吧！</div></div><div class="sd"><img src="assets/chars/x1/E16.webp" alt="X1" loading="lazy" width="48" height="48"><div><b>X1</b> 就这么相信吧。人们一放心，我就再多发一条短信。</div></div></div><div class="v">VS</div><div class="side ts"><div class="sl">反方</div><div class="sd"><img src="assets/chars/fruitfly/E09.webp" alt="果蝇研究员" loading="lazy" width="48" height="48"><div><b>果蝇研究员</b> 新锁也出现理论攻击了啊。再说，损失本来就不是从锁那儿来的。</div></div><div class="sd"><img src="assets/chars/haru/E10.webp" alt="助手Haru" loading="lazy" width="48" height="48"><div><b>助手 Haru</b> 锁要换，但要留出可以再换的余地；钥匙则要每天守着。</div></div></div></div><div class="verdict"><img src="assets/chars/doctor/E10.webp" alt="博士" loading="lazy" width="52" height="52"><div>判定 · 博士<br><span style="font-weight:400">反方胜。锁会变，钥匙仍握在人手中。锁由专家更换，但钥匙交给谁，每次都由人来决定。帮助做出这个判断的，就是本系列的四种工具。</span></div></div></div></section><section class="step" id="outro"><div class="lab">尾声</div><h2>尾声——关掉研究室的灯</h2><div class="say left"><img src="assets/chars/sia/E01.webp" alt="实习生西娅" loading="lazy" width="58" height="58"><div class="bub"><div class="who">实习生西娅<span>现场案例</span></div><div class="txt">我们从区分三种“密码”开始，结果讲的终究是人的故事。</div></div></div>
+<div class="say left"><img src="assets/chars/moa/E07.webp" alt="实习生茉雅" loading="lazy" width="58" height="58"><div class="bub"><div class="who">实习生茉雅<span>制度·法律·截止期限</span></div><div class="txt">截止期限记在日历上，清单从第一行开始。</div></div></div>
+<div class="say left"><img src="assets/chars/jupanbot/E15.webp" alt="算盘宝" loading="lazy" width="58" height="58"><div class="bub"><div class="who">算盘宝<span>防守方计算</span></div><div class="txt">能翻转账单的旋钮是 π、c、p！</div></div></div>
+<div class="say left"><img src="assets/chars/fruitfly/E09.webp" alt="果蝇研究员" loading="lazy" width="58" height="58"><div class="bub"><div class="who">果蝇研究员<span>攻击方分析（仅限原理）</span></div><div class="txt">有消息来了，就用四步来筛一筛。</div></div></div>
+<div class="say left"><img src="assets/chars/haru/E10.webp" alt="助手Haru" loading="lazy" width="58" height="58"><div class="bub"><div class="who">助手Haru<span>防御设计</span></div><div class="txt">还有，今天把检查表上的一项变成“是”。</div></div></div>
+<div class="say left"><img src="assets/chars/doctor/E10.webp" alt="博士" loading="lazy" width="58" height="58"><div class="bub"><div class="who">博士<span>讲解·判定</span></div><div class="txt">谢谢大家陪我们走到这里。实战练习场再见。</div></div></div></section><section class="step" id="wrap"><div class="lab">总结</div><h2>本篇要带走的内容</h2><table><tr><th>词语</th><th>一句话含义</th></tr><tr><td><b>锁</b></td><td>算法（哈希·公钥·抗量子密码）——由专家更换</td></tr><tr><td><b>钥匙</b></td><td>密码·私钥·确认流程·人的判断——握在人手中</td></tr><tr><td><b>敏捷性</b></td><td>在设计上让系统能跟上不断更换的锁的习惯</td></tr><tr><td><b>确认流程</b></td><td>转移钱和钥匙之前先挂断、重新确认的习惯</td></tr><tr><td><b>四种工具</b></td><td>空间坐标 · 交易成本·稀缺性 · 贝叶斯 · 拓扑</td></tr></table><details class="fold lecture"><summary>教学用 · 学习目标与讨论问题</summary><h4>学习目标</h4><ol><li>把全书的四种工具整理成一张表</li><li>在自己的角色（个人·组织·社会）中挑出三件要做的事</li></ol><h4>讨论问题</h4><ol><li>锁和钥匙之中，我们组织现在更薄弱的是哪一边？</li><li>本系列的四种工具中，哪一种对解读下一个事件最有用？</li></ol></details></section><section class="step kg" id="kg"><div class="lab">知识索引</div><h2>本篇的概念节点</h2><p class="mute">领域:ID 是 ahnboat 本体节点。<code>crypt:</code> 是本系列新提议的密码学领域包，<code>crime:</code> 节点与<a href="https://adminmrobo.github.io/ai_crime_lab/ontology.html">AI犯罪实验室</a>共用。完整地图见<a href="ontology.html">本体地图</a>。</p><table><tr><th>节点</th><th>名称</th><th>含义</th><th>相关篇章</th></tr><tr><td><code>crypt:crypto-agility</code></td><td>密码敏捷性</td><td>跟上不断更换的锁</td><td><a href="ch07.html">第7章</a> <a href="ch12.html">第12章</a> <a href="ch15.html">终章</a></td></tr><tr><td><code>crypt:passkey</code></td><td>通行密钥</td><td>个人握在手中的关口钥匙</td><td><a href="ch03.html">第3章</a> <a href="ch15.html">终章</a></td></tr><tr><td><code>crime:expected-utility-crime</code></td><td>犯罪的期望效用</td><td>钥匙比锁便宜</td><td><a href="ch01.html">第1章</a> <a href="ch13.html">第13章</a> <a href="ch15.html">终章</a></td></tr><tr><td><code>crime:area/风险展望</code></td><td>风险展望</td><td>用指标更新遗留的问题</td><td><a href="ch14.html">第14章</a> <a href="ch15.html">终章</a></td></tr><tr><td><code>econ:scarcity</code></td><td>稀缺性</td><td>稀缺却充裕的密钥空间</td><td><a href="ch05.html">第5章</a> <a href="ch15.html">终章</a></td></tr></table></section><section class="step" id="src"><div class="lab">出处</div><h2>本篇的出处与核实等级</h2><p class="mute">A 已核对原文·官方页面 · B 经引用报道确认 · C 标准书目 · D 未核实。未核实的事实没有以数字写入正文。</p><table><tr><th>事实</th><th>出处</th><th>等级</th></tr><tr><td>本篇不加入新事实</td><td>数字以第12章（截止期限）·第13章（IC3 2025）的交叉核实表为准</td><td><span class="badge gC">C</span></td></tr></table></section><section class="step export" id="export"><div class="lab">资料包</div><h2>本体·文献包</h2><p class="mute">迁移到教学资料或知识图谱时使用。</p><details><summary>JSON-LD (schema.org)</summary><button class="copy" data-t="jl-ch15">复制</button><pre id="jl-ch15">{
+ &quot;@context&quot;: &quot;https://schema.org&quot;,
+ &quot;@type&quot;: &quot;LearningResource&quot;,
+ &quot;name&quot;: &quot;终章 锁会变，钥匙仍握在人手中&quot;,
+ &quot;description&quot;: &quot;**锁（算法）会不断变化。** 哈希 → 公钥 → 抗量子密码，之后还会有下一代。&quot;,
+ &quot;inLanguage&quot;: &quot;zh&quot;,
+ &quot;isPartOf&quot;: {
+  &quot;@type&quot;: &quot;CreativeWorkSeries&quot;,
+  &quot;name&quot;: &quot;锁与钥匙研究室&quot;,
+  &quot;url&quot;: &quot;https://adminmrobo.github.io/lock_and_key_lab/&quot;
+ },
+ &quot;author&quot;: {
+  &quot;@type&quot;: &quot;Person&quot;,
+  &quot;name&quot;: &quot;Ahn Sangsun&quot;,
+  &quot;url&quot;: &quot;https://adminmrobo.github.io/who_am_i/who_am_i.html&quot;
+ },
+ &quot;dateModified&quot;: &quot;2026-12-04&quot;,
+ &quot;teaches&quot;: [
+  &quot;锁&quot;,
+  &quot;钥匙&quot;,
+  &quot;敏捷性&quot;,
+  &quot;确认流程&quot;,
+  &quot;四种工具&quot;
+ ],
+ &quot;educationalLevel&quot;: &quot;入门&quot;,
+ &quot;url&quot;: &quot;https://adminmrobo.github.io/lock_and_key_lab/ch15.html&quot;,
+ &quot;about&quot;: [
+  &quot;crypt:crypto-agility&quot;,
+  &quot;crypt:passkey&quot;,
+  &quot;crime:expected-utility-crime&quot;,
+  &quot;crime:area/风险展望&quot;,
+  &quot;econ:scarcity&quot;
+ ],
+ &quot;license&quot;: &quot;https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hans&quot;
+}</pre></details><details><summary>BibTeX</summary><button class="copy" data-t="bib-ch15">复制</button><pre id="bib-ch15">@misc{ahn2026lock_ch15,
+  author = {Ahn Sangsun},
+  title = {锁与钥匙研究室 — 终章 锁会变，钥匙仍握在人手中},
+  howpublished = {网络连载},
+  year = {2026},
+  note = {v0.3 (网络连载初版, 2026-12-04)},
+  url = {https://adminmrobo.github.io/lock_and_key_lab/ch15.html}
+}</pre></details><details><summary>RIS</summary><button class="copy" data-t="ris-ch15">复制</button><pre id="ris-ch15">TY  - ELEC
+AU  - Ahn Sangsun
+TI  - 锁与钥匙研究室 — 终章 锁会变，钥匙仍握在人手中
+PY  - 2026
+UR  - https://adminmrobo.github.io/lock_and_key_lab/ch15.html
+LA  - zh
+ER  - </pre></details><details><summary>知识索引 CSV</summary><button class="copy" data-t="csv-ch15">复制</button><pre id="csv-ch15">node,name,meaning,chapters
+&quot;crypt:crypto-agility&quot;,&quot;密码敏捷性&quot;,&quot;跟上不断更换的锁&quot;,&quot;ch07 ch12 ch15&quot;
+&quot;crypt:passkey&quot;,&quot;通行密钥&quot;,&quot;个人握在手中的关口钥匙&quot;,&quot;ch03 ch15&quot;
+&quot;crime:expected-utility-crime&quot;,&quot;犯罪的期望效用&quot;,&quot;钥匙比锁便宜&quot;,&quot;ch01 ch13 ch15&quot;
+&quot;crime:area/风险展望&quot;,&quot;风险展望&quot;,&quot;用指标更新遗留的问题&quot;,&quot;ch14 ch15&quot;
+&quot;econ:scarcity&quot;,&quot;稀缺性&quot;,&quot;稀缺却充裕的密钥空间&quot;,&quot;ch05 ch15&quot;</pre></details></section><div class="pn"><a href="ch14.html">← 第14章 风险的三层与放大循环</a><a href="practice/index.html">实战练习场 →</a></div><footer class="foot">文 · Ahn Sangsun（M-Robo 公司 CEO） · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">作者介绍</a> · v0.3（网络连载初版，2026-12-04）<br>这是《锁与钥匙》的网络连载版。原本是一份书稿，网络版是在书稿基础上加入对话·实验·知识索引制作而成。标为“模拟值”·“模型”的数值是用于说明的假想值，并非真实统计。X1~X3不是真正的犯罪者，而是扮演角色的替身。攻击只讲到“为什么能得逞”，不写具体步骤。实验输入值不会发送到服务器。 · <a href="references.html">参考文献</a> · <a href="data.html">模拟数据</a> · <a href="https://adminmrobo.github.io/ai_crime_lab/">姊妹系列：AI犯罪实验室</a><br>正文 © 2026 Ahn Sangsun，<a href="https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hans">CC BY-NC 4.0</a></footer></main></div><script src="assets/lk.zh.js"></script></body></html>

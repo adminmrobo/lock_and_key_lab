@@ -1,0 +1,231 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch15.html", "en": "ch15.en.html", "zh": "ch15.zh.html", "ja": "ch15.ja.html", "uz": "ch15.uz.html", "ru": "ch15.ru.html", "vi": "ch15.vi.html"}, "cur": "ja", "auto": true, "key": "lock_key_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher --><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>終章 錠前は変わっても鍵は人が握る · 錠前と鍵の研究室</title><meta name="description" content="暗号が変わる時代に、個人・組織・社会はそれぞれ何を握っておくべきでしょうか？">
+<meta property="og:title" content="終章 錠前は変わっても鍵は人が握る · 錠前と鍵の研究室"><meta property="og:description" content="暗号が変わる時代に、個人・組織・社会はそれぞれ何を握っておくべきでしょうか？">
+<meta property="og:image" content="https://adminmrobo.github.io/lock_and_key_lab/assets/lineup.webp"><meta property="og:url" content="https://adminmrobo.github.io/lock_and_key_lab/ch15.html"><meta property="og:type" content="article">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="assets/lab.css"><link rel="stylesheet" href="assets/lk.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "종장 자물쇠는 바뀌어도 열쇠는 사람이 쥔다", "description": "**자물쇠(알고리즘)는 계속 바뀐다.** 해시 → 공개키 → 양자내성암호, 그리고 그다음도 있다.", "inLanguage": "ko", "isPartOf": {"@type": "CreativeWorkSeries", "name": "자물쇠와 열쇠 연구실", "url": "https://adminmrobo.github.io/lock_and_key_lab/"}, "author": {"@type": "Person", "name": "Ahn Sangsun", "url": "https://adminmrobo.github.io/who_am_i/who_am_i.html"}, "dateModified": "2026-12-04", "teaches": ["자물쇠", "열쇠", "민첩성", "확인 절차", "네 가지 도구"], "educationalLevel": "입문", "url": "https://adminmrobo.github.io/lock_and_key_lab/ch15.html", "about": ["crypt:crypto-agility", "crypt:passkey", "crime:expected-utility-crime", "crime:area/위험 전망", "econ:scarcity"], "license": "https://creativecommons.org/licenses/by-nc/4.0/deed.ja"}</script><link rel="alternate" hreflang="ko" href="ch15.html"><link rel="alternate" hreflang="en" href="ch15.en.html"><link rel="alternate" hreflang="zh-CN" href="ch15.zh.html"><link rel="alternate" hreflang="ja" href="ch15.ja.html"><link rel="alternate" hreflang="uz" href="ch15.uz.html"><link rel="alternate" hreflang="ru" href="ch15.ru.html"><link rel="alternate" hreflang="vi" href="ch15.vi.html"><link rel="alternate" hreflang="x-default" href="ch15.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+</head><body>
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="top"><a class="brand" href="index.html">🔐 錠と鍵の研究室</a>
+<a href="index.html#chapters">目次</a><a href="practice/index.html">実践練習帳</a><a href="signals.html">リスク指標ボード</a><a href="reports/index.html">レポート検証</a><a href="ontology.html">オントロジー地図</a><a href="glossary.html">用語辞典</a><a href="teach.html">講師ガイド</a><a href="workbook.html">統合作業本</a><a href="references.html">参考文献</a><a href="data.html">模擬データ</a></header><div class="wrap"><nav class="toc" aria-label="このページの目次"><b>終章</b><a href='#three'>はじめての方へ</a><a href='#cast'>登場人物</a><a href='#why'>なぜこのテーマか</a><a href="#s1">ステップ1 · 錠前は変わる</a><a href="#s2">ステップ2 · 鍵は人が握る</a><a href="#s3">ステップ3 · 四つのツールの振り返り</a><a href="#s4">ステップ4 · 役割別にすべきこと</a><a href="#s5">ステップ5 · 私の鍵チェックリスト</a><a href="#s6">ステップ6 · 残った問い</a><a href="#duel">対決 · 耐量子暗号に変えれば終わりだ</a><a href="#outro">アウトロ · 研究室の灯りを消しながら</a><a href='#wrap'>まとめ</a><a href='#kg'>知識索引</a><a href='#src'>出典</a><a href='#export'>パッケージ</a></nav><main id="main"><section class="hero"><div><div class="no">終章 <span class="lb" style="background:#1d2430">総合</span></div><h1>錠は替わっても、鍵は人が握る</h1><p class="sub">暗号が変わる時代に、個人・組織・社会はそれぞれ何を握っておくべきでしょうか？</p><div class="meta">リスク層：三つの層すべて · 分析ツール：四つのツールの振り返り<br>進行：全員 · アンカー：研究室：締めくくりの会議 · 基準日 2026-12-04</div></div><figure class="cvf"><img class="cover" src="assets/img/cover_ch15.webp" alt="博士・ハル・シア・モアが鍵束を分けて持ち、アバボットとショウジョウバエ研究員が見守り、奥の窓の外でX1〜X3のシルエットが背を向けるピクセルアートの場面" width="1600" height="900"></figure></section><div class="nums" aria-label="数字で見る要約"><div class="num"><b>16編</b><span>序章から終章まで</span><small>このシリーズ</small></div><div class="num"><b>4つ</b><span>空間座標 · 取引コスト・希少性 · ベイズ · 位相</span><small>このシリーズのツール</small></div><div class="num"><b>独立した項目なし</b><span>IC3 2025の被害分類に「暗号解読」という項目が別にない</span><small>第13章</small></div><div class="num"><b>2029·2030·2031·2035</b><span>企業・米国の鍵交換・署名・NISTの禁止</span><small>第12章</small></div><div class="num"><b>10問</b><span>私の鍵チェックリスト</span><small>この編の実習</small></div></div><section class="three" id="three"><h2>はじめての方へ — この編を3行で</h2><ol><li><strong>錠前（アルゴリズム）は変わり続けます。</strong>ハッシュ → 公開鍵 → 耐量子暗号、そしてその次もあります。</li><li>被害の大部分は、錠前ではなく<strong>鍵（パスワード・鍵・確認手順・人の判断）</strong>から生じました。</li><li>だから、変わるものについていく習慣（<strong>アジリティ</strong>）と、変わらないものを守る習慣（<strong>確認手順</strong>）を一緒に持つ必要があります。</li></ol><p class="note">数式やコードはわからなくても大丈夫です。わからない言葉は下の「新しい言葉」を開くか、<a href="glossary.html">用語辞典</a>で探してください。</p><details><summary>この編の新しい言葉 5つ</summary><ul><li><b>錠前</b> — アルゴリズム（ハッシュ・公開鍵・耐量子暗号）— 専門家が変える</li><li><b>鍵</b> — パスワード・秘密鍵・確認手順・人の判断 — 人が握る</li><li><b>アジリティ</b> — 変わる錠前についていけるように設計する習慣</li><li><b>確認手順</b> — お金や鍵を移す前に、いったん切って確認し直す習慣</li><li><b>四つのツール</b> — 空間座標 · 取引コスト・希少性 · ベイズ · 位相</li></ul></details></section><h2 id="cast" style="margin-top:30px">登場人物</h2><div class="cast"><figure><img src="assets/chars/doctor/E07.webp" alt="博士" loading="lazy" width="72" height="72"><b>博士</b><span>解説・判定</span></figure><figure><img src="assets/chars/haru/E10.webp" alt="助手のハル" loading="lazy" width="72" height="72"><b>助手のハル</b><span>防御設計</span></figure><figure><img src="assets/chars/sia/E09.webp" alt="インターンのシア" loading="lazy" width="72" height="72"><b>インターンのシア</b><span>現場の事例</span></figure><figure><img src="assets/chars/moa/E07.webp" alt="インターンのモア" loading="lazy" width="72" height="72"><b>インターンのモア</b><span>制度・法・期限</span></figure><figure><img src="assets/chars/jupanbot/E16.webp" alt="アバボット" loading="lazy" width="72" height="72"><b>アバボット</b><span>防御側の計算</span></figure><figure><img src="assets/chars/fruitfly/E09.webp" alt="ショウジョウバエ研究員" loading="lazy" width="72" height="72"><b>ショウジョウバエ研究員</b><span>攻撃側の分析（原理まで）</span></figure><figure><img src="assets/chars/x1/E13.webp" alt="X1" loading="lazy" width="72" height="72"><b>X1</b><span>代役 · 詐欺・なりすまし</span></figure><figure><img src="assets/chars/x2/E13.webp" alt="X2" loading="lazy" width="72" height="72"><b>X2</b><span>代役 · 自動化攻撃</span></figure><figure><img src="assets/chars/x3/E13.webp" alt="X3" loading="lazy" width="72" height="72"><b>X3</b><span>代役 · 情報ブローカー・資金洗浄</span></figure></div><p class="mute">X1〜X3は実在の犯罪者ではなく、役を演じる代役です。代役は攻撃の「計算」と「動機」だけを語り、手順は語りません。</p><section class="why" id="why"><h2>なぜこのテーマか</h2>
+<div class="say left"><img src="assets/chars/doctor/E07.webp" alt="博士" loading="lazy" width="58" height="58"><div class="bub"><div class="who">博士<span>解説・判定</span></div><div class="txt">今日は締めくくりの会議です。新しい事実は入れず、16編で確認した数字だけをもう一度使います。</div></div></div>
+<div class="say left"><img src="assets/chars/haru/E01.webp" alt="助手のハル" loading="lazy" width="58" height="58"><div class="bub"><div class="who">助手のハル<span>防御設計</span></div><div class="txt">パスワードの保存から始まって、耐量子暗号の期限まで来ました。</div></div></div>
+<div class="say right x"><img src="assets/chars/x1/E13.webp" alt="X1" loading="lazy" width="58" height="58"><div class="bub"><div class="who">X1<span>代役 · 詐欺・なりすまし</span></div><div class="txt">その間、俺は一度も錠前を破らなかった。</div></div></div>
+<div class="say left"><img src="assets/chars/doctor/E10.webp" alt="博士" loading="lazy" width="58" height="58"><div class="bub"><div class="who">博士<span>解説・判定</span></div><div class="txt">それがこのシリーズの結論です。順番は、錠前の移り変わり → 被害はどこから → 役割別にすべきこと → 私の鍵チェックリスト → 本の地図 → 残った問い、です。</div></div></div>
+</section><section class="big"><h3>全体像 — 今どのあたりか</h3><div class="bigrow"><div><small>前回</small>第14章：三つの層と増幅ループ、シナリオと指標</div><div class="now"><small>この編</small>16編を1枚に — 個人・組織・社会が握る鍵</div><div><small>次回</small>実践練習帳とリスク指標ボードへ続く</div></div><p class="mute">ここで一度立ち止まっても大丈夫です。リスクの3つの層（1次 技術 · 2次 身元と関門 · 3次 制度と市場）は<a href="index.html#layers">ハブの表</a>にあります。</p></section><section class="step" id="s1"><div class="lab">ステップ1</div><h2>① 錠前は変わる</h2><span class="tag">年表</span><figure class="fig scene"><img src="assets/img/ch15_s1.webp" alt="時代別の錠前の陳列棚 — 平文の台帳から格子の錠前まで、最後の台座には疑問符の照明" width="1200" height="675" loading="lazy"><figcaption>時代別の錠前の陳列棚 — 平文の台帳から格子の錠前まで、最後の台座には疑問符の照明</figcaption></figure><table>
+<thead>
+<tr>
+<th>時期</th>
+<th>錠前</th>
+<th>何が変えたか</th>
+<th>回</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1979</td>
+<td>平文 → ハッシュ + 12ビットのソルト</td>
+<td>UNIXへの辞書攻撃</td>
+<td>第1章</td>
+</tr>
+<tr>
+<td>1976~1978</td>
+<td>共通鍵 → 公開鍵（ディフィー・ヘルマン、RSA）</td>
+<td>鍵配送の取引コスト</td>
+<td>第6章</td>
+</tr>
+<tr>
+<td>1985~</td>
+<td>RSA → 楕円曲線（小さな鍵）</td>
+<td>サイズ・速度</td>
+<td>第7章</td>
+</tr>
+<tr>
+<td>1999~2021</td>
+<td>高速ハッシュ → 低速ハッシュ（bcrypt・Argon2）</td>
+<td>GPUの速度</td>
+<td>第1章</td>
+</tr>
+<tr>
+<td>2024~2035</td>
+<td>公開鍵 → 耐量子暗号（ML-KEM・ML-DSA・SLH-DSA、KpqC）</td>
+<td>ショアと量子ビットの推定</td>
+<td>第10・12章</td>
+</tr>
+<tr>
+<td>その次</td>
+<td>?</td>
+<td>11月の格子の結果が示すように、新しい錠前も永遠ではない</td>
+<td>第11章</td>
+</tr>
+</tbody>
+</table>
+<div class="say left"><img src="assets/chars/moa/E07.webp" alt="インターンのモア" loading="lazy" width="58" height="58"><div class="bub"><div class="who">インターンのモア<span>制度・法・期限</span></div><div class="txt">錠前は専門家と標準化機関が変えます。だから、変えられるように設計する<strong>アジリティ</strong>が必要です（第12章）。</div></div></div>
+<div class="quiz" data-a="2"><div class="q">確認クイズ · このシリーズが言う「アジリティ」が必要な理由は？</div><button type="button">① 錠前がもう変わらないから</button><button type="button">② 人が鍵を握っていないから</button><button type="button">③ 新しい錠前も永遠ではなく、また変える必要があるかもしれないから</button><div class="ex" hidden><b></b>11月の格子の結果のように、新しい錠前にも理論的な攻撃が出てきます。</div></div></section><section class="step" id="s2"><div class="lab">ステップ2</div><h2>② 鍵は人が握る</h2><span class="tag">第13章の振り返り</span><figure class="fig scene"><img src="assets/img/ch15_s2.webp" alt="頑丈な錠前はそのままなのに研究室のメンバーがX1に鍵を手渡し、アバボットが錠前ではなく手渡す手を指さす場面" width="1200" height="675" loading="lazy"><figcaption>頑丈な錠前はそのままなのに研究室のメンバーがX1に鍵を手渡し、アバボットが錠前ではなく手渡す手を指さす場面</figcaption></figure><div class="say left"><img src="assets/chars/jupanbot/E16.webp" alt="アバボット" loading="lazy" width="58" height="58"><div class="bub"><div class="who">アバボット<span>防御側の計算</span></div><div class="txt">2025年の米国の届出被害 約208.8億ドルのうち、<strong>暗号解読に分類された項目はありませんでした。</strong>大きな割合を占めたのは投資詐欺となりすましでした（第13章）。</div></div></div>
+<div class="say left"><img src="assets/chars/doctor/E10.webp" alt="博士" loading="lazy" width="58" height="58"><div class="bub"><div class="who">博士<span>解説・判定</span></div><div class="txt">錠前を破るより<strong>鍵を譲り受けるほうがずっと安い</strong>からです。第1章の使い回し、第3章のクッキーとアカウント復旧、第4章のバラバラになった私、第8章のブレインウォレット、第9章のBybitの画面、第13章のなりすましメッセージ。すべて鍵の側でした。</div></div></div>
+<aside class="box analogy" style="background:#fffaf0;border-color:#c98318"><div class="bt" style="color:#c98318">事実とたとえ<span class="stamp">図式</span></div><p>「鍵は人が握る」はたとえです。実際には鍵は機械が生成・保管することが多いのですが、<strong>鍵を使う権限を誰にいつ渡すかは、人が決めた手順が決めます。</strong></p></aside>
+<div class="quiz" data-a="0"><div class="q">確認クイズ · IC3 2025の統計に「暗号解読」の被害項目がないという事実が意味するのは？</div><button type="button">① 犯罪者は錠前を破るより、鍵を譲り受ける安い道を選ぶ</button><button type="button">② 暗号資産の被害がなかった</button><button type="button">③ 統計が間違っていた</button><div class="ex" hidden><b></b>ベッカー・モデルで見ると、詐欺・なりすましのコストは解読よりはるかに安いのです。</div></div></section><section class="step" id="s3"><div class="lab">ステップ3</div><h2>③ 四つのツールの振り返り</h2><span class="tag">概念の整理</span><figure class="fig scene"><img src="assets/img/ch15_s3.webp" alt="テーブルの上の四つのツールカード — 座標の箱・料金所と硬貨・おもりを少しずつ載せる天秤・ドーナツと輪" width="1200" height="675" loading="lazy"><figcaption>テーブルの上の四つのツールカード — 座標の箱・料金所と硬貨・おもりを少しずつ載せる天秤・ドーナツと輪</figcaption></figure><table>
+<thead>
+<tr>
+<th>道具</th>
+<th>このシリーズで使った場所</th>
+<th>ひと言まとめ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>空間座標</td>
+<td>第1章 ソルトの散布図、第4章 属性空間、第7章 格子</td>
+<td>鍵は巨大な空間の中の一点であり、攻撃はその空間を絞り込むことです</td>
+</tr>
+<tr>
+<td>取引コスト・希少性</td>
+<td>第1章 低速ハッシュ、第5章 素数、第6章 鍵配送、第9章 手数料、第13章 ベッカー・モデル</td>
+<td>防御とは攻撃コストを上げることであり、犯罪者は最も安い道を選びます</td>
+</tr>
+<tr>
+<td>ベイジアン</td>
+<td>序章 うわさ、第4章 身元の推論、第11章 検証の4ステップ、第14章 シナリオ</td>
+<td>新しい知らせ一つで判断をひっくり返さず、少しずつ修正します</td>
+</tr>
+<tr>
+<td>位相数学</td>
+<td>第1・8章 ハッシュの不連続、第7章 トーラス、第14章 ループ（たとえ）</td>
+<td>何が何とつながっているかで、弱いところが決まる</td>
+</tr>
+</tbody>
+</table>
+<div class="say left"><img src="assets/chars/fruitfly/E09.webp" alt="ショウジョウバエ研究員" loading="lazy" width="58" height="58"><div class="bub"><div class="who">ショウジョウバエ研究員<span>攻撃側の分析（原理まで）</span></div><div class="txt">原稿の概要ではツールごとの編番号がちょっと違ってたけど、Web連載の編構成に合わせて直したよ。</div></div></div>
+<div class="panel"><h4>3D本の地図：リスク層 × ツール × 読者の役割 — 点を押してみる</h4><div data-w="scatter3d" data-c="{&quot;axes&quot;: [&quot;リスク層（1~3）&quot;, &quot;道具（1座標 2コスト 3ベイズ 4位相）&quot;, &quot;読者の役割（1個人 2組織 3社会）&quot;], &quot;range&quot;: [[0.5, 3.5], [0.5, 4.5], [0.5, 3.5]], &quot;pts&quot;: [{&quot;x&quot;: 3, &quot;y&quot;: 3, &quot;z&quot;: 3, &quot;l&quot;: &quot;序章&quot;, &quot;c&quot;: &quot;#c98318&quot;, &quot;n&quot;: &quot;“暗号”の三つの顔&quot;}, {&quot;x&quot;: 2, &quot;y&quot;: 2, &quot;z&quot;: 1, &quot;l&quot;: &quot;1章&quot;, &quot;c&quot;: &quot;#d6453d&quot;, &quot;n&quot;: &quot;パスワード保存&quot;}, {&quot;x&quot;: 2, &quot;y&quot;: 2, &quot;z&quot;: 2, &quot;l&quot;: &quot;2章&quot;, &quot;c&quot;: &quot;#d6453d&quot;, &quot;n&quot;: &quot;組織&quot;}, {&quot;x&quot;: 2, &quot;y&quot;: 2, &quot;z&quot;: 1.2, &quot;l&quot;: &quot;3章&quot;, &quot;c&quot;: &quot;#d6453d&quot;, &quot;n&quot;: &quot;本人確認&quot;}, {&quot;x&quot;: 2.2, &quot;y&quot;: 3, &quot;z&quot;: 1, &quot;l&quot;: &quot;4章&quot;, &quot;c&quot;: &quot;#d6453d&quot;, &quot;n&quot;: &quot;断片化された私&quot;}, {&quot;x&quot;: 1, &quot;y&quot;: 2, &quot;z&quot;: 2, &quot;l&quot;: &quot;5章&quot;, &quot;c&quot;: &quot;#7a5bd1&quot;, &quot;n&quot;: &quot;素数&quot;}, {&quot;x&quot;: 1, &quot;y&quot;: 2, &quot;z&quot;: 3, &quot;l&quot;: &quot;6章&quot;, &quot;c&quot;: &quot;#7a5bd1&quot;, &quot;n&quot;: &quot;公開鍵&quot;}, {&quot;x&quot;: 1, &quot;y&quot;: 1, &quot;z&quot;: 2.2, &quot;l&quot;: &quot;7章&quot;, &quot;c&quot;: &quot;#7a5bd1&quot;, &quot;n&quot;: &quot;数学の錠&quot;}, {&quot;x&quot;: 1.5, &quot;y&quot;: 4, &quot;z&quot;: 1, &quot;l&quot;: &quot;8章&quot;, &quot;c&quot;: &quot;#7a5bd1&quot;, &quot;n&quot;: &quot;ハッシュと署名&quot;}, {&quot;x&quot;: 2.5, &quot;y&quot;: 2, &quot;z&quot;: 2, &quot;l&quot;: &quot;9章&quot;, &quot;c&quot;: &quot;#d6453d&quot;, &quot;n&quot;: &quot;関門&quot;}, {&quot;x&quot;: 1, &quot;y&quot;: 3, &quot;z&quot;: 2, &quot;l&quot;: &quot;10章&quot;, &quot;c&quot;: &quot;#7a5bd1&quot;, &quot;n&quot;: &quot;モスカ&quot;}, {&quot;x&quot;: 1, &quot;y&quot;: 3, &quot;z&quot;: 3, &quot;l&quot;: &quot;11章&quot;, &quot;c&quot;: &quot;#7a5bd1&quot;, &quot;n&quot;: &quot;AI と数学&quot;}, {&quot;x&quot;: 2.8, &quot;y&quot;: 2, &quot;z&quot;: 2.4, &quot;l&quot;: &quot;12章&quot;, &quot;c&quot;: &quot;#c98318&quot;, &quot;n&quot;: &quot;標準と期限&quot;}, {&quot;x&quot;: 2.5, &quot;y&quot;: 2, &quot;z&quot;: 1.5, &quot;l&quot;: &quot;13章&quot;, &quot;c&quot;: &quot;#d6453d&quot;, &quot;n&quot;: &quot;犯罪者の計算&quot;}, {&quot;x&quot;: 3, &quot;y&quot;: 3, &quot;z&quot;: 2.6, &quot;l&quot;: &quot;14章&quot;, &quot;c&quot;: &quot;#c98318&quot;, &quot;n&quot;: &quot;三つの層と環&quot;}, {&quot;x&quot;: 2, &quot;y&quot;: 2.5, &quot;z&quot;: 2, &quot;l&quot;: &quot;終章&quot;, &quot;c&quot;: &quot;#1d2430&quot;, &quot;n&quot;: &quot;鍵は人が握る&quot;}], &quot;aria&quot;: &quot;16 編をリスク層·道具·読者の役割の三軸に置いた地図&quot;}"></div></div>
+<div class="quiz" data-a="0"><div class="q">確認クイズ · 「一つの新しい知らせで判断をひっくり返さず、少しずつ直す」は、どのツールのひと言まとめでしょうか？</div><button type="button">① ベイズ</button><button type="button">② 空間座標</button><button type="button">③ 位相幾何学</button><div class="ex" hidden><b></b>ベイズ更新は、証拠ごとに信念を少しずつ直します。</div></div></section><section class="step" id="s4"><div class="lab">ステップ4</div><h2>④ 役割別にすべきこと</h2><span class="tag">個人 · 組織 · 社会</span><figure class="fig scene"><img src="assets/img/ch15_s4.webp" alt="街の場面 — 怪しい電話を切ってかけ直すシア、オフィスの窓辺でリストを書くモア、広場の掲示板にカレンダーを貼る博士" width="1200" height="675" loading="lazy"><figcaption>街の場面 — 怪しい電話を切ってかけ直すシア、オフィスの窓辺でリストを書くモア、広場の掲示板にカレンダーを貼る博士</figcaption></figure><table>
+<thead>
+<tr>
+<th>役割</th>
+<th>すべきこと</th>
+<th>根拠の編</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>個人</td>
+<td>パスワードマネージャーとパスキー · お金を移せという連絡はいったん切ってかけ直す · 家族と決めた確認の質問</td>
+<td>第1・3・4・13章</td>
+</tr>
+<tr>
+<td>組織</td>
+<td>暗号インベントリ · データの寿命に応じた優先順位 · ハイブリッドの導入 · アジリティ設計 · サプライチェーンへの要求</td>
+<td>第10・12章</td>
+</tr>
+<tr>
+<td>社会</td>
+<td>公式スケジュールと事実確認 · 被害統計の公開 · 通報を簡単に · 高齢者向けの予防</td>
+<td>第13・14章</td>
+</tr>
+</tbody>
+</table>
+<div class="say left"><img src="assets/chars/moa/E07.webp" alt="インターンのモア" loading="lazy" width="58" height="58"><div class="bub"><div class="who">インターンのモア<span>制度・法・期限</span></div><div class="txt">期限は、米国連邦の基準で<strong>鍵交換が2030年末・署名が2031年末</strong>、NISTの基準で<strong>2035年に禁止</strong>で、大企業は<strong>2029年</strong>を目標にしました（第12章）。</div></div></div>
+<div class="say left"><img src="assets/chars/sia/E01.webp" alt="インターンのシア" loading="lazy" width="58" height="58"><div class="bub"><div class="who">インターンのシア<span>現場の事例</span></div><div class="txt">個人のすべきこと三つは、量子コンピュータが来ようが来まいが<strong>今日の被害を減らします。</strong></div></div></div>
+<div class="quiz" data-a="1"><div class="q">確認クイズ · 量子コンピュータと関係なく今日の個人の被害を減らすこととして、この編が挙げていないものは？</div><button type="button">① お金を移せという連絡はいったん切ってかけ直す</button><button type="button">② 2035年まで待つ</button><button type="button">③ パスキーをオンにする</button><div class="ex" hidden><b></b>個人の鍵の管理と確認手順は、今すぐ効果があります。</div></div></section><section class="step" id="s5"><div class="lab">ステップ5</div><h2>⑤ 私の鍵チェックリスト</h2><span class="tag">実習（入門）：10問</span><figure class="fig scene"><img src="assets/img/ch15_s5.webp" alt="ハルが10行のアイコン付きチェックリスト（長い鍵・金庫・パスキー・ルーター・家族など）の一つにちょうどチェックを入れる場面" width="1200" height="675" loading="lazy"><figcaption>ハルが10行のアイコン付きチェックリスト（長い鍵・金庫・パスキー・ルーター・家族など）の一つにちょうどチェックを入れる場面</figcaption></figure><div class="panel"><h4>私の鍵チェックリスト — 「はい」になるよう一つずつ</h4><div data-w="checklist" data-c="{&quot;items&quot;: [&quot;メール·金融口座のパスワードは 15 文字以上のフレーズ型（1章）&quot;, &quot;同じパスワードを二か所以上で使わない（1章）&quot;, &quot;パスワードマネージャーを使う（1·3章）&quot;, &quot;対応サービスではパスキーをオンにした（3章）&quot;, &quot;アカウント復旧用メール·番号が今も自分のもの（3章）&quot;, &quot;SNS で生年月日·学校·地元を一緒に出さない（4章）&quot;, &quot;ルーター·NAS のファームウェアを最新に保つ（5章）&quot;, &quot;お金·コインを移せという連絡は切り、公式経路で確認し直す（13章）&quot;, &quot;家族と確認用の質問を決めておいた（13章）&quot;, &quot;“暗号が破られた”というニュースは四段階で確認してから共有する（11章）&quot;]}"></div></div>
+<aside class="box daily" style="background:#fff4f2;border-color:#d6453d"><div class="bt" style="color:#d6453d">自分の日常に移すと — 今日やること</div><p>私の鍵チェックリスト10問のうち、<strong>「いいえ」を一つ、今日「はい」に</strong>変えます。組織の担当者なら、<a href="practice/index.html">実践練習帳</a>の90日計画のフォーム（30日 インベントリ · 60日 優先順位 · 90日 ハイブリッド試行）をダウンロードします。</p></aside>
+<div class="quiz" data-a="2"><div class="q">確認クイズ · チェックリストの結果はどこに保存されますか？</div><button type="button">① サーバーに保存される</button><button type="button">② 著者に送信される</button><button type="button">③ このブラウザにだけ残り、どこにも送らない</button><div class="ex" hidden><b></b>このシリーズの実験は、入力値をサーバーに送りません。</div></div></section><section class="step" id="s6"><div class="lab">ステップ6</div><h2>⑥ 残った問い</h2><span class="tag">Web連載で続く</span><figure class="fig scene"><img src="assets/img/ch15_s6.webp" alt="研究室のメンバー全員が窓辺から、疑問符の風船が浮かぶ夜明けの地平線を眺める場面" width="1200" height="675" loading="lazy"><figcaption>研究室のメンバー全員が窓辺から、疑問符の風船が浮かぶ夜明けの地平線を眺める場面</figcaption></figure><div class="say left"><img src="assets/chars/doctor/E07.webp" alt="博士" loading="lazy" width="58" height="58"><div class="bub"><div class="who">博士<span>解説・判定</span></div><div class="txt">このシリーズが答えられなかったことも書いておきますね。</div></div></div>
+<ul>
+<li>量子ビットの推定は、あとどこまで下がるのか？（第10章）</li>
+<li>格子暗号は持ちこたえるのか？（第7・11章）</li>
+<li>AI研究エージェントは、暗号研究の速度をどれだけ変えるのか？（第11章）</li>
+<li>12月2日のNSA勧告を引き起こしたのは何か？12月3日の市場の数値は、一次資料で見ると何を語るのか？（第11・14章）</li>
+</ul>
+<div class="say left"><img src="assets/chars/doctor/E10.webp" alt="博士" loading="lazy" width="58" height="58"><div class="bub"><div class="who">博士<span>解説・判定</span></div><div class="txt">Web連載では、これらの問いを<a href="signals.html">リスク指標ボード</a>で更新し続け、新しい出来事はまず<a href="reports/index.html">レポート検証</a>に載せます。</div></div></div>
+<div class="quiz" data-a="1"><div class="q">確認クイズ · このシリーズがまだ確認できておらず、数字で書いていないものは？</div><button type="button">① IC3 2025の被害総額</button><button type="button">② 12月3日のビットコインの下落率</button><button type="button">③ 大統領令14412の期限</button><div class="ex" hidden><b></b>一次文書や相互確認のない数値は、本文に数字で書いていません。</div></div></section><section class="step" id="duel"><div class="lab">対決</div><h2>対決 — 耐量子暗号に変えれば終わりだ</h2><figure class="fig scene"><img src="assets/img/ch15_duel.webp" alt="対決の舞台 — 新しい錠前・ゴールラインの立て札と、付け替える錠前・手に握った鍵の立て札" width="1200" height="675" loading="lazy"><figcaption>対決の舞台 — 新しい錠前・ゴールラインの立て札と、付け替える錠前・手に握った鍵の立て札</figcaption></figure><div class="duel"><div class="dt">対決テーマ · 「耐量子暗号に変えれば終わりだ」</div><div class="vs"><div class="side xs"><div class="sl">賛成チーム</div><div class="sd"><img src="assets/chars/jupanbot/E04.webp" alt="アバボット" loading="lazy" width="48" height="48"><div><b>アバボット</b> 新しい錠前に全部替えたら、もう心配ナシでしょ！</div></div><div class="sd"><img src="assets/chars/x1/E16.webp" alt="X1" loading="lazy" width="48" height="48"><div><b>X1</b> そう信じてくれ。人々が安心すれば、俺はメッセージをもう1通送る。</div></div></div><div class="v">VS</div><div class="side ts"><div class="sl">反対チーム</div><div class="sd"><img src="assets/chars/fruitfly/E09.webp" alt="ショウジョウバエ研究員" loading="lazy" width="48" height="48"><div><b>ショウジョウバエ研究員</b> 新しい錠前にも理論的な攻撃が出たよ。それに、被害はもともと錠前からは出てないし。</div></div><div class="sd"><img src="assets/chars/haru/E10.webp" alt="助手のハル" loading="lazy" width="48" height="48"><div><b>助手ハル</b> 錠前は替えつつ、また替えられるようにしておいて、鍵は毎日守らなければいけません。</div></div></div></div><div class="verdict"><img src="assets/chars/doctor/E10.webp" alt="博士" loading="lazy" width="52" height="52"><div>判定 · 博士<br><span style="font-weight:400">反対チームの勝ち。錠前は変わっても、鍵は人が握ります。錠前は専門家が変えますが、鍵を誰に渡すかは毎回人が決めます。その判断を助けるのが、このシリーズの四つのツールです。</span></div></div></div></section><section class="step" id="outro"><div class="lab">アウトロ</div><h2>アウトロ — 研究室の灯りを消しながら</h2><div class="say left"><img src="assets/chars/sia/E01.webp" alt="インターンのシア" loading="lazy" width="58" height="58"><div class="bub"><div class="who">インターンのシア<span>現場の事例</span></div><div class="txt">三つの「暗号」を区別するところから始まったのに、結局は人の話でした。</div></div></div>
+<div class="say left"><img src="assets/chars/moa/E07.webp" alt="インターンのモア" loading="lazy" width="58" height="58"><div class="bub"><div class="who">インターンのモア<span>制度・法・期限</span></div><div class="txt">期限はカレンダーに、インベントリは1行目から。</div></div></div>
+<div class="say left"><img src="assets/chars/jupanbot/E15.webp" alt="アバボット" loading="lazy" width="58" height="58"><div class="bub"><div class="who">アバボット<span>防御側の計算</span></div><div class="txt">計算書をひっくり返すつまみは π、c、p！</div></div></div>
+<div class="say left"><img src="assets/chars/fruitfly/E09.webp" alt="ショウジョウバエ研究員" loading="lazy" width="58" height="58"><div class="bub"><div class="who">ショウジョウバエ研究員<span>攻撃側の分析（原理まで）</span></div><div class="txt">知らせが来たら、4ステップでふるいにかけなきゃ。</div></div></div>
+<div class="say left"><img src="assets/chars/haru/E10.webp" alt="助手のハル" loading="lazy" width="58" height="58"><div class="bub"><div class="who">助手のハル<span>防御設計</span></div><div class="txt">そして今日は、チェックリストを一つ「はい」に。</div></div></div>
+<div class="say left"><img src="assets/chars/doctor/E10.webp" alt="博士" loading="lazy" width="58" height="58"><div class="bub"><div class="who">博士<span>解説・判定</span></div><div class="txt">ここまで一緒にいてくれてありがとうございます。実践練習帳でまた会いましょう。</div></div></div></section><section class="step" id="wrap"><div class="lab">まとめ</div><h2>この編で持ち帰ること</h2><table><tr><th>言葉</th><th>ひと言の意味</th></tr><tr><td><b>錠前</b></td><td>アルゴリズム（ハッシュ・公開鍵・耐量子暗号）— 専門家が変える</td></tr><tr><td><b>鍵</b></td><td>パスワード・秘密鍵・確認手順・人の判断 — 人が握る</td></tr><tr><td><b>アジリティ</b></td><td>変わる錠前についていけるように設計する習慣</td></tr><tr><td><b>確認手順</b></td><td>お金や鍵を移す前に、いったん切って確認し直す習慣</td></tr><tr><td><b>四つのツール</b></td><td>空間座標 · 取引コスト・希少性 · ベイズ · 位相</td></tr></table><details class="fold lecture"><summary>講義用 · 学習目標と討論の問い</summary><h4>学習目標</h4><ol><li>本全体の四つのツールを一つの表にまとめる</li><li>自分の役割（個人・組織・社会）ですべきことを三つ選ぶ</li></ol><h4>討論の問い</h4><ol><li>錠前と鍵のうち、いま自分たちの組織でより弱いのはどちらか？</li><li>このシリーズの四つのツールのうち、次の出来事を読むのに最も役立つのはどれか？</li></ol></details></section><section class="step kg" id="kg"><div class="lab">知識索引</div><h2>この編の概念ノード</h2><p class="mute">分野:IDはahnboatオントロジーのノードです。<code>crypt:</code>はこのシリーズが新たに提案する暗号学分野パックで、<code>crime:</code>ノードは<a href="https://adminmrobo.github.io/ai_crime_lab/ontology.html">AI犯罪研究室</a>と共有しています。全体の地図は<a href="ontology.html">オントロジー地図</a>へ。</p><table><tr><th>ノード</th><th>名前</th><th>意味</th><th>あわせて読む編</th></tr><tr><td><code>crypt:crypto-agility</code></td><td>暗号アジリティ</td><td>変わる錠前についていく</td><td><a href="ch07.html">第7章</a> <a href="ch12.html">第12章</a> <a href="ch15.html">終章</a></td></tr><tr><td><code>crypt:passkey</code></td><td>パスキー</td><td>個人が握る関門の鍵</td><td><a href="ch03.html">第3章</a> <a href="ch15.html">終章</a></td></tr><tr><td><code>crime:expected-utility-crime</code></td><td>犯罪の期待効用</td><td>錠前より鍵のほうが安い</td><td><a href="ch01.html">第1章</a> <a href="ch13.html">第13章</a> <a href="ch15.html">終章</a></td></tr><tr><td><code>crime:area/リスク展望</code></td><td>リスク展望</td><td>残った問いを指標で更新</td><td><a href="ch14.html">第14章</a> <a href="ch15.html">終章</a></td></tr><tr><td><code>econ:scarcity</code></td><td>希少性</td><td>希少だが豊富な鍵空間</td><td><a href="ch05.html">第5章</a> <a href="ch15.html">終章</a></td></tr></table></section><section class="step" id="src"><div class="lab">出典</div><h2>この編の出典と確認等級</h2><p class="mute">A 原文・公式ページで確認 · B 引用報道で確認 · C 標準書誌 · D 未確認。未確認の事実は本文に数字で書いていません。</p><table><tr><th>事実</th><th>出典</th><th>等級</th></tr><tr><td>この編は新しい事実を入れない</td><td>数字は第12章（期限）・第13章（IC3 2025）の照合表に従う</td><td><span class="badge gC">C</span></td></tr></table></section><section class="step export" id="export"><div class="lab">パッケージ</div><h2>オントロジー・書誌パッケージ</h2><p class="mute">講義資料や知識グラフに移すときに使ってください。</p><details><summary>JSON-LD (schema.org)</summary><button class="copy" data-t="jl-ch15">コピー</button><pre id="jl-ch15">{
+ &quot;@context&quot;: &quot;https://schema.org&quot;,
+ &quot;@type&quot;: &quot;LearningResource&quot;,
+ &quot;name&quot;: &quot;終章 錠前は変わっても鍵は人が握る&quot;,
+ &quot;description&quot;: &quot;**錠前（アルゴリズム）は変わり続けます。** ハッシュ → 公開鍵 → 耐量子暗号、そしてその次もあります。&quot;,
+ &quot;inLanguage&quot;: &quot;ko&quot;,
+ &quot;isPartOf&quot;: {
+  &quot;@type&quot;: &quot;CreativeWorkSeries&quot;,
+  &quot;name&quot;: &quot;錠前と鍵の研究室&quot;,
+  &quot;url&quot;: &quot;https://adminmrobo.github.io/lock_and_key_lab/&quot;
+ },
+ &quot;author&quot;: {
+  &quot;@type&quot;: &quot;Person&quot;,
+  &quot;name&quot;: &quot;Ahn Sangsun&quot;,
+  &quot;url&quot;: &quot;https://adminmrobo.github.io/who_am_i/who_am_i.html&quot;
+ },
+ &quot;dateModified&quot;: &quot;2026-12-04&quot;,
+ &quot;teaches&quot;: [
+  &quot;錠前&quot;,
+  &quot;鍵&quot;,
+  &quot;アジリティ&quot;,
+  &quot;確認手順&quot;,
+  &quot;四つのツール&quot;
+ ],
+ &quot;educationalLevel&quot;: &quot;入門&quot;,
+ &quot;url&quot;: &quot;https://adminmrobo.github.io/lock_and_key_lab/ch15.html&quot;,
+ &quot;about&quot;: [
+  &quot;crypt:crypto-agility&quot;,
+  &quot;crypt:passkey&quot;,
+  &quot;crime:expected-utility-crime&quot;,
+  &quot;crime:area/リスク展望&quot;,
+  &quot;econ:scarcity&quot;
+ ],
+ &quot;license&quot;: &quot;https://creativecommons.org/licenses/by-nc/4.0/deed.ja&quot;
+}</pre></details><details><summary>BibTeX</summary><button class="copy" data-t="bib-ch15">コピー</button><pre id="bib-ch15">@misc{ahn2026lock_ch15,
+  author = {Ahn Sangsun},
+  title = {錠前と鍵の研究室 — 終章 錠前は変わっても鍵は人が握る},
+  howpublished = {Web連載},
+  year = {2026},
+  note = {v0.3 (Web連載初版, 2026-12-04)},
+  url = {https://adminmrobo.github.io/lock_and_key_lab/ch15.html}
+}</pre></details><details><summary>RIS</summary><button class="copy" data-t="ris-ch15">コピー</button><pre id="ris-ch15">TY  - ELEC
+AU  - Ahn Sangsun
+TI  - 錠前と鍵の研究室 — 終章 錠前は変わっても鍵は人が握る
+PY  - 2026
+UR  - https://adminmrobo.github.io/lock_and_key_lab/ch15.html
+LA  - ko
+ER  - </pre></details><details><summary>知識索引 CSV</summary><button class="copy" data-t="csv-ch15">コピー</button><pre id="csv-ch15">node,name,meaning,chapters
+&quot;crypt:crypto-agility&quot;,&quot;暗号アジリティ&quot;,&quot;変わる錠前についていく&quot;,&quot;ch07 ch12 ch15&quot;
+&quot;crypt:passkey&quot;,&quot;パスキー&quot;,&quot;個人が握る関門の鍵&quot;,&quot;ch03 ch15&quot;
+&quot;crime:expected-utility-crime&quot;,&quot;犯罪の期待効用&quot;,&quot;錠前より鍵のほうが安い&quot;,&quot;ch01 ch13 ch15&quot;
+&quot;crime:area/リスク展望&quot;,&quot;リスク展望&quot;,&quot;残った問いを指標で更新&quot;,&quot;ch14 ch15&quot;
+&quot;econ:scarcity&quot;,&quot;希少性&quot;,&quot;希少だが豊富な鍵空間&quot;,&quot;ch05 ch15&quot;</pre></details></section><div class="pn"><a href="ch14.html">← 第14章 リスクの三つの層と増幅ループ</a><a href="practice/index.html">実践練習帳 →</a></div><footer class="foot">文 · Ahn Sangsun (株式会社M-Robo 代表) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">著者紹介</a> · v0.3（Web連載初版、2026-12-04）<br>『錠と鍵』のWeb連載版です。原本は1つの書籍原稿で、Web版はその原稿に対話・実験・知識索引を重ねて作っています。「模擬値」・「モデル」と表示した数値は説明用の仮の値で、実際の統計ではありません。X1〜X3は実在の犯罪者ではなく、役を演じる代役です。攻撃は「なぜ通用するのか」までしか扱わず、手順は書きません。実験の入力値はサーバーに送りません。 · <a href="references.html">参考文献</a> · <a href="data.html">模擬データ</a> · <a href="https://adminmrobo.github.io/ai_crime_lab/">姉妹シリーズ: AI犯罪研究室</a><br>本文 © 2026 Ahn Sangsun, <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.ja">CC BY-NC 4.0</a></footer></main></div><script src="assets/lk.ja.js"></script></body></html>

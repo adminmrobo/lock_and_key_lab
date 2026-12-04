@@ -1,0 +1,566 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "signals.html", "en": "signals.en.html", "zh": "signals.zh.html", "ja": "signals.ja.html", "uz": "signals.uz.html", "ru": "signals.ru.html", "vi": "signals.vi.html"}, "cur": "en", "auto": true, "key": "lock_key_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher --><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Risk indicator dashboard · Lock and Key Lab</title><meta name="description" content="Risk indicator dashboard">
+<meta property="og:title" content="Risk indicator dashboard · Lock and Key Lab"><meta property="og:description" content="Risk indicator dashboard">
+<meta property="og:image" content="https://adminmrobo.github.io/lock_and_key_lab/assets/lineup.webp"><meta property="og:url" content="https://adminmrobo.github.io/lock_and_key_lab/signals.html"><meta property="og:type" content="article">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="assets/lab.css"><link rel="stylesheet" href="assets/lk.css"><!-- lab-kg:head -->
+<meta name="citation_title" content="Risk indicator dashboard">
+<meta name="dc.title" content="Risk indicator dashboard">
+<meta name="dc.date" content="2026-12-05">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Lock and Key Lab">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="signals.html"><link rel="alternate" hreflang="en" href="signals.en.html"><link rel="alternate" hreflang="zh-CN" href="signals.zh.html"><link rel="alternate" hreflang="ja" href="signals.ja.html"><link rel="alternate" hreflang="uz" href="signals.uz.html"><link rel="alternate" hreflang="ru" href="signals.ru.html"><link rel="alternate" hreflang="vi" href="signals.vi.html"><link rel="alternate" hreflang="x-default" href="signals.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif}</style>
+</head><body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="top"><a class="brand" href="index.html">🔐 Lock and Key Lab</a>
+<a href="index.html#chapters">Contents</a><a href="practice/index.html">Practice workbook</a><a href="signals.html">Risk indicator dashboard</a><a href="reports/index.html">Report checks</a><a href="ontology.html">Ontology map</a><a href="glossary.html">Glossary</a><a href="teach.html">Instructor guide</a><a href="workbook.html">Combined workbook</a><a href="references.html">References</a><a href="data.html">Mock data</a></header><div class="wrap"><main id="main"><h1>Risk indicator dashboard</h1>
+<p>This page collects the 9 layer-by-layer indicators defined in Chapter 14, <strong>together with reference dates and verification grades</strong>. If there is no value, it is left blank as “not secured.” During the web series it is updated every quarter, and whenever a major event occurs.</p>
+<p class="mute">Last updated: 2026-12-04 · Verification grades <span class="badge gA">A</span> original · <span class="badge gB">B</span> reports · <span class="badge gC">C</span> bibliography · <span class="badge gD">Not secured</span></p>
+<div class="panel"><h4>Tier indicator dashboard — try the scenario buttons</h4><div data-w="gauges" data-c="{&quot;layers&quot;: [{&quot;name&quot;: &quot;Tier 1 technology (leading)&quot;, &quot;items&quot;: [{&quot;t&quot;: &quot;Public factoring record&quot;, &quot;v&quot;: &quot;RSA-896 (896-bit)&quot;, &quot;d&quot;: &quot;2026-09-19&quot;, &quot;g&quot;: &quot;B&quot;, &quot;s&quot;: [1]}, {&quot;t&quot;: &quot;Qubit requirement estimate&quot;, &quot;v&quot;: &quot;ECC-256 under 500 thousand physical · RSA-2048 under 1 million&quot;, &quot;d&quot;: &quot;2026-03 / 2025&quot;, &quot;g&quot;: &quot;A·B&quot;, &quot;s&quot;: [1]}, {&quot;t&quot;: &quot;Lattice attack results&quot;, &quot;v&quot;: &quot;Theoretical; exceeds 2^1000 quantum operations&quot;, &quot;d&quot;: &quot;2026-11-30&quot;, &quot;g&quot;: &quot;B&quot;, &quot;s&quot;: [1, 0]}]}, {&quot;name&quot;: &quot;Tier 2 identity·gateways&quot;, &quot;items&quot;: [{&quot;t&quot;: &quot;Browser·CDN hybrid default&quot;, &quot;v&quot;: &quot;X25519MLKEM768 from Chrome 131 · 73% of Cloudflare human traffic&quot;, &quot;d&quot;: &quot;2024~ / 2026-12&quot;, &quot;g&quot;: &quot;A&quot;, &quot;s&quot;: [0]}, {&quot;t&quot;: &quot;Exchange/wallet post-quantum migration notices&quot;, &quot;v&quot;: &quot;Not secured&quot;, &quot;d&quot;: &quot;—&quot;, &quot;g&quot;: &quot;Not secured&quot;, &quot;s&quot;: [1, 2]}, {&quot;t&quot;: &quot;Bitcoin BIP status&quot;, &quot;v&quot;: &quot;BIP-360 merged, BIP-361 draft (no activation date)&quot;, &quot;d&quot;: &quot;2026-02 / 2026-04&quot;, &quot;g&quot;: &quot;A&quot;, &quot;s&quot;: [2, 0]}]}, {&quot;name&quot;: &quot;Tier 3 institutions·market (lagging)&quot;, &quot;items&quot;: [{&quot;t&quot;: &quot;NIST·US federal deadlines&quot;, &quot;v&quot;: &quot;Key exchange end-2030 · signatures end-2031 · ban 2035 · 12/2 NSA “accelerate immediately” advisory&quot;, &quot;d&quot;: &quot;2026-06 / 2026-10-27 / 2026-12-02&quot;, &quot;g&quot;: &quot;A·B&quot;, &quot;s&quot;: [0, 1]}, {&quot;t&quot;: &quot;Loss statistics (IC3)&quot;, &quot;v&quot;: &quot;2025 about $20.88 billion (crypto about $11.37 billion)&quot;, &quot;d&quot;: &quot;2026 announcement&quot;, &quot;g&quot;: &quot;B&quot;, &quot;s&quot;: [2]}, {&quot;t&quot;: &quot;Korea KpqC pilot&quot;, &quot;v&quot;: &quot;Verify by 2028, transition target 2035&quot;, &quot;d&quot;: &quot;In progress&quot;, &quot;g&quot;: &quot;B&quot;, &quot;s&quot;: [0, 2]}]}], &quot;sc&quot;: [[&quot;(A) Orderly transition&quot;, &quot;Watch whether deadlines hold and gateway (browser, standard) defaults change.&quot;], [&quot;(B) Surprise, then acceleration&quot;, &quot;Watch whether tier-1 leading indicators (qubit estimates, attack demos) move sharply and deadline changes follow.&quot;], [&quot;(C) Late transition&quot;, &quot;Watch for no migration notices from gateways, stalled BIPs, and growing loss statistics.&quot;]]}"></div></div>
+<h2>How to read the indicators</h2>
+<table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Metric</th>
+<th>Why watch it</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1st</td>
+<td>Public factoring records</td>
+<td>How far outsourced computation has shifted the cost curve</td>
+<td><a href="ch07.html">Ch. 7</a> · <a href="ch11.html">Ch. 11</a></td>
+</tr>
+<tr>
+<td>1st</td>
+<td>Qubit requirement estimates</td>
+<td>The biggest signal for gauging z (quantum arrival)</td>
+<td><a href="ch10.html">Ch. 10</a></td>
+</tr>
+<tr>
+<td>1st</td>
+<td>Lattice attack results</td>
+<td>The safety margin of the new locks</td>
+<td><a href="ch07.html">Ch. 7</a> · <a href="ch11.html">Ch. 11</a></td>
+</tr>
+<tr>
+<td>2nd</td>
+<td>Browser hybrid defaults</td>
+<td>Have the gateways already moved?</td>
+<td><a href="ch12.html">Ch. 12</a></td>
+</tr>
+<tr>
+<td>2nd</td>
+<td>Exchange and wallet migration notices</td>
+<td>Can holders move?</td>
+<td><a href="ch09.html">Ch. 9</a></td>
+</tr>
+<tr>
+<td>2nd</td>
+<td>Bitcoin BIP status</td>
+<td>Is consensus progressing?</td>
+<td><a href="ch08.html">Ch. 8</a> · <a href="ch09.html">Ch. 9</a></td>
+</tr>
+<tr>
+<td>3rd</td>
+<td>NIST and US federal deadlines</td>
+<td>Schedules instead of fear</td>
+<td><a href="ch12.html">Ch. 12</a></td>
+</tr>
+<tr>
+<td>3rd</td>
+<td>Loss statistics</td>
+<td>Size of losses on the key side (check the denominator)</td>
+<td><a href="ch13.html">Ch. 13</a></td>
+</tr>
+<tr>
+<td>3rd</td>
+<td>Korea KpqC pilot</td>
+<td>Pace of domestic migration</td>
+<td><a href="ch12.html">Ch. 12</a></td>
+</tr>
+</tbody>
+</table>
+<h2>Update log</h2>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>What changed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-04</td>
+<td>Dashboard first published</td>
+</tr>
+<tr>
+<td>2026-12-04</td>
+<td>Added the December 2 NSA advisory PP-26-4956 and the 8-company statement (B). December 3 market figures not secured</td>
+</tr>
+</tbody>
+</table><!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Knowledge index — look things up on this page</h2>
+<p class="kgx-sub">All the concepts, methods, biological analogs, claims, and open questions from this page in one place. Search, click an item to see its neighbors, and use "See explanation" to jump back to the main text.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontology & bibliography package — take this page's knowledge with you</h2>
+<p class="kgx-sub">Download the Knowledge index with its sources as files. Use them in Zotero (BibTeX, RIS), Protégé (Turtle), Neo4j or Gephi (CSV), or for merging several pages (kg.json).</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "signals", "nodes": [{"id": "lab:sim/layer-gauges", "type": "Simulation", "label": {"ko": "층별 지표 계기판", "en": "Layered indicator gauges"}, "page": "signals", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "family": "crypt", "match": [], "domain": ["crime", "econ"]}, {"id": "lab:concept/three-layers", "type": "Framework", "label": {"ko": "세 층", "en": "Three layers"}, "page": "signals", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "위험을 1차 기술, 2차 신원·관문, 3차 제도·시장으로 나눠 보는 틀.", "en": "A framework that views risk as layer 1 technology, layer 2 identity and gateways, and layer 3 institutions and markets."}, "family": "crypt", "match": [], "domain": ["crime", "econ"]}, {"id": "lab:concept/layer-tech", "type": "Concept", "label": {"ko": "1차 기술(선행)", "en": "Layer 1: technology (leading)"}, "page": "signals", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "공개 인수분해 기록·큐비트 필요량·격자 공격 결과처럼 기술 쪽에서 먼저 움직이는 층.", "en": "The layer that moves first on the technology side, such as public factoring records, qubit requirements, and lattice attack results."}, "family": "crypt", "match": [], "domain": ["crime", "econ"]}, {"id": "lab:concept/layer-gateway", "type": "Concept", "label": {"ko": "2차 신원·관문", "en": "Layer 2: identity and gateways"}, "page": "signals", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "브라우저 기본값·거래소 공지·BIP 상태처럼 관문이 움직였는지 보는 층.", "en": "The layer that shows whether gateways have moved, such as browser defaults, exchange notices, and BIP status."}, "family": "crypt", "match": [], "domain": ["crime", "econ"]}, {"id": "lab:concept/layer-institution", "type": "Concept", "label": {"ko": "3차 제도·시장(후행)", "en": "Layer 3: institutions and markets (lagging)"}, "page": "signals", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "마감·피해 통계·국내 시범처럼 제도와 시장이 나중에 움직이는 층.", "en": "The layer where institutions and markets move later, such as deadlines, loss statistics, and domestic pilots."}, "family": "crypt", "match": [], "domain": ["crime", "econ"]}, {"id": "lab:concept/leading-indicator", "type": "Concept", "label": {"ko": "선행 지표", "en": "Leading indicator"}, "page": "signals", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "definition": {"ko": "먼저 드물게 크게 움직이는 지표(주로 1차).", "en": "An indicator that moves first, rarely but sharply (mostly layer 1)."}, "family": "crypt", "match": [], "domain": ["econ", "crime"]}, {"id": "lab:concept/lagging-indicator", "type": "Concept", "label": {"ko": "후행 지표", "en": "Lagging indicator"}, "page": "signals", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "definition": {"ko": "나중에 자주 작게 움직이는 지표(주로 3차).", "en": "An indicator that moves later, often but slightly (mostly layer 3)."}, "family": "crypt", "match": [], "domain": ["econ", "crime"]}, {"id": "lab:concept/verification-grade", "type": "Concept", "label": {"ko": "확인 등급", "en": "Verification grade"}, "page": "signals", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "A 원문 · B 보도 · C 서지 · 미확보로 지표 값의 근거를 표시하는 등급.", "en": "Grades showing the basis of each indicator value: A original · B reports · C bibliography · not secured."}, "family": "crypt", "match": [], "domain": ["crime", "stats"]}, {"id": "lab:indicator/public-factoring-record", "type": "Indicator", "label": {"ko": "공개 인수분해 기록", "en": "Public factoring record"}, "page": "signals", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "계산 대행이 비용 곡선을 얼마나 옮겼나를 보는 지표(7장·11장).", "en": "An indicator of how far outsourced computation has shifted the cost curve (Ch. 7, 11)."}, "family": "crypt", "match": [], "domain": ["crime", "math"]}, {"id": "lab:indicator/qubit-estimate", "type": "Indicator", "label": {"ko": "큐비트 필요량 추정", "en": "Qubit requirement estimate"}, "page": "signals", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "z(양자 도래)를 가늠하는 가장 큰 신호(10장).", "en": "The biggest signal for gauging z (quantum arrival) (Ch. 10)."}, "family": "crypt", "match": [], "domain": ["crime"]}, {"id": "lab:indicator/lattice-attack-result", "type": "Indicator", "label": {"ko": "격자 공격 결과", "en": "Lattice attack results"}, "page": "signals", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "새 자물쇠의 여유를 보는 지표(7장·11장).", "en": "An indicator of the new locks' safety margin (Ch. 7, 11)."}, "family": "crypt", "match": [], "domain": ["crime", "math"]}, {"id": "lab:indicator/browser-hybrid-default", "type": "Indicator", "label": {"ko": "브라우저 하이브리드 기본값", "en": "Browser hybrid default"}, "page": "signals", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "관문이 이미 움직였는가를 보는 지표(12장).", "en": "An indicator of whether the gateways have already moved (Ch. 12)."}, "family": "crypt", "match": [], "domain": ["crime"]}, {"id": "lab:indicator/exchange-wallet-migration", "type": "Indicator", "label": {"ko": "거래소·지갑 이전 공지", "en": "Exchange and wallet migration notices"}, "page": "signals", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "보유자가 움직일 수 있는가를 보는 지표(9장).", "en": "An indicator of whether holders can move (Ch. 9)."}, "family": "crypt", "match": [], "domain": ["fin", "crime"]}, {"id": "lab:indicator/bitcoin-bip-status", "type": "Indicator", "label": {"ko": "비트코인 BIP 상태", "en": "Bitcoin BIP status"}, "page": "signals", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "합의가 진행되는가를 보는 지표(8장·9장).", "en": "An indicator of whether consensus is progressing (Ch. 8, 9)."}, "family": "crypt", "match": [], "domain": ["fin", "crime"]}, {"id": "lab:indicator/nist-federal-deadline", "type": "Indicator", "label": {"ko": "NIST·미국 연방 마감", "en": "NIST and US federal deadlines"}, "page": "signals", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "공포 대신 일정을 보는 지표(12장).", "en": "An indicator that tracks schedules instead of fear (Ch. 12)."}, "family": "crypt", "match": [], "domain": ["crime"]}, {"id": "lab:indicator/damage-statistics", "type": "Indicator", "label": {"ko": "피해 통계", "en": "Damage statistics"}, "page": "signals", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "열쇠 쪽 피해의 크기를 분모와 함께 확인하는 지표(13장).", "en": "An indicator that checks the size of key-side losses together with the denominator (Ch. 13)."}, "family": "crypt", "match": [], "domain": ["crime", "stats"]}, {"id": "lab:indicator/korea-kpqc-pilot", "type": "Indicator", "label": {"ko": "한국 KpqC 시범", "en": "Korea KpqC pilot"}, "page": "signals", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "국내 전환 속도를 보는 지표(12장).", "en": "An indicator of the pace of domestic migration (Ch. 12)."}, "family": "crypt", "match": [], "domain": ["crime"]}, {"id": "lab:method/scenario-planning", "type": "Method", "label": {"ko": "시나리오 계획", "en": "Scenario planning"}, "page": "signals", "anchor": "#main", "level": 3, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "예측 대신 \"무엇을 보면 어느 쪽으로 가는지\"를 정리하는 방법.", "en": "A method that, instead of forecasting, maps out “what to watch to tell which way things are going.”"}, "family": "crypt", "match": [], "domain": ["econ", "biz"]}, {"id": "lab:concept/scenario-orderly-transition", "type": "Concept", "label": {"ko": "(가) 질서 있는 전환", "en": "(A) Orderly transition"}, "page": "signals", "anchor": "#main", "level": 3, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "마감이 그대로 지켜지고 관문(브라우저·표준)의 기본값이 바뀌는지 본다.", "en": "Watch whether deadlines hold and whether gateway (browser, standards) defaults change."}, "family": "crypt", "match": [], "domain": ["crime", "econ"]}, {"id": "lab:concept/scenario-surprise-acceleration", "type": "Concept", "label": {"ko": "(나) 놀람 후 가속", "en": "(B) Surprise then acceleration"}, "page": "signals", "anchor": "#main", "level": 3, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "1차 선행 지표(큐비트 추정·공격 시연)가 크게 움직이고 마감 변경이 뒤따르는지 본다.", "en": "Watch whether layer-1 leading indicators (qubit estimates, attack demonstrations) move sharply and deadline changes follow."}, "family": "crypt", "match": [], "domain": ["crime", "econ"]}, {"id": "lab:concept/scenario-late-transition", "type": "Concept", "label": {"ko": "(다) 늦은 전환", "en": "(C) Late transition"}, "page": "signals", "anchor": "#main", "level": 3, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "관문의 이전 공지가 없고 BIP가 멈춰 있으며 피해 통계가 커지는지 본다.", "en": "Watch for an absence of gateway migration notices, a stalled BIP, and growing loss statistics."}, "family": "crypt", "match": [], "domain": ["crime", "econ"]}, {"id": "crypt:area/lattice-pqc", "type": "Area", "label": {"ko": "격자와 양자내성", "en": "Lattices and post-quantum cryptography"}, "page": "signals", "anchor": "#main", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "family": "crypt", "match": []}, {"id": "crypt:area/cryptanalysis-ai", "type": "Area", "label": {"ko": "암호 분석과 AI", "en": "Cryptanalysis and AI"}, "page": "signals", "anchor": "#main", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "family": "crypt", "match": []}, {"id": "crypt:factoring-records", "type": "Concept", "label": {"ko": "인수분해 기록", "en": "Factoring records"}, "page": "signals", "anchor": "#main", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "definition": {"ko": "공개적으로 인수분해에 성공한 가장 큰 수의 기록.", "en": "The record for the largest number publicly factored."}, "family": "crypt", "match": [], "domain": ["crime", "math"]}, {"id": "crypt:mosca-inequality", "type": "Concept", "label": {"ko": "모스카 부등식", "en": "Mosca inequality"}, "page": "signals", "anchor": "#main", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "definition": {"ko": "x + y > z이면 위험하다는 부등식으로, z는 양자 도래까지 남은 기간이다.", "en": "The inequality stating that it's risky if x + y > z, where z is the time left until quantum computers arrive."}, "family": "crypt", "match": [], "domain": ["crime", "math"]}, {"id": "crypt:lattice-lwe", "type": "Concept", "label": {"ko": "격자 문제·LWE", "en": "Lattice problems and LWE"}, "page": "signals", "anchor": "#main", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "definition": {"ko": "양자내성암호가 기대는 격자 위의 어려운 문제.", "en": "Hard problems on lattices that post-quantum cryptography relies on."}, "family": "crypt", "match": [], "domain": ["crime", "math"]}, {"id": "crypt:hybrid-kex", "type": "Concept", "label": {"ko": "하이브리드 키 교환", "en": "Hybrid key exchange"}, "page": "signals", "anchor": "#main", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "definition": {"ko": "기존 방식과 양자내성 방식을 함께 써서 하나가 뚫려도 안전하게 하는 방식.", "en": "Using a classical method and a post-quantum method together so things stay secure even if one is broken."}, "family": "crypt", "match": [], "domain": ["crime"]}, {"id": "crypt:pqc-standards", "type": "Concept", "label": {"ko": "양자내성 표준", "en": "Post-quantum standards"}, "page": "signals", "anchor": "#main", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "definition": {"ko": "NIST와 한국 KpqC가 정하는 양자내성암호 표준과 전환 일정.", "en": "The post-quantum cryptography standards and migration schedules set by NIST and Korea's KpqC."}, "family": "crypt", "match": [], "domain": ["crime"]}, {"id": "fin:bitcoin", "type": "Concept", "label": {"ko": "비트코인", "en": "Bitcoin"}, "page": "signals", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "definition": {"ko": "서명으로 소유를 증명하는 암호자산.", "en": "A crypto-asset whose ownership is proved by signatures."}, "family": "fin", "match": [], "domain": ["fin", "crime"]}, {"id": "crime:post-quantum-risk", "type": "Concept", "label": {"ko": "양자 이후 위험", "en": "Post-quantum risk"}, "page": "signals", "anchor": "#main", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "definition": {"ko": "양자컴퓨터가 공개키 암호를 위협하는 위험.", "en": "The risk that quantum computers pose to public-key cryptography."}, "family": "crime", "match": [], "domain": ["crime"]}, {"id": "lab:claim/nsa-pp-26-4956-accelerate", "type": "Claim", "label": {"ko": "12월 2일 NSA 권고(PP-26-4956)는 양자내성 전환의 \"즉시 가속\"을 권고했다(확인 등급 B).", "en": "NSA advisory PP-26-4956 (2 Dec) urged immediate acceleration of the post-quantum transition (grade B)."}, "page": "signals", "anchor": "#main", "level": 3, "status": "known", "confidence": "medium", "coverage": "explained", "family": "crypt", "source": [{"ref": "nsa2026pp264956", "loc": ""}], "match": [], "domain": ["crime"]}, {"id": "lab:claim/ic3-2025-losses", "type": "Claim", "label": {"ko": "IC3 피해 통계: 2025년 약 208.8억 달러, 그중 암호화폐 약 113.7억 달러(확인 등급 B).", "en": "IC3 losses: about USD 20.88 billion in 2025, of which crypto about USD 11.37 billion (grade B)."}, "page": "signals", "anchor": "#main", "level": 3, "status": "known", "confidence": "medium", "coverage": "explained", "family": "crypt", "source": [{"ref": "ic3report", "loc": ""}], "match": [], "domain": ["crime", "stats"]}, {"id": "lab:work/nsa2026pp264956", "type": "Work", "label": {"ko": "NSA 권고 PP-26-4956 (2026-12-02)", "en": "NSA advisory PP-26-4956"}, "page": "signals", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "family": "ref", "match": []}, {"id": "lab:work/ic3report", "type": "Work", "label": {"ko": "피해 통계(IC3), 2026 발표", "en": "IC3 damage statistics"}, "page": "signals", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "family": "ref", "match": []}], "edges": [{"s": "lab:concept/layer-tech", "p": "lab:partOf", "o": "lab:concept/three-layers", "anchor": "#main", "confidence": "high"}, {"s": "lab:concept/layer-gateway", "p": "lab:partOf", "o": "lab:concept/three-layers", "anchor": "#main", "confidence": "high"}, {"s": "lab:concept/layer-institution", "p": "lab:partOf", "o": "lab:concept/three-layers", "anchor": "#main", "confidence": "high"}, {"s": "lab:concept/leading-indicator", "p": "lab:contrastsWith", "o": "lab:concept/lagging-indicator", "anchor": "#main", "confidence": "high"}, {"s": "lab:concept/leading-indicator", "p": "lab:relatedTo", "o": "lab:concept/layer-tech", "anchor": "#main", "confidence": "high"}, {"s": "lab:concept/lagging-indicator", "p": "lab:relatedTo", "o": "lab:concept/layer-institution", "anchor": "#main", "confidence": "high"}, {"s": "lab:indicator/public-factoring-record", "p": "lab:partOf", "o": "lab:concept/layer-tech", "anchor": "#main", "confidence": "high"}, {"s": "lab:indicator/public-factoring-record", "p": "lab:evaluatedBy", "o": "lab:concept/verification-grade", "anchor": "#main", "confidence": "high"}, {"s": "lab:indicator/qubit-estimate", "p": "lab:partOf", "o": "lab:concept/layer-tech", "anchor": "#main", "confidence": "high"}, {"s": "lab:indicator/qubit-estimate", "p": "lab:evaluatedBy", "o": "lab:concept/verification-grade", "anchor": "#main", "confidence": "high"}, {"s": "lab:indicator/lattice-attack-result", "p": "lab:partOf", "o": "lab:concept/layer-tech", "anchor": "#main", "confidence": "high"}, {"s": "lab:indicator/lattice-attack-result", "p": "lab:evaluatedBy", "o": "lab:concept/verification-grade", "anchor": "#main", "confidence": "high"}, {"s": "lab:indicator/browser-hybrid-default", "p": "lab:partOf", "o": "lab:concept/layer-gateway", "anchor": "#main", "confidence": "high"}, {"s": "lab:indicator/browser-hybrid-default", "p": "lab:evaluatedBy", "o": "lab:concept/verification-grade", "anchor": "#main", "confidence": "high"}, {"s": "lab:indicator/exchange-wallet-migration", "p": "lab:partOf", "o": "lab:concept/layer-gateway", "anchor": "#main", "confidence": "high"}, {"s": "lab:indicator/exchange-wallet-migration", "p": "lab:evaluatedBy", "o": "lab:concept/verification-grade", "anchor": "#main", "confidence": "high"}, {"s": "lab:indicator/bitcoin-bip-status", "p": "lab:partOf", "o": "lab:concept/layer-gateway", "anchor": "#main", "confidence": "high"}, {"s": "lab:indicator/bitcoin-bip-status", "p": "lab:evaluatedBy", "o": "lab:concept/verification-grade", "anchor": "#main", "confidence": "high"}, {"s": "lab:indicator/nist-federal-deadline", "p": "lab:partOf", "o": "lab:concept/layer-institution", "anchor": "#main", "confidence": "high"}, {"s": "lab:indicator/nist-federal-deadline", "p": "lab:evaluatedBy", "o": "lab:concept/verification-grade", "anchor": "#main", "confidence": "high"}, {"s": "lab:indicator/damage-statistics", "p": "lab:partOf", "o": "lab:concept/layer-institution", "anchor": "#main", "confidence": "high"}, {"s": "lab:indicator/damage-statistics", "p": "lab:evaluatedBy", "o": "lab:concept/verification-grade", "anchor": "#main", "confidence": "high"}, {"s": "lab:indicator/korea-kpqc-pilot", "p": "lab:partOf", "o": "lab:concept/layer-institution", "anchor": "#main", "confidence": "high"}, {"s": "lab:indicator/korea-kpqc-pilot", "p": "lab:evaluatedBy", "o": "lab:concept/verification-grade", "anchor": "#main", "confidence": "high"}, {"s": "lab:concept/three-layers", "p": "lab:demonstratedBy", "o": "lab:sim/layer-gauges", "anchor": "#main", "confidence": "high"}, {"s": "lab:method/scenario-planning", "p": "lab:demonstratedBy", "o": "lab:sim/layer-gauges", "anchor": "#main", "confidence": "high"}, {"s": "lab:concept/scenario-orderly-transition", "p": "lab:partOf", "o": "lab:method/scenario-planning", "anchor": "#main", "confidence": "high"}, {"s": "lab:concept/scenario-orderly-transition", "p": "lab:measuredBy", "o": "lab:indicator/nist-federal-deadline", "anchor": "#main", "confidence": "high"}, {"s": "lab:concept/scenario-orderly-transition", "p": "lab:measuredBy", "o": "lab:indicator/browser-hybrid-default", "anchor": "#main", "confidence": "high"}, {"s": "lab:concept/scenario-surprise-acceleration", "p": "lab:partOf", "o": "lab:method/scenario-planning", "anchor": "#main", "confidence": "high"}, {"s": "lab:concept/scenario-surprise-acceleration", "p": "lab:measuredBy", "o": "lab:indicator/qubit-estimate", "anchor": "#main", "confidence": "high"}, {"s": "lab:concept/scenario-surprise-acceleration", "p": "lab:measuredBy", "o": "lab:indicator/lattice-attack-result", "anchor": "#main", "confidence": "high"}, {"s": "lab:concept/scenario-late-transition", "p": "lab:partOf", "o": "lab:method/scenario-planning", "anchor": "#main", "confidence": "high"}, {"s": "lab:concept/scenario-late-transition", "p": "lab:measuredBy", "o": "lab:indicator/exchange-wallet-migration", "anchor": "#main", "confidence": "high"}, {"s": "lab:concept/scenario-late-transition", "p": "lab:measuredBy", "o": "lab:indicator/bitcoin-bip-status", "anchor": "#main", "confidence": "high"}, {"s": "lab:concept/scenario-late-transition", "p": "lab:measuredBy", "o": "lab:indicator/damage-statistics", "anchor": "#main", "confidence": "high"}, {"s": "crypt:factoring-records", "p": "lab:broader", "o": "crypt:area/cryptanalysis-ai", "anchor": "#main", "confidence": "high"}, {"s": "crypt:factoring-records", "p": "lab:measuredBy", "o": "lab:indicator/public-factoring-record", "anchor": "#main", "confidence": "high"}, {"s": "crypt:mosca-inequality", "p": "lab:broader", "o": "crypt:area/lattice-pqc", "anchor": "#main", "confidence": "high"}, {"s": "crypt:mosca-inequality", "p": "lab:measuredBy", "o": "lab:indicator/qubit-estimate", "anchor": "#main", "confidence": "high"}, {"s": "crypt:lattice-lwe", "p": "lab:broader", "o": "crypt:area/lattice-pqc", "anchor": "#main", "confidence": "high"}, {"s": "crypt:lattice-lwe", "p": "lab:measuredBy", "o": "lab:indicator/lattice-attack-result", "anchor": "#main", "confidence": "high"}, {"s": "crypt:hybrid-kex", "p": "lab:broader", "o": "crypt:area/lattice-pqc", "anchor": "#main", "confidence": "high"}, {"s": "crypt:hybrid-kex", "p": "lab:measuredBy", "o": "lab:indicator/browser-hybrid-default", "anchor": "#main", "confidence": "high"}, {"s": "crypt:pqc-standards", "p": "lab:broader", "o": "crypt:area/lattice-pqc", "anchor": "#main", "confidence": "high"}, {"s": "crypt:pqc-standards", "p": "lab:measuredBy", "o": "lab:indicator/nist-federal-deadline", "anchor": "#main", "confidence": "high"}, {"s": "crypt:pqc-standards", "p": "lab:measuredBy", "o": "lab:indicator/korea-kpqc-pilot", "anchor": "#main", "confidence": "high"}, {"s": "fin:bitcoin", "p": "lab:measuredBy", "o": "lab:indicator/bitcoin-bip-status", "anchor": "#main", "confidence": "high"}, {"s": "crime:post-quantum-risk", "p": "lab:measuredBy", "o": "lab:indicator/qubit-estimate", "anchor": "#main", "confidence": "high"}, {"s": "crime:post-quantum-risk", "p": "lab:measuredBy", "o": "lab:indicator/exchange-wallet-migration", "anchor": "#main", "confidence": "high"}, {"s": "crime:post-quantum-risk", "p": "lab:demonstratedBy", "o": "lab:sim/layer-gauges", "anchor": "#main", "confidence": "high"}, {"s": "lab:claim/nsa-pp-26-4956-accelerate", "p": "lab:supports", "o": "lab:indicator/nist-federal-deadline", "anchor": "#main", "confidence": "medium"}, {"s": "lab:claim/nsa-pp-26-4956-accelerate", "p": "lab:assertedIn", "o": "lab:work/nsa2026pp264956", "anchor": "#main", "confidence": "medium"}, {"s": "lab:claim/ic3-2025-losses", "p": "lab:supports", "o": "lab:indicator/damage-statistics", "anchor": "#main", "confidence": "medium"}, {"s": "lab:claim/ic3-2025-losses", "p": "lab:assertedIn", "o": "lab:work/ic3report", "anchor": "#main", "confidence": "medium"}], "topicLabels": {"lab:area/math": "수학 기초", "lab:topic/linear-algebra": "선형대수", "lab:topic/probability-statistics": "확률·통계", "lab:topic/calculus-optimization-math": "미적분과 최적화 수학", "lab:topic/information-theory": "정보 이론", "lab:area/ml-basics": "머신러닝 기초", "lab:topic/supervised-learning": "지도 학습", "lab:topic/unsupervised-learning": "비지도 학습 개념", "lab:topic/generalization": "일반화·과적합", "lab:topic/bias-variance": "편향-분산 균형", "lab:topic/data-splitting": "훈련·검증·시험 분리", "lab:topic/feature-engineering": "특징 공학", "lab:topic/rule-vs-learning": "규칙 기반 vs 학습 기반", "lab:area/classical": "고전 모델", "lab:topic/linear-regression": "선형 회귀", "lab:topic/logistic-regression": "로지스틱 회귀", "lab:topic/svm": "서포트 벡터 머신", "lab:topic/knn": "k-최근접 이웃", "lab:topic/decision-tree": "결정 트리", "lab:topic/naive-bayes": "나이브 베이즈", "lab:area/ensemble": "앙상블", "lab:topic/bagging": "배깅", "lab:topic/random-forest": "랜덤 포레스트", "lab:topic/boosting": "부스팅", "lab:topic/stacking": "스태킹", "lab:area/nn-basics": "신경망 기초", "lab:topic/weights-and-biases": "가중치와 편향", "lab:topic/perceptron": "퍼셉트론", "lab:topic/mlp": "다층 퍼셉트론", "lab:topic/activation-function": "활성화 함수", "lab:topic/loss-function": "손실 함수", "lab:topic/backpropagation": "역전파", "lab:topic/universal-approximation": "보편 근사 정리", "lab:area/optimization": "최적화", "lab:topic/gradient-descent": "경사하강법", "lab:topic/sgd-minibatch": "확률적 경사하강·미니배치", "lab:topic/momentum-adam": "모멘텀·Adam", "lab:topic/learning-rate-schedule": "학습률 조정", "lab:area/regularization": "정규화·일반화 기법", "lab:topic/weight-decay": "가중치 감쇠(L2)", "lab:topic/dropout": "드롭아웃", "lab:topic/early-stopping": "조기 종료", "lab:topic/normalization-layers": "정규화 층", "lab:topic/data-augmentation": "데이터 증강", "lab:area/vision": "합성곱·시각", "lab:topic/convolution": "합성곱·가중치 공유", "lab:topic/pooling": "풀링", "lab:topic/receptive-field": "수용 영역", "lab:topic/residual-connections": "잔차 연결", "lab:topic/object-detection": "객체 탐지", "lab:topic/segmentation": "분할", "lab:area/sequence": "시퀀스 모델", "lab:topic/rnn": "순환 신경망", "lab:topic/lstm-gru": "LSTM·GRU", "lab:topic/seq2seq": "시퀀스-투-시퀀스", "lab:topic/time-series": "시계열 예측", "lab:area/attention": "어텐션·트랜스포머", "lab:topic/attention-mechanism": "어텐션 메커니즘", "lab:topic/self-attention": "셀프 어텐션", "lab:topic/multi-head-attention": "멀티헤드 어텐션", "lab:topic/positional-encoding": "위치 인코딩", "lab:topic/transformer": "트랜스포머", "lab:area/language": "언어 모델·자연어 처리", "lab:topic/tokenization": "토큰화", "lab:topic/word-embedding": "단어 임베딩", "lab:topic/pretrained-lm": "사전학습 언어 모델", "lab:topic/transfer-learning": "전이 학습·파인튜닝", "lab:topic/lora": "LoRA·어댑터", "lab:topic/prompting": "프롬프팅", "lab:topic/rag": "검색 증강 생성", "lab:area/generative": "생성 모델", "lab:topic/autoencoder": "오토인코더", "lab:topic/vae": "변분 오토인코더", "lab:topic/gan": "적대적 생성 신경망", "lab:topic/diffusion": "확산 모델", "lab:topic/autoregressive-generation": "자기회귀 생성", "lab:area/representation": "표현 학습", "lab:topic/embedding-space": "임베딩 공간", "lab:topic/self-supervised": "자기지도 학습", "lab:topic/contrastive": "대조 학습", "lab:topic/sparse-representation": "희소 표현", "lab:topic/random-features": "무작위 특징", "lab:topic/multi-task-learning": "멀티태스크 학습", "lab:area/rl": "강화 학습", "lab:topic/mdp": "마르코프 결정 과정", "lab:topic/reward": "보상", "lab:topic/value-function": "가치 함수", "lab:topic/q-learning": "Q-러닝", "lab:topic/policy-gradient": "정책 경사", "lab:topic/exploration": "탐험과 활용", "lab:topic/reward-prediction-error": "보상 예측 오차", "lab:area/unsupervised": "비지도 기법", "lab:topic/clustering": "군집화", "lab:topic/pca": "주성분 분석", "lab:topic/tsne-umap": "t-SNE·UMAP", "lab:topic/density-estimation": "밀도 추정", "lab:topic/anomaly-detection": "이상 탐지", "lab:area/evaluation": "평가", "lab:topic/accuracy-metrics": "정확도·손실 지표", "lab:topic/precision-recall": "정밀도·재현율", "lab:topic/roc-auc": "ROC·AUC", "lab:topic/confusion-matrix": "혼동 행렬", "lab:topic/data-leakage": "데이터 누수", "lab:topic/ablation": "절제 실험", "lab:area/graph": "그래프 학습", "lab:topic/gnn": "그래프 신경망", "lab:topic/message-passing": "메시지 전달", "lab:topic/knowledge-graph": "지식 그래프", "lab:area/systems": "시스템·MLOps", "lab:topic/deployment": "배포", "lab:topic/distribution-shift": "분포 이동", "lab:topic/monitoring": "모니터링", "lab:topic/reproducibility": "재현성", "lab:area/responsible": "책임 있는 AI", "lab:topic/fairness": "공정성", "lab:topic/interpretability": "설명 가능성·해석", "lab:topic/ai-safety": "안전성", "lab:topic/privacy": "프라이버시", "lab:area/neuro": "신경과학과 AI", "lab:topic/biological-neuron": "생물 뉴런과 스파이크", "lab:topic/synaptic-plasticity": "시냅스 가소성", "lab:topic/connectome": "커넥톰", "lab:topic/sensory-processing": "감각 처리", "lab:topic/learning-memory-circuits": "학습·기억 회로", "lab:topic/circuit-methods": "신경 회로 실험 기법"}}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/signals","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"위험 지표 현황판","schema:inLanguage":["ko"],"schema:dateCreated":"2026-12-05","schema:version":"1.1","dct:isPartOf":"자물쇠와 열쇠 연구실","schema:about":[{"@id":"lab:concept/three-layers"},{"@id":"lab:method/scenario-planning"},{"@id":"lab:concept/verification-grade"},{"@id":"lab:indicator/qubit-estimate"},{"@id":"lab:indicator/nist-federal-deadline"}],"schema:educationalLevel":"입문~중급","schema:learningResourceType":"interactive explainer","dct:source":[{"@id":"lab:work/nsa2026pp264956"}]},{"@id":"lab:sim/layer-gauges","@type":["lab:Simulation","schema:SoftwareApplication"],"skos:prefLabel":[{"@value":"층별 지표 계기판","@language":"ko"},{"@value":"Layered indicator gauges","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"crypt","lab:page":"signals","lab:anchor":"#main"},{"@id":"lab:concept/three-layers","@type":["lab:Framework","skos:Concept"],"skos:prefLabel":[{"@value":"세 층","@language":"ko"},{"@value":"Three layers","@language":"en"}],"skos:definition":[{"@value":"위험을 1차 기술, 2차 신원·관문, 3차 제도·시장으로 나눠 보는 틀.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"crypt","lab:page":"signals","lab:anchor":"#main","lab:demonstratedBy":[{"@id":"lab:sim/layer-gauges"}]},{"@id":"lab:concept/layer-tech","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"1차 기술(선행)","@language":"ko"},{"@value":"Layer 1: technology (leading)","@language":"en"}],"skos:definition":[{"@value":"공개 인수분해 기록·큐비트 필요량·격자 공격 결과처럼 기술 쪽에서 먼저 움직이는 층.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"crypt","lab:page":"signals","lab:anchor":"#main","lab:partOf":[{"@id":"lab:concept/three-layers"}]},{"@id":"lab:concept/layer-gateway","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"2차 신원·관문","@language":"ko"},{"@value":"Layer 2: identity and gateways","@language":"en"}],"skos:definition":[{"@value":"브라우저 기본값·거래소 공지·BIP 상태처럼 관문이 움직였는지 보는 층.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"crypt","lab:page":"signals","lab:anchor":"#main","lab:partOf":[{"@id":"lab:concept/three-layers"}]},{"@id":"lab:concept/layer-institution","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"3차 제도·시장(후행)","@language":"ko"},{"@value":"Layer 3: institutions and markets (lagging)","@language":"en"}],"skos:definition":[{"@value":"마감·피해 통계·국내 시범처럼 제도와 시장이 나중에 움직이는 층.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"crypt","lab:page":"signals","lab:anchor":"#main","lab:partOf":[{"@id":"lab:concept/three-layers"}]},{"@id":"lab:concept/leading-indicator","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"선행 지표","@language":"ko"},{"@value":"Leading indicator","@language":"en"}],"skos:definition":[{"@value":"먼저 드물게 크게 움직이는 지표(주로 1차).","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:family":"crypt","lab:page":"signals","lab:anchor":"#main","lab:contrastsWith":[{"@id":"lab:concept/lagging-indicator"}],"lab:relatedTo":[{"@id":"lab:concept/layer-tech"}],"skos:related":[{"@id":"lab:concept/layer-tech"}]},{"@id":"lab:concept/lagging-indicator","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"후행 지표","@language":"ko"},{"@value":"Lagging indicator","@language":"en"}],"skos:definition":[{"@value":"나중에 자주 작게 움직이는 지표(주로 3차).","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:family":"crypt","lab:page":"signals","lab:anchor":"#main","lab:relatedTo":[{"@id":"lab:concept/layer-institution"}],"skos:related":[{"@id":"lab:concept/layer-institution"}]},{"@id":"lab:concept/verification-grade","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"확인 등급","@language":"ko"},{"@value":"Verification grade","@language":"en"}],"skos:definition":[{"@value":"A 원문 · B 보도 · C 서지 · 미확보로 지표 값의 근거를 표시하는 등급.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"crypt","lab:page":"signals","lab:anchor":"#main"},{"@id":"lab:indicator/public-factoring-record","@type":["lab:Indicator","schema:StatisticalVariable"],"skos:prefLabel":[{"@value":"공개 인수분해 기록","@language":"ko"},{"@value":"Public factoring record","@language":"en"}],"skos:definition":[{"@value":"계산 대행이 비용 곡선을 얼마나 옮겼나를 보는 지표(7장·11장).","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"crypt","lab:page":"signals","lab:anchor":"#main","lab:partOf":[{"@id":"lab:concept/layer-tech"}],"lab:evaluatedBy":[{"@id":"lab:concept/verification-grade"}]},{"@id":"lab:indicator/qubit-estimate","@type":["lab:Indicator","schema:StatisticalVariable"],"skos:prefLabel":[{"@value":"큐비트 필요량 추정","@language":"ko"},{"@value":"Qubit requirement estimate","@language":"en"}],"skos:definition":[{"@value":"z(양자 도래)를 가늠하는 가장 큰 신호(10장).","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"crypt","lab:page":"signals","lab:anchor":"#main","lab:partOf":[{"@id":"lab:concept/layer-tech"}],"lab:evaluatedBy":[{"@id":"lab:concept/verification-grade"}]},{"@id":"lab:indicator/lattice-attack-result","@type":["lab:Indicator","schema:StatisticalVariable"],"skos:prefLabel":[{"@value":"격자 공격 결과","@language":"ko"},{"@value":"Lattice attack results","@language":"en"}],"skos:definition":[{"@value":"새 자물쇠의 여유를 보는 지표(7장·11장).","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"crypt","lab:page":"signals","lab:anchor":"#main","lab:partOf":[{"@id":"lab:concept/layer-tech"}],"lab:evaluatedBy":[{"@id":"lab:concept/verification-grade"}]},{"@id":"lab:indicator/browser-hybrid-default","@type":["lab:Indicator","schema:StatisticalVariable"],"skos:prefLabel":[{"@value":"브라우저 하이브리드 기본값","@language":"ko"},{"@value":"Browser hybrid default","@language":"en"}],"skos:definition":[{"@value":"관문이 이미 움직였는가를 보는 지표(12장).","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"crypt","lab:page":"signals","lab:anchor":"#main","lab:partOf":[{"@id":"lab:concept/layer-gateway"}],"lab:evaluatedBy":[{"@id":"lab:concept/verification-grade"}]},{"@id":"lab:indicator/exchange-wallet-migration","@type":["lab:Indicator","schema:StatisticalVariable"],"skos:prefLabel":[{"@value":"거래소·지갑 이전 공지","@language":"ko"},{"@value":"Exchange and wallet migration notices","@language":"en"}],"skos:definition":[{"@value":"보유자가 움직일 수 있는가를 보는 지표(9장).","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"crypt","lab:page":"signals","lab:anchor":"#main","lab:partOf":[{"@id":"lab:concept/layer-gateway"}],"lab:evaluatedBy":[{"@id":"lab:concept/verification-grade"}]},{"@id":"lab:indicator/bitcoin-bip-status","@type":["lab:Indicator","schema:StatisticalVariable"],"skos:prefLabel":[{"@value":"비트코인 BIP 상태","@language":"ko"},{"@value":"Bitcoin BIP status","@language":"en"}],"skos:definition":[{"@value":"합의가 진행되는가를 보는 지표(8장·9장).","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"crypt","lab:page":"signals","lab:anchor":"#main","lab:partOf":[{"@id":"lab:concept/layer-gateway"}],"lab:evaluatedBy":[{"@id":"lab:concept/verification-grade"}]},{"@id":"lab:indicator/nist-federal-deadline","@type":["lab:Indicator","schema:StatisticalVariable"],"skos:prefLabel":[{"@value":"NIST·미국 연방 마감","@language":"ko"},{"@value":"NIST and US federal deadlines","@language":"en"}],"skos:definition":[{"@value":"공포 대신 일정을 보는 지표(12장).","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"crypt","lab:page":"signals","lab:anchor":"#main","lab:partOf":[{"@id":"lab:concept/layer-institution"}],"lab:evaluatedBy":[{"@id":"lab:concept/verification-grade"}]},{"@id":"lab:indicator/damage-statistics","@type":["lab:Indicator","schema:StatisticalVariable"],"skos:prefLabel":[{"@value":"피해 통계","@language":"ko"},{"@value":"Damage statistics","@language":"en"}],"skos:definition":[{"@value":"열쇠 쪽 피해의 크기를 분모와 함께 확인하는 지표(13장).","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"crypt","lab:page":"signals","lab:anchor":"#main","lab:partOf":[{"@id":"lab:concept/layer-institution"}],"lab:evaluatedBy":[{"@id":"lab:concept/verification-grade"}]},{"@id":"lab:indicator/korea-kpqc-pilot","@type":["lab:Indicator","schema:StatisticalVariable"],"skos:prefLabel":[{"@value":"한국 KpqC 시범","@language":"ko"},{"@value":"Korea KpqC pilot","@language":"en"}],"skos:definition":[{"@value":"국내 전환 속도를 보는 지표(12장).","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"crypt","lab:page":"signals","lab:anchor":"#main","lab:partOf":[{"@id":"lab:concept/layer-institution"}],"lab:evaluatedBy":[{"@id":"lab:concept/verification-grade"}]},{"@id":"lab:method/scenario-planning","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"시나리오 계획","@language":"ko"},{"@value":"Scenario planning","@language":"en"}],"skos:definition":[{"@value":"예측 대신 \"무엇을 보면 어느 쪽으로 가는지\"를 정리하는 방법.","@language":"ko"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"crypt","lab:page":"signals","lab:anchor":"#main","lab:demonstratedBy":[{"@id":"lab:sim/layer-gauges"}]},{"@id":"lab:concept/scenario-orderly-transition","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"(가) 질서 있는 전환","@language":"ko"},{"@value":"(A) Orderly transition","@language":"en"}],"skos:definition":[{"@value":"마감이 그대로 지켜지고 관문(브라우저·표준)의 기본값이 바뀌는지 본다.","@language":"ko"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"crypt","lab:page":"signals","lab:anchor":"#main","lab:partOf":[{"@id":"lab:method/scenario-planning"}],"lab:measuredBy":[{"@id":"lab:indicator/nist-federal-deadline"},{"@id":"lab:indicator/browser-hybrid-default"}]},{"@id":"lab:concept/scenario-surprise-acceleration","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"(나) 놀람 후 가속","@language":"ko"},{"@value":"(B) Surprise then acceleration","@language":"en"}],"skos:definition":[{"@value":"1차 선행 지표(큐비트 추정·공격 시연)가 크게 움직이고 마감 변경이 뒤따르는지 본다.","@language":"ko"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"crypt","lab:page":"signals","lab:anchor":"#main","lab:partOf":[{"@id":"lab:method/scenario-planning"}],"lab:measuredBy":[{"@id":"lab:indicator/qubit-estimate"},{"@id":"lab:indicator/lattice-attack-result"}]},{"@id":"lab:concept/scenario-late-transition","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"(다) 늦은 전환","@language":"ko"},{"@value":"(C) Late transition","@language":"en"}],"skos:definition":[{"@value":"관문의 이전 공지가 없고 BIP가 멈춰 있으며 피해 통계가 커지는지 본다.","@language":"ko"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"crypt","lab:page":"signals","lab:anchor":"#main","lab:partOf":[{"@id":"lab:method/scenario-planning"}],"lab:measuredBy":[{"@id":"lab:indicator/exchange-wallet-migration"},{"@id":"lab:indicator/bitcoin-bip-status"},{"@id":"lab:indicator/damage-statistics"}]},{"@id":"crypt:area/lattice-pqc","@type":["lab:Area","skos:Concept"],"skos:prefLabel":[{"@value":"격자와 양자내성","@language":"ko"},{"@value":"Lattices and post-quantum cryptography","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:family":"crypt","lab:page":"signals","lab:anchor":"#main"},{"@id":"crypt:area/cryptanalysis-ai","@type":["lab:Area","skos:Concept"],"skos:prefLabel":[{"@value":"암호 분석과 AI","@language":"ko"},{"@value":"Cryptanalysis and AI","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:family":"crypt","lab:page":"signals","lab:anchor":"#main"},{"@id":"crypt:factoring-records","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"인수분해 기록","@language":"ko"},{"@value":"Factoring records","@language":"en"}],"skos:definition":[{"@value":"공개적으로 인수분해에 성공한 가장 큰 수의 기록.","@language":"ko"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:family":"crypt","lab:page":"signals","lab:anchor":"#main","lab:broader":[{"@id":"crypt:area/cryptanalysis-ai"}],"skos:broader":[{"@id":"crypt:area/cryptanalysis-ai"}],"lab:measuredBy":[{"@id":"lab:indicator/public-factoring-record"}]},{"@id":"crypt:mosca-inequality","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"모스카 부등식","@language":"ko"},{"@value":"Mosca inequality","@language":"en"}],"skos:definition":[{"@value":"x + y > z이면 위험하다는 부등식으로, z는 양자 도래까지 남은 기간이다.","@language":"ko"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:family":"crypt","lab:page":"signals","lab:anchor":"#main","lab:broader":[{"@id":"crypt:area/lattice-pqc"}],"skos:broader":[{"@id":"crypt:area/lattice-pqc"}],"lab:measuredBy":[{"@id":"lab:indicator/qubit-estimate"}]},{"@id":"crypt:lattice-lwe","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"격자 문제·LWE","@language":"ko"},{"@value":"Lattice problems and LWE","@language":"en"}],"skos:definition":[{"@value":"양자내성암호가 기대는 격자 위의 어려운 문제.","@language":"ko"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:family":"crypt","lab:page":"signals","lab:anchor":"#main","lab:broader":[{"@id":"crypt:area/lattice-pqc"}],"skos:broader":[{"@id":"crypt:area/lattice-pqc"}],"lab:measuredBy":[{"@id":"lab:indicator/lattice-attack-result"}]},{"@id":"crypt:hybrid-kex","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"하이브리드 키 교환","@language":"ko"},{"@value":"Hybrid key exchange","@language":"en"}],"skos:definition":[{"@value":"기존 방식과 양자내성 방식을 함께 써서 하나가 뚫려도 안전하게 하는 방식.","@language":"ko"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:family":"crypt","lab:page":"signals","lab:anchor":"#main","lab:broader":[{"@id":"crypt:area/lattice-pqc"}],"skos:broader":[{"@id":"crypt:area/lattice-pqc"}],"lab:measuredBy":[{"@id":"lab:indicator/browser-hybrid-default"}]},{"@id":"crypt:pqc-standards","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"양자내성 표준","@language":"ko"},{"@value":"Post-quantum standards","@language":"en"}],"skos:definition":[{"@value":"NIST와 한국 KpqC가 정하는 양자내성암호 표준과 전환 일정.","@language":"ko"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:family":"crypt","lab:page":"signals","lab:anchor":"#main","lab:broader":[{"@id":"crypt:area/lattice-pqc"}],"skos:broader":[{"@id":"crypt:area/lattice-pqc"}],"lab:measuredBy":[{"@id":"lab:indicator/nist-federal-deadline"},{"@id":"lab:indicator/korea-kpqc-pilot"}]},{"@id":"fin:bitcoin","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"비트코인","@language":"ko"},{"@value":"Bitcoin","@language":"en"}],"skos:definition":[{"@value":"서명으로 소유를 증명하는 암호자산.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:family":"fin","lab:page":"signals","lab:anchor":"#main","lab:measuredBy":[{"@id":"lab:indicator/bitcoin-bip-status"}]},{"@id":"crime:post-quantum-risk","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"양자 이후 위험","@language":"ko"},{"@value":"Post-quantum risk","@language":"en"}],"skos:definition":[{"@value":"양자컴퓨터가 공개키 암호를 위협하는 위험.","@language":"ko"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:family":"crime","lab:page":"signals","lab:anchor":"#main","lab:measuredBy":[{"@id":"lab:indicator/qubit-estimate"},{"@id":"lab:indicator/exchange-wallet-migration"}],"lab:demonstratedBy":[{"@id":"lab:sim/layer-gauges"}]},{"@id":"lab:claim/nsa-pp-26-4956-accelerate","@type":["lab:Claim","schema:Claim"],"skos:prefLabel":[{"@value":"12월 2일 NSA 권고(PP-26-4956)는 양자내성 전환의 \"즉시 가속\"을 권고했다(확인 등급 B).","@language":"ko"},{"@value":"NSA advisory PP-26-4956 (2 Dec) urged immediate acceleration of the post-quantum transition (grade B).","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:family":"crypt","lab:page":"signals","lab:anchor":"#main","lab:supports":[{"@id":"lab:indicator/nist-federal-deadline"}],"lab:assertedIn":[{"@id":"lab:work/nsa2026pp264956"}],"prov:wasDerivedFrom":[{"@id":"lab:work/nsa2026pp264956"}]},{"@id":"lab:claim/ic3-2025-losses","@type":["lab:Claim","schema:Claim"],"skos:prefLabel":[{"@value":"IC3 피해 통계: 2025년 약 208.8억 달러, 그중 암호화폐 약 113.7억 달러(확인 등급 B).","@language":"ko"},{"@value":"IC3 losses: about USD 20.88 billion in 2025, of which crypto about USD 11.37 billion (grade B).","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:family":"crypt","lab:page":"signals","lab:anchor":"#main","lab:supports":[{"@id":"lab:indicator/damage-statistics"}],"lab:assertedIn":[{"@id":"lab:work/ic3report"}],"prov:wasDerivedFrom":[{"@id":"lab:work/ic3report"}]},{"@id":"lab:work/nsa2026pp264956","@type":["lab:Work","schema:ScholarlyArticle"],"skos:prefLabel":[{"@value":"NSA 권고 PP-26-4956 (2026-12-02)","@language":"ko"},{"@value":"NSA advisory PP-26-4956","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:family":"ref","lab:page":"signals","lab:anchor":"#main"},{"@id":"lab:work/ic3report","@type":["lab:Work","schema:ScholarlyArticle"],"skos:prefLabel":[{"@value":"피해 통계(IC3), 2026 발표","@language":"ko"},{"@value":"IC3 damage statistics","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:family":"ref","lab:page":"signals","lab:anchor":"#main"}]}</script>
+<script type="application/json" id="refs-csl">[{"id": "nsa2026pp264956", "type": "report", "title": "NSA advisory PP-26-4956", "author": [{"literal": "NSA"}], "issued": {"date-parts": [[2026, 12, 2]]}, "number": "PP-26-4956", "lab": {"work": "lab:work/nsa2026pp264956", "role": "data", "supports": ["lab:claim/nsa-pp-26-4956-accelerate"], "locs": [], "verified": {"title": true, "author": true, "year": true, "container": false, "pages": false, "doi": false}, "checkedBy": "페이지 갱신 기록·계기판에 문서 번호와 날짜만 적힘. 페이지 표시 확인 등급 B(보도), 원문 대조 안 함", "checkedSource": "page"}}, {"id": "ic3report", "type": "report", "title": "Loss statistics (IC3)", "author": [{"literal": "IC3"}], "issued": {"date-parts": [[2026]]}, "lab": {"work": "lab:work/ic3report", "role": "data", "supports": ["lab:claim/ic3-2025-losses"], "locs": [], "verified": {"title": true, "author": true, "year": true, "container": false, "pages": false, "doi": false}, "checkedBy": "계기판에 기관명과 \"2026 발표\"만 적힘. 페이지 표시 확인 등급 B, 원문 대조 안 함", "checkedSource": "page"}}]</script>
+<script type="application/json" id="page-meta">{"title": "Risk indicator dashboard", "number": "signals", "series": "Lock and Key Lab", "about": ["lab:concept/three-layers", "lab:method/scenario-planning", "lab:concept/verification-grade", "lab:indicator/qubit-estimate", "lab:indicator/nist-federal-deadline"], "basedOn": ["nsa2026pp264956"], "educationalLevel": "입문~중급", "creator": [{"name": "Ahn Sangsun", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "date": "2026-12-05", "version": "1.1", "language": ["en"], "domain": ["crime", "math", "econ"], "license": "https://creativecommons.org/licenses/by-nc/4.0/deed.en", "url": "https://adminmrobo.github.io/lock_and_key_lab/signals.html", "registry": "KG_00_registry 0.2", "learningResourceType": "interactive explainer", "seeAlso": "", "suggestedCitation": "Ahn Sangsun (2026). Risk indicator dashboard. Lock and Key Lab signals, v1.1.", "title_ko": "위험 지표 현황판", "series_ko": "자물쇠와 열쇠 연구실", "suggestedCitation_ko": "Ahn Sangsun (2026). 위험 지표 현황판. 자물쇠와 열쇠 연구실 signals, v1.1.", "translationOf": "signals.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">By Ahn Sangsun (CEO, M-Robo Inc.) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">About the author</a> · v0.3 (web series first edition, 2026-12-04)<br>This is the web series edition of “Lock and Key.” The source is a single book manuscript, and each web chapter adds conversations, experiments, and a Knowledge index on top of it. Figures labeled 'mock value' or 'model' are hypothetical values for explanation, not real statistics. X1~X3 are not real criminals but stand-ins playing roles. Attacks are covered only up to 'why they work,' and no procedures are given. Experiment inputs are not sent to a server. · <a href="references.html">References</a> · <a href="data.html">Mock data</a> · <a href="https://adminmrobo.github.io/ai_crime_lab/">Sister series: AI Crime Lab</a><br>Text © 2026 Ahn Sangsun, <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.en">CC BY-NC 4.0</a></footer></main></div><script src="assets/lk.en.js"></script><!-- lab-kg:script -->
+<script>
+/* ai-lab-retrofit 휴대판 (색 변수가 없는 페이지에서도 동작) */
+/* ══ KG: 지식 색인(#kg) + 온톨로지·서지 꾸러미(#export) — 공용 모듈 ══
+   데이터 블록: #kg-raw(중립 JSON), #refs-csl(CSL-JSON), #page-meta, #kg-ld(빌드 때 생성)
+   외부 라이브러리 없음. 모든 내보내기는 kg-raw에서 만든다. */
+var KGX=(function(){
+'use strict';
+function $id(i){return document.getElementById(i);}
+function J(id){var e=$id(id); return e?JSON.parse(e.textContent):null;}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function el(tag,cls,html){var e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e;}
+
+var TYPE={Concept:['Concept','#82b8ff'],Method:['Method','#5ee39c'],BioAnalogue:['Biological analog','#ef5b5b'],Claim:['Claim','#f1b646'],
+  Question:['Open questions','#d672d6'],Limitation:['Limitation','#ff9a7a'],Task:['Challenge','#7fe0c8'],Metric:['Metric','#b9a8ff'],
+  Dataset:['Data','#c9c4a4'],Simulation:['Simulation','#8a88a8'],QuizItem:['Quiz','#6f6d8c'],Work:['Literature','#e0d7a8'],
+  Area:['Area','#eceaf3'],Topic:['Topic','#9d9bb8'],Analogy:['Analogy','#ff86b8'],Term:['Term','#82b8ff'],
+  Theory:['Theory/model','#9ab0d0'],Assumption:['Assumption','#c9b8ff'],Identity:['Identity','#b8a27a'],Standard:['Standard/law','#d9a066'],
+  Account:['Account item','#b8a27a'],Indicator:['Official indicator','#7fd1a8'],Distribution:['Probability distribution','#9ab0d0'],Framework:['Analytical framework','#d98c6a']};
+var REL={prerequisiteOf:'Prerequisite',hasLimitation:'Limitation',addressedBy:'Solved',partOf:'Part',bioAnalogueOf:'Biological analog',
+  contrastsWith:'Contrasts with',supports:'Supports',assertedIn:'Sources',evaluatedBy:'Evaluated by indicator',evaluatedOn:'Evaluated by data',
+  demonstratedBy:'Simulation',raises:'Raises question',relatedTo:'Related',solves:'Challenge to solve',analogyOf:'Analogy',assesses:'Checked by quiz',
+  broader:'Parent topic',explainedIn:'Explained at',inspiredBy:'Inspired by',assumes:'Assumption',derivedFrom:'Derived from',governedBy:'Benchmark',
+  supersededBy:'Superseded by amendment',measuredBy:'Measured by indicator',appliesIn:'Jurisdiction'};
+function tl(t){return (TYPE[t]||[t])[0];} function tc(t){return (TYPE[t]||[0,'#9d9bb8'])[1];}
+function pn(p){return p.replace(/^lab:/,'');}
+function lab(n){return n.label?(n.label['en']||n.label.en||n.label.ko):n.id;}
+
+/* ── 변환기 ─────────────────────────────────────────── */
+var NS='urn:lab:';
+var CTX={'@vocab':NS,lab:NS,skos:'http://www.w3.org/2004/02/skos/core#',schema:'https://schema.org/',
+  dct:'http://purl.org/dc/terms/',prov:'http://www.w3.org/ns/prov#',rdfs:'http://www.w3.org/2000/01/rdf-schema#'};
+var SKOS_T={Concept:1,Method:1,Task:1,Term:1,Limitation:1,BioAnalogue:1,Metric:1,Area:1,Topic:1,Theory:1,Assumption:1,Identity:1,Account:1,Distribution:1,Framework:1};
+var SCH_T={Work:'schema:ScholarlyArticle',Claim:'schema:Claim',Dataset:'schema:Dataset',QuizItem:'schema:Question',Question:'schema:Question',Simulation:'schema:SoftwareApplication',Standard:'schema:Legislation',Indicator:'schema:StatisticalVariable'};
+function lit(o){var a=[]; Object.keys(o||{}).forEach(function(k){ var v=o[k]; (Array.isArray(v)?v:[v]).forEach(function(x){a.push({'@value':x,'@language':k});});}); return a;}
+function toJsonLd(g,meta){
+  var graph=g.nodes.map(function(n){
+    var t=['lab:'+n.type]; if(SKOS_T[n.type])t.push('skos:Concept'); if(SCH_T[n.type])t.push(SCH_T[n.type]);
+    var o={'@id':n.id,'@type':t,'skos:prefLabel':lit(n.label)};
+    if(n.altLabel)o['skos:altLabel']=lit(n.altLabel);
+    if(n.definition)o['skos:definition']=lit(n.definition);
+    ['level','status','confidence','coverage','family','page','anchor'].forEach(function(k){ if(n[k]!=null)o['lab:'+k]=n[k];});
+    (n.match||[]).forEach(function(m){ var p=m.rel==='exact'?'skos:exactMatch':'skos:closeMatch'; (o[p]=o[p]||[]).push({'@id':m.iri});});
+    return o;});
+  var byS={}; graph.forEach(function(o){byS[o['@id']]=o;});
+  g.edges.forEach(function(e){ var s=byS[e.s]; if(!s)return; var k=e.p; (s[k]=s[k]||[]).push({'@id':e.o});
+    if(e.p==='lab:broader')(s['skos:broader']=s['skos:broader']||[]).push({'@id':e.o});
+    if(e.p==='lab:assertedIn')(s['prov:wasDerivedFrom']=s['prov:wasDerivedFrom']||[]).push({'@id':e.o});
+    if(e.p==='lab:relatedTo')(s['skos:related']=s['skos:related']||[]).push({'@id':e.o}); });
+  if(meta)graph.unshift({'@id':NS+'page/'+meta.number,'@type':['schema:LearningResource','schema:WebPage'],'schema:name':meta.title,
+    'schema:inLanguage':meta.language,'schema:dateCreated':meta.date,'schema:version':meta.version,'dct:isPartOf':meta.series,
+    'schema:about':(meta.about||[]).map(function(a){return {'@id':a};}),'schema:educationalLevel':meta.educationalLevel,
+    'schema:learningResourceType':meta.learningResourceType,'dct:source':(meta.basedOn||[]).map(function(b){return {'@id':'lab:work/'+b};})});
+  return {'@context':CTX,'@graph':graph};
+}
+function ttlS(s){return '"'+String(s).replace(/\\/g,'\\\\').replace(/"/g,'\\"').replace(/\n/g,'\\n')+'"';}
+function ttlI(id){return id.indexOf('lab:')===0?'lab:'+id.slice(4).replace(/[^A-Za-z0-9_\-]/g,function(c){return c==='/'?'_':encodeURIComponent(c).replace(/%/g,'_');}):'<'+id+'>';}
+function toTurtle(g){
+  var L=['@prefix lab: <'+NS+'> .','@prefix skos: <http://www.w3.org/2004/02/skos/core#> .','@prefix schema: <https://schema.org/> .',
+    '@prefix prov: <http://www.w3.org/ns/prov#> .',''];
+  var out={}; g.edges.forEach(function(e){(out[e.s]=out[e.s]||[]).push(e);});
+  g.nodes.forEach(function(n){
+    var P=['a lab:'+n.type+(SKOS_T[n.type]?', skos:Concept':'')];
+    Object.keys(n.label||{}).forEach(function(k){P.push('skos:prefLabel '+ttlS(n.label[k])+'@'+k);});
+    Object.keys(n.altLabel||{}).forEach(function(k){[].concat(n.altLabel[k]).forEach(function(v){P.push('skos:altLabel '+ttlS(v)+'@'+k);});});
+    Object.keys(n.definition||{}).forEach(function(k){P.push('skos:definition '+ttlS(n.definition[k])+'@'+k);});
+    if(n.status)P.push('lab:status '+ttlS(n.status)); if(n.level!=null)P.push('lab:level '+n.level);
+    if(n.anchor)P.push('lab:anchor '+ttlS(n.anchor));
+    (out[n.id]||[]).forEach(function(e){P.push(ttlI(e.p)+' '+ttlI(e.o)); if(e.p==='lab:broader')P.push('skos:broader '+ttlI(e.o));});
+    L.push(ttlI(n.id)+'\n  '+P.join(' ;\n  ')+' .\n');});
+  return L.join('\n');
+}
+function csvq(v){v=v==null?'':String(v); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
+function toNodesCsv(g){return ['id,type,label_ko,label_en,status,level,family,page,anchor,coverage,confidence'].concat(g.nodes.map(function(n){
+  return [n.id,n.type,n.label&&n.label.ko,n.label&&n.label.en,n.status,n.level,n.family,n.page,n.anchor,n.coverage,n.confidence].map(csvq).join(',');})).join('\r\n');}
+function toEdgesCsv(g){return ['source,predicate,target,anchor,confidence'].concat(g.edges.map(function(e){return [e.s,e.p,e.o,e.anchor,e.confidence].map(csvq).join(',');})).join('\r\n');}
+function toMermaid(g){
+  var keep=g.nodes.filter(function(n){return n.type!=='QuizItem'&&n.type!=='Simulation'&&n.type!=='Work';}).slice(0,40);
+  var ix={}; keep.forEach(function(n,i){ix[n.id]='n'+i;});
+  var L=['graph LR']; keep.forEach(function(n){L.push('  '+ix[n.id]+'["'+lab(n).replace(/"/g,"'")+'"]');});
+  g.edges.forEach(function(e){ if(ix[e.s]&&ix[e.o])L.push('  '+ix[e.s]+' -- '+(REL[pn(e.p)]||pn(e.p))+' --> '+ix[e.o]);});
+  return L.join('\n');
+}
+function toProvCsv(g,refs){
+  var R={}; refs.forEach(function(r){R[r.id]=r;});
+  var L=['item,kind,work,loc,confidence,verified,pageAnchor'];
+  g.nodes.forEach(function(n){(n.source||[]).forEach(function(s){ var r=R[s.ref]; var v=r&&r.lab&&r.lab.verified;
+    L.push([n.id,'node',s.ref,s.loc||'',n.confidence,v?(v.title&&v.year&&v.venue?'bib-checked':'partial'):'no',n.anchor].map(csvq).join(','));});});
+  g.edges.forEach(function(e){ if(e.p==='lab:assertedIn')L.push([e.s+' '+e.p+' '+e.o,'edge',e.o.replace('lab:work/',''),'',e.confidence,'',e.anchor].map(csvq).join(','));});
+  return L.join('\r\n');
+}
+/* CSL → BibTeX · RIS · 문장 */
+var BIBT={'article-journal':'article','paper-conference':'inproceedings','book':'book','chapter':'incollection','webpage':'misc','dataset':'misc','report':'techreport','thesis':'phdthesis','software':'misc'};
+var RIST={'article-journal':'JOUR','paper-conference':'CPAPER','book':'BOOK','chapter':'CHAP','webpage':'ELEC','dataset':'DATA','report':'RPRT','thesis':'THES','software':'COMP'};
+function names(a){return (a||[]).map(function(p){return p.literal||(p.family+(p.given?', '+p.given:''));});}
+function yr(r){return r.issued&&r.issued['date-parts']&&r.issued['date-parts'][0][0];}
+function toBib(r){var f=[],add=function(k,v){ if(v!==undefined&&v!==null&&v!=='')f.push('  '+k+' = {'+v+'}');};
+  add('title',r.title); add('author',names(r.author).map(function(n){return n==='et al.'?'others':n;}).join(' and ')); add('year',yr(r));
+  add(r.type==='article-journal'?'journal':'booktitle',r['container-title']); add('volume',r.volume); add('number',r.issue);
+  add('pages',(r.page||'').replace('-','--')); add('publisher',r.publisher); add('doi',r.DOI); add('url',r.URL);
+  if(r.lab&&r.lab.note)add('note',r.lab.note);
+  return '@'+(BIBT[r.type]||'misc')+'{'+r.id+',\n'+f.join(',\n')+'\n}';}
+function toRis(r){var L=['TY  - '+(RIST[r.type]||'GEN')],add=function(t,v){ if(v)L.push(t+'  - '+v);};
+  add('TI',r.title); names(r.author).forEach(function(n){add('AU',n);}); add('PY',yr(r)); add('T2',r['container-title']);
+  add('VL',r.volume); add('IS',r.issue); var pg=(r.page||'').split('-'); add('SP',pg[0]); add('EP',pg[1]); add('DO',r.DOI); add('UR',r.URL);
+  if(r.lab&&r.lab.note)add('N1',r.lab.note); L.push('ER  - '); return L.join('\r\n');}
+function toText(r){ var a=names(r.author), first=a[0]?a[0].split(',')[0]:''; var au=a.length>2||a.indexOf('et al.')>=0?first+' et al.':a.map(function(x){return x.split(',')[0];}).join(' & ');
+  return au+' ('+(yr(r)||'n.d.')+'). '+r.title+'. '+(r['container-title']||'')+(r.volume?', '+r.volume:'')+(r.issue?'('+r.issue+')':'')+(r.page?', '+r.page:'')+'.'+(r.DOI?' https://doi.org/'+r.DOI:'');}
+function pageBib(m){var f=['  title = {'+m.title+'}','  year = {'+m.date.slice(0,4)+'}','  howpublished = {'+m.series+' '+m.number+', v'+m.version+'}'];
+  if(m.creator&&m.creator.length&&m.creator[0].name)f.unshift('  author = {'+m.creator.map(function(c){return c.name;}).join(' and ')+'}'); if(m.url)f.push('  url = {'+m.url+'}');
+  return '@misc{lab_page_'+m.number+',\n'+f.join(',\n')+'\n}';}
+function pageRis(m){var L=['TY  - ELEC','TI  - '+m.title]; (m.creator||[]).forEach(function(c){ if(c.name)L.push('AU  - '+c.name);}); L.push('PY  - '+m.date.slice(0,4),'T2  - '+m.series,'ET  - '+m.version); if(m.url)L.push('UR  - '+m.url); L.push('ER  - '); return L.join('\r\n');}
+function pageText(m){ var who=(m.creator||[]).filter(function(c){return c.name;}).map(function(c){return c.name;}).join(', ')||'{author}';
+  return who+' ('+m.date.slice(0,4)+'). '+m.title+'. '+m.series+' '+m.number+', v'+m.version+'.'+(m.url?' '+m.url:'');}
+
+/* ── ZIP (압축 없음) ─────────────────────────────────── */
+var CRC=(function(){var t=[],c;for(var n=0;n<256;n++){c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}
+  return function(u8){var x=0xFFFFFFFF;for(var i=0;i<u8.length;i++)x=t[(x^u8[i])&255]^(x>>>8);return (x^0xFFFFFFFF)>>>0;};})();
+function makeZip(files){
+  var enc=new TextEncoder(),parts=[],central=[],off=0;
+  function u16(v){return [v&255,(v>>8)&255];} function u32(v){return [v&255,(v>>8)&255,(v>>16)&255,(v>>>24)&255];}
+  files.forEach(function(f){var name=enc.encode(f.name),data=enc.encode(f.text),crc=CRC(data);
+    var head=[].concat(u32(0x04034b50),u16(20),u16(0x0800),u16(0),u16(0),u16(0),u32(crc),u32(data.length),u32(data.length),u16(name.length),u16(0));
+    parts.push(new Uint8Array(head),name,data);
+    central.push(new Uint8Array([].concat(u32(0x02014b50),u16(20),u16(20),u16(0x0800),u16(0),u16(0),u16(0),u32(crc),u32(data.length),u32(data.length),
+      u16(name.length),u16(0),u16(0),u16(0),u16(0),u32(0),u32(off))),name);
+    off+=head.length+name.length+data.length;});
+  var cdLen=0; central.forEach(function(c){parts.push(c); cdLen+=c.length;});
+  parts.push(new Uint8Array([].concat(u32(0x06054b50),u16(0),u16(0),u16(files.length),u16(files.length),u32(cdLen),u32(off),u16(0))));
+  return new Blob(parts,{type:'application/zip'});
+}
+/* 내려받기: claude.ai 아티팩트 안에서는 downloads 능력, 파일로 열면 일반 링크 */
+var DLP=(window.claude&&typeof window.claude.use==='function')?window.claude.use('downloads').catch(function(){return null;}):Promise.resolve(null);
+var OKX=/\.(json|txt|csv|md|zip|html|svg|pdf)$/i;
+function anchorSave(blob,name){var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name;
+  document.body.appendChild(a); a.click(); setTimeout(function(){URL.revokeObjectURL(a.href); a.remove();},800);}
+function download(blob,name){
+  return DLP.then(function(d){
+    if(!d){anchorSave(blob,name); return;}
+    var fn=OKX.test(name)?name:name+'.txt';   // .bib .ris .ttl .jsonld 은 .txt를 붙여 저장 (확장자만 지우면 원래 형식)
+    return d.save({filename:fn,data:blob}).catch(function(e){ if(e&&e.code==='declined')return;
+      if(e&&(e.code==='unavailable'||e.code==='not_granted'))anchorSave(blob,name);
+      else console.warn('Save failed',e&&e.code);});
+  });
+}
+function dlText(text,name,type){download(new Blob([text],{type:(type||'text/plain')+';charset=utf-8'}),name);}
+
+/* ── 범위 ───────────────────────────────────────────── */
+function filterScope(KG,scope){
+  if(scope==='all')return KG;
+  var keepT={terms:{Concept:1,Method:1,BioAnalogue:1,Limitation:1,Task:1,Metric:1,Dataset:1},
+             claims:{Claim:1,Work:1},prereq:null}[scope];
+  var nodes,edges;
+  if(scope==='prereq'){ edges=KG.edges.filter(function(e){return e.p==='lab:prerequisiteOf'||e.p==='lab:hasLimitation'||e.p==='lab:addressedBy';});
+    var ids={}; edges.forEach(function(e){ids[e.s]=1;ids[e.o]=1;}); nodes=KG.nodes.filter(function(n){return ids[n.id];}); }
+  else { nodes=KG.nodes.filter(function(n){return keepT[n.type];}); var ix={}; nodes.forEach(function(n){ix[n.id]=1;});
+    if(scope==='claims'){ KG.edges.forEach(function(e){ if(e.p==='lab:supports'&&ix[e.s])ix[e.o]=2;});
+      nodes=KG.nodes.filter(function(n){return ix[n.id];}); }
+    edges=KG.edges.filter(function(e){return ix[e.s]&&(ix[e.o]||/^lab:(topic|area)\//.test(e.o));}); }
+  return {version:KG.version,page:KG.page,scope:scope,nodes:nodes,edges:edges};
+}
+function readme(meta,g,refs){
+  var un=refs.filter(function(r){var v=r.lab&&r.lab.verified; return !v||Object.keys(v).some(function(k){return !v[k];});});
+  return ['Ontology & bibliography package — '+meta.title,'Series: '+meta.series+' '+meta.number+' · Version '+meta.version+' · Created '+meta.date,'',
+   'Scope: '+(g.scope||'all')+' · Nodes '+g.nodes.length+' · Relations '+g.edges.length+' · References '+refs.length,'',
+   '[Files]','manifest.json list · page_meta.json page bibliography · kg.json neutral graph (source) · kg.jsonld JSON-LD · kg.ttl Turtle',
+   'nodes.csv / edges.csv tables (UTF-8 BOM) · references.csl.json reference source · references.bib BibTeX · references.ris RIS',
+   'provenance.csv claim↔reference mapping · mermaid.md for diagrams','',
+   '[Cite this page]',pageText(meta),'',
+   '[needs checking]',(un.length?un.map(function(r){var v=r.lab.verified;return '- '+r.id+': '+Object.keys(v).filter(function(k){return !v[k];}).join(', ');}).join('\n'):'- All bibliography entries verified'),
+   '- The source locations (page/figure numbers) for claims are still empty. Check the originals and fill in loc in provenance.csv.',
+   '- The page author\'s name, license, and public URL have been left blank. The user should fill them in.','',
+   '[Rule] The lab: prefix IRI is '+NS+' (provisional). External ontology IDs are added via skos:exactMatch/closeMatch only once verified.',
+   '[Note] The skeleton areas (lab:topic/*, lab:area/*) are the author\'s draft, not an official taxonomy.'].join('\n');
+}
+function buildPackage(scope){
+  var KG=J('kg-raw'),REF=J('refs-csl'),META=J('page-meta'); var g=filterScope(KG,scope);
+  var used={}; g.nodes.forEach(function(n){(n.source||[]).forEach(function(s){used[s.ref]=1;}); if(n.type==='Work')used[n.id.replace('lab:work/','')]=1;});
+  var refs=scope==='all'?REF:REF.filter(function(r){return used[r.id];});
+  var files=[{name:'page_meta.json',text:JSON.stringify(META,null,2)},{name:'kg.json',text:JSON.stringify(g,null,2)},
+    {name:'kg.jsonld',text:JSON.stringify(toJsonLd(g,META),null,2)},{name:'kg.ttl',text:toTurtle(g)},
+    {name:'nodes.csv',text:'﻿'+toNodesCsv(g)},{name:'edges.csv',text:'﻿'+toEdgesCsv(g)},
+    {name:'references.csl.json',text:JSON.stringify(refs,null,2)},{name:'references.bib',text:[pageBib(META)].concat(refs.map(toBib)).join('\n\n')},
+    {name:'references.ris',text:[pageRis(META)].concat(refs.map(toRis)).join('\r\n')},{name:'provenance.csv',text:'﻿'+toProvCsv(g,refs)},
+    {name:'mermaid.md',text:'```mermaid\n'+toMermaid(g)+'\n```\n'},{name:'README.txt',text:readme(META,g,refs)}];
+  files.unshift({name:'manifest.json',text:JSON.stringify({package:'lab-kg',packageVersion:'1.0',page:META.number,pageId:KG.page,pageVersion:META.version,
+    registry:META.registry||'',created:META.date,scope:scope,counts:{nodes:g.nodes.length,edges:g.edges.length,refs:refs.length},
+    files:files.map(function(f){return f.name;})},null,2)});
+  return files;
+}
+
+/* ── 공통 화면 조각 ─────────────────────────────────── */
+var CSS='.kgx-sec{background:var(--bg,#13141f);color:var(--text,#eceaf3);padding:48px 0;font-family:inherit}.kgx-sec .kgx-wrap{max-width:1080px;margin:0 auto;padding:0 16px}.kgx-sec h2{margin:0 0 6px;font-size:24px}.kgx-sec .kgx-sub{color:var(--muted,#9d9bb8);margin:0 0 18px}\
+\
+.kgx .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}\
+.kgx input[type=search]{flex:1 1 220px;min-width:0;background:var(--panel2,#25283a);border:1px solid var(--rule,#363a52);color:var(--text,#eceaf3);border-radius:8px;padding:8px 12px;font:inherit;font-size:15px}\
+.kgx .tchip{font-size:12.5px;border-radius:999px;padding:3px 10px;border:1px solid var(--rule,#363a52);background:var(--panel2,#25283a);color:var(--muted,#9d9bb8);cursor:pointer}\
+.kgx .tchip[aria-pressed=true]{color:#13141f;font-weight:700}\
+.kgx .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px}\
+@media (max-width:860px){.kgx .grid2{grid-template-columns:1fr}}\
+.kgx .list{max-height:520px;overflow:auto;border:1px solid var(--rule,#363a52);border-radius:10px;background:var(--panel,#1c1e2d)}\
+.kgx .it{padding:10px 14px;border-bottom:1px solid var(--rule,#363a52);cursor:pointer}\
+.kgx .it:last-child{border-bottom:0}.kgx .it:hover{background:var(--panel2,#25283a)}\
+.kgx .it.sel{background:var(--panel2,#25283a);box-shadow:inset 3px 0 0 var(--gfp,#5ee39c)}\
+.kgx .it .h{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}\
+.kgx .it .nm{font-weight:700}.kgx .it .en{color:var(--muted,#9d9bb8);font-size:13px}\
+.kgx .ty{font-size:11.5px;border-radius:5px;padding:0 6px;color:#13141f;font-weight:700;white-space:nowrap}\
+.kgx .it .df{color:#d7d4e6;font-size:14px;margin:3px 0 0}\
+.kgx .it .more{display:none;margin-top:6px;font-size:13.5px;color:var(--muted,#9d9bb8)}.kgx .it.sel .more{display:block}\
+.kgx .it a{color:var(--gfp,#5ee39c)}\
+.kgx .rel{display:inline-block;margin:2px 6px 2px 0;padding:1px 8px;border-radius:6px;background:var(--bg,#13141f);border:1px solid var(--rule,#363a52);font-size:12.5px;cursor:pointer;color:var(--text,#eceaf3)}\
+.kgx .gbox{position:relative;border:1px solid var(--rule,#363a52);border-radius:10px;background:#101119;overflow:hidden}\
+.kgx .gbox canvas{display:block;width:100%;height:420px}\
+.kgx .legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--muted,#9d9bb8);margin-top:8px}\
+.kgx .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}\
+.kgx .path{display:flex;flex-wrap:wrap;gap:6px;align-items:center}\
+.kgx .path span.s{background:var(--panel2,#25283a);border:1px solid var(--rule,#363a52);border-radius:8px;padding:4px 10px;font-size:14px}\
+.kgx .path span.a{color:var(--muted,#9d9bb8)}.kgx .path span.lim{border-color:#ff9a7a;color:#ffbda8}\
+.kgx .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}\
+.kgx .stats div{background:var(--panel,#1c1e2d);border:1px solid var(--rule,#363a52);border-radius:10px;padding:10px 12px}\
+.kgx .stats b{display:block;font-size:24px;font-variant-numeric:tabular-nums}.kgx .stats span{color:var(--muted,#9d9bb8);font-size:13px}\
+.kgx .say{display:flex;gap:12px;align-items:flex-start;margin:6px 0 14px}\
+.kgx .say .who{flex:none;width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:13px;color:#13141f}\
+.kgx .say p{margin:0;background:var(--panel2,#25283a);border:1px solid var(--rule,#363a52);border-radius:12px;padding:10px 14px;font-size:15px}\
+.kgx .refs .r{padding:12px 14px;border-bottom:1px solid var(--rule,#363a52)}.kgx .refs .r:last-child{border-bottom:0}\
+.kgx .badge{display:inline-block;font-size:11.5px;border-radius:5px;padding:0 6px;margin-left:6px;font-weight:700}\
+.kgx .badge.ok{background:var(--gfp,#5ee39c);color:#0d2419}.kgx .badge.no{background:transparent;border:1px solid var(--amber,#f1b646);color:var(--amber,#f1b646)}\
+.kgx .badge.role{background:var(--panel2,#25283a);color:var(--muted,#9d9bb8);border:1px solid var(--rule,#363a52)}\
+.kgx pre.cite{white-space:pre-wrap;word-break:break-word;background:#101119;border:1px solid var(--rule,#363a52);border-radius:8px;padding:10px 12px;font-size:13px;margin:8px 0;max-height:220px;overflow:auto}\
+.kgx .files{display:flex;flex-wrap:wrap;gap:6px}\
+.kgx .todo li{margin:4px 0;color:#d7d4e6}\
+.kgx h3{font-size:17px;margin:20px 0 8px}\
+';
+function addCss(){ if($id('kgx-css'))return; var s=el('style'); s.id='kgx-css'; s.textContent=CSS; document.head.appendChild(s);}
+function copy(text,btn){ function ok(){var o=btn.textContent; btn.textContent='Copied'; setTimeout(function(){btn.textContent=o;},1200);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(ok,fallback);} else fallback();
+  function fallback(){var p=btn.parentNode.parentNode.querySelector('pre.cite'); if(p){var r=document.createRange(); r.selectNodeContents(p); var s=getSelection(); s.removeAllRanges(); s.addRange(r);} btn.textContent='Selected — Ctrl+C';}}
+
+/* ── 지식 색인 ──────────────────────────────────────── */
+function mountIndex(root){
+  var KG=J('kg-raw'); var N={},OUT={},IN={};
+  KG.nodes.forEach(function(n){N[n.id]=n;OUT[n.id]=[];IN[n.id]=[];});
+  KG.edges.forEach(function(e){ if(OUT[e.s])OUT[e.s].push(e); if(IN[e.o])IN[e.o].push(e);});
+  var types=Object.keys(KG.nodes.reduce(function(a,n){a[n.type]=(a[n.type]||0)+1;return a;},{}));
+  var count={}; KG.nodes.forEach(function(n){count[n.type]=(count[n.type]||0)+1;});
+  var on={}; types.forEach(function(t){on[t]=t!=='QuizItem'&&t!=='Simulation'&&t!=='Work';});
+  var sel=null,q='';
+  root.classList.add('kgx');
+  var topics=0; KG.edges.forEach(function(e){if(e.p==='lab:broader')topics++;});
+  var claims=KG.nodes.filter(function(n){return n.type==='Claim';}), csrc=claims.filter(function(n){return (n.source||[]).length;}).length;
+  root.innerHTML='<div class="stats"><div><b>'+KG.nodes.length+'</b><span>Items (nodes)</span></div><div><b>'+KG.edges.length+'</b><span>Relations</span></div>'+
+    '<div><b>'+(count.Concept||0)+(count.Method||0)+'</b><span>Concepts and methods</span></div><div><b>'+(count.BioAnalogue||0)+'</b><span>Biological analogs</span></div>'+
+    '<div><b>'+csrc+'/'+claims.length+'</b><span>Sourced claims</span></div><div><b>'+topics+'</b><span>Links to skeleton topics</span></div></div>'+
+    '<div class="tools"><input type="search" placeholder="Search — weight, overfitting, Kenyon, odor memory notes …" aria-label="Search the Knowledge index"></div>'+
+    '<div class="tools chips" role="group" aria-label="Types"></div>'+
+    '<div class="grid2"><div class="list" role="listbox" aria-label="Search results"></div>'+
+    '<div><div class="gbox"><canvas aria-label="Graph of the selected item and its neighbors"></canvas></div><div class="legend"></div>'+
+    '<p class="note gnote">Pick an item to see only its direct neighbors. You can also click a point in the graph.</p></div></div>'+
+    '<h3>Prerequisite path — the chain of what to learn first and its limits</h3><div class="path ladder"></div>'+
+    '<h3>Open questions · needs checking</h3><ul class="todo qs"></ul>';
+  // 칸 수 계산 오류 방지: 개념+방법 합
+  root.querySelector('.stats div:nth-child(3) b').textContent=(count.Concept||0)+(count.Method||0);
+  var inp=root.querySelector('input'), chips=root.querySelector('.chips'), list=root.querySelector('.list'), cv=root.querySelector('canvas');
+  types.forEach(function(t){var b=el('button','tchip',tl(t)+' '+count[t]); b.type='button'; b.setAttribute('aria-pressed',on[t]);
+    if(on[t])b.style.background=tc(t),b.style.borderColor=tc(t);
+    b.onclick=function(){on[t]=!on[t]; b.setAttribute('aria-pressed',on[t]); b.style.background=on[t]?tc(t):''; b.style.borderColor=on[t]?tc(t):''; render();};
+    chips.appendChild(b);});
+  var lg=root.querySelector('.legend'); types.forEach(function(t){lg.insertAdjacentHTML('beforeend','<span><i style="background:'+tc(t)+'"></i>'+tl(t)+'</span>');});
+  lg.insertAdjacentHTML('beforeend','<span>── Arrow: direction of relation</span>');
+  inp.addEventListener('input',function(){q=inp.value.trim().toLowerCase(); render();});
+  function hay(n){return [n.id,n.label&&n.label.ko,n.label&&n.label.en,n.definition&&n.definition.ko,n.altLabel&&[].concat(n.altLabel.ko||[]).join(' ')].join(' ').toLowerCase();}
+  function relHtml(n){
+    var h=[]; OUT[n.id].forEach(function(e){ var o=N[e.o]; var nm=o?lab(o):((KG.topicLabels||{})[e.o]||e.o.replace(/^lab:(topic|area)\//,'').replace(/-/g,' '));
+      h.push('<span class="rel" data-go="'+esc(o?e.o:'')+'">'+esc(REL[pn(e.p)]||pn(e.p))+' → '+esc(nm)+'</span>');});
+    IN[n.id].forEach(function(e){ var s=N[e.s]; if(!s)return; h.push('<span class="rel" data-go="'+esc(e.s)+'">'+esc(lab(s))+' → '+esc(REL[pn(e.p)]||pn(e.p))+'</span>');});
+    return h.join('');}
+  function render(){
+    var arr=KG.nodes.filter(function(n){return on[n.type]&&(!q||hay(n).indexOf(q)>=0);});
+    list.innerHTML=arr.length?'':'<div class="it">No matching items. Check that none of the type chips are switched off.</div>';
+    arr.forEach(function(n){var d=el('div','it'+(sel===n.id?' sel':'')); d.setAttribute('role','option'); d.dataset.id=n.id;
+      var alt=n.altLabel&&n.altLabel['en']?' · '+[].concat(n.altLabel['en']).join(', '):'';
+      var src=(n.source||[]).length?' · Source '+n.source.length:'';
+      d.innerHTML='<div class="h"><span class="ty" style="background:'+tc(n.type)+'">'+tl(n.type)+'</span><span class="nm">'+esc(lab(n))+'</span><span class="en">'+esc((n.label&&n.label.en)||'')+esc(alt)+'</span></div>'+
+        (n.definition?'<p class="df">'+esc(n.definition['en']||n.definition.ko)+'</p>':'')+
+        '<div class="more">'+(n.anchor?'<a href="'+n.anchor+'">See explanation →</a>':'')+' <span>'+esc(src)+(n.confidence&&n.confidence!=='high'?' · Confidence '+n.confidence:'')+'</span><div style="margin-top:6px">'+relHtml(n)+'</div></div>';
+      d.onclick=function(ev){var g=ev.target.closest('.rel'); if(g){ if(g.dataset.go)pick(g.dataset.go,true); ev.stopPropagation(); return;}
+        if(ev.target.tagName==='A')return; pick(n.id);};
+      list.appendChild(d);});
+    draw();
+  }
+  function pick(id,scroll){ sel=id; var n=N[id]; if(n&&!on[n.type]){on[n.type]=true; var b=[].slice.call(chips.children)[types.indexOf(n.type)]; b.setAttribute('aria-pressed',true); b.style.background=tc(n.type); b.style.borderColor=tc(n.type);}
+    if(scroll&&q){q='';inp.value='';} render(); var it=list.querySelector('.it.sel'); if(it)it.scrollIntoView({block:'nearest'});}
+  // 그래프
+  var G={pts:[]};
+  function layout(){
+    var center=sel||KG.edges.reduce(function(best,e){return best;},null);
+    var ids={},pts=[];
+    if(!sel){ // 개요: 퀴즈·시뮬·문헌 빼고 연결 많은 순 최대 60
+      var deg={}; KG.edges.forEach(function(e){deg[e.s]=(deg[e.s]||0)+1;deg[e.o]=(deg[e.o]||0)+1;});
+      KG.nodes.filter(function(n){return on[n.type];}).sort(function(a,b){return (deg[b.id]||0)-(deg[a.id]||0);}).slice(0,60).forEach(function(n){ids[n.id]=1;});
+    } else { ids[sel]=1; OUT[sel].forEach(function(e){if(N[e.o])ids[e.o]=1;}); IN[sel].forEach(function(e){ids[e.s]=1;}); }
+    var r=mulberry(7); Object.keys(ids).forEach(function(id){pts.push({id:id,x:r()-.5,y:r()-.5,vx:0,vy:0});});
+    var ix={}; pts.forEach(function(p,i){ix[p.id]=i;});
+    var es=KG.edges.filter(function(e){return ix[e.s]!=null&&ix[e.o]!=null;});
+    for(var it=0;it<220;it++){
+      for(var i=0;i<pts.length;i++)for(var j=i+1;j<pts.length;j++){var a=pts[i],b=pts[j],dx=a.x-b.x,dy=a.y-b.y,d2=dx*dx+dy*dy+1e-4,f=0.0016/d2;
+        a.vx+=dx*f;a.vy+=dy*f;b.vx-=dx*f;b.vy-=dy*f;}
+      es.forEach(function(e){var a=pts[ix[e.s]],b=pts[ix[e.o]],dx=b.x-a.x,dy=b.y-a.y,d=Math.sqrt(dx*dx+dy*dy)+1e-6,f=(d-0.22)*0.04;
+        a.vx+=dx/d*f;a.vy+=dy/d*f;b.vx-=dx/d*f;b.vy-=dy/d*f;});
+      pts.forEach(function(p){ if(p.id===sel){p.x*=.9;p.y*=.9;} p.vx-=p.x*0.004;p.vy-=p.y*0.004; p.x+=p.vx;p.y+=p.vy;p.vx*=.6;p.vy*=.6;});
+    }
+    G={pts:pts,es:es,ix:ix};
+  }
+  function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  function draw(){
+    layout(); var dpr=Math.min(2,window.devicePixelRatio||1), W=cv.clientWidth||600, H=cv.clientHeight||420;
+    cv.width=W*dpr; cv.height=H*dpr; var c=cv.getContext('2d'); c.setTransform(dpr,0,0,dpr,0,0); c.clearRect(0,0,W,H);
+    var xs=G.pts.map(function(p){return p.x;}),ys=G.pts.map(function(p){return p.y;});
+    var mx=Math.min.apply(0,xs),Mx=Math.max.apply(0,xs),my=Math.min.apply(0,ys),My=Math.max.apply(0,ys);
+    var pad=54, sx=(W-2*pad)/Math.max(1e-3,Mx-mx), sy=(H-2*pad)/Math.max(1e-3,My-my);
+    G.pts.forEach(function(p){p.X=pad+(p.x-mx)*sx; p.Y=pad+(p.y-my)*sy; if(G.pts.length===1){p.X=W/2;p.Y=H/2;}});
+    c.lineWidth=1;
+    G.es.forEach(function(e){var a=G.pts[G.ix[e.s]],b=G.pts[G.ix[e.o]]; var hot=sel&&(e.s===sel||e.o===sel);
+      c.strokeStyle=hot?'rgba(236,234,243,.55)':'rgba(157,155,184,.22)'; c.beginPath(); c.moveTo(a.X,a.Y); c.lineTo(b.X,b.Y); c.stroke();
+      var ang=Math.atan2(b.Y-a.Y,b.X-a.X), ex=b.X-Math.cos(ang)*9, ey=b.Y-Math.sin(ang)*9;
+      c.fillStyle=c.strokeStyle; c.beginPath(); c.moveTo(ex,ey); c.lineTo(ex-Math.cos(ang-.4)*7,ey-Math.sin(ang-.4)*7); c.lineTo(ex-Math.cos(ang+.4)*7,ey-Math.sin(ang+.4)*7); c.fill();
+      if(sel&&hot&&G.pts.length<26){c.fillStyle='#9d9bb8'; c.font='11px '+getComputedStyle(document.body).fontFamily; c.textAlign='center';
+        c.fillText(REL[pn(e.p)]||pn(e.p),(a.X+b.X)/2,(a.Y+b.Y)/2-4);} });
+    c.textAlign='center'; c.font='12.5px '+getComputedStyle(document.body).fontFamily;
+    G.pts.forEach(function(p){var n=N[p.id]; var R=p.id===sel?9:6; c.fillStyle=tc(n.type); c.beginPath(); c.arc(p.X,p.Y,R,0,7); c.fill();
+      if(p.id===sel){c.strokeStyle='#eceaf3';c.lineWidth=2;c.stroke();c.lineWidth=1;}
+      var t=lab(n); if(t.length>14)t=t.slice(0,13)+'…'; c.fillStyle=p.id===sel?'#fff':'#d7d4e6'; c.fillText(t,p.X,p.Y-R-5);});
+    c.fillStyle='rgba(241,182,70,.9)'; c.font='11px '+getComputedStyle(document.body).fontFamily; c.textAlign='left';
+    c.fillText(sel?'Neighbors '+(G.pts.length-1)+' items':'Overview — most connected: '+G.pts.length+' items',10,18);
+  }
+  cv.addEventListener('click',function(ev){var r=cv.getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top,best=null,bd=400;
+    G.pts.forEach(function(p){var d=(p.X-x)*(p.X-x)+(p.Y-y)*(p.Y-y); if(d<bd){bd=d;best=p;}}); if(best)pick(best.id,true);});
+  var rt; window.addEventListener('resize',function(){clearTimeout(rt); rt=setTimeout(draw,150);});
+  // 사다리 경로
+  var lad=root.querySelector('.ladder'), chainE=KG.edges.filter(function(e){return (e.p==='lab:prerequisiteOf'&&N[e.s].type==='Method'&&N[e.o]&&N[e.o].type==='Method');});
+  var nexts={},has={}; chainE.forEach(function(e){nexts[e.s]=e.o;has[e.o]=1;});
+  var start=Object.keys(nexts).filter(function(k){return !has[k];})[0], seen={};
+  var html=[]; for(var cur=start;cur&&!seen[cur];cur=nexts[cur]){ seen[cur]=1;
+    html.push('<span class="s" data-go="'+cur+'" style="border-color:'+tc('Method')+'">'+esc(lab(N[cur]))+'</span>');
+    var lim=OUT[cur].filter(function(e){return e.p==='lab:hasLimitation';})[0];
+    if(lim)html.push('<span class="a">→ limit</span><span class="s lim" data-go="'+lim.o+'">'+esc(lab(N[lim.o]))+'</span>');
+    if(nexts[cur])html.push('<span class="a">→ solved</span>');}
+  lad.innerHTML=html.length?html.join(''):'<span class="note">This page has no prerequisite chain.</span>';
+  lad.addEventListener('click',function(ev){var s=ev.target.closest('[data-go]'); if(s)pick(s.dataset.go,true);});
+  var qs=root.querySelector('.qs'); KG.nodes.filter(function(n){return n.type==='Question';}).forEach(function(n){
+    var li=el('li',null,'<b>'+esc(lab(n))+'</b>'+(n.definition?' — '+esc(n.definition['en']||n.definition.ko):'')+(n.confidence==='low'?' <span class="badge no">needs checking</span>':'')+(n.anchor?' <a href="'+n.anchor+'" style="color:var(--gfp,#5ee39c)">Main text</a>':''));
+    qs.appendChild(li);});
+  render();
+}
+
+/* ── 꾸러미 ─────────────────────────────────────────── */
+function mountExport(root){
+  var KG=J('kg-raw'),REF=J('refs-csl'),META=J('page-meta'); root.classList.add('kgx');
+  var verifiedAll=function(r){var v=r.lab&&r.lab.verified; return v&&Object.keys(v).every(function(k){return v[k];});};
+  var vb=REF.filter(verifiedAll).length;
+  var claims=KG.nodes.filter(function(n){return n.type==='Claim';});
+  var todo=[]; REF.forEach(function(r){var v=r.lab&&r.lab.verified||{}; Object.keys(v).forEach(function(k){if(!v[k])todo.push(r.id+' — '+k+' unverified (left blank)');});});
+  todo.push('Source locations (page/figure numbers) for '+claims.length+' claims — the loc column in provenance.csv is empty');
+  todo.push('Page author name, license, public URL — left blank in page_meta.json');
+  var sup={}; KG.edges.forEach(function(e){ if(e.p==='lab:assertedIn'){var k=e.o.replace('lab:work/',''); (sup[k]=sup[k]||[]).push(e.s);} });
+  KG.nodes.forEach(function(n){(n.source||[]).forEach(function(s){(sup[s.ref]=sup[s.ref]||[]); if(sup[s.ref].indexOf(n.id)<0)sup[s.ref].push(n.id);});});
+  var N={}; KG.nodes.forEach(function(n){N[n.id]=n;});
+  root.innerHTML='<div class="say"><div class="who" style="background:var(--c-asst,#ff86b8)">Assistant</div><p>I didn\'t put any unsourced claims in the package. The '+todo.length+' items that need a person to check them are listed below.</p></div>'+
+    '<div class="stats"><div><b>'+KG.nodes.length+'</b><span>Nodes</span></div><div><b>'+KG.edges.length+'</b><span>Relations</span></div><div><b>'+REF.length+'</b><span>References</span></div>'+
+    '<div><b>'+Math.round(100*vb/Math.max(1,REF.length))+'%</b><span>References with fully verified bibliography</span></div>'+
+    '<div><b>'+Math.round(100*claims.filter(function(n){return (n.source||[]).length;}).length/Math.max(1,claims.length))+'%</b><span>Sourced claims</span></div></div>'+
+    '<h3>Cite this page</h3><div class="tools"><button class="tchip cf" data-f="text" aria-pressed="true" style="background:var(--gfp,#5ee39c);border-color:var(--gfp,#5ee39c)">Plain text</button><button class="tchip cf" data-f="bib" aria-pressed="false">BibTeX</button><button class="tchip cf" data-f="ris" aria-pressed="false">RIS</button><button class="bt cp" type="button">Copy</button></div><pre class="cite pc"></pre>'+
+    '<h3>References — verification badges and the concepts they support</h3><div class="refs list"></div>'+
+    '<h3>Choose scope and format</h3><div class="tools sc" role="group" aria-label="Scope"></div><div class="tools"><button class="bt primary zip" type="button">Download package ZIP</button><span class="note zc"></span></div>'+
+    '<div class="files"></div><p class="note">If you download individual files in claude.ai, .txt gets appended to .bib, .ris, .ttl, and .jsonld file names (just delete the trailing .txt to restore the original format). Files inside the ZIP keep their original names.</p>'+
+    (META.seeAlso?'<p class="note">To merge packages from several pages and compare them against the area map → <a style="color:var(--gfp,#5ee39c)" href="'+esc(META.seeAlso)+'"'+(/^https?:/.test(META.seeAlso)?' target="_blank" rel="noopener"':'')+'>Merge area maps (KG_00)</a></p>':'')+
+    '<h3>Items for a person to check</h3><ul class="todo">'+todo.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul>'+
+    '<p class="note">Package version 1.0 · Created '+esc(META.date)+' · Registry '+esc(META.registry||'KG_00_registry (prototype)')+' · lab: prefix '+NS+' (provisional) · skeleton topics (lab:topic/*) are the author\'s draft</p>';
+  var fmt='text', pc=root.querySelector('.pc');
+  function cite(){pc.textContent=fmt==='bib'?pageBib(META):fmt==='ris'?pageRis(META):pageText(META);}
+  [].forEach.call(root.querySelectorAll('.cf'),function(b){b.onclick=function(){fmt=b.dataset.f; [].forEach.call(root.querySelectorAll('.cf'),function(x){var o=x===b; x.setAttribute('aria-pressed',o); x.style.background=o?'var(--gfp,#5ee39c)':''; x.style.borderColor=o?'var(--gfp,#5ee39c)':'';}); cite();};});
+  root.querySelector('.cp').onclick=function(){copy(pc.textContent,this);}; cite();
+  var RL=root.querySelector('.refs');
+  REF.forEach(function(r){var v=r.lab&&r.lab.verified||{}; var bad=Object.keys(v).filter(function(k){return !v[k];});
+    var d=el('div','r','<div>'+esc(toText(r))+'<span class="badge role">'+esc({primary:'Primary source',background:'Background',data:'Data',figure:'Figure'}[r.lab&&r.lab.role]||'Background')+'</span>'+
+      (bad.length?'<span class="badge no">needs checking: '+esc(bad.join(', '))+'</span>':'<span class="badge ok">Bibliography verified</span>')+'</div>'+
+      '<div style="margin-top:6px">'+(sup[r.id]||[]).map(function(id){var n=N[id]; return n?'<a class="rel" href="'+(n.anchor||'#kg')+'">'+esc(lab(n))+'</a>':'';}).join('')+'</div>');
+    RL.appendChild(d);});
+  var scope='all', SC=root.querySelector('.sc'), zc=root.querySelector('.zc');
+  [['all','All'],['terms','Concepts and methods only'],['claims','Claims + sources only'],['prereq','Prerequisites only']].forEach(function(s,i){
+    var b=el('button','tchip',s[1]); b.type='button'; b.setAttribute('aria-pressed',i===0); if(i===0)b.style.background='var(--gfp,#5ee39c)',b.style.borderColor='var(--gfp,#5ee39c)';
+    b.onclick=function(){scope=s[0]; [].forEach.call(SC.children,function(x){var o=x===b; x.setAttribute('aria-pressed',o); x.style.background=o?'var(--gfp,#5ee39c)':''; x.style.borderColor=o?'var(--gfp,#5ee39c)':'';}); info();};
+    SC.appendChild(b);});
+  var FL=root.querySelector('.files');
+  function info(){var f=buildPackage(scope), m=JSON.parse(f[0].text); zc.textContent='Nodes '+m.counts.nodes+' · Relations '+m.counts.edges+' · References '+m.counts.refs+' · Files '+f.length+' items';
+    FL.innerHTML=''; f.forEach(function(x){var b=el('button','bt',esc(x.name)); b.type='button'; b.onclick=function(){dlText(x.text,x.name);}; FL.appendChild(b);});}
+  root.querySelector('.zip').onclick=function(){download(makeZip(buildPackage(scope)),'kg_'+META.number+'_'+scope+'.zip');};
+  info();
+}
+function init(){addCss(); var a=$id('kg-mount'),b=$id('export-mount'); if(a)mountIndex(a); if(b)mountExport(b);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init); else init();
+return {download:download,buildPackage:buildPackage,makeZip:makeZip,toJsonLd:toJsonLd,toTurtle:toTurtle,toBib:toBib,toRis:toRis};
+})();
+
+</script>
+<!-- /lab-kg:script -->
+</body></html>

@@ -1,0 +1,2030 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "teach.html", "en": "teach.en.html", "zh": "teach.zh.html", "ja": "teach.ja.html", "uz": "teach.uz.html", "ru": "teach.ru.html", "vi": "teach.vi.html"}, "cur": "zh", "auto": true, "key": "lock_key_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher --><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>讲师指南 · 锁与钥匙研究室</title><meta name="description" content="讲师指南">
+<meta property="og:title" content="讲师指南 · 锁与钥匙研究室"><meta property="og:description" content="讲师指南">
+<meta property="og:image" content="https://adminmrobo.github.io/lock_and_key_lab/assets/lineup.webp"><meta property="og:url" content="https://adminmrobo.github.io/lock_and_key_lab/teach.html"><meta property="og:type" content="article">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="assets/lab.css"><link rel="stylesheet" href="assets/lk.css"><!-- lab-kg:head -->
+<meta name="citation_title" content="讲师指南">
+<meta name="dc.title" content="讲师指南">
+<meta name="dc.date" content="2026-12-05">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="锁与钥匙实验室">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="teach.html"><link rel="alternate" hreflang="en" href="teach.en.html"><link rel="alternate" hreflang="zh-CN" href="teach.zh.html"><link rel="alternate" hreflang="ja" href="teach.ja.html"><link rel="alternate" hreflang="uz" href="teach.uz.html"><link rel="alternate" hreflang="ru" href="teach.ru.html"><link rel="alternate" hreflang="vi" href="teach.vi.html"><link rel="alternate" hreflang="x-default" href="teach.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+</head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="top"><a class="brand" href="index.html">🔐 锁与钥匙实验室</a>
+<a href="index.html#chapters">目录</a><a href="practice/index.html">实战练习场</a><a href="signals.html">风险指标看板</a><a href="reports/index.html">报告核查</a><a href="ontology.html">本体地图</a><a href="glossary.html">术语词典</a><a href="teach.html">讲师指南</a><a href="workbook.html">综合工作本</a><a href="references.html">参考文献</a><a href="data.html">模拟数据</a></header><div class="wrap"><main id="main"><h1>讲师指南</h1>
+<p>每篇都按一节<strong>50分钟课</strong>来设计。导入 5 分钟（为什么是这个主题·三行摘要）→ 实验 25 分钟（挑 2~3 个步骤实验亲手操作）→ 对决讨论 10 分钟 → 测验·总结 10 分钟。实验全部在浏览器中运行，无需安装。测验选项在页面上会打乱顺序，所以下面的答案不写选项编号，而写正确答案的句子。</p>
+<table>
+<thead>
+<tr>
+<th>章</th>
+<th>风险层级</th>
+<th>核心问题</th>
+<th>推荐实验</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="ch00.html">序章</a></td>
+<td>第三层（制度与市场）</td>
+<td>2026年12月第一周，什么是事实，什么是恐慌？</td>
+<td>一周年表——移动日期查看 · 实验：把 2 的 n 次方与日常数字比较 · 3D 风险空间：把事件放到三条轴上</td>
+</tr>
+<tr>
+<td><a href="ch01.html">第1章</a></td>
+<td>第二层（身份与关口）</td>
+<td>公司知道我的密码吗？泄露了会丢掉什么？</td>
+<td>实验：改一个字符比较哈希（SHA-256） · 实验：开关盐值开关（模拟会员 16 名） · 各哈希方式每秒尝试次数（一张 GPU，对数轴）</td>
+</tr>
+<tr>
+<td><a href="ch02.html">第2章</a></td>
+<td>第二层（身份与关口）</td>
+<td>技术再完美，人出了漏洞怎么办？假名化处理安全吗？</td>
+<td>实验：化身一名员工打开资料（模拟数据） · 实验：还原哈希后的电话号码所需时间 · 3D 人群盒子：年龄段（10）× 省市（17）× 性别（2）= 340 个盒子</td>
+</tr>
+<tr>
+<td><a href="ch03.html">第3章</a></td>
+<td>第二层（身份与关口）</td>
+<td>所知、所持、自身，哪个最靠得住？</td>
+<td>实验：玩具 30 秒 OTP（并非真正的 HMAC） · 3D 认证手段空间：便利性 × 抗钓鱼 × 易恢复 · 实验：改变会话长度·重新认证周期·被盗时间点</td>
+</tr>
+<tr>
+<td><a href="ch04.html">第4章</a></td>
+<td>第二层（放大因素）</td>
+<td>散落的个人信息碎片如何重新拼成“我”？LLM把这一成本降低了多少？</td>
+<td>实验：多少比特计算器（不保存输入） · 3D 属性空间：在模拟人口 4,000 人中缩小条件盒子 · 身份图谱：分散的账号被线索连线连成一团（模拟）</td>
+</tr>
+<tr>
+<td><a href="ch05.html">第5章</a></td>
+<td>第一层风险的基础</td>
+<td>素数是稀少还是泛滥？黎曼猜想被证明的话，RSA会被攻破吗？</td>
+<td>实验：改变密钥大小查看素数的比例和数量 · 乌拉姆螺旋：从 1 开始依次写成漩涡、只给素数上色 · 3D 误差曲线（概念图）：近似所用的零点越多，误差越小</td>
+</tr>
+<tr>
+<td><a href="ch06.html">第6章</a></td>
+<td>第一层风险的基础</td>
+<td>没有事先分好钥匙的两个人，如何互传秘密？</td>
+<td>实验：凯撒密码机——密文的字母频率如何与标准频率重合 · 实验：同一个密码本用两次会发生什么 · 所需钥匙数：对称密钥 n(n−1)/2 vs 公钥 n 对（对数轴）</td>
+</tr>
+<tr>
+<td><a href="ch07.html">第7章</a></td>
+<td>第一层风险的基础</td>
+<td>为什么量子计算机能打开前两把锁，第三把却还无法实用地打开？</td>
+<td>公开因数分解纪录（位数）与 RSA-2048 的距离 · 实验：在小有限域（p=97）上的曲线中把 G 加 k 次 · 实验：同一个格，用不同基向量找最近的点</td>
+</tr>
+<tr>
+<td><a href="ch08.html">第8章</a></td>
+<td>第 1、2 层</td>
+<td>比特币中什么牢固、什么薄弱？</td>
+<td>实验：改动一个区块中的字符（浏览器 SHA-256） · 3D 哈希点：只差一个字符的输入会散落到哪里 · 脑钱包的命运（汇总统计）</td>
+</tr>
+<tr>
+<td><a href="ch09.html">第9章</a></td>
+<td>第 2、3 层</td>
+<td>无人能下令更换的系统如何升级？风险为何在出入口滋长？</td>
+<td>实践（中级）：改变签名方式·输入数·区块空间 · 实验：改变共识开始·共识期限·迁移期限·量子到来年份 · 3D 迁移空间：迁移成本 × 未迁移币比例 × 量子到来年份（模型）</td>
+</tr>
+<tr>
+<td><a href="ch10.html">第10章</a></td>
+<td>第 1 层</td>
+<td>量子计算机何时、攻破什么？为什么现在就要准备？</td>
+<td>破解 RSA-2048·ECC-256 所需物理量子比特估算（对数轴） · 实践（中级）：选择数据种类填入 x，再改变 y·z · 3D 莫斯卡空间：落在平面 x+y=z 之上即为危险</td>
+</tr>
+<tr>
+<td><a href="ch11.html">第11章</a></td>
+<td>第一层（速度变化）</td>
+<td>AI 破解密码靠的是“计算”还是“数学”？谣言该如何核查？</td>
+<td>仪表盘：2026年发现速度年表 · 实验：把 2^n 与日常数字比较 · 3D 攻击地图：发布时间 × 目标规模 × log₂(工作量)</td>
+</tr>
+<tr>
+<td><a href="ch12.html">第12章</a></td>
+<td>第 1、3 层</td>
+<td>由谁、在何时之前、要求换成什么？</td>
+<td>截止期限时间线——5 条泳道，移动基准日查看 · 3D 迁移优先级：数据寿命 × 更换难度 × 外部暴露（模拟清单）</td>
+</tr>
+<tr>
+<td><a href="ch13.html">第13章</a></td>
+<td>第 2、3 层</td>
+<td>罪犯为什么偷钥匙而不是破锁？AI 又如何改变这笔账？</td>
+<td>实践（中级）：转动五个旋钮查看期望收益和敏感度（模拟值） · FBI IC3 2025——申报损失构成（亿美元） · 3D 攻击路径空间：log(成本) × 成功概率 × 被捕概率（模拟）</td>
+</tr>
+<tr>
+<td><a href="ch14.html">第14章</a></td>
+<td>第一·二·三层全部</td>
+<td>技术事件如何蔓延为市场和制度的事件？看什么能提前知道？</td>
+<td>实践（入门）：把 6 条模拟报道标题分到三层 · 实验：改变一圈的放大系数，转三圈看看（模拟） · 分层指标仪表盘——点击情景按钮查看</td>
+</tr>
+<tr>
+<td><a href="ch15.html">终章</a></td>
+<td>全部三层</td>
+<td>在密码不断更替的时代，个人、组织和社会各自应当握住什么？</td>
+<td>3D 全书地图：风险层 × 工具 × 读者角色——点击各点查看 · 我的钥匙检查表——一项一项变成“是” · 分层指标仪表盘——点击情景按钮查看</td>
+</tr>
+</tbody>
+</table>
+<h2>序章 “密码”一词的三副面孔</h2>
+<p class="mute">主持角色：博士、西娅 · 分析工具：贝叶斯（谣言核查） · 信息不对称</p>
+
+<p><strong>学习目标</strong></p>
+<ol>
+<li>区分三种“密码”</li>
+<li>把事件分成事实·解读·恐慌来读</li>
+<li>把事件放到风险的三层中</li>
+</ol>
+<p><strong>课堂流程（50分钟）</strong></p>
+<table>
+<thead>
+<tr>
+<th>时间</th>
+<th>活动</th>
+<th>资料</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0~5分钟</td>
+<td>抛出核心问题：“2026年12月第一周，哪些是事实，哪些是恐惧？”</td>
+<td>主视觉·三行摘要</td>
+</tr>
+<tr>
+<td>5~30分钟</td>
+<td>操作实验后两人讨论</td>
+<td>一周年表——移动日期查看 · 实验：把 2 的 n 次方与日常数字比较 · 3D 风险空间：把事件放到三条轴上 · 实践（入门）：这篇报道属于第几层风险</td>
+</tr>
+<tr>
+<td>30~40分钟</td>
+<td>对决：分成正反两队陈述主张 → 与博士的判定比较</td>
+<td>对决专栏</td>
+</tr>
+<tr>
+<td>40~50分钟</td>
+<td>测验，并定下一件“今天要做的事”</td>
+<td>步骤测验 · 红色专栏</td>
+</tr>
+</tbody>
+</table>
+<p><strong>讨论问题</strong></p>
+<ol>
+<li>企业公开风险研究与隐瞒风险研究，哪一种的社会成本更大？</li>
+<li>市场暴跌反映的是信息，还是叙事？</li>
+</ol>
+<details>
+<summary>展开测验答案与解析</summary>
+<table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+<th>解析</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>本系列中“密码”一词不指下列哪一项？</td>
+<td>短信应用的名称</td>
+<td>韩语中的“密码”一词同时指密码、密码技术、加密货币三种东西。</td>
+</tr>
+<tr>
+<td>11月30日公开的论文讨论的是什么？</td>
+<td>针对格密码的理论量子算法</td>
+<td>四篇都是格密码理论，与因数分解和 RSA 无关。</td>
+</tr>
+<tr>
+<td>2^1000 大约是 2^128 的多少倍？</td>
+<td>约 10 的 262 次方倍</td>
+<td>2^1000 ÷ 2^128 = 2^872 ≈ 10^262。指数每加 1 就翻一倍。</td>
+</tr>
+<tr>
+<td>“请转到量子安全钱包”这条短信属于第几层风险？</td>
+<td>第2层 身份与关口</td>
+<td>利用第一层新闻和第三层恐惧所造成条件的第二层冒充诈骗。</td>
+</tr>
+<tr>
+<td>谣言核查的第一步是什么？</td>
+<td>确认论文或代码是否真的已经公开</td>
+<td>没有公开的原文，就无法进入下一步。RSA 的传闻就停在了这一步。</td>
+</tr>
+</tbody>
+</table>
+</details>
+<h2>第 1 章 我的密码存放在哪里、怎样存放</h2>
+<p class="mute">主持角色：Haru、算盘宝、X2 · 分析工具：交易成本 · 空间坐标</p>
+
+<p><strong>学习目标</strong></p>
+<ol>
+<li>用图解释明文·哈希·盐值+慢哈希存储的区别</li>
+<li>用长度和哈希速度估算攻击时间</li>
+<li>根据外在可见的信号判断服务如何处理密码</li>
+</ol>
+<p><strong>课堂流程（50分钟）</strong></p>
+<table>
+<thead>
+<tr>
+<th>时间</th>
+<th>活动</th>
+<th>资料</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0~5分钟</td>
+<td>抛出核心问题：“公司知道我的密码吗？泄露时泄露的是什么？”</td>
+<td>主视觉·三行摘要</td>
+</tr>
+<tr>
+<td>5~30分钟</td>
+<td>操作实验后两人讨论</td>
+<td>实验：改一个字符比较哈希（SHA-256） · 实验：开关盐值开关（模拟会员 16 名） · 各哈希方式每秒尝试次数（一张 GPU，对数轴） · 算盘宝的计算器：把所有情况全部试一遍的时间</td>
+</tr>
+<tr>
+<td>30~40分钟</td>
+<td>对决：分成正反两队陈述主张 → 与博士的判定比较</td>
+<td>对决专栏</td>
+</tr>
+<tr>
+<td>40~50分钟</td>
+<td>测验，并定下一件“今天要做的事”</td>
+<td>步骤测验 · 红色专栏</td>
+</tr>
+</tbody>
+</table>
+<p><strong>讨论问题</strong></p>
+<ol>
+<li>慢哈希也会抬高服务的服务器成本。防守方与攻击方的成本比会如何变化？</li>
+<li>法律指定哈希方式的名称，与只要求“不可解密”这一结果，哪种更好？</li>
+</ol>
+<details>
+<summary>展开测验答案与解析</summary>
+<table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+<th>解析</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>点了“找回密码”，原来的密码竟然发到了邮箱。这意味着什么？</td>
+<td>服务以可还原的形式保存着密码</td>
+<td>做得好的服务并不知道原始密码，所以无法显示出来，只会让你重新设定。</td>
+</tr>
+<tr>
+<td>哈希与加密最大的区别是什么？</td>
+<td>哈希没有还原用的钥匙</td>
+<td>加密必须能用钥匙重新打开。哈希则从一开始就是无法还原的指纹。</td>
+</tr>
+<tr>
+<td>盐能阻止什么？</td>
+<td>复用预先算好的答案表（彩虹表）</td>
+<td>盐让每个人的计算各自进行，使预先做好的表失效。但它挡不住集中攻击和密码重复使用。</td>
+</tr>
+<tr>
+<td>盐必须保密隐藏。</td>
+<td>不是。存放在哈希旁边也没关系</td>
+<td>盐的目的不是隐藏，而是让每个人的计算各自进行。</td>
+</tr>
+<tr>
+<td>用于存储密码的哈希为什么要故意做得很慢？</td>
+<td>为了只让尝试数十亿次的攻击者承担巨大成本</td>
+<td>单次登录时感觉不到，但对大量尝试的攻击者来说，成本会按尝试次数累积。</td>
+</tr>
+<tr>
+<td>花同样的力气，哪种做法能让密码更强？</td>
+<td>增加长度</td>
+<td>可能情况数随长度呈指数增长。NIST 禁止强制组合规则和定期更换。</td>
+</tr>
+<tr>
+<td>面对重复使用的密码，服务的慢速哈希会怎样？</td>
+<td>毫无作用。攻击者已经知道原文了</td>
+<td>把在别处泄露的原文直接输入，就根本不需要破解哈希。</td>
+</tr>
+<tr>
+<td>肖尔算法能直接攻破密码哈希吗？</td>
+<td>不能。肖尔针对的是有周期结构的问题（因数分解·离散对数）</td>
+<td>哈希在设计上就没有那种结构。格罗弗的优势算上实际成本后也小得多。</td>
+</tr>
+</tbody>
+</table>
+</details>
+<h2>第 2 章 技术之外的锁：组织</h2>
+<p class="mute">主持角色：茉雅、X3 · 分析工具：博弈论（检查博弈） · 集合与划分</p>
+
+<p><strong>学习目标</strong></p>
+<ol>
+<li>解释最小权限、职责分离、中国墙</li>
+<li>区分假名、匿名、掩码、令牌化</li>
+<li>计算哈希后的电话号码为何能被还原</li>
+</ol>
+<p><strong>课堂流程（50分钟）</strong></p>
+<table>
+<thead>
+<tr>
+<th>时间</th>
+<th>活动</th>
+<th>资料</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0~5分钟</td>
+<td>抛出核心问题：“技术再完美，人泄露了怎么办？假名化处理安全吗？”</td>
+<td>主视觉·三行摘要</td>
+</tr>
+<tr>
+<td>5~30分钟</td>
+<td>操作实验后两人讨论</td>
+<td>实验：化身一名员工打开资料（模拟数据） · 实验：还原哈希后的电话号码所需时间 · 3D 人群盒子：年龄段（10）× 省市（17）× 性别（2）= 340 个盒子</td>
+</tr>
+<tr>
+<td>30~40分钟</td>
+<td>对决：分成正反两队陈述主张 → 与博士的判定比较</td>
+<td>对决专栏</td>
+</tr>
+<tr>
+<td>40~50分钟</td>
+<td>测验，并定下一件“今天要做的事”</td>
+<td>步骤测验 · 红色专栏</td>
+</tr>
+</tbody>
+</table>
+<p><strong>讨论问题</strong></p>
+<ol>
+<li>哈希后的电话号码是个人信息吗？</li>
+<li>防止内部人员泄露，技术管控和处罚哪个性价比更高？</li>
+</ol>
+<details>
+<summary>展开测验答案与解析</summary>
+<table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+<th>解析</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>职责分离对内部人员犯罪有什么效果？</td>
+<td>让人无法独自完成，从而抬高犯罪成本</td>
+<td>一个人无法从头做到尾，就需要收买或共谋，成本和败露风险都会增大。</td>
+</tr>
+<tr>
+<td>中国墙模型的核心是什么？</td>
+<td>能查看的资料取决于已经看过的资料</td>
+<td>在同一冲突集合中查看了一家公司，其余公司就被封锁。其他冲突集合不受影响。</td>
+</tr>
+<tr>
+<td>假名信息与匿名信息的区别是什么？</td>
+<td>假名有额外信息就能重新识别，匿名即使利用其他信息也无法识别</td>
+<td>假名信息仍作为个人信息受到保护，匿名信息则必须处于无法识别个人的状态。</td>
+</tr>
+<tr>
+<td>把电话号码用 SHA-256 哈希后保存就安全吗？</td>
+<td>不安全。候选只有 1 亿个，瞬间就能全部试完</td>
+<td>虽然不能反向计算，但把所有候选都哈希一遍就行。候选少时，指纹起不到隐藏作用。</td>
+</tr>
+<tr>
+<td>k-匿名性中 k=1 的等价类意味着什么？</td>
+<td>直接指向那一个人</td>
+<td>同一属性组合中只有一人时，仅凭属性就能锁定那个人。</td>
+</tr>
+<tr>
+<td>同样的假名数据为什么几年后可能变得“不那么匿名”？</td>
+<td>因为结合所需的计算和信息成本下降了</td>
+<td>法律以识别所需的成本、时间、技术来判断，技术变便宜后，同样数据的可识别性就会上升。</td>
+</tr>
+</tbody>
+</table>
+</details>
+<h2>第 3 章 证明我就是我的方法</h2>
+<p class="mute">主持角色：西娅、X1 · 分析工具：贝克尔模型 · 信号理论</p>
+
+<p><strong>学习目标</strong></p>
+<ol>
+<li>把三要素与各自的攻击方式配对</li>
+<li>手算30秒OTP是如何生成的</li>
+<li>解释Cookie窃取为何能绕过多因素认证</li>
+</ol>
+<p><strong>课堂流程（50分钟）</strong></p>
+<table>
+<thead>
+<tr>
+<th>时间</th>
+<th>活动</th>
+<th>资料</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0~5分钟</td>
+<td>抛出核心问题：“所知之物、所有之物、自身特征，哪一个最可信？”</td>
+<td>主视觉·三行摘要</td>
+</tr>
+<tr>
+<td>5~30分钟</td>
+<td>操作实验后两人讨论</td>
+<td>实验：玩具 30 秒 OTP（并非真正的 HMAC） · 3D 认证手段空间：便利性 × 抗钓鱼 × 易恢复 · 实验：改变会话长度·重新认证周期·被盗时间点</td>
+</tr>
+<tr>
+<td>30~40分钟</td>
+<td>对决：分成正反两队陈述主张 → 与博士的判定比较</td>
+<td>对决专栏</td>
+</tr>
+<tr>
+<td>40~50分钟</td>
+<td>测验，并定下一件“今天要做的事”</td>
+<td>步骤测验 · 红色专栏</td>
+</tr>
+</tbody>
+</table>
+<p><strong>讨论问题</strong></p>
+<ol>
+<li>生物信息一旦泄露就无法更换。即便如此，使用它仍然划算吗？</li>
+<li>在让账户恢复更容易与防止冒充之间，该如何取得平衡？</li>
+</ol>
+<details>
+<summary>展开测验答案与解析</summary>
+<table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+<th>解析</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一旦泄露就无法更换的要素是？</td>
+<td>自身特征（生物特征）</td>
+<td>密码可以改，设备可以换，但脸和指纹无法更换。</td>
+</tr>
+<tr>
+<td>手机和服务器为什么能生成相同的 OTP 数字？</td>
+<td>因为它们使用相同的私钥和相同的时间区间</td>
+<td>用 30 秒一段的时间区间和共享的私钥做同样的计算。</td>
+</tr>
+<tr>
+<td>在证书登录中，攻击者要变成“我”需要什么？</td>
+<td>必须同时拿到证书文件（钥匙）和它的密码</td>
+<td>证书就是电子签名的私钥。文件和密码一起泄露，就能伪造签名。</td>
+</tr>
+<tr>
+<td>通行密钥为什么能抵御钓鱼？</td>
+<td>因为设备的签名在假网站上对不上</td>
+<td>通行密钥签名与真实网站地址绑定，服务器上只有公钥，就算被偷也没有可比对的东西。</td>
+</tr>
+<tr>
+<td>Cookie 被盗后多因素认证为什么失效？</td>
+<td>因为 Cookie 代表的是已完成认证之后的“我”</td>
+<td>登录后的请求仅凭 Cookie 就能证明本人身份。所以要缩短会话，并在重要操作前再次确认。</td>
+</tr>
+<tr>
+<td>把生物认证的标准定得更严格会怎样？</td>
+<td>把他人当成我的比率下降，拒绝我本人的比率上升</td>
+<td>FAR 与 FRR 是此消彼长的关系。</td>
+</tr>
+</tbody>
+</table>
+</details>
+<h2>第4章 碎片化的我——被马赛克重新拼合的身份</h2>
+<p class="mute">主持角色：果蝇、X3 · 分析工具：贝叶斯 · 图 · 信息量（比特）</p>
+
+<p><strong>学习目标</strong></p>
+<ol>
+<li>用比特计算“锁定我的信息量”</li>
+<li>用贝叶斯定理解释碎片信息如何缩小候选</li>
+<li>说明KYC为何会被合成身份动摇</li>
+</ol>
+<p><strong>课堂流程（50分钟）</strong></p>
+<table>
+<thead>
+<tr>
+<th>时间</th>
+<th>活动</th>
+<th>资料</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0~5分钟</td>
+<td>抛出核心问题：“散落的个人信息碎片如何被重新拼成‘我’？LLM 把这个成本降低了多少？”</td>
+<td>主视觉·三行摘要</td>
+</tr>
+<tr>
+<td>5~30分钟</td>
+<td>操作实验后两人讨论</td>
+<td>实验：多少比特计算器（不保存输入） · 3D 属性空间：在模拟人口 4,000 人中缩小条件盒子 · 身份图谱：分散的账号被线索连线连成一团（模拟） · 实验：开关登录线索，修正“是本人的概率”（模拟）</td>
+</tr>
+<tr>
+<td>30~40分钟</td>
+<td>对决：分成正反两队陈述主张 → 与博士的判定比较</td>
+<td>对决专栏</td>
+</tr>
+<tr>
+<td>40~50分钟</td>
+<td>测验，并定下一件“今天要做的事”</td>
+<td>步骤测验 · 红色专栏</td>
+</tr>
+</tbody>
+</table>
+<p><strong>讨论问题</strong></p>
+<ol>
+<li>在信息结合成本降低的时代，“假名信息”制度应如何改变？</li>
+<li>攻击者和防御者，谁掌握更多线索？</li>
+</ol>
+<details>
+<summary>展开测验答案与解析</summary>
+<table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+<th>解析</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>候选每减半一次获得的信息量是多少？</td>
+<td>1 比特</td>
+<td>信息量 log₂(1/p) 中 p=1/2 时为 1 比特。所以二十问游戏的一个问题就是 1 比特。</td>
+</tr>
+<tr>
+<td>同时知道职业和收入这类相互关联的线索会怎样？</td>
+<td>信息量的增加少于简单相加</td>
+<td>重叠的线索相当于把已知的事再说一遍，所以增加的比特数会变少。</td>
+</tr>
+<tr>
+<td>信息分散为什么能成为一道保护屏障？</td>
+<td>因为收集拼合的成本很高</td>
+<td>结合成本高时，即使碎片泄露，也拼不成一个人。</td>
+</tr>
+<tr>
+<td>LLM 推断研究表明了什么？</td>
+<td>仅凭文章语境就能又便宜又快地推断属性</td>
+<td>以约 1/100 的成本、约 1/240 的时间推断出了居住地、收入等。</td>
+</tr>
+<tr>
+<td>重新识别与合成身份的共同点是什么？</td>
+<td>两者都以散落的信息碎片为原料</td>
+<td>重新识别是用碎片找出真实的人，合成身份是用碎片造出不存在的人。</td>
+</tr>
+<tr>
+<td>在异常交易检测中，防守方可能比攻击方占优势的地方是？</td>
+<td>掌握更多设备、位置、行为模式等线索</td>
+<td>即使是同样的贝叶斯原理，线索多的一方也能修正得更准确。</td>
+</tr>
+</tbody>
+</table>
+</details>
+<h2>第 5 章 能当钥匙的数稀少吗</h2>
+<p class="mute">主持角色：算盘宝、博士 · 分析工具：稀缺性 · 数论 · 生日问题</p>
+
+<p><strong>学习目标</strong></p>
+<ol>
+<li>区分稀缺与短缺</li>
+<li>用素数定理估算素数比例</li>
+<li>用最大公约数解释共享素数为何危险</li>
+</ol>
+<p><strong>课堂流程（50分钟）</strong></p>
+<table>
+<thead>
+<tr>
+<th>时间</th>
+<th>活动</th>
+<th>资料</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0~5分钟</td>
+<td>抛出核心问题：“素数是稀少还是满溢？黎曼猜想被证明的话 RSA 会被攻破吗？”</td>
+<td>主视觉·三行摘要</td>
+</tr>
+<tr>
+<td>5~30分钟</td>
+<td>操作实验后两人讨论</td>
+<td>实验：改变密钥大小查看素数的比例和数量 · 乌拉姆螺旋：从 1 开始依次写成漩涡、只给素数上色 · 3D 误差曲线（概念图）：近似所用的零点越多，误差越小 · 实验：可选的素数变少时，重合会变得多容易 · 实践（进阶）：用最大公约数一举破解共享一个素数的两把玩具密钥</td>
+</tr>
+<tr>
+<td>30~40分钟</td>
+<td>对决：分成正反两队陈述主张 → 与博士的判定比较</td>
+<td>对决专栏</td>
+</tr>
+<tr>
+<td>40~50分钟</td>
+<td>测验，并定下一件“今天要做的事”</td>
+<td>步骤测验 · 红色专栏</td>
+</tr>
+</tbody>
+</table>
+<p><strong>讨论问题</strong></p>
+<ol>
+<li>“稀缺却丰富”的资源还有哪些例子？</li>
+<li>硬件厂商为了速度而减少随机性的诱因是什么？成本由谁承担？</li>
+</ol>
+<details>
+<summary>展开测验答案与解析</summary>
+<table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+<th>解析</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>素数“稀缺但不短缺”是什么意思？</td>
+<td>比例虽低，数量却远多于所需</td>
+<td>1024 位附近的素数约 710 个数中才有 1 个，但数量约有 10^305 个。</td>
+</tr>
+<tr>
+<td>在 1024 位附近，随机奇数是素数的概率大约是？</td>
+<td>355 分之 1</td>
+<td>ln N ≈ 710，只挑奇数时概率翻倍，约为 1/355。</td>
+</tr>
+<tr>
+<td>黎曼猜想被证明的话会怎样？</td>
+<td>RSA 照旧，素性检验等防守方的计算反而可能受益</td>
+<td>黎曼猜想关乎分布的均匀程度，而不是寻找因数的方法。</td>
+</tr>
+<tr>
+<td>下列哪一项不是 RSA 素数应具备的条件？</td>
+<td>便于人记忆</td>
+<td>要大、要随机、不能有特殊结构。便于记忆的数反而危险。</td>
+</tr>
+<tr>
+<td>2012年共享素数事件的原因是？</td>
+<td>开机后随机数不足的设备选中了相同的素数</td>
+<td>如果随机数好，几乎不可能重合。随机数不足时候选骤减，就会重合。</td>
+</tr>
+<tr>
+<td>ROCA 的原因是？</td>
+<td>为了速度把素数做成了特定结构</td>
+<td>ROCA 不是随机数不足，而是素数结构的问题。</td>
+</tr>
+<tr>
+<td>第1章密码与第5章素数事故的共同原理是？</td>
+<td>即使候选很多，挑选方式一旦偏向就会变弱</td>
+<td>人选的密码和劣质随机数选的素数，都会扎堆在一小部分。</td>
+</tr>
+</tbody>
+</table>
+</details>
+<h2>第 6 章 隐藏秘密的历史与公钥的诞生</h2>
+<p class="mute">主持角色：Haru、西娅 · 分析工具：信息论 · 模运算 · 交易成本</p>
+
+<p><strong>学习目标</strong></p>
+<ol>
+<li>解释频率分析为何有效</li>
+<li>说明一次性密码本用两次为何会被破解</li>
+<li>用小数字亲手计算RSA</li>
+</ol>
+<p><strong>课堂流程（50分钟）</strong></p>
+<table>
+<thead>
+<tr>
+<th>时间</th>
+<th>活动</th>
+<th>资料</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0~5分钟</td>
+<td>抛出核心问题：“没有事先分好钥匙的两个人，怎样交换秘密？”</td>
+<td>主视觉·三行摘要</td>
+</tr>
+<tr>
+<td>5~30分钟</td>
+<td>操作实验后两人讨论</td>
+<td>实验：凯撒密码机——密文的字母频率如何与标准频率重合 · 实验：同一个密码本用两次会发生什么 · 所需钥匙数：对称密钥 n(n−1)/2 vs 公钥 n 对（对数轴） · 实验：用混色得出相同的秘密颜色 + 用小数字做同样的事 · 实践（中级）：用小数字 RSA 上锁和开锁</td>
+</tr>
+<tr>
+<td>30~40分钟</td>
+<td>对决：分成正反两队陈述主张 → 与博士的判定比较</td>
+<td>对决专栏</td>
+</tr>
+<tr>
+<td>40~50分钟</td>
+<td>测验，并定下一件“今天要做的事”</td>
+<td>步骤测验 · 红色专栏</td>
+</tr>
+</tbody>
+</table>
+<p><strong>讨论问题</strong></p>
+<ol>
+<li>完全保密明明可行，为什么不是所有人都用？</li>
+<li>政府把密码发明列为机密的社会成本是什么？</li>
+</ol>
+<details>
+<summary>展开测验答案与解析</summary>
+<table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+<th>解析</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>替换密码钥匙再多也会被破解，为什么？</td>
+<td>因为每种语言都留有字母频率这一模式</td>
+<td>即使替换了字母，“常出现的字母”这一纹路仍原样保留。</td>
+</tr>
+<tr>
+<td>破解恩尼格玛时用到的重要线索是？</td>
+<td>人们反复使用固定语句之类的使用习惯</td>
+<td>机器再精巧，人的习惯也会留下模式。</td>
+</tr>
+<tr>
+<td>下列哪一项不是完全保密的条件？</td>
+<td>钥匙重复使用多次</td>
+<td>只能用一次。维诺那计划展示了重复使用如何导致破译。</td>
+</tr>
+<tr>
+<td>1,000 人两两之间都共享对称密钥，大约需要多少把钥匙？</td>
+<td>约 50 万把</td>
+<td>n(n−1)/2 = 1000×999/2 = 499,500.</td>
+</tr>
+<tr>
+<td>迪菲·赫尔曼解决的问题是？</td>
+<td>不事先分钥匙，通过公开信道生成相同的秘密</td>
+<td>即使往来的只有公开信息，也只有两人能得到相同的秘密值。</td>
+</tr>
+<tr>
+<td>RSA 中的“后门（陷门）”是什么？</td>
+<td>构成公开乘积 n 的两个素数</td>
+<td>知道两个素数就能算出私钥 d。所以只公开乘积。</td>
+</tr>
+<tr>
+<td>电子签名中公钥的作用是？</td>
+<td>任何人都能验证签名真伪</td>
+<td>签名用私钥生成，验证则任何人都可以用公钥进行。</td>
+</tr>
+</tbody>
+</table>
+</details>
+<h2>第 7 章 三把数学锁</h2>
+<p class="mute">主持角色：果蝇、博士 · 分析工具：空间坐标 · 拓扑（环面） · 生产可能性边界</p>
+
+<p><strong>学习目标</strong></p>
+<ol>
+<li>用一句话说出三把锁的“难题”</li>
+<li>用图区分好的基向量与坏的基向量</li>
+<li>读懂因数分解纪录离RSA-2048还有多远</li>
+</ol>
+<p><strong>课堂流程（50分钟）</strong></p>
+<table>
+<thead>
+<tr>
+<th>时间</th>
+<th>活动</th>
+<th>资料</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0~5分钟</td>
+<td>抛出核心问题：“为什么量子计算机能打开前两把锁，却还无法实用地打开第三把？”</td>
+<td>主视觉·三行摘要</td>
+</tr>
+<tr>
+<td>5~30分钟</td>
+<td>操作实验后两人讨论</td>
+<td>公开因数分解纪录（位数）与 RSA-2048 的距离 · 实验：在小有限域（p=97）上的曲线中把 G 加 k 次 · 实验：同一个格，用不同基向量找最近的点 · 3D 格：点不变，只有基向量改变（概念图） · 安全·大小·速度的权衡（概念图） · 3D 环面：把平行四边形折成甜甜圈</td>
+</tr>
+<tr>
+<td>30~40分钟</td>
+<td>对决：分成正反两队陈述主张 → 与博士的判定比较</td>
+<td>对决专栏</td>
+</tr>
+<tr>
+<td>40~50分钟</td>
+<td>测验，并定下一件“今天要做的事”</td>
+<td>步骤测验 · 红色专栏</td>
+</tr>
+</tbody>
+</table>
+<p><strong>讨论问题</strong></p>
+<ol>
+<li>把互联网押在没有数学证明的“困难”上合理吗？</li>
+<li>标准集中于一个数学体系（格）的风险与替代方案是什么？</li>
+</ol>
+<details>
+<summary>展开测验答案与解析</summary>
+<table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+<th>解析</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026年因数分解纪录刷新的性质是？</td>
+<td>把现有算法移植到 GPU 上的工程改进</td>
+<td>虽然 AI 智能体负责了代码工作，但算法仍是同样的数域筛法。</td>
+</tr>
+<tr>
+<td>椭圆曲线密码的难题是？</td>
+<td>从点 P 加 k 次得到的 Q 中求出 k</td>
+<td>这被称为椭圆曲线离散对数问题。正向容易，反向困难。</td>
+</tr>
+<tr>
+<td>格密码中充当私钥的是？</td>
+<td>又短又规整的好基向量</td>
+<td>用好的基很容易找到最近的点，用公开的坏基则很难。</td>
+</tr>
+<tr>
+<td>NIST 抗量子标准中哪一个不是基于格的？</td>
+<td>SLH-DSA(FIPS 205)</td>
+<td>SLH-DSA 是基于哈希的签名。这是为了不只依赖一个数学体系而做的设计。</td>
+</tr>
+<tr>
+<td>关于格密码，最准确的表述是？</td>
+<td>尚无已知的实用破解方法</td>
+<td>2026年11月的理论结果被评估为在标准参数下无法执行。</td>
+</tr>
+</tbody>
+</table>
+</details>
+<h2>第8章 哈希与签名——指纹与印章</h2>
+<p class="mute">主持角色：Haru、X2 · 分析工具：空间坐标 · 外部性 · 工作量证明</p>
+
+<p><strong>学习目标</strong></p>
+<ol>
+<li>说明哈希链如何暴露记录篡改</li>
+<li>按地址类型区分公钥暴露</li>
+<li>说明脑钱包与第1章的密码问题相同</li>
+</ol>
+<p><strong>课堂流程（50分钟）</strong></p>
+<table>
+<thead>
+<tr>
+<th>时间</th>
+<th>活动</th>
+<th>资料</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0~5分钟</td>
+<td>抛出核心问题：“比特币里什么是坚固的，什么是脆弱的？”</td>
+<td>主视觉·三行摘要</td>
+</tr>
+<tr>
+<td>5~30分钟</td>
+<td>操作实验后两人讨论</td>
+<td>实验：改动一个区块中的字符（浏览器 SHA-256） · 3D 哈希点：只差一个字符的输入会散落到哪里 · 脑钱包的命运（汇总统计） · 实践（入门）：只输入我的地址开头几位来判断类型</td>
+</tr>
+<tr>
+<td>30~40分钟</td>
+<td>对决：分成正反两队陈述主张 → 与博士的判定比较</td>
+<td>对决专栏</td>
+</tr>
+<tr>
+<td>40~50分钟</td>
+<td>测验，并定下一件“今天要做的事”</td>
+<td>步骤测验 · 红色专栏</td>
+</tr>
+</tbody>
+</table>
+<p><strong>讨论问题</strong></p>
+<ol>
+<li>冻结无主的币与任其被盗，哪个更好？</li>
+<li>区块链的“不可更改性”是优点还是弱点？</li>
+</ol>
+<details>
+<summary>展开测验答案与解析</summary>
+<table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+<th>解析</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>修改区块中间的记录会发生什么？</td>
+<td>其后所有区块的指纹都与账本对不上</td>
+<td>每个区块都包含前一个区块的哈希，所以变化会沿着链条扩散。</td>
+</tr>
+<tr>
+<td>在比特币中证明币的主人的是什么？</td>
+<td>数字签名</td>
+<td>哈希负责记录的完整性，签名负责所有权。</td>
+</tr>
+<tr>
+<td>脑钱包为什么很快就被盗？</td>
+<td>因为人选的句子候选很少，可以用字典逐一尝试</td>
+<td>这和第1章的密码问题一样。弱的不是数学，而是选钥匙的方式。</td>
+</tr>
+<tr>
+<td>旧式地址的公钥会在什么时候出现在记录中？</td>
+<td>从该地址发送一次时</td>
+<td>发送时公钥会与签名一起被记录。所以推荐每次收款都使用新地址的钱包。</td>
+</tr>
+<tr>
+<td>BIP-361 目前的状态是？</td>
+<td>仍是草案，没有激活日期</td>
+<td>处于 2026年4月草案公开状态。日期要把编号分配与草案公开分开写。</td>
+</tr>
+<tr>
+<td>“量子计算机会攻破比特币哈希、偷走币”这句话的问题在哪里？</td>
+<td>守护所有权的不是哈希而是签名，量子风险也在签名这一侧</td>
+<td>哈希相对坚固，肖尔算法针对的是椭圆曲线签名。</td>
+</tr>
+</tbody>
+</table>
+</details>
+<h2>第 9 章 去中心化的交易成本与关口风险</h2>
+<p class="mute">主持角色：茉雅、X3 · 分析工具：交易成本（科斯·威廉姆森） · 协调失灵</p>
+
+<p><strong>学习目标</strong></p>
+<ol>
+<li>区分验证成本与网络成本</li>
+<li>计算签名大小对手续费的影响</li>
+<li>在关口层级地图上标出事故</li>
+</ol>
+<p><strong>课堂流程（50分钟）</strong></p>
+<table>
+<thead>
+<tr>
+<th>时间</th>
+<th>活动</th>
+<th>资料</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0~5分钟</td>
+<td>抛出核心问题：“没人能下令更换的系统要怎么升级？风险为什么在出入口滋长？”</td>
+<td>主视觉·三行摘要</td>
+</tr>
+<tr>
+<td>5~30分钟</td>
+<td>操作实验后两人讨论</td>
+<td>实践（中级）：改变签名方式·输入数·区块空间 · 实验：改变共识开始·共识期限·迁移期限·量子到来年份 · 3D 迁移空间：迁移成本 × 未迁移币比例 × 量子到来年份（模型） · 实践（入门）：点击事故卡片，看是哪一层崩溃了</td>
+</tr>
+<tr>
+<td>30~40分钟</td>
+<td>对决：分成正反两队陈述主张 → 与博士的判定比较</td>
+<td>对决专栏</td>
+</tr>
+<tr>
+<td>40~50分钟</td>
+<td>测验，并定下一件“今天要做的事”</td>
+<td>步骤测验 · 红色专栏</td>
+</tr>
+</tbody>
+</table>
+<p><strong>讨论问题</strong></p>
+<ol>
+<li>把中心化关口做得越牢固，去中心化的意义就越小吗？</li>
+<li>量子迁移成本应由谁承担（持有者·矿工·交易所）？</li>
+</ol>
+<details>
+<summary>展开测验答案与解析</summary>
+<table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+<th>解析</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chrome 一次更新就能更换密钥交换，比特币为什么就难？</td>
+<td>因为没有下令的主体，需要众多参与者达成共识</td>
+<td>企业靠命令改变，市场靠共识改变。共识需要协调成本。</td>
+</tr>
+<tr>
+<td>换成抗量子签名后，区块链的哪些成本会再次上升？</td>
+<td>验证成本与网络成本</td>
+<td>签名变大，验证和存储成本上升；共识拖长，协调成本上升。</td>
+</tr>
+<tr>
+<td>比特币私钥为什么具有“极端的资产专用性”？</td>
+<td>因为没有那把钥匙就无法转移币，也没有地方能代为生成</td>
+<td>没有替代手段，所以迁移时也必须由持有者亲自行动。</td>
+</tr>
+<tr>
+<td>区块空间不变时签名变大会怎样？</td>
+<td>一个区块能容纳的交易变少，手续费上涨</td>
+<td>签名占交易大小的大头时，每个区块的交易数就会减少。</td>
+</tr>
+<tr>
+<td>围绕 BIP-361 争论的核心是？</td>
+<td>是冻结易受攻击的币，还是任其面临被盗风险</td>
+<td>冻结可能成为第一次使既有交易失效的升级，因此被批评为“没收”。</td>
+</tr>
+<tr>
+<td>Bybit 事件中崩溃的是什么？</td>
+<td>签名者看到的界面与人（社会工程）</td>
+<td>多重签名的数学原封未动，签名者看到的界面代码被改了，所有人都上了当。</td>
+</tr>
+</tbody>
+</table>
+</details>
+<h2>第 10 章 量子计算机与 Shor</h2>
+<p class="mute">主持角色：算盘宝、果蝇 · 分析工具：莫斯卡不等式 · 现值 · 情景</p>
+
+<p><strong>学习目标</strong></p>
+<ol>
+<li>区分 Shor 与 Grover 各自针对的对象</li>
+<li>区分逻辑量子比特与物理量子比特</li>
+<li>用 Mosca 不等式判定自己数据的风险</li>
+</ol>
+<p><strong>课堂流程（50分钟）</strong></p>
+<table>
+<thead>
+<tr>
+<th>时间</th>
+<th>活动</th>
+<th>资料</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0~5分钟</td>
+<td>抛出核心问题：“量子计算机何时、攻破什么？为什么现在就要准备？”</td>
+<td>主视觉·三行摘要</td>
+</tr>
+<tr>
+<td>5~30分钟</td>
+<td>操作实验后两人讨论</td>
+<td>破解 RSA-2048·ECC-256 所需物理量子比特估算（对数轴） · 实践（中级）：选择数据种类填入 x，再改变 y·z · 3D 莫斯卡空间：落在平面 x+y=z 之上即为危险</td>
+</tr>
+<tr>
+<td>30~40分钟</td>
+<td>对决：分成正反两队陈述主张 → 与博士的判定比较</td>
+<td>对决专栏</td>
+</tr>
+<tr>
+<td>40~50分钟</td>
+<td>测验，并定下一件“今天要做的事”</td>
+<td>步骤测验 · 红色专栏</td>
+</tr>
+</tbody>
+</table>
+<p><strong>讨论问题</strong></p>
+<ol>
+<li>不知道 z 时，最合理的判断标准是什么？</li>
+<li>企业公开量子资源估计值，是在帮助攻击者，还是帮助防御者？</li>
+</ol>
+<details>
+<summary>展开测验答案与解析</summary>
+<table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+<th>解析</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>肖尔算法威胁的是什么？</td>
+<td>RSA·椭圆曲线等公钥密码</td>
+<td>肖尔算法解决有周期结构的因数分解和离散对数。对称密钥和哈希只受到格罗弗的平方根加速。</td>
+</tr>
+<tr>
+<td>在新闻中看到“100 万量子比特”，首先要确认什么？</td>
+<td>是物理量子比特还是逻辑量子比特，基于什么假设</td>
+<td>一个逻辑量子比特可能需要数百个物理量子比特，估算也会因假设不同而相差很大。</td>
+</tr>
+<tr>
+<td>为应对量子威胁，为什么要先于签名更换密钥交换？</td>
+<td>因为今天截获的密文日后可以破解（HNDL）</td>
+<td>签名即使将来被伪造也改变不了过去的文件，但今天被窃听的秘密日后会被打开。</td>
+</tr>
+<tr>
+<td>x=10、y=5、z=12 时的判定是？</td>
+<td>已经晚了 3 年</td>
+<td>x+y = 15 &gt; z = 12。在保密期限结束前就可能被破解。</td>
+</tr>
+<tr>
+<td>美国行政命令把密钥交换与签名的截止期限分开设定，最接近的理由是？</td>
+<td>防范今天被窃听秘密的密钥交换更紧迫，而签名要换的东西多、耗时长</td>
+<td>密钥交换因 HNDL 而紧迫，签名则连证书、硬件、区块链都得更换。</td>
+</tr>
+</tbody>
+</table>
+</details>
+<h2>第 11 章 当 AI 成为数学家</h2>
+<p class="mute">主持角色：博士、Haru · 分析工具：贝叶斯（谣言核查） · 渐近复杂度 · 边际成本</p>
+
+<p><strong>学习目标</strong></p>
+<ol>
+<li>把 AI 对密码的贡献分为三类</li>
+<li>解读 2^128 和 2^1000，并说明“实用”的含义</li>
+<li>运用谣言核查清单</li>
+</ol>
+<p><strong>课堂流程（50分钟）</strong></p>
+<table>
+<thead>
+<tr>
+<th>时间</th>
+<th>活动</th>
+<th>资料</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0~5分钟</td>
+<td>抛出核心问题：“AI 是用‘计算’还是用‘数学’破解密码？谣言该怎样核查？”</td>
+<td>主视觉·三行摘要</td>
+</tr>
+<tr>
+<td>5~30分钟</td>
+<td>操作实验后两人讨论</td>
+<td>仪表盘：2026年发现速度年表 · 实验：把 2^n 与日常数字比较 · 3D 攻击地图：发布时间 × 目标规模 × log₂(工作量) · 实践（课堂）：用四个步骤检验虚构新闻</td>
+</tr>
+<tr>
+<td>30~40分钟</td>
+<td>对决：分成正反两队陈述主张 → 与博士的判定比较</td>
+<td>对决专栏</td>
+</tr>
+<tr>
+<td>40~50分钟</td>
+<td>测验，并定下一件“今天要做的事”</td>
+<td>步骤测验 · 红色专栏</td>
+</tr>
+</tbody>
+</table>
+<p><strong>讨论问题</strong></p>
+<ol>
+<li>AI 公司发现密码弱点时，公开与不公开的标准是什么？</li>
+<li>经机器验证的证明，能否取代人类专家的审查？</li>
+</ol>
+<details>
+<summary>展开测验答案与解析</summary>
+<table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+<th>解析</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>在2026年 RSA 因数分解纪录中，AI 做了什么？</td>
+<td>把现有算法移植到 GPU 上的代码工作</td>
+<td>计算代劳降低了成本，但成本增长的形态（亚指数）没有变。</td>
+</tr>
+<tr>
+<td>关于 HAWK 结果的准确说明是？</td>
+<td>把标准候选的有效密钥大小减半，但 HAWK-512 仍需 2^108</td>
+<td>HAWK 是附加签名候选，大参数仍超出实用极限。</td>
+</tr>
+<tr>
+<td>形式化验证（Lean）无法确认的是什么？</td>
+<td>所证定理的陈述是否就是我们想知道的问题</td>
+<td>机器确认证明是否符合陈述，但陈述是不是正确的问题要由人来判断。</td>
+</tr>
+<tr>
+<td>区分“理论攻击”与“实用攻击”最合适的标准是？</td>
+<td>在实际参数下所需的工作量能否用现实资源完成</td>
+<td>即使渐近意义上更快，在实际规模下需要 2^1000 的话就不构成实用威胁。</td>
+</tr>
+<tr>
+<td>谣言核查四个步骤的正确顺序是？</td>
+<td>公开 → 复现 → 独立审查 → 标准机构建议</td>
+<td>没有原文公开，其余各步都无法确认。</td>
+</tr>
+<tr>
+<td>在已发表的 AI 密码研究案例中，关于人的作用，哪一项不对？</td>
+<td>人没有起任何作用</td>
+<td>人负责方向、资源和验证，AI 负责生成和检验假设。</td>
+</tr>
+</tbody>
+</table>
+</details>
+<h2>第 12 章 标准与截止期限</h2>
+<p class="mute">主持角色：茉雅、西娅 · 分析工具：制度设计 · 协调问题与焦点</p>
+
+<p><strong>学习目标</strong></p>
+<ol>
+<li>区分弃用建议与禁止</li>
+<li>把美国·韩国的截止期限放在同一条时间线上</li>
+<li>检查自己浏览器的密钥交换方式</li>
+</ol>
+<p><strong>课堂流程（50分钟）</strong></p>
+<table>
+<thead>
+<tr>
+<th>时间</th>
+<th>活动</th>
+<th>资料</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0~5分钟</td>
+<td>抛出核心问题：“谁要求在什么期限前、用什么来替换？”</td>
+<td>主视觉·三行摘要</td>
+</tr>
+<tr>
+<td>5~30分钟</td>
+<td>操作实验后两人讨论</td>
+<td>截止期限时间线——5 条泳道，移动基准日查看 · 3D 迁移优先级：数据寿命 × 更换难度 × 外部暴露（模拟清单）</td>
+</tr>
+<tr>
+<td>30~40分钟</td>
+<td>对决：分成正反两队陈述主张 → 与博士的判定比较</td>
+<td>对决专栏</td>
+</tr>
+<tr>
+<td>40~50分钟</td>
+<td>测验，并定下一件“今天要做的事”</td>
+<td>步骤测验 · 红色专栏</td>
+</tr>
+</tbody>
+</table>
+<p><strong>讨论问题</strong></p>
+<ol>
+<li>韩国自设算法（KpqC）的好处与成本（兼容性）是什么？</li>
+<li>企业设定比政府更早的截止期限，动机是什么？</li>
+</ol>
+<details>
+<summary>展开测验答案与解析</summary>
+<table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+<th>解析</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>在 NIST 中，“弃用建议（deprecated）”与“禁止（disallowed）”有什么区别？</td>
+<td>弃用建议是可以承担风险继续使用，禁止则是不能再用</td>
+<td>IR 8547 将阶段分为：2030 年后弃用建议，2035 年后禁止。</td>
+</tr>
+<tr>
+<td>第 14412 号行政命令规定的密钥交换迁移截止日期是？</td>
+<td>2030 年 12 月 31 日</td>
+<td>高价值、高影响系统的密钥交换截止于 2030 年底，签名截止于 2031 年底。</td>
+</tr>
+<tr>
+<td>主要大型科技企业自定的迁移目标年份是？</td>
+<td>2029 年</td>
+<td>是比政府截止日期更早的 2029 年。</td>
+</tr>
+<tr>
+<td>混合密钥交换的优点是？</td>
+<td>传统方式与抗量子方式中即使有一个被攻破也依然安全</td>
+<td>同时使用两种方式生成的秘密，因此两者都被破解才会被攻破。</td>
+</tr>
+<tr>
+<td>韩国型抗量子密码 4 种中，密钥交换算法是？</td>
+<td>SMAUG-T 和 NTRU+</td>
+<td>HAETAE、AIMer 是签名，SMAUG-T、NTRU+ 是密钥交换。</td>
+</tr>
+<tr>
+<td>组织量子迁移基本功中，第一件要做的事是？</td>
+<td>建立清单：在哪里使用了哪种密码</td>
+<td>不知道自己在用什么，就无法排出优先顺序。</td>
+</tr>
+</tbody>
+</table>
+</details>
+<h2>第 13 章 犯罪者会算账</h2>
+<p class="mute">主持角色：算盘宝、X1~X3 · 分析工具：贝克尔模型 · 交易成本 · 外部效应</p>
+
+<p><strong>学习目标</strong></p>
+<ol>
+<li>说明 Becker 模型的五个变量</li>
+<li>结合统计口径·分母来解读损失统计</li>
+<li>比较各攻击路径的成本</li>
+</ol>
+<p><strong>课堂流程（50分钟）</strong></p>
+<table>
+<thead>
+<tr>
+<th>时间</th>
+<th>活动</th>
+<th>资料</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0~5分钟</td>
+<td>抛出核心问题：“犯罪者为什么偷钥匙而不是撬锁？AI 又如何改变这笔账？”</td>
+<td>主视觉·三行摘要</td>
+</tr>
+<tr>
+<td>5~30分钟</td>
+<td>操作实验后两人讨论</td>
+<td>实践（中级）：转动五个旋钮查看预期收益与敏感度（模拟值） · FBI IC3 2025 — 报案损失构成（亿美元） · 3D 攻击路径空间：log(成本) × 成功概率 × 被捕概率（模拟） · 实践（入门）：识别冒充短信（模拟短信）</td>
+</tr>
+<tr>
+<td>30~40分钟</td>
+<td>对决：分成正反两队陈述主张 → 与博士的判定比较</td>
+<td>对决专栏</td>
+</tr>
+<tr>
+<td>40~50分钟</td>
+<td>测验，并定下一件“今天要做的事”</td>
+<td>步骤测验 · 红色专栏</td>
+</tr>
+</tbody>
+</table>
+<p><strong>讨论问题</strong></p>
+<ol>
+<li>加重处罚与提高抓获率，哪一种对网络犯罪更有效？</li>
+<li>如果 AI 降低了诈骗的个性化成本，防御方的 AI 应该降低什么？</li>
+</ol>
+<details>
+<summary>展开测验答案与解析</summary>
+<table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+<th>解析</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>当 p=1% 时，为什么把处罚 f 加倍，预期收益几乎不减少？</td>
+<td>处罚的效果是 p·f，而 p 非常小</td>
+<td>预期处罚是 p 与 f 的乘积。被抓概率低时，处罚大小的影响就小。</td>
+</tr>
+<tr>
+<td>慢哈希（第 1 章）提高的是哪种犯罪成本？</td>
+<td>技术（计算）成本</td>
+<td>增大每次比对的计算成本，从而提高 c。</td>
+</tr>
+<tr>
+<td>生成式 AI 为什么会削弱赫利的“筛选效应”？</td>
+<td>因为能几乎零成本地大量生成个性化诈骗文本</td>
+<td>个性化成本降低后，就不太需要用粗糙的邮件来筛选对象了。</td>
+</tr>
+<tr>
+<td>犯罪即服务市场如何降低入行门槛？</td>
+<td>把技术成本变成外包商品</td>
+<td>工具、信息、洗钱都能买卖的话，即使自己没有技术也能开始犯罪。</td>
+</tr>
+<tr>
+<td>阅读 IC3 统计时需要注意什么？</td>
+<td>只统计报案的损失，可能小于实际损失</td>
+<td>分母是美国报案人，各项目之间可能有重叠。</td>
+</tr>
+<tr>
+<td>贝克尔模型中，个人最能直接影响的变量是？</td>
+<td>成功概率 π（确认程序、通行密钥）</td>
+<td>处罚与抓捕属于制度的职责，个人可以通过不上当的程序降低 π。</td>
+</tr>
+</tbody>
+</table>
+</details>
+<h2>第 14 章 风险的三个层级与放大回路</h2>
+<p class="mute">主持角色：博士、算盘宝 · 分析工具：事件研究 · 叙事经济学 · 贝叶斯</p>
+
+<p><strong>学习目标</strong></p>
+<ol>
+<li>用案例区分三层</li>
+<li>用图解释放大循环</li>
+<li>把三个情景与各层指标配对</li>
+</ol>
+<p><strong>课堂流程（50分钟）</strong></p>
+<table>
+<thead>
+<tr>
+<th>时间</th>
+<th>活动</th>
+<th>资料</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0~5分钟</td>
+<td>抛出核心问题：“技术事件如何蔓延为市场与制度的事件？看什么能提前知道？”</td>
+<td>主视觉·三行摘要</td>
+</tr>
+<tr>
+<td>5~30分钟</td>
+<td>操作实验后两人讨论</td>
+<td>实践（入门）：把 6 个模拟新闻标题放到三个层级 · 实验：改变一圈的放大系数，转三圈看看（模拟） · 分层指标仪表盘 — 按下情景按钮试试 · 3D 情景空间：技术进展速度 × 迁移速度 × 市场信任（模拟坐标）</td>
+</tr>
+<tr>
+<td>30~40分钟</td>
+<td>对决：分成正反两队陈述主张 → 与博士的判定比较</td>
+<td>对决专栏</td>
+</tr>
+<tr>
+<td>40~50分钟</td>
+<td>测验，并定下一件“今天要做的事”</td>
+<td>步骤测验 · 红色专栏</td>
+</tr>
+</tbody>
+</table>
+<p><strong>讨论问题</strong></p>
+<ol>
+<li>官方截止期限会减少恐惧，还是放大恐惧？</li>
+<li>如果 AI 摘要和推荐改变了故事的传播速度，应该在哪里做事实核查？</li>
+</ol>
+<details>
+<summary>展开测验答案与解析</summary>
+<table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+<th>解析</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>在“无盐哈希 → 用泄露的密码登录 → 罚款”这一流程中，属于第 2 层的是？</td>
+<td>用泄露的密码登录</td>
+<td>关口（登录）被攻破的阶段属于第 2 层。</td>
+</tr>
+<tr>
+<td>以下哪项不是切断放大回路的手段？</td>
+<td>更快地转发带有恐慌情绪的标题</td>
+<td>事实核查、关口加固、截止日期公告能把系数降到 1 以下。</td>
+</tr>
+<tr>
+<td>本篇认为“量子会攻破比特币”的说法容易传播的原因是？</td>
+<td>简短、吓人，而反驳很长</td>
+<td>从席勒的观点看，传播可以与事实的大小脱钩。</td>
+</tr>
+<tr>
+<td>做事件研究时最先要问的问题是？</td>
+<td>同一时期有没有其他事件</td>
+<td>如果有重叠的事件，就不能把效果归于单一原因。</td>
+</tr>
+<tr>
+<td>“交易所没有发布抗量子地址迁移公告、BIP 停滞、损失统计不断增大”这些信号偏向哪种情景？</td>
+<td>(丙) 迟缓转型</td>
+<td>关口不动而滞后的损失指标增大，是延迟情景的信号。</td>
+</tr>
+<tr>
+<td>本篇交给个人的是哪一层？</td>
+<td>第二层 身份·关口</td>
+<td>个人用通行密钥和确认程序守住关口最为有效。</td>
+</tr>
+</tbody>
+</table>
+</details>
+<h2>终章 锁可以换，钥匙仍握在人手中</h2>
+<p class="mute">主持角色：全员 · 分析工具：重温四种工具</p>
+
+<p><strong>学习目标</strong></p>
+<ol>
+<li>把全书的四种工具整理成一张表</li>
+<li>在自己的角色（个人·组织·社会）中挑出三件要做的事</li>
+</ol>
+<p><strong>课堂流程（50分钟）</strong></p>
+<table>
+<thead>
+<tr>
+<th>时间</th>
+<th>活动</th>
+<th>资料</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0~5分钟</td>
+<td>抛出核心问题：“在密码不断更替的时代，个人、组织、社会各自应该握住什么？”</td>
+<td>主视觉·三行摘要</td>
+</tr>
+<tr>
+<td>5~30分钟</td>
+<td>操作实验后两人讨论</td>
+<td>3D 书籍地图：风险层级 × 工具 × 读者角色 — 点击各点试试 · 我的钥匙检查表 — 逐项变成“是” · 分层指标仪表盘 — 按下情景按钮试试 · 3D 领域地图：领域 × 首次出现的篇 × 涉及篇数 · 把新闻标题分到三个层级 · 比较两个输入的 SHA-256 · 挑出可疑短信 · 长度、字符种类、存储方式、GPU 数量 · x + y &gt; z ? · 贝克尔算账单 · 用最大公约数破解两把密钥</td>
+</tr>
+<tr>
+<td>30~40分钟</td>
+<td>对决：分成正反两队陈述主张 → 与博士的判定比较</td>
+<td>对决专栏</td>
+</tr>
+<tr>
+<td>40~50分钟</td>
+<td>测验，并定下一件“今天要做的事”</td>
+<td>步骤测验 · 红色专栏</td>
+</tr>
+</tbody>
+</table>
+<p><strong>讨论问题</strong></p>
+<ol>
+<li>锁和钥匙之中，我们组织现在更薄弱的是哪一边？</li>
+<li>本系列的四种工具中，哪一种对解读下一个事件最有用？</li>
+</ol>
+<details>
+<summary>展开测验答案与解析</summary>
+<table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+<th>解析</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>本系列所说的“敏捷性”为什么必要？</td>
+<td>因为新锁也不是永久的，可能还得再换</td>
+<td>就像 11 月的格结果一样，新锁也会出现理论攻击。</td>
+</tr>
+<tr>
+<td>IC3 2025 统计中没有“密码破解”损失项目，这说明什么？</td>
+<td>犯罪者不撬锁，而是选择拿到钥匙这条便宜的路</td>
+<td>用贝克尔模型来看，诈骗、冒充的成本远比破解便宜。</td>
+</tr>
+<tr>
+<td>“不要因一条新消息就推翻判断，而是一点点修正”是哪种工具的一句话总结？</td>
+<td>贝叶斯</td>
+<td>贝叶斯更新会随每条证据一点点修正信念。</td>
+</tr>
+<tr>
+<td>与量子计算机无关、今天就能减少个人损失的做法中，哪一项不是本篇列举的？</td>
+<td>等到 2035 年</td>
+<td>个人的钥匙管理和确认程序现在就能见效。</td>
+</tr>
+<tr>
+<td>检查表的结果保存在哪里？</td>
+<td>只留在这个浏览器里，不发送到任何地方</td>
+<td>本系列的实验不会把输入值发送到服务器。</td>
+</tr>
+<tr>
+<td>本系列因尚未核实而没有写成数字的是？</td>
+<td>12 月 3 日比特币跌幅</td>
+<td>没有一手文件或交叉核实的数值，正文中不写成数字。</td>
+</tr>
+</tbody>
+</table>
+</details><!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知识索引 — 在本页查找</h2>
+<p class="kgx-sub">本页出现的概念、方法、生物对应、主张、开放问题都汇集在这里。可以搜索，点击条目查看相邻关系，再通过“去看讲解”回到正文。</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>本体·文献包 — 带走本页的知识</h2>
+<p class="kgx-sub">把知识索引连同出处一起下载为文件。可用于 Zotero（BibTeX·RIS）、Protégé（Turtle）、Neo4j·Gephi（CSV）以及多页合并（kg.json）。</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "teach", "nodes": [{"id": "lab:method/fifty-minute-lesson", "type": "Method", "label": {"ko": "50분 수업 구성", "en": "50-minute lesson plan", "zh": "50 分钟课程结构"}, "page": "teach", "anchor": "#main", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "도입 5분 → 실험 25분 → 대결 토론 10분 → 퀴즈·정리 10분으로 편마다 한 차시를 짜는 수업 흐름.", "zh": "导入 5 分钟 → 实验 25 分钟 → 对决讨论 10 分钟 → 测验与总结 10 分钟，每篇安排一节课的教学流程。"}, "family": "series", "match": [], "domain": ["crime"]}, {"id": "lab:concept/risk-three-layers", "type": "Concept", "label": {"ko": "위험의 세 층", "en": "Three layers of risk", "zh": "风险的三层"}, "page": "teach", "anchor": "#main", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "편마다 1차 기술·2차 신원과 관문·3차 제도와 시장 중 어느 층을 다루는지 표시하는 틀.", "zh": "标注每篇讨论的是第 1 层技术、第 2 层身份与关口、第 3 层制度与市场中哪一层的框架。"}, "family": "series", "match": [], "domain": ["crime", "econ"]}, {"id": "crypt:plaintext-storage", "type": "Limitation", "label": {"ko": "평문 저장", "en": "Plaintext storage", "zh": "明文存储"}, "page": "teach", "anchor": "#main", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "비밀번호를 되돌릴 수 있는 형태로 갖고 있어 “비밀번호 찾기”로 원래 비밀번호를 보여 줄 수 있는 저장 방식.", "zh": "以可还原的形式保存密码，能通过“找回密码”显示原密码的存储方式。"}, "family": "passwords", "match": [], "domain": ["crime", "data"]}, {"id": "crypt:password-hashing", "type": "Concept", "label": {"ko": "비밀번호 해싱", "en": "Password hashing", "zh": "密码哈希"}, "page": "teach", "anchor": "#main", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "되돌리는 열쇠가 없는 지문(해시)으로 비밀번호를 저장하는 방식.", "zh": "用没有还原钥匙的指纹（哈希）保存密码的方式。"}, "family": "passwords", "match": [], "domain": ["crime", "data"]}, {"id": "crypt:salt", "type": "Concept", "label": {"ko": "솔트", "en": "Salt", "zh": "盐"}, "page": "teach", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "사람마다 계산을 따로 하게 만들어 미리 만든 답안지를 무력화하는 값으로, 비밀로 숨길 필요는 없다.", "zh": "让每个人分别计算、使预先做好的答案表失效的值，无需保密。"}, "family": "passwords", "match": [], "domain": ["crime", "data"]}, {"id": "lab:concept/rainbow-table", "type": "Limitation", "label": {"ko": "레인보우 테이블", "en": "Rainbow table", "zh": "彩虹表"}, "page": "teach", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "미리 계산해 둔 답안지로 해시를 되돌려 맞춰 보는 방법.", "zh": "用预先算好的答案表反推哈希进行比对的方法。"}, "family": "passwords", "match": [], "domain": ["crime"]}, {"id": "crypt:slow-hash", "type": "Concept", "label": {"ko": "느린 해시", "en": "Slow hash", "zh": "慢速哈希"}, "page": "teach", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "로그인 한 번에는 티가 안 나지만 수십억 번 맞춰 보는 공격자에게만 큰 비용이 되도록 일부러 느리게 만든 해시.", "zh": "一次登录察觉不到，但对比对数十亿次的攻击者来说成本巨大，故意做慢的哈希。"}, "family": "passwords", "match": [], "domain": ["crime", "econ"]}, {"id": "crypt:credential-stuffing", "type": "Limitation", "label": {"ko": "크리덴셜 스터핑", "en": "Credential stuffing", "zh": "撞库攻击"}, "page": "teach", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "다른 곳에서 털린 원문 비밀번호를 그대로 넣는 공격으로, 서비스의 느린 해시가 소용없다.", "zh": "直接输入在别处泄露的原始密码的攻击，服务的慢哈希对此无效。"}, "family": "passwords", "match": [], "domain": ["crime"]}, {"id": "lab:concept/separation-of-duties", "type": "Concept", "label": {"ko": "직무 분리", "en": "Separation of duties", "zh": "职责分离"}, "page": "teach", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "한 사람이 처음부터 끝까지 할 수 없게 해 매수·공모가 필요하도록 범죄 비용을 올리는 통제.", "zh": "让一个人无法从头做到尾，需要收买或共谋，从而提高犯罪成本的控制措施。"}, "family": "crime", "match": [], "domain": ["crime", "econ"]}, {"id": "lab:concept/chinese-wall", "type": "Concept", "label": {"ko": "차이니스 월", "en": "Chinese wall model", "zh": "中国墙"}, "page": "teach", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "이미 본 자료에 따라 같은 충돌 집합의 다른 회사 자료가 막히는 접근 통제 모형.", "zh": "根据已查看过的资料，同一冲突集合中其他公司的资料会被封锁的访问控制模型。"}, "family": "crime", "match": [], "domain": ["crime"]}, {"id": "lab:concept/pseudonymization", "type": "Concept", "label": {"ko": "가명정보", "en": "Pseudonymized data", "zh": "假名信息"}, "page": "teach", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "추가 정보가 있으면 다시 알아볼 수 있어 여전히 개인정보로 보호되는 정보(익명정보와 대비).", "zh": "有额外信息就能重新识别，因此仍作为个人信息受保护的信息（与匿名信息相对）。"}, "family": "crime", "match": [], "domain": ["crime", "data"]}, {"id": "stats:k-anonymity", "type": "Concept", "label": {"ko": "k-익명성(신규 제안)", "en": "k-anonymity", "zh": "k-匿名性（新提案）"}, "page": "teach", "anchor": "#main", "level": 3, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "같은 속성 묶음(동치류)에 몇 명이 있는지로 특정 위험을 재는 기준으로, k=1이면 그 한 사람을 가리킨다.", "zh": "以同一属性组合（等价类）中有多少人来衡量识别风险的标准，k=1 时就指向那一个人。"}, "family": "stats", "match": [], "domain": ["stats", "crime"]}, {"id": "crypt:auth-factors", "type": "Concept", "label": {"ko": "인증 세 요소", "en": "Three authentication factors", "zh": "认证三要素"}, "page": "teach", "anchor": "#main", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "아는 것·가진 것·나 자체로 본인을 증명하며, 생체는 유출되면 바꿀 수 없다.", "zh": "用所知、所有、本人特征来证明身份，生物特征一旦泄露就无法更换。"}, "family": "authentication", "match": [], "domain": ["crime"]}, {"id": "crypt:totp", "type": "Concept", "label": {"ko": "TOTP", "en": "Time-based one-time password"}, "page": "teach", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "같은 비밀 키와 30초 시각 구간으로 휴대폰과 서버가 같은 숫자를 만드는 일회용 비밀번호.", "zh": "用同一密钥和 30 秒时间区间，让手机和服务器生成相同数字的一次性密码。"}, "family": "authentication", "match": [], "domain": ["crime", "math"]}, {"id": "crypt:passkey", "type": "Concept", "label": {"ko": "패스키(WebAuthn)", "en": "Passkey (WebAuthn)", "zh": "通行密钥（WebAuthn）"}, "page": "teach", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "서명이 진짜 사이트 주소와 묶여 있고 서버에는 공개키만 있어 피싱에 강한 로그인.", "zh": "签名与真实网站地址绑定，服务器只保存公钥，因此抗钓鱼的登录方式。"}, "family": "authentication", "match": [], "domain": ["crime"]}, {"id": "lab:concept/far-frr", "type": "Concept", "label": {"ko": "FAR과 FRR", "en": "False acceptance and false rejection rates", "zh": "FAR 与 FRR"}, "page": "teach", "anchor": "#main", "level": 3, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "생체 인증 기준을 엄격하게 하면 남을 받아들이는 비율은 줄고 나를 거부하는 비율은 느는 맞교환 관계.", "zh": "生物认证标准越严格，接受他人的比例越低、拒绝本人的比例越高的此消彼长关系。"}, "family": "authentication", "match": [], "domain": ["crime", "stats"]}, {"id": "lab:concept/information-bits", "type": "Concept", "label": {"ko": "정보량(비트)", "en": "Information in bits", "zh": "信息量（比特）"}, "page": "teach", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "후보가 절반으로 줄 때마다 1비트를 얻으며, 정보량은 log₂(1/p)로 잰다.", "zh": "候选每减少一半就获得 1 比特，信息量用 log₂(1/p) 衡量。"}, "family": "crime", "match": [], "domain": ["stats", "math"]}, {"id": "stats:bayes-theorem", "type": "Concept", "label": {"ko": "베이즈 정리", "en": "Bayes theorem", "zh": "贝叶斯定理"}, "page": "teach", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "단서마다 “이 사람일 확률”을 고쳐 조각 정보가 후보를 줄이는 과정을 설명한다.", "zh": "说明每条线索都修正“是这个人的概率”，零碎信息逐步缩小候选范围的过程。"}, "family": "stats", "match": [], "domain": ["stats"]}, {"id": "crime:reidentification", "type": "Concept", "label": {"ko": "재식별", "en": "Re-identification", "zh": "再识别"}, "page": "teach", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "흩어진 정보 조각으로 실제 사람을 찾는 일.", "zh": "用零散的信息碎片找到真实的人。"}, "family": "crime", "match": [], "domain": ["crime", "stats"]}, {"id": "crime:synthetic-identity", "type": "Concept", "label": {"ko": "합성 신원", "en": "Synthetic identity", "zh": "合成身份"}, "page": "teach", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "흩어진 정보 조각으로 존재하지 않는 사람을 만드는 일.", "zh": "用零散的信息碎片造出不存在的人。"}, "family": "crime", "match": [], "domain": ["crime"]}, {"id": "math:primes", "type": "Concept", "label": {"ko": "소수", "en": "Prime numbers", "zh": "素数"}, "page": "teach", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "1024비트 근처에서 비율은 약 710분의 1이지만 개수는 약 10^305개인, 희소하지만 부족하지 않은 수.", "zh": "在 1024 比特附近，比例约为 710 分之 1，但数量约有 10^305 个，稀少却不缺乏的数。"}, "family": "math", "match": [], "domain": ["math"]}, {"id": "crypt:key-generation", "type": "Concept", "label": {"ko": "난수와 키 생성", "en": "Randomness and key generation", "zh": "随机数与密钥生成"}, "page": "teach", "anchor": "#main", "level": 3, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "부팅 직후 난수가 부족하거나 소수를 특정 구조로 만들면 키가 겹치거나 약해진다(공유 소수 사건·ROCA).", "zh": "开机后随机数不足，或以特定结构生成素数时，密钥会重复或变弱（共享素数事件、ROCA）。"}, "family": "public-key", "match": [], "domain": ["math", "crime"]}, {"id": "crypt:one-time-pad", "type": "Concept", "label": {"ko": "일회용 패드와 완전 비밀", "en": "One-time pad and perfect secrecy", "zh": "一次一密与完全保密"}, "page": "teach", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "열쇠를 한 번만 쓰면 완전 비밀이 되지만 재사용하면 해독으로 이어진다.", "zh": "钥匙只用一次即可完全保密，重复使用则会被破解。"}, "family": "symmetric", "match": [], "domain": ["math", "crime"]}, {"id": "crypt:key-distribution", "type": "Concept", "label": {"ko": "키 배달 문제", "en": "Key distribution problem", "zh": "密钥分发问题"}, "page": "teach", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "1,000명이 서로 대칭키를 나누려면 n(n−1)/2 ≈ 50만 개의 열쇠가 필요하다.", "zh": "1,000 人要互相共享对称密钥，需要 n(n−1)/2 ≈ 500,000 把钥匙。"}, "family": "symmetric", "match": [], "domain": ["math", "econ"]}, {"id": "crypt:diffie-hellman", "type": "Concept", "label": {"ko": "디피·헬먼", "en": "Diffie-Hellman", "zh": "迪菲·赫尔曼"}, "page": "teach", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "미리 열쇠를 나누지 않고 공개 통로로 같은 비밀을 만드는 방법.", "zh": "不预先分发钥匙，而通过公开通道生成相同秘密的方法。"}, "family": "public-key", "match": [], "domain": ["math", "crime"]}, {"id": "crypt:rsa", "type": "Concept", "label": {"ko": "RSA", "en": "RSA"}, "page": "teach", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "공개된 곱 n을 이루는 두 소수가 뒷문(트랩도어)이 되는 공개키 암호.", "zh": "构成公开乘积 n 的两个素数作为后门（陷门）的公钥密码。"}, "family": "public-key", "match": [], "domain": ["math", "crime"]}, {"id": "crypt:digital-signatures", "type": "Concept", "label": {"ko": "전자서명", "en": "Digital signatures", "zh": "数字签名"}, "page": "teach", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "비밀 키로 만들고 누구나 공개키로 확인하는 서명으로, 비트코인 소유를 증명한다.", "zh": "用私钥生成、任何人都能用公钥验证的签名，用来证明比特币的所有权。"}, "family": "public-key", "match": [], "domain": ["math", "crime", "fin"]}, {"id": "crypt:elliptic-curve", "type": "Concept", "label": {"ko": "타원곡선 암호", "en": "Elliptic-curve cryptography", "zh": "椭圆曲线密码"}, "page": "teach", "anchor": "#main", "level": 3, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "점 P를 k번 더한 Q에서 k를 찾기 어렵다는 타원곡선 이산로그 문제에 기댄 암호.", "zh": "依赖椭圆曲线离散对数问题——从点 P 加 k 次得到的 Q 中难以求出 k——的密码。"}, "family": "public-key", "match": [], "domain": ["math", "crime"]}, {"id": "crypt:lattice-lwe", "type": "Concept", "label": {"ko": "격자·LWE", "en": "Lattices and LWE", "zh": "格·LWE"}, "page": "teach", "anchor": "#main", "level": 3, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "짧고 반듯한 좋은 기준 벡터가 비밀 키가 되고, 공개되는 나쁜 기저로는 가까운 점 찾기가 어려운 암호.", "zh": "短而规整的好基向量作为私钥，用公开的坏基很难找到最近点的密码。"}, "family": "lattice-pqc", "match": [], "domain": ["math", "crime"]}, {"id": "crypt:hash-chain", "type": "Concept", "label": {"ko": "해시 사슬", "en": "Hash chain", "zh": "哈希链"}, "page": "teach", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "각 블록이 앞 블록의 해시를 품어 중간 기록을 바꾸면 그 뒤 모든 지문이 어긋나는 장부.", "zh": "每个区块都包含前一区块的哈希，修改中间记录会使其后所有指纹对不上的账本。"}, "family": "hash", "match": [], "domain": ["crime", "fin"]}, {"id": "lab:concept/brain-wallet", "type": "Limitation", "label": {"ko": "브레인 월렛", "en": "Brain wallet", "zh": "脑钱包"}, "page": "teach", "anchor": "#main", "level": 3, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "사람이 고른 문장으로 만든 지갑 키로, 후보가 적어 사전으로 맞춰 볼 수 있어 빨리 털린다.", "zh": "用人选的句子生成的钱包密钥，候选少、可用字典比对，所以很快被盗。"}, "family": "passwords", "match": [], "domain": ["crime", "fin"]}, {"id": "econ:transaction-costs", "type": "Concept", "label": {"ko": "거래비용(신규 제안)", "en": "Transaction costs", "zh": "交易成本（新提议）"}, "page": "teach", "anchor": "#main", "level": 3, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "명령할 주체가 없는 시스템이 합의로 바꿀 때 드는 조정·검증·네트워킹 비용.", "zh": "没有发号施令主体的系统通过共识做出改变时所需的协调、验证、联网成本。"}, "family": "econ", "match": [], "domain": ["econ", "fin"]}, {"id": "crypt:shor-grover", "type": "Concept", "label": {"ko": "쇼어·그로버", "en": "Shor and Grover algorithms", "zh": "肖尔·格罗弗"}, "page": "teach", "anchor": "#main", "level": 3, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "쇼어는 주기 구조가 있는 인수분해·이산로그를 풀고, 대칭키·해시는 그로버의 제곱근 가속만 받는다.", "zh": "Shor 算法能解具有周期结构的因数分解和离散对数，对称密钥和哈希只受 Grover 算法的平方根加速影响。"}, "family": "cryptanalysis-ai", "match": [], "domain": ["math", "crime"]}, {"id": "crypt:mosca-inequality", "type": "Concept", "label": {"ko": "모스카 부등식", "en": "Mosca inequality", "zh": "Mosca 不等式"}, "page": "teach", "anchor": "#main", "level": 3, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "x+y>z이면 비밀 유지 기간이 끝나기 전에 풀릴 수 있다는 판정식.", "zh": "若 x+y>z，则可能在保密期限结束前被破解的判定式。"}, "family": "lattice-pqc", "match": [], "domain": ["crime", "math"]}, {"id": "crypt:hndl", "type": "Concept", "label": {"ko": "지금 훔치고 나중에 푼다", "en": "Harvest now, decrypt later", "zh": "现在窃取，日后破解"}, "page": "teach", "anchor": "#main", "level": 3, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "오늘 가로챈 암호문을 나중에 풀 수 있어 키 교환을 서명보다 먼저 바꾸는 이유.", "zh": "今天截获的密文日后可能被破解，这是先于签名更换密钥交换的原因。"}, "family": "cryptanalysis-ai", "match": [], "domain": ["crime"]}, {"id": "crypt:rumor-verification", "type": "Method", "label": {"ko": "루머 검증", "en": "Rumor verification", "zh": "谣言核查"}, "page": "teach", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "공개 → 재현 → 독립 검토 → 표준기관 권고 네 단계로 암호 소문을 확인하는 절차.", "zh": "以公开 → 复现 → 独立审查 → 标准机构建议四个步骤核实密码传闻的程序。"}, "family": "cryptanalysis-ai", "match": [], "domain": ["crime", "stats"]}, {"id": "crypt:hybrid-kex", "type": "Concept", "label": {"ko": "하이브리드 키 교환", "en": "Hybrid key exchange", "zh": "混合密钥交换"}, "page": "teach", "anchor": "#main", "level": 3, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "기존 방식과 양자내성 방식으로 만든 비밀을 함께 써 둘 다 깨져야 뚫리게 하는 키 교환.", "zh": "同时使用传统方式与抗量子方式生成的秘密，两者都被破解才会被攻破的密钥交换。"}, "family": "lattice-pqc", "match": [], "domain": ["crime", "math"]}, {"id": "crypt:pqc-standards", "type": "Concept", "label": {"ko": "양자내성 표준", "en": "Post-quantum standards", "zh": "抗量子标准"}, "page": "teach", "anchor": "#main", "level": 3, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "NIST 표준(SLH-DSA 등)과 한국형 4종(SMAUG-T·NTRU+·HAETAE·AIMer)처럼 양자 이후를 대비한 알고리즘 표준.", "zh": "像 NIST 标准（SLH-DSA 等）和韩国型 4 种（SMAUG-T、NTRU+、HAETAE、AIMer）那样为后量子时代准备的算法标准。"}, "family": "lattice-pqc", "match": [], "domain": ["crime", "math"]}, {"id": "crime:expected-utility-crime", "type": "Concept", "label": {"ko": "범죄의 기대효용", "en": "Expected utility of crime", "zh": "犯罪的期望效用"}, "page": "teach", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "베커 모형의 π·g − p·f − c로 범죄자의 기대이익을 계산하며, 개인은 확인 절차로 성공 확률 π를 낮출 수 있다.", "zh": "用贝克尔模型的 π·g − p·f − c 计算犯罪者的预期收益，个人可以通过确认程序降低成功概率 π。"}, "family": "crime", "match": [], "domain": ["crime", "econ"]}, {"id": "lab:concept/amplification-loop", "type": "Concept", "label": {"ko": "증폭 고리", "en": "Amplification loop", "zh": "放大循环"}, "page": "teach", "anchor": "#main", "level": 3, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "기술 사건이 공포 이야기로 번지고 사칭 사기의 미끼가 되는 고리로, 사실 확인·관문 강화·마감 공지가 계수를 1 아래로 낮춘다.", "zh": "技术事件演变为恐慌故事、并成为冒充诈骗诱饵的回路，事实核查、关口加固、截止日期公告能把系数降到 1 以下。"}, "family": "series", "match": [], "domain": ["crime", "econ"]}], "edges": [{"s": "crypt:plaintext-storage", "p": "lab:addressedBy", "o": "crypt:password-hashing", "anchor": "#main", "confidence": "high"}, {"s": "crypt:password-hashing", "p": "lab:hasLimitation", "o": "lab:concept/rainbow-table", "anchor": "#main", "confidence": "high"}, {"s": "lab:concept/rainbow-table", "p": "lab:addressedBy", "o": "crypt:salt", "anchor": "#main", "confidence": "high"}, {"s": "crypt:slow-hash", "p": "lab:partOf", "o": "crypt:password-hashing", "anchor": "#main", "confidence": "high"}, {"s": "crypt:password-hashing", "p": "lab:hasLimitation", "o": "crypt:credential-stuffing", "anchor": "#main", "confidence": "high"}, {"s": "crypt:credential-stuffing", "p": "lab:addressedBy", "o": "crypt:passkey", "anchor": "#main", "confidence": "medium"}, {"s": "crypt:slow-hash", "p": "lab:relatedTo", "o": "crime:expected-utility-crime", "anchor": "#main", "confidence": "high"}, {"s": "lab:concept/separation-of-duties", "p": "lab:relatedTo", "o": "crime:expected-utility-crime", "anchor": "#main", "confidence": "high"}, {"s": "lab:concept/chinese-wall", "p": "lab:contrastsWith", "o": "lab:concept/separation-of-duties", "anchor": "#main", "confidence": "medium"}, {"s": "lab:concept/pseudonymization", "p": "lab:hasLimitation", "o": "crime:reidentification", "anchor": "#main", "confidence": "high"}, {"s": "crime:reidentification", "p": "lab:evaluatedBy", "o": "stats:k-anonymity", "anchor": "#main", "confidence": "medium"}, {"s": "crypt:totp", "p": "lab:partOf", "o": "crypt:auth-factors", "anchor": "#main", "confidence": "high"}, {"s": "crypt:passkey", "p": "lab:partOf", "o": "crypt:auth-factors", "anchor": "#main", "confidence": "high"}, {"s": "lab:concept/far-frr", "p": "lab:partOf", "o": "crypt:auth-factors", "anchor": "#main", "confidence": "high"}, {"s": "crypt:digital-signatures", "p": "lab:prerequisiteOf", "o": "crypt:passkey", "anchor": "#main", "confidence": "high"}, {"s": "lab:concept/information-bits", "p": "lab:prerequisiteOf", "o": "crime:reidentification", "anchor": "#main", "confidence": "high"}, {"s": "stats:bayes-theorem", "p": "lab:prerequisiteOf", "o": "crime:reidentification", "anchor": "#main", "confidence": "high"}, {"s": "crime:reidentification", "p": "lab:contrastsWith", "o": "crime:synthetic-identity", "anchor": "#main", "confidence": "high"}, {"s": "math:primes", "p": "lab:prerequisiteOf", "o": "crypt:rsa", "anchor": "#main", "confidence": "high"}, {"s": "crypt:rsa", "p": "lab:hasLimitation", "o": "crypt:key-generation", "anchor": "#main", "confidence": "high"}, {"s": "crypt:one-time-pad", "p": "lab:hasLimitation", "o": "crypt:key-distribution", "anchor": "#main", "confidence": "high"}, {"s": "crypt:key-distribution", "p": "lab:addressedBy", "o": "crypt:diffie-hellman", "anchor": "#main", "confidence": "high"}, {"s": "crypt:diffie-hellman", "p": "lab:prerequisiteOf", "o": "crypt:rsa", "anchor": "#main", "confidence": "medium"}, {"s": "crypt:rsa", "p": "lab:prerequisiteOf", "o": "crypt:digital-signatures", "anchor": "#main", "confidence": "high"}, {"s": "crypt:elliptic-curve", "p": "lab:contrastsWith", "o": "crypt:lattice-lwe", "anchor": "#main", "confidence": "high"}, {"s": "crypt:digital-signatures", "p": "lab:prerequisiteOf", "o": "crypt:hash-chain", "anchor": "#main", "confidence": "medium"}, {"s": "lab:concept/brain-wallet", "p": "lab:relatedTo", "o": "crypt:credential-stuffing", "anchor": "#main", "confidence": "medium"}, {"s": "crypt:password-hashing", "p": "lab:prerequisiteOf", "o": "lab:concept/brain-wallet", "anchor": "#main", "confidence": "high"}, {"s": "econ:transaction-costs", "p": "lab:prerequisiteOf", "o": "crypt:pqc-standards", "anchor": "#main", "confidence": "medium"}, {"s": "crypt:shor-grover", "p": "lab:prerequisiteOf", "o": "crypt:hndl", "anchor": "#main", "confidence": "high"}, {"s": "crypt:rsa", "p": "lab:hasLimitation", "o": "crypt:shor-grover", "anchor": "#main", "confidence": "high"}, {"s": "crypt:elliptic-curve", "p": "lab:hasLimitation", "o": "crypt:shor-grover", "anchor": "#main", "confidence": "high"}, {"s": "crypt:hndl", "p": "lab:addressedBy", "o": "crypt:hybrid-kex", "anchor": "#main", "confidence": "high"}, {"s": "crypt:mosca-inequality", "p": "lab:prerequisiteOf", "o": "crypt:hndl", "anchor": "#main", "confidence": "high"}, {"s": "crypt:lattice-lwe", "p": "lab:partOf", "o": "crypt:pqc-standards", "anchor": "#main", "confidence": "high"}, {"s": "crypt:hybrid-kex", "p": "lab:partOf", "o": "crypt:pqc-standards", "anchor": "#main", "confidence": "high"}, {"s": "crime:synthetic-identity", "p": "lab:relatedTo", "o": "lab:concept/amplification-loop", "anchor": "#main", "confidence": "medium"}, {"s": "lab:concept/amplification-loop", "p": "lab:addressedBy", "o": "crypt:rumor-verification", "anchor": "#main", "confidence": "medium"}, {"s": "lab:method/fifty-minute-lesson", "p": "lab:relatedTo", "o": "lab:concept/risk-three-layers", "anchor": "#main", "confidence": "medium"}, {"s": "lab:concept/amplification-loop", "p": "lab:partOf", "o": "lab:concept/risk-three-layers", "anchor": "#main", "confidence": "high"}, {"s": "lab:concept/pseudonymization", "p": "lab:broader", "o": "lab:topic/privacy", "anchor": "#main", "confidence": "high"}, {"s": "stats:k-anonymity", "p": "lab:broader", "o": "lab:topic/privacy", "anchor": "#main", "confidence": "high"}, {"s": "crime:reidentification", "p": "lab:broader", "o": "lab:topic/privacy", "anchor": "#main", "confidence": "high"}, {"s": "stats:bayes-theorem", "p": "lab:broader", "o": "lab:topic/probability-statistics", "anchor": "#main", "confidence": "high"}, {"s": "lab:concept/information-bits", "p": "lab:broader", "o": "lab:topic/information-theory", "anchor": "#main", "confidence": "high"}, {"s": "crypt:one-time-pad", "p": "lab:broader", "o": "lab:topic/information-theory", "anchor": "#main", "confidence": "high"}, {"s": "lab:concept/far-frr", "p": "lab:broader", "o": "lab:topic/precision-recall", "anchor": "#main", "confidence": "medium"}, {"s": "crypt:lattice-lwe", "p": "lab:broader", "o": "lab:topic/linear-algebra", "anchor": "#main", "confidence": "medium"}], "topicLabels": {"lab:area/math": "수학 기초", "lab:topic/linear-algebra": "선형대수", "lab:topic/probability-statistics": "확률·통계", "lab:topic/calculus-optimization-math": "미적분과 최적화 수학", "lab:topic/information-theory": "정보 이론", "lab:area/ml-basics": "머신러닝 기초", "lab:topic/supervised-learning": "지도 학습", "lab:topic/unsupervised-learning": "비지도 학습 개념", "lab:topic/generalization": "일반화·과적합", "lab:topic/bias-variance": "편향-분산 균형", "lab:topic/data-splitting": "훈련·검증·시험 분리", "lab:topic/feature-engineering": "특징 공학", "lab:topic/rule-vs-learning": "규칙 기반 vs 학습 기반", "lab:area/classical": "고전 모델", "lab:topic/linear-regression": "선형 회귀", "lab:topic/logistic-regression": "로지스틱 회귀", "lab:topic/svm": "서포트 벡터 머신", "lab:topic/knn": "k-최근접 이웃", "lab:topic/decision-tree": "결정 트리", "lab:topic/naive-bayes": "나이브 베이즈", "lab:area/ensemble": "앙상블", "lab:topic/bagging": "배깅", "lab:topic/random-forest": "랜덤 포레스트", "lab:topic/boosting": "부스팅", "lab:topic/stacking": "스태킹", "lab:area/nn-basics": "신경망 기초", "lab:topic/weights-and-biases": "가중치와 편향", "lab:topic/perceptron": "퍼셉트론", "lab:topic/mlp": "다층 퍼셉트론", "lab:topic/activation-function": "활성화 함수", "lab:topic/loss-function": "손실 함수", "lab:topic/backpropagation": "역전파", "lab:topic/universal-approximation": "보편 근사 정리", "lab:area/optimization": "최적화", "lab:topic/gradient-descent": "경사하강법", "lab:topic/sgd-minibatch": "확률적 경사하강·미니배치", "lab:topic/momentum-adam": "모멘텀·Adam", "lab:topic/learning-rate-schedule": "학습률 조정", "lab:area/regularization": "정규화·일반화 기법", "lab:topic/weight-decay": "가중치 감쇠(L2)", "lab:topic/dropout": "드롭아웃", "lab:topic/early-stopping": "조기 종료", "lab:topic/normalization-layers": "정규화 층", "lab:topic/data-augmentation": "데이터 증강", "lab:area/vision": "합성곱·시각", "lab:topic/convolution": "합성곱·가중치 공유", "lab:topic/pooling": "풀링", "lab:topic/receptive-field": "수용 영역", "lab:topic/residual-connections": "잔차 연결", "lab:topic/object-detection": "객체 탐지", "lab:topic/segmentation": "분할", "lab:area/sequence": "시퀀스 모델", "lab:topic/rnn": "순환 신경망", "lab:topic/lstm-gru": "LSTM·GRU", "lab:topic/seq2seq": "시퀀스-투-시퀀스", "lab:topic/time-series": "시계열 예측", "lab:area/attention": "어텐션·트랜스포머", "lab:topic/attention-mechanism": "어텐션 메커니즘", "lab:topic/self-attention": "셀프 어텐션", "lab:topic/multi-head-attention": "멀티헤드 어텐션", "lab:topic/positional-encoding": "위치 인코딩", "lab:topic/transformer": "트랜스포머", "lab:area/language": "언어 모델·자연어 처리", "lab:topic/tokenization": "토큰화", "lab:topic/word-embedding": "단어 임베딩", "lab:topic/pretrained-lm": "사전학습 언어 모델", "lab:topic/transfer-learning": "전이 학습·파인튜닝", "lab:topic/lora": "LoRA·어댑터", "lab:topic/prompting": "프롬프팅", "lab:topic/rag": "검색 증강 생성", "lab:area/generative": "생성 모델", "lab:topic/autoencoder": "오토인코더", "lab:topic/vae": "변분 오토인코더", "lab:topic/gan": "적대적 생성 신경망", "lab:topic/diffusion": "확산 모델", "lab:topic/autoregressive-generation": "자기회귀 생성", "lab:area/representation": "표현 학습", "lab:topic/embedding-space": "임베딩 공간", "lab:topic/self-supervised": "자기지도 학습", "lab:topic/contrastive": "대조 학습", "lab:topic/sparse-representation": "희소 표현", "lab:topic/random-features": "무작위 특징", "lab:topic/multi-task-learning": "멀티태스크 학습", "lab:area/rl": "강화 학습", "lab:topic/mdp": "마르코프 결정 과정", "lab:topic/reward": "보상", "lab:topic/value-function": "가치 함수", "lab:topic/q-learning": "Q-러닝", "lab:topic/policy-gradient": "정책 경사", "lab:topic/exploration": "탐험과 활용", "lab:topic/reward-prediction-error": "보상 예측 오차", "lab:area/unsupervised": "비지도 기법", "lab:topic/clustering": "군집화", "lab:topic/pca": "주성분 분석", "lab:topic/tsne-umap": "t-SNE·UMAP", "lab:topic/density-estimation": "밀도 추정", "lab:topic/anomaly-detection": "이상 탐지", "lab:area/evaluation": "평가", "lab:topic/accuracy-metrics": "정확도·손실 지표", "lab:topic/precision-recall": "정밀도·재현율", "lab:topic/roc-auc": "ROC·AUC", "lab:topic/confusion-matrix": "혼동 행렬", "lab:topic/data-leakage": "데이터 누수", "lab:topic/ablation": "절제 실험", "lab:area/graph": "그래프 학습", "lab:topic/gnn": "그래프 신경망", "lab:topic/message-passing": "메시지 전달", "lab:topic/knowledge-graph": "지식 그래프", "lab:area/systems": "시스템·MLOps", "lab:topic/deployment": "배포", "lab:topic/distribution-shift": "분포 이동", "lab:topic/monitoring": "모니터링", "lab:topic/reproducibility": "재현성", "lab:area/responsible": "책임 있는 AI", "lab:topic/fairness": "공정성", "lab:topic/interpretability": "설명 가능성·해석", "lab:topic/ai-safety": "안전성", "lab:topic/privacy": "프라이버시", "lab:area/neuro": "신경과학과 AI", "lab:topic/biological-neuron": "생물 뉴런과 스파이크", "lab:topic/synaptic-plasticity": "시냅스 가소성", "lab:topic/connectome": "커넥톰", "lab:topic/sensory-processing": "감각 처리", "lab:topic/learning-memory-circuits": "학습·기억 회로", "lab:topic/circuit-methods": "신경 회로 실험 기법"}}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/teach","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"강의자용 가이드","schema:inLanguage":["ko"],"schema:dateCreated":"2026-12-05","schema:version":"1.1","dct:isPartOf":"자물쇠와 열쇠 연구실","schema:about":[{"@id":"lab:method/fifty-minute-lesson"},{"@id":"crypt:password-hashing"},{"@id":"crypt:auth-factors"},{"@id":"crypt:pqc-standards"},{"@id":"crime:expected-utility-crime"}],"schema:educationalLevel":"입문~중급","schema:learningResourceType":"interactive explainer","dct:source":[]},{"@id":"lab:method/fifty-minute-lesson","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"50분 수업 구성","@language":"ko"},{"@value":"50-minute lesson plan","@language":"en"}],"skos:definition":[{"@value":"도입 5분 → 실험 25분 → 대결 토론 10분 → 퀴즈·정리 10분으로 편마다 한 차시를 짜는 수업 흐름.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"series","lab:page":"teach","lab:anchor":"#main","lab:relatedTo":[{"@id":"lab:concept/risk-three-layers"}],"skos:related":[{"@id":"lab:concept/risk-three-layers"}]},{"@id":"lab:concept/risk-three-layers","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"위험의 세 층","@language":"ko"},{"@value":"Three layers of risk","@language":"en"}],"skos:definition":[{"@value":"편마다 1차 기술·2차 신원과 관문·3차 제도와 시장 중 어느 층을 다루는지 표시하는 틀.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"series","lab:page":"teach","lab:anchor":"#main"},{"@id":"crypt:plaintext-storage","@type":["lab:Limitation","skos:Concept"],"skos:prefLabel":[{"@value":"평문 저장","@language":"ko"},{"@value":"Plaintext storage","@language":"en"}],"skos:definition":[{"@value":"비밀번호를 되돌릴 수 있는 형태로 갖고 있어 “비밀번호 찾기”로 원래 비밀번호를 보여 줄 수 있는 저장 방식.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"passwords","lab:page":"teach","lab:anchor":"#main","lab:addressedBy":[{"@id":"crypt:password-hashing"}]},{"@id":"crypt:password-hashing","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"비밀번호 해싱","@language":"ko"},{"@value":"Password hashing","@language":"en"}],"skos:definition":[{"@value":"되돌리는 열쇠가 없는 지문(해시)으로 비밀번호를 저장하는 방식.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"passwords","lab:page":"teach","lab:anchor":"#main","lab:hasLimitation":[{"@id":"lab:concept/rainbow-table"},{"@id":"crypt:credential-stuffing"}],"lab:prerequisiteOf":[{"@id":"lab:concept/brain-wallet"}]},{"@id":"crypt:salt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"솔트","@language":"ko"},{"@value":"Salt","@language":"en"}],"skos:definition":[{"@value":"사람마다 계산을 따로 하게 만들어 미리 만든 답안지를 무력화하는 값으로, 비밀로 숨길 필요는 없다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"passwords","lab:page":"teach","lab:anchor":"#main"},{"@id":"lab:concept/rainbow-table","@type":["lab:Limitation","skos:Concept"],"skos:prefLabel":[{"@value":"레인보우 테이블","@language":"ko"},{"@value":"Rainbow table","@language":"en"}],"skos:definition":[{"@value":"미리 계산해 둔 답안지로 해시를 되돌려 맞춰 보는 방법.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"passwords","lab:page":"teach","lab:anchor":"#main","lab:addressedBy":[{"@id":"crypt:salt"}]},{"@id":"crypt:slow-hash","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"느린 해시","@language":"ko"},{"@value":"Slow hash","@language":"en"}],"skos:definition":[{"@value":"로그인 한 번에는 티가 안 나지만 수십억 번 맞춰 보는 공격자에게만 큰 비용이 되도록 일부러 느리게 만든 해시.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"passwords","lab:page":"teach","lab:anchor":"#main","lab:partOf":[{"@id":"crypt:password-hashing"}],"lab:relatedTo":[{"@id":"crime:expected-utility-crime"}],"skos:related":[{"@id":"crime:expected-utility-crime"}]},{"@id":"crypt:credential-stuffing","@type":["lab:Limitation","skos:Concept"],"skos:prefLabel":[{"@value":"크리덴셜 스터핑","@language":"ko"},{"@value":"Credential stuffing","@language":"en"}],"skos:definition":[{"@value":"다른 곳에서 털린 원문 비밀번호를 그대로 넣는 공격으로, 서비스의 느린 해시가 소용없다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"passwords","lab:page":"teach","lab:anchor":"#main","lab:addressedBy":[{"@id":"crypt:passkey"}]},{"@id":"lab:concept/separation-of-duties","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"직무 분리","@language":"ko"},{"@value":"Separation of duties","@language":"en"}],"skos:definition":[{"@value":"한 사람이 처음부터 끝까지 할 수 없게 해 매수·공모가 필요하도록 범죄 비용을 올리는 통제.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"crime","lab:page":"teach","lab:anchor":"#main","lab:relatedTo":[{"@id":"crime:expected-utility-crime"}],"skos:related":[{"@id":"crime:expected-utility-crime"}]},{"@id":"lab:concept/chinese-wall","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"차이니스 월","@language":"ko"},{"@value":"Chinese wall model","@language":"en"}],"skos:definition":[{"@value":"이미 본 자료에 따라 같은 충돌 집합의 다른 회사 자료가 막히는 접근 통제 모형.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"crime","lab:page":"teach","lab:anchor":"#main","lab:contrastsWith":[{"@id":"lab:concept/separation-of-duties"}]},{"@id":"lab:concept/pseudonymization","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"가명정보","@language":"ko"},{"@value":"Pseudonymized data","@language":"en"}],"skos:definition":[{"@value":"추가 정보가 있으면 다시 알아볼 수 있어 여전히 개인정보로 보호되는 정보(익명정보와 대비).","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"crime","lab:page":"teach","lab:anchor":"#main","lab:hasLimitation":[{"@id":"crime:reidentification"}],"lab:broader":[{"@id":"lab:topic/privacy"}],"skos:broader":[{"@id":"lab:topic/privacy"}]},{"@id":"stats:k-anonymity","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"k-익명성(신규 제안)","@language":"ko"},{"@value":"k-anonymity","@language":"en"}],"skos:definition":[{"@value":"같은 속성 묶음(동치류)에 몇 명이 있는지로 특정 위험을 재는 기준으로, k=1이면 그 한 사람을 가리킨다.","@language":"ko"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"stats","lab:page":"teach","lab:anchor":"#main","lab:broader":[{"@id":"lab:topic/privacy"}],"skos:broader":[{"@id":"lab:topic/privacy"}]},{"@id":"crypt:auth-factors","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"인증 세 요소","@language":"ko"},{"@value":"Three authentication factors","@language":"en"}],"skos:definition":[{"@value":"아는 것·가진 것·나 자체로 본인을 증명하며, 생체는 유출되면 바꿀 수 없다.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"authentication","lab:page":"teach","lab:anchor":"#main"},{"@id":"crypt:totp","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"TOTP","@language":"ko"},{"@value":"Time-based one-time password","@language":"en"}],"skos:definition":[{"@value":"같은 비밀 키와 30초 시각 구간으로 휴대폰과 서버가 같은 숫자를 만드는 일회용 비밀번호.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"authentication","lab:page":"teach","lab:anchor":"#main","lab:partOf":[{"@id":"crypt:auth-factors"}]},{"@id":"crypt:passkey","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"패스키(WebAuthn)","@language":"ko"},{"@value":"Passkey (WebAuthn)","@language":"en"}],"skos:definition":[{"@value":"서명이 진짜 사이트 주소와 묶여 있고 서버에는 공개키만 있어 피싱에 강한 로그인.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"authentication","lab:page":"teach","lab:anchor":"#main","lab:partOf":[{"@id":"crypt:auth-factors"}]},{"@id":"lab:concept/far-frr","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"FAR과 FRR","@language":"ko"},{"@value":"False acceptance and false rejection rates","@language":"en"}],"skos:definition":[{"@value":"생체 인증 기준을 엄격하게 하면 남을 받아들이는 비율은 줄고 나를 거부하는 비율은 느는 맞교환 관계.","@language":"ko"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"authentication","lab:page":"teach","lab:anchor":"#main","lab:partOf":[{"@id":"crypt:auth-factors"}],"lab:broader":[{"@id":"lab:topic/precision-recall"}],"skos:broader":[{"@id":"lab:topic/precision-recall"}]},{"@id":"lab:concept/information-bits","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"정보량(비트)","@language":"ko"},{"@value":"Information in bits","@language":"en"}],"skos:definition":[{"@value":"후보가 절반으로 줄 때마다 1비트를 얻으며, 정보량은 log₂(1/p)로 잰다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"crime","lab:page":"teach","lab:anchor":"#main","lab:prerequisiteOf":[{"@id":"crime:reidentification"}],"lab:broader":[{"@id":"lab:topic/information-theory"}],"skos:broader":[{"@id":"lab:topic/information-theory"}]},{"@id":"stats:bayes-theorem","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"베이즈 정리","@language":"ko"},{"@value":"Bayes theorem","@language":"en"}],"skos:definition":[{"@value":"단서마다 “이 사람일 확률”을 고쳐 조각 정보가 후보를 줄이는 과정을 설명한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"stats","lab:page":"teach","lab:anchor":"#main","lab:prerequisiteOf":[{"@id":"crime:reidentification"}],"lab:broader":[{"@id":"lab:topic/probability-statistics"}],"skos:broader":[{"@id":"lab:topic/probability-statistics"}]},{"@id":"crime:reidentification","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"재식별","@language":"ko"},{"@value":"Re-identification","@language":"en"}],"skos:definition":[{"@value":"흩어진 정보 조각으로 실제 사람을 찾는 일.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"crime","lab:page":"teach","lab:anchor":"#main","lab:evaluatedBy":[{"@id":"stats:k-anonymity"}],"lab:contrastsWith":[{"@id":"crime:synthetic-identity"}],"lab:broader":[{"@id":"lab:topic/privacy"}],"skos:broader":[{"@id":"lab:topic/privacy"}]},{"@id":"crime:synthetic-identity","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"합성 신원","@language":"ko"},{"@value":"Synthetic identity","@language":"en"}],"skos:definition":[{"@value":"흩어진 정보 조각으로 존재하지 않는 사람을 만드는 일.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"crime","lab:page":"teach","lab:anchor":"#main","lab:relatedTo":[{"@id":"lab:concept/amplification-loop"}],"skos:related":[{"@id":"lab:concept/amplification-loop"}]},{"@id":"math:primes","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"소수","@language":"ko"},{"@value":"Prime numbers","@language":"en"}],"skos:definition":[{"@value":"1024비트 근처에서 비율은 약 710분의 1이지만 개수는 약 10^305개인, 희소하지만 부족하지 않은 수.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"math","lab:page":"teach","lab:anchor":"#main","lab:prerequisiteOf":[{"@id":"crypt:rsa"}]},{"@id":"crypt:key-generation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"난수와 키 생성","@language":"ko"},{"@value":"Randomness and key generation","@language":"en"}],"skos:definition":[{"@value":"부팅 직후 난수가 부족하거나 소수를 특정 구조로 만들면 키가 겹치거나 약해진다(공유 소수 사건·ROCA).","@language":"ko"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"public-key","lab:page":"teach","lab:anchor":"#main"},{"@id":"crypt:one-time-pad","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"일회용 패드와 완전 비밀","@language":"ko"},{"@value":"One-time pad and perfect secrecy","@language":"en"}],"skos:definition":[{"@value":"열쇠를 한 번만 쓰면 완전 비밀이 되지만 재사용하면 해독으로 이어진다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"symmetric","lab:page":"teach","lab:anchor":"#main","lab:hasLimitation":[{"@id":"crypt:key-distribution"}],"lab:broader":[{"@id":"lab:topic/information-theory"}],"skos:broader":[{"@id":"lab:topic/information-theory"}]},{"@id":"crypt:key-distribution","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"키 배달 문제","@language":"ko"},{"@value":"Key distribution problem","@language":"en"}],"skos:definition":[{"@value":"1,000명이 서로 대칭키를 나누려면 n(n−1)/2 ≈ 50만 개의 열쇠가 필요하다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"symmetric","lab:page":"teach","lab:anchor":"#main","lab:addressedBy":[{"@id":"crypt:diffie-hellman"}]},{"@id":"crypt:diffie-hellman","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"디피·헬먼","@language":"ko"},{"@value":"Diffie-Hellman","@language":"en"}],"skos:definition":[{"@value":"미리 열쇠를 나누지 않고 공개 통로로 같은 비밀을 만드는 방법.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"public-key","lab:page":"teach","lab:anchor":"#main","lab:prerequisiteOf":[{"@id":"crypt:rsa"}]},{"@id":"crypt:rsa","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"RSA","@language":"ko"},{"@value":"RSA","@language":"en"}],"skos:definition":[{"@value":"공개된 곱 n을 이루는 두 소수가 뒷문(트랩도어)이 되는 공개키 암호.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"public-key","lab:page":"teach","lab:anchor":"#main","lab:hasLimitation":[{"@id":"crypt:key-generation"},{"@id":"crypt:shor-grover"}],"lab:prerequisiteOf":[{"@id":"crypt:digital-signatures"}]},{"@id":"crypt:digital-signatures","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"전자서명","@language":"ko"},{"@value":"Digital signatures","@language":"en"}],"skos:definition":[{"@value":"비밀 키로 만들고 누구나 공개키로 확인하는 서명으로, 비트코인 소유를 증명한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"public-key","lab:page":"teach","lab:anchor":"#main","lab:prerequisiteOf":[{"@id":"crypt:passkey"},{"@id":"crypt:hash-chain"}]},{"@id":"crypt:elliptic-curve","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"타원곡선 암호","@language":"ko"},{"@value":"Elliptic-curve cryptography","@language":"en"}],"skos:definition":[{"@value":"점 P를 k번 더한 Q에서 k를 찾기 어렵다는 타원곡선 이산로그 문제에 기댄 암호.","@language":"ko"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"public-key","lab:page":"teach","lab:anchor":"#main","lab:contrastsWith":[{"@id":"crypt:lattice-lwe"}],"lab:hasLimitation":[{"@id":"crypt:shor-grover"}]},{"@id":"crypt:lattice-lwe","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"격자·LWE","@language":"ko"},{"@value":"Lattices and LWE","@language":"en"}],"skos:definition":[{"@value":"짧고 반듯한 좋은 기준 벡터가 비밀 키가 되고, 공개되는 나쁜 기저로는 가까운 점 찾기가 어려운 암호.","@language":"ko"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"lattice-pqc","lab:page":"teach","lab:anchor":"#main","lab:partOf":[{"@id":"crypt:pqc-standards"}],"lab:broader":[{"@id":"lab:topic/linear-algebra"}],"skos:broader":[{"@id":"lab:topic/linear-algebra"}]},{"@id":"crypt:hash-chain","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"해시 사슬","@language":"ko"},{"@value":"Hash chain","@language":"en"}],"skos:definition":[{"@value":"각 블록이 앞 블록의 해시를 품어 중간 기록을 바꾸면 그 뒤 모든 지문이 어긋나는 장부.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"hash","lab:page":"teach","lab:anchor":"#main"},{"@id":"lab:concept/brain-wallet","@type":["lab:Limitation","skos:Concept"],"skos:prefLabel":[{"@value":"브레인 월렛","@language":"ko"},{"@value":"Brain wallet","@language":"en"}],"skos:definition":[{"@value":"사람이 고른 문장으로 만든 지갑 키로, 후보가 적어 사전으로 맞춰 볼 수 있어 빨리 털린다.","@language":"ko"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"passwords","lab:page":"teach","lab:anchor":"#main","lab:relatedTo":[{"@id":"crypt:credential-stuffing"}],"skos:related":[{"@id":"crypt:credential-stuffing"}]},{"@id":"econ:transaction-costs","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"거래비용(신규 제안)","@language":"ko"},{"@value":"Transaction costs","@language":"en"}],"skos:definition":[{"@value":"명령할 주체가 없는 시스템이 합의로 바꿀 때 드는 조정·검증·네트워킹 비용.","@language":"ko"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"econ","lab:page":"teach","lab:anchor":"#main","lab:prerequisiteOf":[{"@id":"crypt:pqc-standards"}]},{"@id":"crypt:shor-grover","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"쇼어·그로버","@language":"ko"},{"@value":"Shor and Grover algorithms","@language":"en"}],"skos:definition":[{"@value":"쇼어는 주기 구조가 있는 인수분해·이산로그를 풀고, 대칭키·해시는 그로버의 제곱근 가속만 받는다.","@language":"ko"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"cryptanalysis-ai","lab:page":"teach","lab:anchor":"#main","lab:prerequisiteOf":[{"@id":"crypt:hndl"}]},{"@id":"crypt:mosca-inequality","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"모스카 부등식","@language":"ko"},{"@value":"Mosca inequality","@language":"en"}],"skos:definition":[{"@value":"x+y>z이면 비밀 유지 기간이 끝나기 전에 풀릴 수 있다는 판정식.","@language":"ko"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"lattice-pqc","lab:page":"teach","lab:anchor":"#main","lab:prerequisiteOf":[{"@id":"crypt:hndl"}]},{"@id":"crypt:hndl","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"지금 훔치고 나중에 푼다","@language":"ko"},{"@value":"Harvest now, decrypt later","@language":"en"}],"skos:definition":[{"@value":"오늘 가로챈 암호문을 나중에 풀 수 있어 키 교환을 서명보다 먼저 바꾸는 이유.","@language":"ko"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"cryptanalysis-ai","lab:page":"teach","lab:anchor":"#main","lab:addressedBy":[{"@id":"crypt:hybrid-kex"}]},{"@id":"crypt:rumor-verification","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"루머 검증","@language":"ko"},{"@value":"Rumor verification","@language":"en"}],"skos:definition":[{"@value":"공개 → 재현 → 독립 검토 → 표준기관 권고 네 단계로 암호 소문을 확인하는 절차.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"cryptanalysis-ai","lab:page":"teach","lab:anchor":"#main"},{"@id":"crypt:hybrid-kex","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"하이브리드 키 교환","@language":"ko"},{"@value":"Hybrid key exchange","@language":"en"}],"skos:definition":[{"@value":"기존 방식과 양자내성 방식으로 만든 비밀을 함께 써 둘 다 깨져야 뚫리게 하는 키 교환.","@language":"ko"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"lattice-pqc","lab:page":"teach","lab:anchor":"#main","lab:partOf":[{"@id":"crypt:pqc-standards"}]},{"@id":"crypt:pqc-standards","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"양자내성 표준","@language":"ko"},{"@value":"Post-quantum standards","@language":"en"}],"skos:definition":[{"@value":"NIST 표준(SLH-DSA 등)과 한국형 4종(SMAUG-T·NTRU+·HAETAE·AIMer)처럼 양자 이후를 대비한 알고리즘 표준.","@language":"ko"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"lattice-pqc","lab:page":"teach","lab:anchor":"#main"},{"@id":"crime:expected-utility-crime","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"범죄의 기대효용","@language":"ko"},{"@value":"Expected utility of crime","@language":"en"}],"skos:definition":[{"@value":"베커 모형의 π·g − p·f − c로 범죄자의 기대이익을 계산하며, 개인은 확인 절차로 성공 확률 π를 낮출 수 있다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"crime","lab:page":"teach","lab:anchor":"#main"},{"@id":"lab:concept/amplification-loop","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"증폭 고리","@language":"ko"},{"@value":"Amplification loop","@language":"en"}],"skos:definition":[{"@value":"기술 사건이 공포 이야기로 번지고 사칭 사기의 미끼가 되는 고리로, 사실 확인·관문 강화·마감 공지가 계수를 1 아래로 낮춘다.","@language":"ko"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"series","lab:page":"teach","lab:anchor":"#main","lab:addressedBy":[{"@id":"crypt:rumor-verification"}],"lab:partOf":[{"@id":"lab:concept/risk-three-layers"}]}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "讲师指南", "number": "teach", "series": "锁与钥匙实验室", "about": ["lab:method/fifty-minute-lesson", "crypt:password-hashing", "crypt:auth-factors", "crypt:pqc-standards", "crime:expected-utility-crime"], "basedOn": [], "educationalLevel": "입문~중급", "creator": [{"name": "Ahn Sangsun", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "date": "2026-12-05", "version": "1.1", "language": ["zh"], "license": "https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hans", "url": "https://adminmrobo.github.io/lock_and_key_lab/teach.html", "registry": "KG_00_registry 0.2", "learningResourceType": "interactive explainer", "seeAlso": "", "suggestedCitation": "Ahn Sangsun (2026). 讲师指南. 锁与钥匙研究室 teach, v1.1.", "title_ko": "강의자용 가이드", "series_ko": "자물쇠와 열쇠 연구실", "suggestedCitation_ko": "Ahn Sangsun (2026). 강의자용 가이드. 자물쇠와 열쇠 연구실 teach, v1.1.", "translationOf": "teach.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">文 · Ahn Sangsun（M-Robo 公司 CEO） · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">作者介绍</a> · v0.3（网络连载初版，2026-12-04）<br>这是《锁与钥匙》的网络连载版。原本是一份书稿，网络版是在书稿基础上加入对话·实验·知识索引制作而成。标为“模拟值”·“模型”的数值是用于说明的假想值，并非真实统计。X1~X3不是真正的犯罪者，而是扮演角色的替身。攻击只讲到“为什么能得逞”，不写具体步骤。实验输入值不会发送到服务器。 · <a href="references.html">参考文献</a> · <a href="data.html">模拟数据</a> · <a href="https://adminmrobo.github.io/ai_crime_lab/">姊妹系列：AI犯罪实验室</a><br>正文 © 2026 Ahn Sangsun，<a href="https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hans">CC BY-NC 4.0</a></footer></main></div><script src="assets/lk.zh.js"></script><!-- lab-kg:script -->
+<script>
+/* ai-lab-retrofit 휴대판 (색 변수가 없는 페이지에서도 동작) */
+/* ══ KG: 지식 색인(#kg) + 온톨로지·서지 꾸러미(#export) — 공용 모듈 ══
+   데이터 블록: #kg-raw(중립 JSON), #refs-csl(CSL-JSON), #page-meta, #kg-ld(빌드 때 생성)
+   외부 라이브러리 없음. 모든 내보내기는 kg-raw에서 만든다. */
+var KGX=(function(){
+'use strict';
+function $id(i){return document.getElementById(i);}
+function J(id){var e=$id(id); return e?JSON.parse(e.textContent):null;}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function el(tag,cls,html){var e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e;}
+
+var TYPE={Concept:['概念','#82b8ff'],Method:['方法','#5ee39c'],BioAnalogue:['生物对应','#ef5b5b'],Claim:['主张','#f1b646'],
+  Question:['开放问题','#d672d6'],Limitation:['局限','#ff9a7a'],Task:['课题','#7fe0c8'],Metric:['指标','#b9a8ff'],
+  Dataset:['数据','#c9c4a4'],Simulation:['模拟','#8a88a8'],QuizItem:['测验','#6f6d8c'],Work:['文献','#e0d7a8'],
+  Area:['领域','#eceaf3'],Topic:['主题','#9d9bb8'],Analogy:['比喻','#ff86b8'],Term:['术语','#82b8ff'],
+  Theory:['理论·模型','#9ab0d0'],Assumption:['假设','#c9b8ff'],Identity:['恒等式','#b8a27a'],Standard:['标准·法规','#d9a066'],
+  Account:['会计科目','#b8a27a'],Indicator:['官方指标','#7fd1a8'],Distribution:['概率分布','#9ab0d0'],Framework:['分析框架','#d98c6a']};
+var REL={prerequisiteOf:'需先了解',hasLimitation:'局限',addressedBy:'已解决',partOf:'部分',bioAnalogueOf:'生物对应',
+  contrastsWith:'对比',supports:'支持',assertedIn:'出处',evaluatedBy:'以指标评估',evaluatedOn:'以数据评估',
+  demonstratedBy:'模拟',raises:'引出问题',relatedTo:'相关',solves:'待解决课题',analogyOf:'比喻',assesses:'测验确认',
+  broader:'上位主题',explainedIn:'讲解位置',inspiredBy:'构想',assumes:'假设',derivedFrom:'推导自',governedBy:'基准',
+  supersededBy:'经修订替代',measuredBy:'以指标衡量',appliesIn:'适用辖区'};
+function tl(t){return (TYPE[t]||[t])[0];} function tc(t){return (TYPE[t]||[0,'#9d9bb8'])[1];}
+function pn(p){return p.replace(/^lab:/,'');}
+function lab(n){return n.label?(n.label['zh']||n.label.en||n.label.ko):n.id;}
+
+/* ── 변환기 ─────────────────────────────────────────── */
+var NS='urn:lab:';
+var CTX={'@vocab':NS,lab:NS,skos:'http://www.w3.org/2004/02/skos/core#',schema:'https://schema.org/',
+  dct:'http://purl.org/dc/terms/',prov:'http://www.w3.org/ns/prov#',rdfs:'http://www.w3.org/2000/01/rdf-schema#'};
+var SKOS_T={Concept:1,Method:1,Task:1,Term:1,Limitation:1,BioAnalogue:1,Metric:1,Area:1,Topic:1,Theory:1,Assumption:1,Identity:1,Account:1,Distribution:1,Framework:1};
+var SCH_T={Work:'schema:ScholarlyArticle',Claim:'schema:Claim',Dataset:'schema:Dataset',QuizItem:'schema:Question',Question:'schema:Question',Simulation:'schema:SoftwareApplication',Standard:'schema:Legislation',Indicator:'schema:StatisticalVariable'};
+function lit(o){var a=[]; Object.keys(o||{}).forEach(function(k){ var v=o[k]; (Array.isArray(v)?v:[v]).forEach(function(x){a.push({'@value':x,'@language':k});});}); return a;}
+function toJsonLd(g,meta){
+  var graph=g.nodes.map(function(n){
+    var t=['lab:'+n.type]; if(SKOS_T[n.type])t.push('skos:Concept'); if(SCH_T[n.type])t.push(SCH_T[n.type]);
+    var o={'@id':n.id,'@type':t,'skos:prefLabel':lit(n.label)};
+    if(n.altLabel)o['skos:altLabel']=lit(n.altLabel);
+    if(n.definition)o['skos:definition']=lit(n.definition);
+    ['level','status','confidence','coverage','family','page','anchor'].forEach(function(k){ if(n[k]!=null)o['lab:'+k]=n[k];});
+    (n.match||[]).forEach(function(m){ var p=m.rel==='exact'?'skos:exactMatch':'skos:closeMatch'; (o[p]=o[p]||[]).push({'@id':m.iri});});
+    return o;});
+  var byS={}; graph.forEach(function(o){byS[o['@id']]=o;});
+  g.edges.forEach(function(e){ var s=byS[e.s]; if(!s)return; var k=e.p; (s[k]=s[k]||[]).push({'@id':e.o});
+    if(e.p==='lab:broader')(s['skos:broader']=s['skos:broader']||[]).push({'@id':e.o});
+    if(e.p==='lab:assertedIn')(s['prov:wasDerivedFrom']=s['prov:wasDerivedFrom']||[]).push({'@id':e.o});
+    if(e.p==='lab:relatedTo')(s['skos:related']=s['skos:related']||[]).push({'@id':e.o}); });
+  if(meta)graph.unshift({'@id':NS+'page/'+meta.number,'@type':['schema:LearningResource','schema:WebPage'],'schema:name':meta.title,
+    'schema:inLanguage':meta.language,'schema:dateCreated':meta.date,'schema:version':meta.version,'dct:isPartOf':meta.series,
+    'schema:about':(meta.about||[]).map(function(a){return {'@id':a};}),'schema:educationalLevel':meta.educationalLevel,
+    'schema:learningResourceType':meta.learningResourceType,'dct:source':(meta.basedOn||[]).map(function(b){return {'@id':'lab:work/'+b};})});
+  return {'@context':CTX,'@graph':graph};
+}
+function ttlS(s){return '"'+String(s).replace(/\\/g,'\\\\').replace(/"/g,'\\"').replace(/\n/g,'\\n')+'"';}
+function ttlI(id){return id.indexOf('lab:')===0?'lab:'+id.slice(4).replace(/[^A-Za-z0-9_\-]/g,function(c){return c==='/'?'_':encodeURIComponent(c).replace(/%/g,'_');}):'<'+id+'>';}
+function toTurtle(g){
+  var L=['@prefix lab: <'+NS+'> .','@prefix skos: <http://www.w3.org/2004/02/skos/core#> .','@prefix schema: <https://schema.org/> .',
+    '@prefix prov: <http://www.w3.org/ns/prov#> .',''];
+  var out={}; g.edges.forEach(function(e){(out[e.s]=out[e.s]||[]).push(e);});
+  g.nodes.forEach(function(n){
+    var P=['a lab:'+n.type+(SKOS_T[n.type]?', skos:Concept':'')];
+    Object.keys(n.label||{}).forEach(function(k){P.push('skos:prefLabel '+ttlS(n.label[k])+'@'+k);});
+    Object.keys(n.altLabel||{}).forEach(function(k){[].concat(n.altLabel[k]).forEach(function(v){P.push('skos:altLabel '+ttlS(v)+'@'+k);});});
+    Object.keys(n.definition||{}).forEach(function(k){P.push('skos:definition '+ttlS(n.definition[k])+'@'+k);});
+    if(n.status)P.push('lab:status '+ttlS(n.status)); if(n.level!=null)P.push('lab:level '+n.level);
+    if(n.anchor)P.push('lab:anchor '+ttlS(n.anchor));
+    (out[n.id]||[]).forEach(function(e){P.push(ttlI(e.p)+' '+ttlI(e.o)); if(e.p==='lab:broader')P.push('skos:broader '+ttlI(e.o));});
+    L.push(ttlI(n.id)+'\n  '+P.join(' ;\n  ')+' .\n');});
+  return L.join('\n');
+}
+function csvq(v){v=v==null?'':String(v); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
+function toNodesCsv(g){return ['id,type,label_ko,label_en,status,level,family,page,anchor,coverage,confidence'].concat(g.nodes.map(function(n){
+  return [n.id,n.type,n.label&&n.label.ko,n.label&&n.label.en,n.status,n.level,n.family,n.page,n.anchor,n.coverage,n.confidence].map(csvq).join(',');})).join('\r\n');}
+function toEdgesCsv(g){return ['source,predicate,target,anchor,confidence'].concat(g.edges.map(function(e){return [e.s,e.p,e.o,e.anchor,e.confidence].map(csvq).join(',');})).join('\r\n');}
+function toMermaid(g){
+  var keep=g.nodes.filter(function(n){return n.type!=='QuizItem'&&n.type!=='Simulation'&&n.type!=='Work';}).slice(0,40);
+  var ix={}; keep.forEach(function(n,i){ix[n.id]='n'+i;});
+  var L=['graph LR']; keep.forEach(function(n){L.push('  '+ix[n.id]+'["'+lab(n).replace(/"/g,"'")+'"]');});
+  g.edges.forEach(function(e){ if(ix[e.s]&&ix[e.o])L.push('  '+ix[e.s]+' -- '+(REL[pn(e.p)]||pn(e.p))+' --> '+ix[e.o]);});
+  return L.join('\n');
+}
+function toProvCsv(g,refs){
+  var R={}; refs.forEach(function(r){R[r.id]=r;});
+  var L=['item,kind,work,loc,confidence,verified,pageAnchor'];
+  g.nodes.forEach(function(n){(n.source||[]).forEach(function(s){ var r=R[s.ref]; var v=r&&r.lab&&r.lab.verified;
+    L.push([n.id,'node',s.ref,s.loc||'',n.confidence,v?(v.title&&v.year&&v.venue?'bib-checked':'partial'):'no',n.anchor].map(csvq).join(','));});});
+  g.edges.forEach(function(e){ if(e.p==='lab:assertedIn')L.push([e.s+' '+e.p+' '+e.o,'edge',e.o.replace('lab:work/',''),'',e.confidence,'',e.anchor].map(csvq).join(','));});
+  return L.join('\r\n');
+}
+/* CSL → BibTeX · RIS · 문장 */
+var BIBT={'article-journal':'article','paper-conference':'inproceedings','book':'book','chapter':'incollection','webpage':'misc','dataset':'misc','report':'techreport','thesis':'phdthesis','software':'misc'};
+var RIST={'article-journal':'JOUR','paper-conference':'CPAPER','book':'BOOK','chapter':'CHAP','webpage':'ELEC','dataset':'DATA','report':'RPRT','thesis':'THES','software':'COMP'};
+function names(a){return (a||[]).map(function(p){return p.literal||(p.family+(p.given?', '+p.given:''));});}
+function yr(r){return r.issued&&r.issued['date-parts']&&r.issued['date-parts'][0][0];}
+function toBib(r){var f=[],add=function(k,v){ if(v!==undefined&&v!==null&&v!=='')f.push('  '+k+' = {'+v+'}');};
+  add('title',r.title); add('author',names(r.author).map(function(n){return n==='et al.'?'others':n;}).join(' and ')); add('year',yr(r));
+  add(r.type==='article-journal'?'journal':'booktitle',r['container-title']); add('volume',r.volume); add('number',r.issue);
+  add('pages',(r.page||'').replace('-','--')); add('publisher',r.publisher); add('doi',r.DOI); add('url',r.URL);
+  if(r.lab&&r.lab.note)add('note',r.lab.note);
+  return '@'+(BIBT[r.type]||'misc')+'{'+r.id+',\n'+f.join(',\n')+'\n}';}
+function toRis(r){var L=['TY  - '+(RIST[r.type]||'GEN')],add=function(t,v){ if(v)L.push(t+'  - '+v);};
+  add('TI',r.title); names(r.author).forEach(function(n){add('AU',n);}); add('PY',yr(r)); add('T2',r['container-title']);
+  add('VL',r.volume); add('IS',r.issue); var pg=(r.page||'').split('-'); add('SP',pg[0]); add('EP',pg[1]); add('DO',r.DOI); add('UR',r.URL);
+  if(r.lab&&r.lab.note)add('N1',r.lab.note); L.push('ER  - '); return L.join('\r\n');}
+function toText(r){ var a=names(r.author), first=a[0]?a[0].split(',')[0]:''; var au=a.length>2||a.indexOf('et al.')>=0?first+' 等':a.map(function(x){return x.split(',')[0];}).join(' & ');
+  return au+' ('+(yr(r)||'年份不详')+'). '+r.title+'. '+(r['container-title']||'')+(r.volume?', '+r.volume:'')+(r.issue?'('+r.issue+')':'')+(r.page?', '+r.page:'')+'.'+(r.DOI?' https://doi.org/'+r.DOI:'');}
+function pageBib(m){var f=['  title = {'+m.title+'}','  year = {'+m.date.slice(0,4)+'}','  howpublished = {'+m.series+' '+m.number+', v'+m.version+'}'];
+  if(m.creator&&m.creator.length&&m.creator[0].name)f.unshift('  author = {'+m.creator.map(function(c){return c.name;}).join(' and ')+'}'); if(m.url)f.push('  url = {'+m.url+'}');
+  return '@misc{lab_page_'+m.number+',\n'+f.join(',\n')+'\n}';}
+function pageRis(m){var L=['TY  - ELEC','TI  - '+m.title]; (m.creator||[]).forEach(function(c){ if(c.name)L.push('AU  - '+c.name);}); L.push('PY  - '+m.date.slice(0,4),'T2  - '+m.series,'ET  - '+m.version); if(m.url)L.push('UR  - '+m.url); L.push('ER  - '); return L.join('\r\n');}
+function pageText(m){ var who=(m.creator||[]).filter(function(c){return c.name;}).map(function(c){return c.name;}).join(', ')||'{作者}';
+  return who+' ('+m.date.slice(0,4)+'). '+m.title+'. '+m.series+' '+m.number+', v'+m.version+'.'+(m.url?' '+m.url:'');}
+
+/* ── ZIP (압축 없음) ─────────────────────────────────── */
+var CRC=(function(){var t=[],c;for(var n=0;n<256;n++){c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}
+  return function(u8){var x=0xFFFFFFFF;for(var i=0;i<u8.length;i++)x=t[(x^u8[i])&255]^(x>>>8);return (x^0xFFFFFFFF)>>>0;};})();
+function makeZip(files){
+  var enc=new TextEncoder(),parts=[],central=[],off=0;
+  function u16(v){return [v&255,(v>>8)&255];} function u32(v){return [v&255,(v>>8)&255,(v>>16)&255,(v>>>24)&255];}
+  files.forEach(function(f){var name=enc.encode(f.name),data=enc.encode(f.text),crc=CRC(data);
+    var head=[].concat(u32(0x04034b50),u16(20),u16(0x0800),u16(0),u16(0),u16(0),u32(crc),u32(data.length),u32(data.length),u16(name.length),u16(0));
+    parts.push(new Uint8Array(head),name,data);
+    central.push(new Uint8Array([].concat(u32(0x02014b50),u16(20),u16(20),u16(0x0800),u16(0),u16(0),u16(0),u32(crc),u32(data.length),u32(data.length),
+      u16(name.length),u16(0),u16(0),u16(0),u16(0),u32(0),u32(off))),name);
+    off+=head.length+name.length+data.length;});
+  var cdLen=0; central.forEach(function(c){parts.push(c); cdLen+=c.length;});
+  parts.push(new Uint8Array([].concat(u32(0x06054b50),u16(0),u16(0),u16(files.length),u16(files.length),u32(cdLen),u32(off),u16(0))));
+  return new Blob(parts,{type:'application/zip'});
+}
+/* 내려받기: claude.ai 아티팩트 안에서는 downloads 능력, 파일로 열면 일반 링크 */
+var DLP=(window.claude&&typeof window.claude.use==='function')?window.claude.use('downloads').catch(function(){return null;}):Promise.resolve(null);
+var OKX=/\.(json|txt|csv|md|zip|html|svg|pdf)$/i;
+function anchorSave(blob,name){var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name;
+  document.body.appendChild(a); a.click(); setTimeout(function(){URL.revokeObjectURL(a.href); a.remove();},800);}
+function download(blob,name){
+  return DLP.then(function(d){
+    if(!d){anchorSave(blob,name); return;}
+    var fn=OKX.test(name)?name:name+'.txt';   // .bib .ris .ttl .jsonld 은 .txt를 붙여 저장 (확장자만 지우면 원래 형식)
+    return d.save({filename:fn,data:blob}).catch(function(e){ if(e&&e.code==='declined')return;
+      if(e&&(e.code==='unavailable'||e.code==='not_granted'))anchorSave(blob,name);
+      else console.warn('保存失败',e&&e.code);});
+  });
+}
+function dlText(text,name,type){download(new Blob([text],{type:(type||'text/plain')+';charset=utf-8'}),name);}
+
+/* ── 범위 ───────────────────────────────────────────── */
+function filterScope(KG,scope){
+  if(scope==='all')return KG;
+  var keepT={terms:{Concept:1,Method:1,BioAnalogue:1,Limitation:1,Task:1,Metric:1,Dataset:1},
+             claims:{Claim:1,Work:1},prereq:null}[scope];
+  var nodes,edges;
+  if(scope==='prereq'){ edges=KG.edges.filter(function(e){return e.p==='lab:prerequisiteOf'||e.p==='lab:hasLimitation'||e.p==='lab:addressedBy';});
+    var ids={}; edges.forEach(function(e){ids[e.s]=1;ids[e.o]=1;}); nodes=KG.nodes.filter(function(n){return ids[n.id];}); }
+  else { nodes=KG.nodes.filter(function(n){return keepT[n.type];}); var ix={}; nodes.forEach(function(n){ix[n.id]=1;});
+    if(scope==='claims'){ KG.edges.forEach(function(e){ if(e.p==='lab:supports'&&ix[e.s])ix[e.o]=2;});
+      nodes=KG.nodes.filter(function(n){return ix[n.id];}); }
+    edges=KG.edges.filter(function(e){return ix[e.s]&&(ix[e.o]||/^lab:(topic|area)\//.test(e.o));}); }
+  return {version:KG.version,page:KG.page,scope:scope,nodes:nodes,edges:edges};
+}
+function readme(meta,g,refs){
+  var un=refs.filter(function(r){var v=r.lab&&r.lab.verified; return !v||Object.keys(v).some(function(k){return !v[k];});});
+  return ['本体·文献包 — '+meta.title,'系列： '+meta.series+' '+meta.number+' · 版本 '+meta.version+' · 创建日期 '+meta.date,'',
+   '范围： '+(g.scope||'all')+' · 节点 '+g.nodes.length+' · 关系 '+g.edges.length+' · 文献 '+refs.length,'',
+   '[文件]','manifest.json 清单 · page_meta.json 页面书目 · kg.json 中性图（原始） · kg.jsonld JSON-LD · kg.ttl Turtle',
+   'nodes.csv / edges.csv 表格（UTF-8 BOM） · references.csl.json 参考文献原始数据 · references.bib BibTeX · references.ris RIS',
+   'provenance.csv 主张↔文献对应 · mermaid.md 绘图用','',
+   '[引用本页]',pageText(meta),'',
+   '[待核实]',(un.length?un.map(function(r){var v=r.lab.verified;return '- '+r.id+': '+Object.keys(v).filter(function(k){return !v[k];}).join(', ');}).join('\n'):'- 文献书目条目均已核实'),
+   '- 主张（Claim）的原文位置（页码·图号）尚为空。请对照原文填写 provenance.csv 的 loc。',
+   '- 页面作者姓名·许可·公开地址留空，由用户填写。','',
+   '[规则] lab: 前缀 IRI 为 '+NS+' （临时）。外部本体 ID 只放入已核实的，使用 skos:exactMatch/closeMatch。',
+   '[注意] 骨架领域（lab:topic/*、lab:area/*）是作者草稿，并非官方分类体系。'].join('\n');
+}
+function buildPackage(scope){
+  var KG=J('kg-raw'),REF=J('refs-csl'),META=J('page-meta'); var g=filterScope(KG,scope);
+  var used={}; g.nodes.forEach(function(n){(n.source||[]).forEach(function(s){used[s.ref]=1;}); if(n.type==='Work')used[n.id.replace('lab:work/','')]=1;});
+  var refs=scope==='all'?REF:REF.filter(function(r){return used[r.id];});
+  var files=[{name:'page_meta.json',text:JSON.stringify(META,null,2)},{name:'kg.json',text:JSON.stringify(g,null,2)},
+    {name:'kg.jsonld',text:JSON.stringify(toJsonLd(g,META),null,2)},{name:'kg.ttl',text:toTurtle(g)},
+    {name:'nodes.csv',text:'﻿'+toNodesCsv(g)},{name:'edges.csv',text:'﻿'+toEdgesCsv(g)},
+    {name:'references.csl.json',text:JSON.stringify(refs,null,2)},{name:'references.bib',text:[pageBib(META)].concat(refs.map(toBib)).join('\n\n')},
+    {name:'references.ris',text:[pageRis(META)].concat(refs.map(toRis)).join('\r\n')},{name:'provenance.csv',text:'﻿'+toProvCsv(g,refs)},
+    {name:'mermaid.md',text:'```mermaid\n'+toMermaid(g)+'\n```\n'},{name:'README.txt',text:readme(META,g,refs)}];
+  files.unshift({name:'manifest.json',text:JSON.stringify({package:'lab-kg',packageVersion:'1.0',page:META.number,pageId:KG.page,pageVersion:META.version,
+    registry:META.registry||'',created:META.date,scope:scope,counts:{nodes:g.nodes.length,edges:g.edges.length,refs:refs.length},
+    files:files.map(function(f){return f.name;})},null,2)});
+  return files;
+}
+
+/* ── 공통 화면 조각 ─────────────────────────────────── */
+var CSS='.kgx-sec{background:var(--bg,#13141f);color:var(--text,#eceaf3);padding:48px 0;font-family:inherit}.kgx-sec .kgx-wrap{max-width:1080px;margin:0 auto;padding:0 16px}.kgx-sec h2{margin:0 0 6px;font-size:24px}.kgx-sec .kgx-sub{color:var(--muted,#9d9bb8);margin:0 0 18px}\
+\
+.kgx .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}\
+.kgx input[type=search]{flex:1 1 220px;min-width:0;background:var(--panel2,#25283a);border:1px solid var(--rule,#363a52);color:var(--text,#eceaf3);border-radius:8px;padding:8px 12px;font:inherit;font-size:15px}\
+.kgx .tchip{font-size:12.5px;border-radius:999px;padding:3px 10px;border:1px solid var(--rule,#363a52);background:var(--panel2,#25283a);color:var(--muted,#9d9bb8);cursor:pointer}\
+.kgx .tchip[aria-pressed=true]{color:#13141f;font-weight:700}\
+.kgx .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px}\
+@media (max-width:860px){.kgx .grid2{grid-template-columns:1fr}}\
+.kgx .list{max-height:520px;overflow:auto;border:1px solid var(--rule,#363a52);border-radius:10px;background:var(--panel,#1c1e2d)}\
+.kgx .it{padding:10px 14px;border-bottom:1px solid var(--rule,#363a52);cursor:pointer}\
+.kgx .it:last-child{border-bottom:0}.kgx .it:hover{background:var(--panel2,#25283a)}\
+.kgx .it.sel{background:var(--panel2,#25283a);box-shadow:inset 3px 0 0 var(--gfp,#5ee39c)}\
+.kgx .it .h{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}\
+.kgx .it .nm{font-weight:700}.kgx .it .en{color:var(--muted,#9d9bb8);font-size:13px}\
+.kgx .ty{font-size:11.5px;border-radius:5px;padding:0 6px;color:#13141f;font-weight:700;white-space:nowrap}\
+.kgx .it .df{color:#d7d4e6;font-size:14px;margin:3px 0 0}\
+.kgx .it .more{display:none;margin-top:6px;font-size:13.5px;color:var(--muted,#9d9bb8)}.kgx .it.sel .more{display:block}\
+.kgx .it a{color:var(--gfp,#5ee39c)}\
+.kgx .rel{display:inline-block;margin:2px 6px 2px 0;padding:1px 8px;border-radius:6px;background:var(--bg,#13141f);border:1px solid var(--rule,#363a52);font-size:12.5px;cursor:pointer;color:var(--text,#eceaf3)}\
+.kgx .gbox{position:relative;border:1px solid var(--rule,#363a52);border-radius:10px;background:#101119;overflow:hidden}\
+.kgx .gbox canvas{display:block;width:100%;height:420px}\
+.kgx .legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--muted,#9d9bb8);margin-top:8px}\
+.kgx .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}\
+.kgx .path{display:flex;flex-wrap:wrap;gap:6px;align-items:center}\
+.kgx .path span.s{background:var(--panel2,#25283a);border:1px solid var(--rule,#363a52);border-radius:8px;padding:4px 10px;font-size:14px}\
+.kgx .path span.a{color:var(--muted,#9d9bb8)}.kgx .path span.lim{border-color:#ff9a7a;color:#ffbda8}\
+.kgx .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}\
+.kgx .stats div{background:var(--panel,#1c1e2d);border:1px solid var(--rule,#363a52);border-radius:10px;padding:10px 12px}\
+.kgx .stats b{display:block;font-size:24px;font-variant-numeric:tabular-nums}.kgx .stats span{color:var(--muted,#9d9bb8);font-size:13px}\
+.kgx .say{display:flex;gap:12px;align-items:flex-start;margin:6px 0 14px}\
+.kgx .say .who{flex:none;width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:13px;color:#13141f}\
+.kgx .say p{margin:0;background:var(--panel2,#25283a);border:1px solid var(--rule,#363a52);border-radius:12px;padding:10px 14px;font-size:15px}\
+.kgx .refs .r{padding:12px 14px;border-bottom:1px solid var(--rule,#363a52)}.kgx .refs .r:last-child{border-bottom:0}\
+.kgx .badge{display:inline-block;font-size:11.5px;border-radius:5px;padding:0 6px;margin-left:6px;font-weight:700}\
+.kgx .badge.ok{background:var(--gfp,#5ee39c);color:#0d2419}.kgx .badge.no{background:transparent;border:1px solid var(--amber,#f1b646);color:var(--amber,#f1b646)}\
+.kgx .badge.role{background:var(--panel2,#25283a);color:var(--muted,#9d9bb8);border:1px solid var(--rule,#363a52)}\
+.kgx pre.cite{white-space:pre-wrap;word-break:break-word;background:#101119;border:1px solid var(--rule,#363a52);border-radius:8px;padding:10px 12px;font-size:13px;margin:8px 0;max-height:220px;overflow:auto}\
+.kgx .files{display:flex;flex-wrap:wrap;gap:6px}\
+.kgx .todo li{margin:4px 0;color:#d7d4e6}\
+.kgx h3{font-size:17px;margin:20px 0 8px}\
+';
+function addCss(){ if($id('kgx-css'))return; var s=el('style'); s.id='kgx-css'; s.textContent=CSS; document.head.appendChild(s);}
+function copy(text,btn){ function ok(){var o=btn.textContent; btn.textContent='已复制'; setTimeout(function(){btn.textContent=o;},1200);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(ok,fallback);} else fallback();
+  function fallback(){var p=btn.parentNode.parentNode.querySelector('pre.cite'); if(p){var r=document.createRange(); r.selectNodeContents(p); var s=getSelection(); s.removeAllRanges(); s.addRange(r);} btn.textContent='已选中 — Ctrl+C';}}
+
+/* ── 지식 색인 ──────────────────────────────────────── */
+function mountIndex(root){
+  var KG=J('kg-raw'); var N={},OUT={},IN={};
+  KG.nodes.forEach(function(n){N[n.id]=n;OUT[n.id]=[];IN[n.id]=[];});
+  KG.edges.forEach(function(e){ if(OUT[e.s])OUT[e.s].push(e); if(IN[e.o])IN[e.o].push(e);});
+  var types=Object.keys(KG.nodes.reduce(function(a,n){a[n.type]=(a[n.type]||0)+1;return a;},{}));
+  var count={}; KG.nodes.forEach(function(n){count[n.type]=(count[n.type]||0)+1;});
+  var on={}; types.forEach(function(t){on[t]=t!=='QuizItem'&&t!=='Simulation'&&t!=='Work';});
+  var sel=null,q='';
+  root.classList.add('kgx');
+  var topics=0; KG.edges.forEach(function(e){if(e.p==='lab:broader')topics++;});
+  var claims=KG.nodes.filter(function(n){return n.type==='Claim';}), csrc=claims.filter(function(n){return (n.source||[]).length;}).length;
+  root.innerHTML='<div class="stats"><div><b>'+KG.nodes.length+'</b><span>条目（节点）</span></div><div><b>'+KG.edges.length+'</b><span>关系</span></div>'+
+    '<div><b>'+(count.Concept||0)+(count.Method||0)+'</b><span>概念·方法</span></div><div><b>'+(count.BioAnalogue||0)+'</b><span>生物对应</span></div>'+
+    '<div><b>'+csrc+'/'+claims.length+'</b><span>有出处的主张</span></div><div><b>'+topics+'</b><span>骨架主题连接</span></div></div>'+
+    '<div class="tools"><input type="search" placeholder="搜索 — 权重、overfitting、凯尼恩细胞、气味记忆笔记 …" aria-label="知识索引搜索"></div>'+
+    '<div class="tools chips" role="group" aria-label="类型"></div>'+
+    '<div class="grid2"><div class="list" role="listbox" aria-label="搜索结果"></div>'+
+    '<div><div class="gbox"><canvas aria-label="所选条目及其相邻关系图"></canvas></div><div class="legend"></div>'+
+    '<p class="note gnote">选中一个条目，只显示与它直接相连的相邻条目。也可以点击图中的点。</p></div></div>'+
+    '<h3>前置路径 — 需先了解的内容与局限之链</h3><div class="path ladder"></div>'+
+    '<h3>开放问题 · 待核实</h3><ul class="todo qs"></ul>';
+  // 칸 수 계산 오류 방지: 개념+방법 합
+  root.querySelector('.stats div:nth-child(3) b').textContent=(count.Concept||0)+(count.Method||0);
+  var inp=root.querySelector('input'), chips=root.querySelector('.chips'), list=root.querySelector('.list'), cv=root.querySelector('canvas');
+  types.forEach(function(t){var b=el('button','tchip',tl(t)+' '+count[t]); b.type='button'; b.setAttribute('aria-pressed',on[t]);
+    if(on[t])b.style.background=tc(t),b.style.borderColor=tc(t);
+    b.onclick=function(){on[t]=!on[t]; b.setAttribute('aria-pressed',on[t]); b.style.background=on[t]?tc(t):''; b.style.borderColor=on[t]?tc(t):''; render();};
+    chips.appendChild(b);});
+  var lg=root.querySelector('.legend'); types.forEach(function(t){lg.insertAdjacentHTML('beforeend','<span><i style="background:'+tc(t)+'"></i>'+tl(t)+'</span>');});
+  lg.insertAdjacentHTML('beforeend','<span>── 箭头：关系方向</span>');
+  inp.addEventListener('input',function(){q=inp.value.trim().toLowerCase(); render();});
+  function hay(n){return [n.id,n.label&&n.label.ko,n.label&&n.label.en,n.definition&&n.definition.ko,n.altLabel&&[].concat(n.altLabel.ko||[]).join(' ')].join(' ').toLowerCase();}
+  function relHtml(n){
+    var h=[]; OUT[n.id].forEach(function(e){ var o=N[e.o]; var nm=o?lab(o):((KG.topicLabels||{})[e.o]||e.o.replace(/^lab:(topic|area)\//,'').replace(/-/g,' '));
+      h.push('<span class="rel" data-go="'+esc(o?e.o:'')+'">'+esc(REL[pn(e.p)]||pn(e.p))+' → '+esc(nm)+'</span>');});
+    IN[n.id].forEach(function(e){ var s=N[e.s]; if(!s)return; h.push('<span class="rel" data-go="'+esc(e.s)+'">'+esc(lab(s))+' → '+esc(REL[pn(e.p)]||pn(e.p))+'</span>');});
+    return h.join('');}
+  function render(){
+    var arr=KG.nodes.filter(function(n){return on[n.type]&&(!q||hay(n).indexOf(q)>=0);});
+    list.innerHTML=arr.length?'':'<div class="it">没有找到条目。看看类型筛选是不是关掉了。</div>';
+    arr.forEach(function(n){var d=el('div','it'+(sel===n.id?' sel':'')); d.setAttribute('role','option'); d.dataset.id=n.id;
+      var alt=n.altLabel&&n.altLabel['zh']?' · '+[].concat(n.altLabel['zh']).join(', '):'';
+      var src=(n.source||[]).length?' · 出处 '+n.source.length:'';
+      d.innerHTML='<div class="h"><span class="ty" style="background:'+tc(n.type)+'">'+tl(n.type)+'</span><span class="nm">'+esc(lab(n))+'</span><span class="en">'+esc((n.label&&n.label.en)||'')+esc(alt)+'</span></div>'+
+        (n.definition?'<p class="df">'+esc(n.definition['zh']||n.definition.ko)+'</p>':'')+
+        '<div class="more">'+(n.anchor?'<a href="'+n.anchor+'">去看讲解 →</a>':'')+' <span>'+esc(src)+(n.confidence&&n.confidence!=='high'?' · 确信度 '+n.confidence:'')+'</span><div style="margin-top:6px">'+relHtml(n)+'</div></div>';
+      d.onclick=function(ev){var g=ev.target.closest('.rel'); if(g){ if(g.dataset.go)pick(g.dataset.go,true); ev.stopPropagation(); return;}
+        if(ev.target.tagName==='A')return; pick(n.id);};
+      list.appendChild(d);});
+    draw();
+  }
+  function pick(id,scroll){ sel=id; var n=N[id]; if(n&&!on[n.type]){on[n.type]=true; var b=[].slice.call(chips.children)[types.indexOf(n.type)]; b.setAttribute('aria-pressed',true); b.style.background=tc(n.type); b.style.borderColor=tc(n.type);}
+    if(scroll&&q){q='';inp.value='';} render(); var it=list.querySelector('.it.sel'); if(it)it.scrollIntoView({block:'nearest'});}
+  // 그래프
+  var G={pts:[]};
+  function layout(){
+    var center=sel||KG.edges.reduce(function(best,e){return best;},null);
+    var ids={},pts=[];
+    if(!sel){ // 개요: 퀴즈·시뮬·문헌 빼고 연결 많은 순 최대 60
+      var deg={}; KG.edges.forEach(function(e){deg[e.s]=(deg[e.s]||0)+1;deg[e.o]=(deg[e.o]||0)+1;});
+      KG.nodes.filter(function(n){return on[n.type];}).sort(function(a,b){return (deg[b.id]||0)-(deg[a.id]||0);}).slice(0,60).forEach(function(n){ids[n.id]=1;});
+    } else { ids[sel]=1; OUT[sel].forEach(function(e){if(N[e.o])ids[e.o]=1;}); IN[sel].forEach(function(e){ids[e.s]=1;}); }
+    var r=mulberry(7); Object.keys(ids).forEach(function(id){pts.push({id:id,x:r()-.5,y:r()-.5,vx:0,vy:0});});
+    var ix={}; pts.forEach(function(p,i){ix[p.id]=i;});
+    var es=KG.edges.filter(function(e){return ix[e.s]!=null&&ix[e.o]!=null;});
+    for(var it=0;it<220;it++){
+      for(var i=0;i<pts.length;i++)for(var j=i+1;j<pts.length;j++){var a=pts[i],b=pts[j],dx=a.x-b.x,dy=a.y-b.y,d2=dx*dx+dy*dy+1e-4,f=0.0016/d2;
+        a.vx+=dx*f;a.vy+=dy*f;b.vx-=dx*f;b.vy-=dy*f;}
+      es.forEach(function(e){var a=pts[ix[e.s]],b=pts[ix[e.o]],dx=b.x-a.x,dy=b.y-a.y,d=Math.sqrt(dx*dx+dy*dy)+1e-6,f=(d-0.22)*0.04;
+        a.vx+=dx/d*f;a.vy+=dy/d*f;b.vx-=dx/d*f;b.vy-=dy/d*f;});
+      pts.forEach(function(p){ if(p.id===sel){p.x*=.9;p.y*=.9;} p.vx-=p.x*0.004;p.vy-=p.y*0.004; p.x+=p.vx;p.y+=p.vy;p.vx*=.6;p.vy*=.6;});
+    }
+    G={pts:pts,es:es,ix:ix};
+  }
+  function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  function draw(){
+    layout(); var dpr=Math.min(2,window.devicePixelRatio||1), W=cv.clientWidth||600, H=cv.clientHeight||420;
+    cv.width=W*dpr; cv.height=H*dpr; var c=cv.getContext('2d'); c.setTransform(dpr,0,0,dpr,0,0); c.clearRect(0,0,W,H);
+    var xs=G.pts.map(function(p){return p.x;}),ys=G.pts.map(function(p){return p.y;});
+    var mx=Math.min.apply(0,xs),Mx=Math.max.apply(0,xs),my=Math.min.apply(0,ys),My=Math.max.apply(0,ys);
+    var pad=54, sx=(W-2*pad)/Math.max(1e-3,Mx-mx), sy=(H-2*pad)/Math.max(1e-3,My-my);
+    G.pts.forEach(function(p){p.X=pad+(p.x-mx)*sx; p.Y=pad+(p.y-my)*sy; if(G.pts.length===1){p.X=W/2;p.Y=H/2;}});
+    c.lineWidth=1;
+    G.es.forEach(function(e){var a=G.pts[G.ix[e.s]],b=G.pts[G.ix[e.o]]; var hot=sel&&(e.s===sel||e.o===sel);
+      c.strokeStyle=hot?'rgba(236,234,243,.55)':'rgba(157,155,184,.22)'; c.beginPath(); c.moveTo(a.X,a.Y); c.lineTo(b.X,b.Y); c.stroke();
+      var ang=Math.atan2(b.Y-a.Y,b.X-a.X), ex=b.X-Math.cos(ang)*9, ey=b.Y-Math.sin(ang)*9;
+      c.fillStyle=c.strokeStyle; c.beginPath(); c.moveTo(ex,ey); c.lineTo(ex-Math.cos(ang-.4)*7,ey-Math.sin(ang-.4)*7); c.lineTo(ex-Math.cos(ang+.4)*7,ey-Math.sin(ang+.4)*7); c.fill();
+      if(sel&&hot&&G.pts.length<26){c.fillStyle='#9d9bb8'; c.font='11px '+getComputedStyle(document.body).fontFamily; c.textAlign='center';
+        c.fillText(REL[pn(e.p)]||pn(e.p),(a.X+b.X)/2,(a.Y+b.Y)/2-4);} });
+    c.textAlign='center'; c.font='12.5px '+getComputedStyle(document.body).fontFamily;
+    G.pts.forEach(function(p){var n=N[p.id]; var R=p.id===sel?9:6; c.fillStyle=tc(n.type); c.beginPath(); c.arc(p.X,p.Y,R,0,7); c.fill();
+      if(p.id===sel){c.strokeStyle='#eceaf3';c.lineWidth=2;c.stroke();c.lineWidth=1;}
+      var t=lab(n); if(t.length>14)t=t.slice(0,13)+'…'; c.fillStyle=p.id===sel?'#fff':'#d7d4e6'; c.fillText(t,p.X,p.Y-R-5);});
+    c.fillStyle='rgba(241,182,70,.9)'; c.font='11px '+getComputedStyle(document.body).fontFamily; c.textAlign='left';
+    c.fillText(sel?'相邻 '+(G.pts.length-1)+'个':'概览 — 连接最多的条目 '+G.pts.length+'个',10,18);
+  }
+  cv.addEventListener('click',function(ev){var r=cv.getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top,best=null,bd=400;
+    G.pts.forEach(function(p){var d=(p.X-x)*(p.X-x)+(p.Y-y)*(p.Y-y); if(d<bd){bd=d;best=p;}}); if(best)pick(best.id,true);});
+  var rt; window.addEventListener('resize',function(){clearTimeout(rt); rt=setTimeout(draw,150);});
+  // 사다리 경로
+  var lad=root.querySelector('.ladder'), chainE=KG.edges.filter(function(e){return (e.p==='lab:prerequisiteOf'&&N[e.s].type==='Method'&&N[e.o]&&N[e.o].type==='Method');});
+  var nexts={},has={}; chainE.forEach(function(e){nexts[e.s]=e.o;has[e.o]=1;});
+  var start=Object.keys(nexts).filter(function(k){return !has[k];})[0], seen={};
+  var html=[]; for(var cur=start;cur&&!seen[cur];cur=nexts[cur]){ seen[cur]=1;
+    html.push('<span class="s" data-go="'+cur+'" style="border-color:'+tc('Method')+'">'+esc(lab(N[cur]))+'</span>');
+    var lim=OUT[cur].filter(function(e){return e.p==='lab:hasLimitation';})[0];
+    if(lim)html.push('<span class="a">→ 局限</span><span class="s lim" data-go="'+lim.o+'">'+esc(lab(N[lim.o]))+'</span>');
+    if(nexts[cur])html.push('<span class="a">→ 解决</span>');}
+  lad.innerHTML=html.length?html.join(''):'<span class="note">本页没有前置链。</span>';
+  lad.addEventListener('click',function(ev){var s=ev.target.closest('[data-go]'); if(s)pick(s.dataset.go,true);});
+  var qs=root.querySelector('.qs'); KG.nodes.filter(function(n){return n.type==='Question';}).forEach(function(n){
+    var li=el('li',null,'<b>'+esc(lab(n))+'</b>'+(n.definition?' — '+esc(n.definition['zh']||n.definition.ko):'')+(n.confidence==='low'?' <span class="badge no">待核实</span>':'')+(n.anchor?' <a href="'+n.anchor+'" style="color:var(--gfp,#5ee39c)">正文</a>':''));
+    qs.appendChild(li);});
+  render();
+}
+
+/* ── 꾸러미 ─────────────────────────────────────────── */
+function mountExport(root){
+  var KG=J('kg-raw'),REF=J('refs-csl'),META=J('page-meta'); root.classList.add('kgx');
+  var verifiedAll=function(r){var v=r.lab&&r.lab.verified; return v&&Object.keys(v).every(function(k){return v[k];});};
+  var vb=REF.filter(verifiedAll).length;
+  var claims=KG.nodes.filter(function(n){return n.type==='Claim';});
+  var todo=[]; REF.forEach(function(r){var v=r.lab&&r.lab.verified||{}; Object.keys(v).forEach(function(k){if(!v[k])todo.push(r.id+' — '+k+' 未核实（留空）');});});
+  todo.push('主张 '+claims.length+'个的原文位置（页码·图号）— provenance.csv 的 loc 一栏为空');
+  todo.push('页面作者姓名·许可·公开地址 — 在 page_meta.json 中留空');
+  var sup={}; KG.edges.forEach(function(e){ if(e.p==='lab:assertedIn'){var k=e.o.replace('lab:work/',''); (sup[k]=sup[k]||[]).push(e.s);} });
+  KG.nodes.forEach(function(n){(n.source||[]).forEach(function(s){(sup[s.ref]=sup[s.ref]||[]); if(sup[s.ref].indexOf(n.id)<0)sup[s.ref].push(n.id);});});
+  var N={}; KG.nodes.forEach(function(n){N[n.id]=n;});
+  root.innerHTML='<div class="say"><div class="who" style="background:var(--c-asst,#ff86b8)">助手</div><p>没有出处的主张没有放进资料包。需要人工核实的条目 '+todo.length+'个列在下面。</p></div>'+
+    '<div class="stats"><div><b>'+KG.nodes.length+'</b><span>节点</span></div><div><b>'+KG.edges.length+'</b><span>关系</span></div><div><b>'+REF.length+'</b><span>文献</span></div>'+
+    '<div><b>'+Math.round(100*vb/Math.max(1,REF.length))+'%</b><span>书目全部核实的文献</span></div>'+
+    '<div><b>'+Math.round(100*claims.filter(function(n){return (n.source||[]).length;}).length/Math.max(1,claims.length))+'%</b><span>有出处的主张</span></div></div>'+
+    '<h3>引用本页</h3><div class="tools"><button class="tchip cf" data-f="text" aria-pressed="true" style="background:var(--gfp,#5ee39c);border-color:var(--gfp,#5ee39c)">普通文本</button><button class="tchip cf" data-f="bib" aria-pressed="false">BibTeX</button><button class="tchip cf" data-f="ris" aria-pressed="false">RIS</button><button class="bt cp" type="button">复制</button></div><pre class="cite pc"></pre>'+
+    '<h3>参考文献 — 核实徽章与所支持的概念</h3><div class="refs list"></div>'+
+    '<h3>选择范围与格式</h3><div class="tools sc" role="group" aria-label="范围"></div><div class="tools"><button class="bt primary zip" type="button">下载资料包 ZIP</button><span class="note zc"></span></div>'+
+    '<div class="files"></div><p class="note">在 claude.ai 界面单独下载文件时，.bib·.ris·.ttl·.jsonld 文件名末尾会多出 .txt（只要删掉末尾的 .txt 就是原格式）。ZIP 里的文件保持原名。</p>'+
+    (META.seeAlso?'<p class="note">若要合并多个页面的资料包并与领域地图对照 → <a style="color:var(--gfp,#5ee39c)" href="'+esc(META.seeAlso)+'"'+(/^https?:/.test(META.seeAlso)?' target="_blank" rel="noopener"':'')+'>合并领域地图 (KG_00)</a></p>':'')+
+    '<h3>需人工核实的条目</h3><ul class="todo">'+todo.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul>'+
+    '<p class="note">资料包版本 1.0 · 创建日期 '+esc(META.date)+' · 登记簿 '+esc(META.registry||'KG_00_registry（原型）')+' · lab: 前缀 '+NS+' （临时） · 骨架主题（lab:topic/*）为作者草稿</p>';
+  var fmt='text', pc=root.querySelector('.pc');
+  function cite(){pc.textContent=fmt==='bib'?pageBib(META):fmt==='ris'?pageRis(META):pageText(META);}
+  [].forEach.call(root.querySelectorAll('.cf'),function(b){b.onclick=function(){fmt=b.dataset.f; [].forEach.call(root.querySelectorAll('.cf'),function(x){var o=x===b; x.setAttribute('aria-pressed',o); x.style.background=o?'var(--gfp,#5ee39c)':''; x.style.borderColor=o?'var(--gfp,#5ee39c)':'';}); cite();};});
+  root.querySelector('.cp').onclick=function(){copy(pc.textContent,this);}; cite();
+  var RL=root.querySelector('.refs');
+  REF.forEach(function(r){var v=r.lab&&r.lab.verified||{}; var bad=Object.keys(v).filter(function(k){return !v[k];});
+    var d=el('div','r','<div>'+esc(toText(r))+'<span class="badge role">'+esc({primary:'主要资料',background:'背景',data:'数值',figure:'图'}[r.lab&&r.lab.role]||'背景')+'</span>'+
+      (bad.length?'<span class="badge no">待核实：'+esc(bad.join(', '))+'</span>':'<span class="badge ok">书目已核实</span>')+'</div>'+
+      '<div style="margin-top:6px">'+(sup[r.id]||[]).map(function(id){var n=N[id]; return n?'<a class="rel" href="'+(n.anchor||'#kg')+'">'+esc(lab(n))+'</a>':'';}).join('')+'</div>');
+    RL.appendChild(d);});
+  var scope='all', SC=root.querySelector('.sc'), zc=root.querySelector('.zc');
+  [['all','全部'],['terms','仅概念·方法'],['claims','仅主张 + 出处'],['prereq','仅先修关系']].forEach(function(s,i){
+    var b=el('button','tchip',s[1]); b.type='button'; b.setAttribute('aria-pressed',i===0); if(i===0)b.style.background='var(--gfp,#5ee39c)',b.style.borderColor='var(--gfp,#5ee39c)';
+    b.onclick=function(){scope=s[0]; [].forEach.call(SC.children,function(x){var o=x===b; x.setAttribute('aria-pressed',o); x.style.background=o?'var(--gfp,#5ee39c)':''; x.style.borderColor=o?'var(--gfp,#5ee39c)':'';}); info();};
+    SC.appendChild(b);});
+  var FL=root.querySelector('.files');
+  function info(){var f=buildPackage(scope), m=JSON.parse(f[0].text); zc.textContent='节点 '+m.counts.nodes+' · 关系 '+m.counts.edges+' · 文献 '+m.counts.refs+' · 文件 '+f.length+'个';
+    FL.innerHTML=''; f.forEach(function(x){var b=el('button','bt',esc(x.name)); b.type='button'; b.onclick=function(){dlText(x.text,x.name);}; FL.appendChild(b);});}
+  root.querySelector('.zip').onclick=function(){download(makeZip(buildPackage(scope)),'kg_'+META.number+'_'+scope+'.zip');};
+  info();
+}
+function init(){addCss(); var a=$id('kg-mount'),b=$id('export-mount'); if(a)mountIndex(a); if(b)mountExport(b);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init); else init();
+return {download:download,buildPackage:buildPackage,makeZip:makeZip,toJsonLd:toJsonLd,toTurtle:toTurtle,toBib:toBib,toRis:toRis};
+})();
+
+</script>
+<!-- /lab-kg:script -->
+</body></html>

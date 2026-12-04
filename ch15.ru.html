@@ -1,0 +1,231 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch15.html", "en": "ch15.en.html", "zh": "ch15.zh.html", "ja": "ch15.ja.html", "uz": "ch15.uz.html", "ru": "ch15.ru.html", "vi": "ch15.vi.html"}, "cur": "ru", "auto": true, "key": "lock_key_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher --><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Эпилог. Замки меняются, но ключ держит человек · Лаборатория «Замок и ключ»</title><meta name="description" content="Что должны держать в руках люди, организации и общество в эпоху, когда шифры меняются?">
+<meta property="og:title" content="Эпилог. Замки меняются, но ключ держит человек · Лаборатория «Замок и ключ»"><meta property="og:description" content="Что должны держать в руках люди, организации и общество в эпоху, когда шифры меняются?">
+<meta property="og:image" content="https://adminmrobo.github.io/lock_and_key_lab/assets/lineup.webp"><meta property="og:url" content="https://adminmrobo.github.io/lock_and_key_lab/ch15.html"><meta property="og:type" content="article">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="assets/lab.css"><link rel="stylesheet" href="assets/lk.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "종장 자물쇠는 바뀌어도 열쇠는 사람이 쥔다", "description": "**자물쇠(알고리즘)는 계속 바뀐다.** 해시 → 공개키 → 양자내성암호, 그리고 그다음도 있다.", "inLanguage": "ko", "isPartOf": {"@type": "CreativeWorkSeries", "name": "자물쇠와 열쇠 연구실", "url": "https://adminmrobo.github.io/lock_and_key_lab/"}, "author": {"@type": "Person", "name": "Ahn Sangsun", "url": "https://adminmrobo.github.io/who_am_i/who_am_i.html"}, "dateModified": "2026-12-04", "teaches": ["자물쇠", "열쇠", "민첩성", "확인 절차", "네 가지 도구"], "educationalLevel": "입문", "url": "https://adminmrobo.github.io/lock_and_key_lab/ch15.html", "about": ["crypt:crypto-agility", "crypt:passkey", "crime:expected-utility-crime", "crime:area/위험 전망", "econ:scarcity"], "license": "https://creativecommons.org/licenses/by-nc/4.0/deed.ru"}</script><link rel="alternate" hreflang="ko" href="ch15.html"><link rel="alternate" hreflang="en" href="ch15.en.html"><link rel="alternate" hreflang="zh-CN" href="ch15.zh.html"><link rel="alternate" hreflang="ja" href="ch15.ja.html"><link rel="alternate" hreflang="uz" href="ch15.uz.html"><link rel="alternate" hreflang="ru" href="ch15.ru.html"><link rel="alternate" hreflang="vi" href="ch15.vi.html"><link rel="alternate" hreflang="x-default" href="ch15.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+</head><body>
+<a class="skip" href="#main">Перейти к основному тексту</a>
+<header class="top"><a class="brand" href="index.html">🔐 Лаборатория «Замки и ключи»</a>
+<a href="index.html#chapters">Оглавление</a><a href="practice/index.html">Практикум</a><a href="signals.html">Панель индикаторов риска</a><a href="reports/index.html">Проверка отчётов</a><a href="ontology.html">Карта онтологии</a><a href="glossary.html">Глоссарий</a><a href="teach.html">Руководство для преподавателя</a><a href="workbook.html">Сводная рабочая тетрадь</a><a href="references.html">Литература</a><a href="data.html">Модельные данные</a></header><div class="wrap"><nav class="toc" aria-label="Содержание этой страницы"><b>Эпилог</b><a href='#three'>Для новых читателей</a><a href='#cast'>Персонажи</a><a href='#why'>Почему эта тема</a><a href="#s1">Шаг 1 · Замки меняются</a><a href="#s2">Шаг 2 · Ключ держит человек</a><a href="#s3">Шаг 3 · Снова о четырёх инструментах</a><a href="#s4">Шаг 4 · Что делать каждой роли</a><a href="#s5">Шаг 5 · Мой чек-лист ключей</a><a href="#s6">Шаг 6 · Оставшиеся вопросы</a><a href="#duel">Поединок · Перешли на постквантовую криптографию — и всё</a><a href="#outro">Финал · Гасим свет в лаборатории</a><a href='#wrap'>Итоги</a><a href='#kg'>Указатель знаний</a><a href='#src'>Источники</a><a href='#export'>Пакет</a></nav><main id="main"><section class="hero"><div><div class="no">Эпилог <span class="lb" style="background:#1d2430">Итог</span></div><h1>Замки меняются, но ключ держит человек</h1><p class="sub">Что должны держать в руках люди, организации и общество в эпоху, когда шифры меняются?</p><div class="meta">Слой риска: все три слоя · Инструменты анализа: снова о четырёх инструментах<br>Ведущие: все · Якорь: лаборатория, итоговое совещание · Дата отсчёта 2026-12-04</div></div><figure class="cvf"><img class="cover" src="assets/img/cover_ch15.webp" alt="Пиксель-арт: Доктор, Хару, Сия и Моа делят между собой связку ключей, АбаБот и Исследователь-дрозофила наблюдают, а за окном на заднем плане отворачиваются силуэты X1~X3" width="1600" height="900"></figure></section><div class="nums" aria-label="Сводка в цифрах"><div class="num"><b>16 глав</b><span>от пролога до эпилога</span><small>эта серия</small></div><div class="num"><b>4 инструмента</b><span>пространственные координаты · транзакционные издержки и редкость · байесовский подход · топология</span><small>инструменты этой серии</small></div><div class="num"><b>Нет отдельной категории</b><span>в классификации ущерба IC3 2025 нет отдельной категории «взлом шифров»</span><small>Глава 13</small></div><div class="num"><b>2029·2030·2031·2035</b><span>компании · обмен ключами в США · подписи · запрет NIST</span><small>Глава 12</small></div><div class="num"><b>10 вопросов</b><span>Мой чек-лист ключей</span><small>практикум этой главы</small></div></div><section class="three" id="three"><h2>Для тех, кто здесь впервые — глава в 3 строках</h2><ol><li><strong>Замки (алгоритмы) постоянно меняются.</strong> Хеш → открытый ключ → постквантовая криптография, и дальше будет что-то ещё.</li><li>Большая часть ущерба возникла не из-за замков, а из-за <strong>ключей (паролей, ключей шифрования, процедур проверки, человеческих решений)</strong>.</li><li>Поэтому нужны одновременно привычка следовать за тем, что меняется (<strong>гибкость</strong>), и привычка охранять то, что не меняется (<strong>процедуры проверки</strong>).</li></ol><p class="note">Формулы и код знать не нужно. Незнакомые слова ищите, раскрыв «Новые слова» ниже, или в <a href="glossary.html">глоссарии</a>.</p><details><summary>5 новых слов этой главы</summary><ul><li><b>Замок</b> — алгоритм (хеш, открытый ключ, постквантовая криптография) — его меняют специалисты</li><li><b>Ключ</b> — пароль, закрытый ключ, процедура проверки, человеческое решение — его держит человек</li><li><b>Гибкость</b> — привычка проектировать так, чтобы можно было успевать за меняющимися замками</li><li><b>Процедура проверки</b> — привычка прервать разговор и перепроверить, прежде чем переводить деньги или передавать ключи</li><li><b>Четыре инструмента</b> — пространственные координаты · транзакционные издержки и редкость · байесовский подход · топология</li></ul></details></section><h2 id="cast" style="margin-top:30px">Действующие лица</h2><div class="cast"><figure><img src="assets/chars/doctor/E07.webp" alt="Доктор" loading="lazy" width="72" height="72"><b>Доктор</b><span>Объяснения и вердикты</span></figure><figure><img src="assets/chars/haru/E10.webp" alt="Ассистент Хару" loading="lazy" width="72" height="72"><b>Ассистент Хару</b><span>Проектирование защиты</span></figure><figure><img src="assets/chars/sia/E09.webp" alt="Стажёрка Сия" loading="lazy" width="72" height="72"><b>Стажёрка Сия</b><span>Случаи из практики</span></figure><figure><img src="assets/chars/moa/E07.webp" alt="Стажёрка Моа" loading="lazy" width="72" height="72"><b>Стажёрка Моа</b><span>Институты, законы, сроки</span></figure><figure><img src="assets/chars/jupanbot/E16.webp" alt="АбаБот" loading="lazy" width="72" height="72"><b>АбаБот</b><span>Расчёты на стороне защиты</span></figure><figure><img src="assets/chars/fruitfly/E09.webp" alt="Исследователь-дрозофила" loading="lazy" width="72" height="72"><b>Исследователь-дрозофила</b><span>Анализ стороны атаки (только принципы)</span></figure><figure><img src="assets/chars/x1/E13.webp" alt="X1" loading="lazy" width="72" height="72"><b>X1</b><span>Дублёр · мошенничество и выдача себя за другого</span></figure><figure><img src="assets/chars/x2/E13.webp" alt="X2" loading="lazy" width="72" height="72"><b>X2</b><span>Дублёр · автоматизированные атаки</span></figure><figure><img src="assets/chars/x3/E13.webp" alt="X3" loading="lazy" width="72" height="72"><b>X3</b><span>Дублёр · брокер данных и отмывание</span></figure></div><p class="mute">X1~X3 — не настоящие преступники, а дублёры, играющие роли. Дублёры говорят только о «расчёте» и «мотивах» атаки, но не о процедурах.</p><section class="why" id="why"><h2>Почему эта тема</h2>
+<div class="say left"><img src="assets/chars/doctor/E07.webp" alt="Доктор" loading="lazy" width="58" height="58"><div class="bub"><div class="who">Доктор<span>Объяснения и вердикты</span></div><div class="txt">Сегодня итоговое совещание. Новых фактов не добавляем, повторяем только цифры, проверенные в шестнадцати главах.</div></div></div>
+<div class="say left"><img src="assets/chars/haru/E01.webp" alt="Ассистент Хару" loading="lazy" width="58" height="58"><div class="bub"><div class="who">Ассистент Хару<span>Проектирование защиты</span></div><div class="txt">Мы прошли путь от хранения паролей до сроков перехода на постквантовую криптографию.</div></div></div>
+<div class="say right x"><img src="assets/chars/x1/E13.webp" alt="X1" loading="lazy" width="58" height="58"><div class="bub"><div class="who">X1<span>Дублёр · мошенничество и выдача себя за другого</span></div><div class="txt">А я за всё это время ни разу не взломал ни одного замка.</div></div></div>
+<div class="say left"><img src="assets/chars/doctor/E10.webp" alt="Доктор" loading="lazy" width="58" height="58"><div class="bub"><div class="who">Доктор<span>Объяснения и вердикты</span></div><div class="txt">Это и есть вывод серии. Порядок такой: эволюция замков → откуда берётся ущерб → что делать каждой роли → мой чек-лист ключей → карта книги → оставшиеся вопросы.</div></div></div>
+</section><section class="big"><h3>Общая картина — где мы сейчас</h3><div class="bigrow"><div><small>Ранее</small>Глава 14: три слоя и петля усиления, сценарии и индикаторы</div><div class="now"><small>В этой главе</small>Шестнадцать глав на одной странице — ключи, которые держат люди, организации и общество</div><div><small>Далее</small>Продолжение — в Практикуме и на панели индикаторов риска</div></div><p class="mute">Здесь можно сделать паузу. Три слоя риска (1-й — технологии · 2-й — личность и шлюзы · 3-й — институты и рынки) приведены в <a href="index.html#layers">таблице на главной</a>.</p></section><section class="step" id="s1"><div class="lab">Шаг 1</div><h2>① Замки меняются</h2><span class="tag">Хронология</span><figure class="fig scene"><img src="assets/img/ch15_s1.webp" alt="Витрина замков разных эпох — от книги с открытым текстом до решёточного замка, а над последним постаментом подсвечен вопросительный знак" width="1200" height="675" loading="lazy"><figcaption>Витрина замков разных эпох — от книги с открытым текстом до решёточного замка, а над последним постаментом подсвечен вопросительный знак</figcaption></figure><table>
+<thead>
+<tr>
+<th>Период</th>
+<th>Замок</th>
+<th>Что вызвало смену</th>
+<th>Главы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1979</td>
+<td>Открытый текст → хеш + 12-битная соль</td>
+<td>Словарные атаки в Unix</td>
+<td>Глава 1</td>
+</tr>
+<tr>
+<td>1976~1978</td>
+<td>Симметричный ключ → открытый ключ (Диффи — Хеллман, RSA)</td>
+<td>Транзакционные издержки доставки ключей</td>
+<td>Глава 6</td>
+</tr>
+<tr>
+<td>1985~</td>
+<td>RSA → эллиптические кривые (короткие ключи)</td>
+<td>Размер и скорость</td>
+<td>Глава 7</td>
+</tr>
+<tr>
+<td>1999~2021</td>
+<td>Быстрый хеш → медленный хеш (bcrypt·Argon2)</td>
+<td>Скорость GPU</td>
+<td>Глава 1</td>
+</tr>
+<tr>
+<td>2024~2035</td>
+<td>Открытый ключ → постквантовая криптография (ML-KEM·ML-DSA·SLH-DSA, KpqC)</td>
+<td>Шор и оценки числа кубитов</td>
+<td>Главы 10, 12</td>
+</tr>
+<tr>
+<td>Дальше</td>
+<td>?</td>
+<td>Как показал ноябрьский результат по решёткам, и новые замки не вечны</td>
+<td>Глава 11</td>
+</tr>
+</tbody>
+</table>
+<div class="say left"><img src="assets/chars/moa/E07.webp" alt="Стажёрка Моа" loading="lazy" width="58" height="58"><div class="bub"><div class="who">Стажёрка Моа<span>Институты, законы, сроки</span></div><div class="txt">Замки меняют специалисты и органы стандартизации. Поэтому нужна <strong>гибкость</strong> — проектирование с возможностью замены (Глава 12).</div></div></div>
+<div class="quiz" data-a="2"><div class="q">Проверочный тест · Зачем, по мнению этой серии, нужна «гибкость»?</div><button type="button">① Потому что замки больше не меняются</button><button type="button">② Потому что ключи держат не люди</button><button type="button">③ Потому что и новые замки не вечны и их, возможно, снова придётся менять</button><div class="ex" hidden><b></b>Как и ноябрьский результат по решёткам, теоретические атаки появляются и на новые замки.</div></div></section><section class="step" id="s2"><div class="lab">Шаг 2</div><h2>② Ключ держит человек</h2><span class="tag">Снова о главе 13</span><figure class="fig scene"><img src="assets/img/ch15_s2.webp" alt="Прочный замок цел, но члены лаборатории передают ключ X1, а АбаБот указывает не на замок, а на передающую руку" width="1200" height="675" loading="lazy"><figcaption>Прочный замок цел, но члены лаборатории передают ключ X1, а АбаБот указывает не на замок, а на передающую руку</figcaption></figure><div class="say left"><img src="assets/chars/jupanbot/E16.webp" alt="АбаБот" loading="lazy" width="58" height="58"><div class="bub"><div class="who">АбаБот<span>Расчёты на стороне защиты</span></div><div class="txt">Из примерно 20.88 млрд долларов ущерба, заявленного в США за 2025 год, <strong>не было ни одной категории, отнесённой к взлому шифров.</strong> Основную долю составили инвестиционное мошенничество и выдача себя за других (Глава 13).</div></div></div>
+<div class="say left"><img src="assets/chars/doctor/E10.webp" alt="Доктор" loading="lazy" width="58" height="58"><div class="bub"><div class="who">Доктор<span>Объяснения и вердикты</span></div><div class="txt">Потому что <strong>завладеть ключом гораздо дешевле</strong>, чем взломать замок. Повторное использование паролей в главе 1, cookie и восстановление аккаунта в главе 3, «раздробленный я» в главе 4, brain wallet в главе 8, экран Bybit в главе 9, мошеннические сообщения в главе 13 — всё это было на стороне ключа.</div></div></div>
+<aside class="box analogy" style="background:#fffaf0;border-color:#c98318"><div class="bt" style="color:#c98318">Факт и метафора<span class="stamp">Схема</span></div><p>«Ключ держит человек» — это метафора. На деле ключи часто генерируют и хранят машины, но <strong>кому и когда передать право пользоваться ключом, определяет процедура, установленная людьми.</strong></p></aside>
+<div class="quiz" data-a="0"><div class="q">Проверочный тест · Что означает отсутствие категории ущерба «взлом шифров» в статистике IC3 2025?</div><button type="button">① Преступники выбирают дешёвый путь — завладеть ключом, а не взламывать замок</button><button type="button">② Ущерба, связанного с криптовалютой, не было</button><button type="button">③ Статистика ошибочна</button><div class="ex" hidden><b></b>С точки зрения модели Беккера мошенничество и выдача себя за других обходятся гораздо дешевле взлома.</div></div></section><section class="step" id="s3"><div class="lab">Шаг 3</div><h2>③ Снова о четырёх инструментах</h2><span class="tag">Обзор понятий</span><figure class="fig scene"><img src="assets/img/ch15_s3.webp" alt="Четыре карточки инструментов на столе — ящик с координатами, пункт оплаты с монетами, весы, на которые понемногу кладут гирьки, бублик и петля" width="1200" height="675" loading="lazy"><figcaption>Четыре карточки инструментов на столе — ящик с координатами, пункт оплаты с монетами, весы, на которые понемногу кладут гирьки, бублик и петля</figcaption></figure><table>
+<thead>
+<tr>
+<th>Инструмент</th>
+<th>Где использовалось в серии</th>
+<th>Суть в одной строке</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Пространственные координаты</td>
+<td>Глава 1 — диаграмма рассеяния солей, глава 4 — пространство атрибутов, глава 7 — решётки</td>
+<td>Ключ — это точка в огромном пространстве, а атака — сужение этого пространства</td>
+</tr>
+<tr>
+<td>Транзакционные издержки и редкость</td>
+<td>Глава 1 — медленный хеш, глава 5 — простые числа, глава 6 — доставка ключей, глава 9 — комиссии, глава 13 — модель Беккера</td>
+<td>Защита — это повышение стоимости атаки, а преступник выбирает самый дешёвый путь</td>
+</tr>
+<tr>
+<td>Байесовский подход</td>
+<td>Пролог — слухи, глава 4 — выведение личности, глава 11 — четыре шага проверки, глава 14 — сценарии</td>
+<td>Не переворачивайте суждение из-за одной новости — уточняйте его понемногу</td>
+</tr>
+<tr>
+<td>Топология</td>
+<td>Главы 1, 8 — разрывность хеша, глава 7 — тор, глава 14 — петля (метафора)</td>
+<td>Слабое место определяется тем, что с чем связано</td>
+</tr>
+</tbody>
+</table>
+<div class="say left"><img src="assets/chars/fruitfly/E09.webp" alt="Исследователь-дрозофила" loading="lazy" width="58" height="58"><div class="bub"><div class="who">Исследователь-дрозофила<span>Анализ стороны атаки (только принципы)</span></div><div class="txt">В черновике номера глав по инструментам немного отличались, я поправил их под структуру веб-серии.</div></div></div>
+<div class="panel"><h4>3D-карта книги: слой риска × инструмент × роль читателя — нажмите на точку</h4><div data-w="scatter3d" data-c="{&quot;axes&quot;: [&quot;Уровень риска (1~3)&quot;, &quot;Инструменты (1 координаты 2 издержки 3 Байес 4 топология)&quot;, &quot;Роль читателя (1 человек 2 организация 3 общество)&quot;], &quot;range&quot;: [[0.5, 3.5], [0.5, 4.5], [0.5, 3.5]], &quot;pts&quot;: [{&quot;x&quot;: 3, &quot;y&quot;: 3, &quot;z&quot;: 3, &quot;l&quot;: &quot;Пролог&quot;, &quot;c&quot;: &quot;#c98318&quot;, &quot;n&quot;: &quot;Три лица “шифра”&quot;}, {&quot;x&quot;: 2, &quot;y&quot;: 2, &quot;z&quot;: 1, &quot;l&quot;: &quot;Гл. 1&quot;, &quot;c&quot;: &quot;#d6453d&quot;, &quot;n&quot;: &quot;Хранение паролей&quot;}, {&quot;x&quot;: 2, &quot;y&quot;: 2, &quot;z&quot;: 2, &quot;l&quot;: &quot;Гл. 2&quot;, &quot;c&quot;: &quot;#d6453d&quot;, &quot;n&quot;: &quot;Организация&quot;}, {&quot;x&quot;: 2, &quot;y&quot;: 2, &quot;z&quot;: 1.2, &quot;l&quot;: &quot;Гл. 3&quot;, &quot;c&quot;: &quot;#d6453d&quot;, &quot;n&quot;: &quot;Подтверждение личности&quot;}, {&quot;x&quot;: 2.2, &quot;y&quot;: 3, &quot;z&quot;: 1, &quot;l&quot;: &quot;Гл. 4&quot;, &quot;c&quot;: &quot;#d6453d&quot;, &quot;n&quot;: &quot;Раздробленный я&quot;}, {&quot;x&quot;: 1, &quot;y&quot;: 2, &quot;z&quot;: 2, &quot;l&quot;: &quot;Гл. 5&quot;, &quot;c&quot;: &quot;#7a5bd1&quot;, &quot;n&quot;: &quot;Простое число&quot;}, {&quot;x&quot;: 1, &quot;y&quot;: 2, &quot;z&quot;: 3, &quot;l&quot;: &quot;Гл. 6&quot;, &quot;c&quot;: &quot;#7a5bd1&quot;, &quot;n&quot;: &quot;Открытый ключ&quot;}, {&quot;x&quot;: 1, &quot;y&quot;: 1, &quot;z&quot;: 2.2, &quot;l&quot;: &quot;Гл. 7&quot;, &quot;c&quot;: &quot;#7a5bd1&quot;, &quot;n&quot;: &quot;Математический замок&quot;}, {&quot;x&quot;: 1.5, &quot;y&quot;: 4, &quot;z&quot;: 1, &quot;l&quot;: &quot;Гл. 8&quot;, &quot;c&quot;: &quot;#7a5bd1&quot;, &quot;n&quot;: &quot;Хеши и подписи&quot;}, {&quot;x&quot;: 2.5, &quot;y&quot;: 2, &quot;z&quot;: 2, &quot;l&quot;: &quot;Гл. 9&quot;, &quot;c&quot;: &quot;#d6453d&quot;, &quot;n&quot;: &quot;Шлюз&quot;}, {&quot;x&quot;: 1, &quot;y&quot;: 3, &quot;z&quot;: 2, &quot;l&quot;: &quot;Гл. 10&quot;, &quot;c&quot;: &quot;#7a5bd1&quot;, &quot;n&quot;: &quot;Моска&quot;}, {&quot;x&quot;: 1, &quot;y&quot;: 3, &quot;z&quot;: 3, &quot;l&quot;: &quot;Гл. 11&quot;, &quot;c&quot;: &quot;#7a5bd1&quot;, &quot;n&quot;: &quot;ИИ и математика&quot;}, {&quot;x&quot;: 2.8, &quot;y&quot;: 2, &quot;z&quot;: 2.4, &quot;l&quot;: &quot;Гл. 12&quot;, &quot;c&quot;: &quot;#c98318&quot;, &quot;n&quot;: &quot;Стандарты и сроки&quot;}, {&quot;x&quot;: 2.5, &quot;y&quot;: 2, &quot;z&quot;: 1.5, &quot;l&quot;: &quot;Гл. 13&quot;, &quot;c&quot;: &quot;#d6453d&quot;, &quot;n&quot;: &quot;Расчёт преступника&quot;}, {&quot;x&quot;: 3, &quot;y&quot;: 3, &quot;z&quot;: 2.6, &quot;l&quot;: &quot;Гл. 14&quot;, &quot;c&quot;: &quot;#c98318&quot;, &quot;n&quot;: &quot;Три уровня и связи&quot;}, {&quot;x&quot;: 2, &quot;y&quot;: 2.5, &quot;z&quot;: 2, &quot;l&quot;: &quot;Эпилог&quot;, &quot;c&quot;: &quot;#1d2430&quot;, &quot;n&quot;: &quot;Ключи — у людей&quot;}], &quot;aria&quot;: &quot;Карта 16 выпусков по трём осям: уровень риска, инструмент, роль читателя&quot;}"></div></div>
+<div class="quiz" data-a="0"><div class="q">Проверочный тест · Для какого инструмента итоговая фраза — «не переворачивайте суждение из-за одной новости, а корректируйте его понемногу»?</div><button type="button">① Байесовский подход</button><button type="button">② Пространственные координаты</button><button type="button">③ Топология</button><div class="ex" hidden><b></b>Байесовское обновление понемногу корректирует уверенность с каждым новым свидетельством.</div></div></section><section class="step" id="s4"><div class="lab">Шаг 4</div><h2>④ Что делать каждой роли</h2><span class="tag">Человек · Организация · Общество</span><figure class="fig scene"><img src="assets/img/ch15_s4.webp" alt="Уличная сцена — Сия кладёт трубку после подозрительного звонка и перезванивает, Моа пишет список у окна офиса, Доктор прикрепляет календарь к доске объявлений на площади" width="1200" height="675" loading="lazy"><figcaption>Уличная сцена — Сия кладёт трубку после подозрительного звонка и перезванивает, Моа пишет список у окна офиса, Доктор прикрепляет календарь к доске объявлений на площади</figcaption></figure><table>
+<thead>
+<tr>
+<th>Роль</th>
+<th>Что делать</th>
+<th>Опорные главы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Человек</td>
+<td>Менеджер паролей и passkey · если просят перевести деньги — положить трубку и перезвонить · проверочный вопрос, заранее согласованный с семьёй</td>
+<td>Главы 1, 3, 4, 13</td>
+</tr>
+<tr>
+<td>Организация</td>
+<td>Криптографическая инвентаризация · приоритеты по сроку жизни данных · внедрение гибридных схем · проектирование гибкости · требования к цепочке поставок</td>
+<td>Главы 10, 12</td>
+</tr>
+<tr>
+<td>Общество</td>
+<td>Официальные графики и проверка фактов · публикация статистики ущерба · упрощение подачи заявлений · профилактика для пожилых</td>
+<td>Главы 13, 14</td>
+</tr>
+</tbody>
+</table>
+<div class="say left"><img src="assets/chars/moa/E07.webp" alt="Стажёрка Моа" loading="lazy" width="58" height="58"><div class="bub"><div class="who">Стажёрка Моа<span>Институты, законы, сроки</span></div><div class="txt">Сроки: по федеральным стандартам США <strong>обмен ключами — конец 2030 года, подписи — конец 2031 года</strong>, по NIST — <strong>запрет в 2035 году</strong>, а крупные компании наметили <strong>2029 год</strong> (Глава 12).</div></div></div>
+<div class="say left"><img src="assets/chars/sia/E01.webp" alt="Стажёрка Сия" loading="lazy" width="58" height="58"><div class="bub"><div class="who">Стажёрка Сия<span>Случаи из практики</span></div><div class="txt">Три дела для отдельного человека <strong>уменьшают ущерб уже сегодня</strong> — независимо от того, появится квантовый компьютер или нет.</div></div></div>
+<div class="quiz" data-a="1"><div class="q">Проверочный тест · Что НЕ входит в названные в этой главе действия, которые уже сегодня уменьшают личный ущерб независимо от квантовых компьютеров?</div><button type="button">① Если просят перевести деньги — положить трубку и перезвонить</button><button type="button">② Ждать до 2035 года</button><button type="button">③ Включить passkey</button><div class="ex" hidden><b></b>Управление личными ключами и процедуры проверки действуют прямо сейчас.</div></div></section><section class="step" id="s5"><div class="lab">Шаг 5</div><h2>⑤ Мой чек-лист ключей</h2><span class="tag">Практикум (начальный): 10 вопросов</span><figure class="fig scene"><img src="assets/img/ch15_s5.webp" alt="Хару только что отмечает один пункт в чек-листе из десяти строк с иконками (длинный ключ, сейф, passkey, роутер, семья и т. д.)" width="1200" height="675" loading="lazy"><figcaption>Хару только что отмечает один пункт в чек-листе из десяти строк с иконками (длинный ключ, сейф, passkey, роутер, семья и т. д.)</figcaption></figure><div class="panel"><h4>Мой чек-лист ключей — по одному пункту к ответу «да»</h4><div data-w="checklist" data-c="{&quot;items&quot;: [&quot;Пароли почты и финансовых счетов — фразы от 15 символов (гл. 1)&quot;, &quot;Не использовать один пароль в двух и более местах (гл. 1)&quot;, &quot;Пользуюсь менеджером паролей (гл. 1·3)&quot;, &quot;Включены ключи доступа (passkey) там, где поддерживаются (гл. 3)&quot;, &quot;Почта и номер для восстановления аккаунта всё ещё мои (гл. 3)&quot;, &quot;Не раскрывать в соцсетях дату рождения, школу и район вместе (гл. 4)&quot;, &quot;Держать прошивку роутера и NAS обновлённой (гл. 5)&quot;, &quot;Прерывайте контакт, если просят перевести деньги или монеты, и перепроверяйте через официальные каналы (гл. 13)&quot;, &quot;Договорились с семьёй о проверочных вопросах (гл. 13)&quot;, &quot;Новости “шифр взломан” проверяйте в четыре шага, прежде чем делиться (гл. 11)&quot;]}"></div></div>
+<aside class="box daily" style="background:#fff4f2;border-color:#d6453d"><div class="bt" style="color:#d6453d">Перенесём в мою жизнь — дело на сегодня</div><p>Из 10 пунктов чек-листа замените <strong>одно «нет» на «да» сегодня</strong>. Если вы отвечаете за организацию, скачайте в <a href="practice/index.html">Практикуме</a> шаблон 90-дневного плана (30 дней — инвентаризация · 60 дней — приоритеты · 90 дней — гибридный пилот).</p></aside>
+<div class="quiz" data-a="2"><div class="q">Проверочный тест · Где хранятся результаты чек-листа?</div><button type="button">① На сервере</button><button type="button">② Отправляются автору</button><button type="button">③ Остаются только в этом браузере и никуда не отправляются</button><div class="ex" hidden><b></b>Эксперименты этой серии не отправляют введённые данные на сервер.</div></div></section><section class="step" id="s6"><div class="lab">Шаг 6</div><h2>⑥ Оставшиеся вопросы</h2><span class="tag">Продолжение в веб-серии</span><figure class="fig scene"><img src="assets/img/ch15_s6.webp" alt="Вся команда лаборатории у окна смотрит на рассветный горизонт, над которым парят шары с вопросительными знаками" width="1200" height="675" loading="lazy"><figcaption>Вся команда лаборатории у окна смотрит на рассветный горизонт, над которым парят шары с вопросительными знаками</figcaption></figure><div class="say left"><img src="assets/chars/doctor/E07.webp" alt="Доктор" loading="lazy" width="58" height="58"><div class="bub"><div class="who">Доктор<span>Объяснения и вердикты</span></div><div class="txt">Запишем и то, на что эта серия не смогла ответить.</div></div></div>
+<ul>
+<li>Насколько ещё снизятся оценки числа кубитов? (Глава 10)</li>
+<li>Устоит ли решёточная криптография? (Главы 7, 11)</li>
+<li>Насколько ИИ-агенты-исследователи изменят скорость криптографических исследований? (Глава 11)</li>
+<li>Что спровоцировало рекомендацию NSA от 2 декабря? Что скажут первичные данные о рыночных цифрах 3 декабря? (Главы 11, 14)</li>
+</ul>
+<div class="say left"><img src="assets/chars/doctor/E10.webp" alt="Доктор" loading="lazy" width="58" height="58"><div class="bub"><div class="who">Доктор<span>Объяснения и вердикты</span></div><div class="txt">В веб-серии мы будем продолжать обновлять эти вопросы на <a href="signals.html">панели индикаторов риска</a>, а новые события сначала размещать в разделе <a href="reports/index.html">«Проверка отчётов»</a>.</div></div></div>
+<div class="quiz" data-a="1"><div class="q">Проверочный тест · Что эта серия ещё не подтвердила и поэтому не приводила в виде цифр?</div><button type="button">① Общий ущерб по IC3 2025</button><button type="button">② Падение биткоина 3 декабря</button><button type="button">③ Сроки по указу 14412</button><div class="ex" hidden><b></b>Значения без первичных документов или перекрёстной проверки в основном тексте цифрами не приводились.</div></div></section><section class="step" id="duel"><div class="lab">Поединок</div><h2>Поединок — перешли на постквантовую криптографию, и всё</h2><figure class="fig scene"><img src="assets/img/ch15_duel.webp" alt="Сцена поединка — табличка «новый замок · финишная черта» и табличка «сменный замок · ключ в руке»" width="1200" height="675" loading="lazy"><figcaption>Сцена поединка — табличка «новый замок · финишная черта» и табличка «сменный замок · ключ в руке»</figcaption></figure><div class="duel"><div class="dt">Тема поединка · «Перешли на постквантовую криптографию — и всё»</div><div class="vs"><div class="side xs"><div class="sl">Команда «за»</div><div class="sd"><img src="assets/chars/jupanbot/E04.webp" alt="АбаБот" loading="lazy" width="48" height="48"><div><b>АбаБот</b> Если всё поменять на новые замки, то и волноваться больше не о чем, да?</div></div><div class="sd"><img src="assets/chars/x1/E16.webp" alt="X1" loading="lazy" width="48" height="48"><div><b>X1</b> Вот и верьте в это. Когда люди успокаиваются, я отправляю ещё одно сообщение.</div></div></div><div class="v">VS</div><div class="side ts"><div class="sl">Команда «против»</div><div class="sd"><img src="assets/chars/fruitfly/E09.webp" alt="Исследователь-дрозофила" loading="lazy" width="48" height="48"><div><b>Исследователь-дрозофила</b> На новые замки уже тоже нашлась теоретическая атака. И вообще, ущерб и раньше шёл не от замков.</div></div><div class="sd"><img src="assets/chars/haru/E10.webp" alt="Ассистент Хару" loading="lazy" width="48" height="48"><div><b>Ассистент Хару</b> Замки нужно менять, но оставлять возможность сменить их снова, а ключи — охранять каждый день.</div></div></div></div><div class="verdict"><img src="assets/chars/doctor/E10.webp" alt="Доктор" loading="lazy" width="52" height="52"><div>Вердикт · Доктор<br><span style="font-weight:400">Победила команда «против». Замки меняются, но ключ держит человек. Замки меняют специалисты, а кому передать ключ, каждый раз решает человек. Помогают в этом решении четыре инструмента этой серии.</span></div></div></div></section><section class="step" id="outro"><div class="lab">Финал</div><h2>Финал — гасим свет в лаборатории</h2><div class="say left"><img src="assets/chars/sia/E01.webp" alt="Стажёрка Сия" loading="lazy" width="58" height="58"><div class="bub"><div class="who">Стажёрка Сия<span>Случаи из практики</span></div><div class="txt">Мы начали с того, что различили три значения слова «шифр», а в итоге всё оказалось историей о людях.</div></div></div>
+<div class="say left"><img src="assets/chars/moa/E07.webp" alt="Стажёрка Моа" loading="lazy" width="58" height="58"><div class="bub"><div class="who">Стажёрка Моа<span>Институты, законы, сроки</span></div><div class="txt">Сроки — в календарь, инвентаризацию — с первой строки.</div></div></div>
+<div class="say left"><img src="assets/chars/jupanbot/E15.webp" alt="АбаБот" loading="lazy" width="58" height="58"><div class="bub"><div class="who">АбаБот<span>Расчёты на стороне защиты</span></div><div class="txt">Рычаги, которые переворачивают расчёт, — π, c, p!</div></div></div>
+<div class="say left"><img src="assets/chars/fruitfly/E09.webp" alt="Исследователь-дрозофила" loading="lazy" width="58" height="58"><div class="bub"><div class="who">Исследователь-дрозофила<span>Анализ стороны атаки (только принципы)</span></div><div class="txt">Пришла новость — прогоняю её через четыре шага.</div></div></div>
+<div class="say left"><img src="assets/chars/haru/E10.webp" alt="Ассистент Хару" loading="lazy" width="58" height="58"><div class="bub"><div class="who">Ассистент Хару<span>Проектирование защиты</span></div><div class="txt">А сегодня — один пункт чек-листа на «да».</div></div></div>
+<div class="say left"><img src="assets/chars/doctor/E10.webp" alt="Доктор" loading="lazy" width="58" height="58"><div class="bub"><div class="who">Доктор<span>Объяснения и вердикты</span></div><div class="txt">Спасибо, что были с нами до конца. Увидимся в Практикуме.</div></div></div></section><section class="step" id="wrap"><div class="lab">Итоги</div><h2>Что взять из этой главы</h2><table><tr><th>Слово</th><th>Смысл в одной строке</th></tr><tr><td><b>Замок</b></td><td>Алгоритм (хеш, открытый ключ, постквантовая криптография) — его меняют специалисты</td></tr><tr><td><b>Ключ</b></td><td>Пароль, закрытый ключ, процедура проверки, человеческое решение — его держит человек</td></tr><tr><td><b>Гибкость</b></td><td>Привычка проектировать так, чтобы можно было успевать за меняющимися замками</td></tr><tr><td><b>Процедура проверки</b></td><td>Привычка прервать разговор и перепроверить, прежде чем переводить деньги или передавать ключи</td></tr><tr><td><b>Четыре инструмента</b></td><td>Пространственные координаты · транзакционные издержки и редкость · байесовский подход · топология</td></tr></table><details class="fold lecture"><summary>Для преподавателя · учебные цели и вопросы для обсуждения</summary><h4>Учебные цели</h4><ol><li>Свести четыре инструмента всей книги в одну таблицу</li><li>Выбрать три дела для своей роли (человек, организация, общество)</li></ol><h4>Вопросы для обсуждения</h4><ol><li>Что сейчас слабее в нашей организации — замок или ключ?</li><li>Какой из четырёх инструментов серии будет полезнее всего для понимания следующего события?</li></ol></details></section><section class="step kg" id="kg"><div class="lab">Указатель знаний</div><h2>Узлы-понятия этой главы</h2><p class="mute">Область:ID — узлы онтологии ahnboat. <code>crypt:</code> — криптографический пакет, который впервые предлагает эта серия, а узлы <code>crime:</code> используются совместно с <a href="https://adminmrobo.github.io/ai_crime_lab/ontology.html">Лабораторией ИИ-преступлений</a>. Полная карта — <a href="ontology.html">карта онтологии</a>.</p><table><tr><th>Узлы</th><th>Название</th><th>Значение</th><th>Связанные главы</th></tr><tr><td><code>crypt:crypto-agility</code></td><td>Криптографическая гибкость</td><td>Успевать за меняющимися замками</td><td><a href="ch07.html">Глава 7</a> <a href="ch12.html">Глава 12</a> <a href="ch15.html">Эпилог</a></td></tr><tr><td><code>crypt:passkey</code></td><td>Passkey</td><td>Ключ от шлюза, который держит сам человек</td><td><a href="ch03.html">Глава 3</a> <a href="ch15.html">Эпилог</a></td></tr><tr><td><code>crime:expected-utility-crime</code></td><td>Ожидаемая полезность преступления</td><td>Ключ дешевле замка</td><td><a href="ch01.html">Глава 1</a> <a href="ch13.html">Глава 13</a> <a href="ch15.html">Эпилог</a></td></tr><tr><td><code>crime:area/прогноз рисков</code></td><td>Прогноз рисков</td><td>Обновлять оставшиеся вопросы по индикаторам</td><td><a href="ch14.html">Глава 14</a> <a href="ch15.html">Эпилог</a></td></tr><tr><td><code>econ:scarcity</code></td><td>Редкость</td><td>Редкое, но обильное пространство ключей</td><td><a href="ch05.html">Глава 5</a> <a href="ch15.html">Заключение</a></td></tr></table></section><section class="step" id="src"><div class="lab">Источник</div><h2>Источники этой главы и степень подтверждения</h2><p class="mute">A проверено по оригиналу или официальной странице · B подтверждено цитирующими СМИ · C стандартная библиография · D не подтверждено. Неподтверждённые факты в тексте цифрами не приводятся.</p><table><tr><th>Факт</th><th>Источник</th><th>Степень</th></tr><tr><td>В этой главе новых фактов нет</td><td>Цифры следуют таблицам перекрёстной проверки главы 12 (сроки) и главы 13 (IC3 2025)</td><td><span class="badge gC">C</span></td></tr></table></section><section class="step export" id="export"><div class="lab">Пакет</div><h2>Пакет онтологии и библиографии</h2><p class="mute">Используйте при переносе в учебные материалы или граф знаний.</p><details><summary>JSON-LD (schema.org)</summary><button class="copy" data-t="jl-ch15">Копировать</button><pre id="jl-ch15">{
+ &quot;@context&quot;: &quot;https://schema.org&quot;,
+ &quot;@type&quot;: &quot;LearningResource&quot;,
+ &quot;name&quot;: &quot;Эпилог. Замки меняются, но ключ держит человек&quot;,
+ &quot;description&quot;: &quot;**Замки (алгоритмы) постоянно меняются.** Хеш → открытый ключ → постквантовая криптография, и дальше будет что-то ещё.&quot;,
+ &quot;inLanguage&quot;: &quot;ru&quot;,
+ &quot;isPartOf&quot;: {
+  &quot;@type&quot;: &quot;CreativeWorkSeries&quot;,
+  &quot;name&quot;: &quot;Лаборатория «Замок и ключ»&quot;,
+  &quot;url&quot;: &quot;https://adminmrobo.github.io/lock_and_key_lab/&quot;
+ },
+ &quot;author&quot;: {
+  &quot;@type&quot;: &quot;Person&quot;,
+  &quot;name&quot;: &quot;Ahn Sangsun&quot;,
+  &quot;url&quot;: &quot;https://adminmrobo.github.io/who_am_i/who_am_i.html&quot;
+ },
+ &quot;dateModified&quot;: &quot;2026-12-04&quot;,
+ &quot;teaches&quot;: [
+  &quot;Замок&quot;,
+  &quot;Ключ&quot;,
+  &quot;Гибкость&quot;,
+  &quot;Процедура проверки&quot;,
+  &quot;Четыре инструмента&quot;
+ ],
+ &quot;educationalLevel&quot;: &quot;начальный&quot;,
+ &quot;url&quot;: &quot;https://adminmrobo.github.io/lock_and_key_lab/ch15.html&quot;,
+ &quot;about&quot;: [
+  &quot;crypt:crypto-agility&quot;,
+  &quot;crypt:passkey&quot;,
+  &quot;crime:expected-utility-crime&quot;,
+  &quot;crime:area/прогноз рисков&quot;,
+  &quot;econ:scarcity&quot;
+ ],
+ &quot;license&quot;: &quot;https://creativecommons.org/licenses/by-nc/4.0/deed.ru&quot;
+}</pre></details><details><summary>BibTeX</summary><button class="copy" data-t="bib-ch15">Копировать</button><pre id="bib-ch15">@misc{ahn2026lock_ch15,
+  author = {Ahn Sangsun},
+  title = {Лаборатория «Замок и ключ» — Эпилог. Замки меняются, но ключ держит человек},
+  howpublished = {Веб-серия},
+  year = {2026},
+  note = {v0.3 (первое издание веб-серии, 2026-12-04)},
+  url = {https://adminmrobo.github.io/lock_and_key_lab/ch15.html}
+}</pre></details><details><summary>RIS</summary><button class="copy" data-t="ris-ch15">Копировать</button><pre id="ris-ch15">TY  - ELEC
+AU  - Ahn Sangsun
+TI  - Лаборатория «Замок и ключ» — Эпилог. Замки меняются, но ключ держит человек
+PY  - 2026
+UR  - https://adminmrobo.github.io/lock_and_key_lab/ch15.html
+LA  - ru
+ER  - </pre></details><details><summary>Указатель знаний CSV</summary><button class="copy" data-t="csv-ch15">Копировать</button><pre id="csv-ch15">node,name,meaning,chapters
+&quot;crypt:crypto-agility&quot;,&quot;Криптографическая гибкость&quot;,&quot;Успевать за меняющимися замками&quot;,&quot;ch07 ch12 ch15&quot;
+&quot;crypt:passkey&quot;,&quot;Passkey&quot;,&quot;Ключ от шлюза, который держит сам человек&quot;,&quot;ch03 ch15&quot;
+&quot;crime:expected-utility-crime&quot;,&quot;Ожидаемая полезность преступления&quot;,&quot;Ключ дешевле замка&quot;,&quot;ch01 ch13 ch15&quot;
+&quot;crime:area/прогноз рисков&quot;,&quot;Прогноз рисков&quot;,&quot;Обновлять оставшиеся вопросы по индикаторам&quot;,&quot;ch14 ch15&quot;
+&quot;econ:scarcity&quot;,&quot;Редкость&quot;,&quot;Редкое, но обильное пространство ключей&quot;,&quot;ch05 ch15&quot;</pre></details></section><div class="pn"><a href="ch14.html">← Глава 14. Три слоя риска и петля усиления</a><a href="practice/index.html">Практикум →</a></div><footer class="foot">Текст · Ahn Sangsun (генеральный директор M-Robo) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">Об авторе</a> · v0.3 (первое издание веб-серии, 2026-12-04)<br>Веб-версия книги «Замки и ключи». Оригинал — одна книжная рукопись, а веб-главы создаются на её основе с добавлением диалогов, экспериментов и указателя знаний. Значения, отмеченные как «модельные» или «модель», — вымышленные значения для объяснения, а не реальная статистика. X1~X3 — не настоящие преступники, а дублёры, играющие роли. Атаки разбираются только до уровня «почему это работает», процедуры не описываются. Введённые в экспериментах значения не отправляются на сервер. · <a href="references.html">Литература</a> · <a href="data.html">Модельные данные</a> · <a href="https://adminmrobo.github.io/ai_crime_lab/">Родственная серия: Лаборатория ИИ-преступлений</a><br>Текст © 2026 Ahn Sangsun, <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.ru">CC BY-NC 4.0</a></footer></main></div><script src="assets/lk.ru.js"></script></body></html>

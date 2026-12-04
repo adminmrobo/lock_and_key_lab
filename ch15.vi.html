@@ -1,0 +1,231 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch15.html", "en": "ch15.en.html", "zh": "ch15.zh.html", "ja": "ch15.ja.html", "uz": "ch15.uz.html", "ru": "ch15.ru.html", "vi": "ch15.vi.html"}, "cur": "vi", "auto": true, "key": "lock_key_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher --><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chương kết Ổ khóa có đổi, chìa khóa vẫn trong tay con người · Phòng thí nghiệm Ổ khóa và Chìa khóa</title><meta name="description" content="Trong thời đại mật mã thay đổi, cá nhân, tổ chức và xã hội mỗi bên cần nắm giữ điều gì?">
+<meta property="og:title" content="Chương kết Ổ khóa có đổi, chìa khóa vẫn trong tay con người · Phòng thí nghiệm Ổ khóa và Chìa khóa"><meta property="og:description" content="Trong thời đại mật mã thay đổi, cá nhân, tổ chức và xã hội mỗi bên cần nắm giữ điều gì?">
+<meta property="og:image" content="https://adminmrobo.github.io/lock_and_key_lab/assets/lineup.webp"><meta property="og:url" content="https://adminmrobo.github.io/lock_and_key_lab/ch15.html"><meta property="og:type" content="article">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="assets/lab.css"><link rel="stylesheet" href="assets/lk.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "종장 자물쇠는 바뀌어도 열쇠는 사람이 쥔다", "description": "**자물쇠(알고리즘)는 계속 바뀐다.** 해시 → 공개키 → 양자내성암호, 그리고 그다음도 있다.", "inLanguage": "ko", "isPartOf": {"@type": "CreativeWorkSeries", "name": "자물쇠와 열쇠 연구실", "url": "https://adminmrobo.github.io/lock_and_key_lab/"}, "author": {"@type": "Person", "name": "Ahn Sangsun", "url": "https://adminmrobo.github.io/who_am_i/who_am_i.html"}, "dateModified": "2026-12-04", "teaches": ["자물쇠", "열쇠", "민첩성", "확인 절차", "네 가지 도구"], "educationalLevel": "입문", "url": "https://adminmrobo.github.io/lock_and_key_lab/ch15.html", "about": ["crypt:crypto-agility", "crypt:passkey", "crime:expected-utility-crime", "crime:area/위험 전망", "econ:scarcity"], "license": "https://creativecommons.org/licenses/by-nc/4.0/deed.vi"}</script><link rel="alternate" hreflang="ko" href="ch15.html"><link rel="alternate" hreflang="en" href="ch15.en.html"><link rel="alternate" hreflang="zh-CN" href="ch15.zh.html"><link rel="alternate" hreflang="ja" href="ch15.ja.html"><link rel="alternate" hreflang="uz" href="ch15.uz.html"><link rel="alternate" hreflang="ru" href="ch15.ru.html"><link rel="alternate" hreflang="vi" href="ch15.vi.html"><link rel="alternate" hreflang="x-default" href="ch15.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+</head><body>
+<a class="skip" href="#main">Chuyển đến nội dung chính</a>
+<header class="top"><a class="brand" href="index.html">🔐 Phòng thí nghiệm Ổ khóa và Chìa khóa</a>
+<a href="index.html#chapters">Mục lục</a><a href="practice/index.html">Sân tập thực hành</a><a href="signals.html">Bảng theo dõi chỉ số rủi ro</a><a href="reports/index.html">Kiểm chứng báo cáo</a><a href="ontology.html">Bản đồ bản thể học</a><a href="glossary.html">Từ điển thuật ngữ</a><a href="teach.html">Hướng dẫn cho giảng viên</a><a href="workbook.html">Bản làm việc tổng hợp</a><a href="references.html">Tài liệu tham khảo</a><a href="data.html">Dữ liệu mô phỏng</a></header><div class="wrap"><nav class="toc" aria-label="Mục lục trang này"><b>Chương kết</b><a href='#three'>Dành cho người mới</a><a href='#cast'>Nhân vật</a><a href='#why'>Vì sao chọn chủ đề này</a><a href="#s1">Bước 1 · Ổ khóa thay đổi</a><a href="#s2">Bước 2 · Chìa khóa do con người nắm giữ</a><a href="#s3">Bước 3 · Ôn lại bốn công cụ</a><a href="#s4">Bước 4 · Việc cần làm theo vai trò</a><a href="#s5">Bước 5 · Bảng kiểm tra chìa khóa của tôi</a><a href="#s6">Bước 6 · Những câu hỏi còn lại</a><a href="#duel">Đối đầu · Đổi sang mật mã kháng lượng tử là xong</a><a href="#outro">Kết · Tắt đèn phòng thí nghiệm</a><a href='#wrap'>Tổng kết</a><a href='#kg'>Chỉ mục tri thức</a><a href='#src'>Nguồn</a><a href='#export'>Gói tải về</a></nav><main id="main"><section class="hero"><div><div class="no">Chương kết <span class="lb" style="background:#1d2430">Tổng hợp</span></div><h1>Ổ khóa có thay đổi, chìa khóa vẫn nằm trong tay con người</h1><p class="sub">Trong thời đại mật mã thay đổi, cá nhân, tổ chức và xã hội mỗi bên cần nắm giữ điều gì?</p><div class="meta">Tầng rủi ro: toàn bộ ba tầng · Công cụ phân tích: ôn lại bốn công cụ<br>Dẫn dắt: tất cả · Neo: Phòng thí nghiệm: cuộc họp tổng kết · Ngày chuẩn 2026-12-04</div></div><figure class="cvf"><img class="cover" src="assets/img/cover_ch15.webp" alt="Cảnh pixel art: Tiến sĩ, Haru, Sia và Moa chia nhau cầm chùm chìa khóa, AbaBot và Nhà nghiên cứu Ruồi giấm đứng xem, ngoài cửa sổ phía sau bóng X1~X3 quay lưng bỏ đi" width="1600" height="900"></figure></section><div class="nums" aria-label="Tóm tắt bằng con số"><div class="num"><b>16 bài</b><span>Từ mở đầu đến chương kết</span><small>Loạt bài này</small></div><div class="num"><b>4 công cụ</b><span>Tọa độ không gian · Chi phí giao dịch·khan hiếm · Bayes · Tô-pô</span><small>Công cụ của loạt bài</small></div><div class="num"><b>Không có mục riêng</b><span>Phân loại thiệt hại IC3 2025 không có mục “giải mã mật mã” riêng</span><small>Chương 13</small></div><div class="num"><b>2029·2030·2031·2035</b><span>Doanh nghiệp · trao đổi khóa của Mỹ · chữ ký · NIST cấm</span><small>Chương 12</small></div><div class="num"><b>10 câu</b><span>Bảng kiểm tra chìa khóa của tôi</span><small>Thực hành của bài này</small></div></div><section class="three" id="three"><h2>Dành cho bạn lần đầu ghé thăm — bài này trong 3 dòng</h2><ol><li><strong>Ổ khóa (thuật toán) liên tục thay đổi.</strong> Hàm băm → khóa công khai → mật mã kháng lượng tử, và còn cái tiếp theo nữa.</li><li>Phần lớn thiệt hại không đến từ ổ khóa mà từ <strong>chìa khóa (mật khẩu, khóa, thủ tục xác minh, phán đoán của con người)</strong>.</li><li>Vì vậy cần có cùng lúc thói quen theo kịp những gì thay đổi (<strong>tính linh hoạt</strong>) và thói quen giữ vững những gì không đổi (<strong>thủ tục xác minh</strong>).</li></ol><p class="note">Bạn không cần biết công thức hay code. Từ nào chưa biết, hãy mở mục “Từ mới” bên dưới hoặc tra trong <a href="glossary.html">từ điển thuật ngữ</a>.</p><details><summary>5 từ mới của bài này</summary><ul><li><b>Ổ khóa</b> — thuật toán (hàm băm, khóa công khai, mật mã kháng lượng tử) — chuyên gia thay đổi</li><li><b>Chìa khóa</b> — mật khẩu, khóa riêng, thủ tục xác minh, phán đoán của con người — con người nắm giữ</li><li><b>Tính linh hoạt</b> — thói quen thiết kế để theo kịp ổ khóa thay đổi</li><li><b>Thủ tục xác minh</b> — thói quen ngắt liên lạc và xác minh lại trước khi chuyển tiền hay chìa khóa</li><li><b>Bốn công cụ</b> — Tọa độ không gian · Chi phí giao dịch·khan hiếm · Bayes · Tô-pô</li></ul></details></section><h2 id="cast" style="margin-top:30px">Nhân vật</h2><div class="cast"><figure><img src="assets/chars/doctor/E07.webp" alt="Tiến sĩ" loading="lazy" width="72" height="72"><b>Tiến sĩ</b><span>Giải thích · phán quyết</span></figure><figure><img src="assets/chars/haru/E10.webp" alt="Trợ lý Haru" loading="lazy" width="72" height="72"><b>Trợ lý Haru</b><span>Thiết kế phòng thủ</span></figure><figure><img src="assets/chars/sia/E09.webp" alt="Thực tập sinh Sia" loading="lazy" width="72" height="72"><b>Thực tập sinh Sia</b><span>Tình huống thực tế</span></figure><figure><img src="assets/chars/moa/E07.webp" alt="Thực tập sinh Moa" loading="lazy" width="72" height="72"><b>Thực tập sinh Moa</b><span>Thể chế · luật · thời hạn</span></figure><figure><img src="assets/chars/jupanbot/E16.webp" alt="AbaBot" loading="lazy" width="72" height="72"><b>AbaBot</b><span>Tính toán phía phòng thủ</span></figure><figure><img src="assets/chars/fruitfly/E09.webp" alt="Nhà nghiên cứu Ruồi giấm" loading="lazy" width="72" height="72"><b>Nhà nghiên cứu Ruồi giấm</b><span>Phân tích phía tấn công (chỉ đến nguyên lý)</span></figure><figure><img src="assets/chars/x1/E13.webp" alt="X1" loading="lazy" width="72" height="72"><b>X1</b><span>Vai đóng thế · lừa đảo · mạo danh</span></figure><figure><img src="assets/chars/x2/E13.webp" alt="X2" loading="lazy" width="72" height="72"><b>X2</b><span>Vai đóng thế · tấn công tự động</span></figure><figure><img src="assets/chars/x3/E13.webp" alt="X3" loading="lazy" width="72" height="72"><b>X3</b><span>Vai đóng thế · môi giới thông tin · rửa tiền</span></figure></div><p class="mute">X1~X3 không phải tội phạm thật mà là vai đóng thế. Vai đóng thế chỉ nói về “phép tính” và “động cơ” của tấn công, không nói về quy trình.</p><section class="why" id="why"><h2>Vì sao chủ đề này</h2>
+<div class="say left"><img src="assets/chars/doctor/E07.webp" alt="Tiến sĩ" loading="lazy" width="58" height="58"><div class="bub"><div class="who">Tiến sĩ<span>Giải thích · phán quyết</span></div><div class="txt">Hôm nay là buổi họp tổng kết. Chúng ta không thêm sự thật mới, chỉ dùng lại những con số đã xác minh trong 16 bài.</div></div></div>
+<div class="say left"><img src="assets/chars/haru/E01.webp" alt="Trợ lý Haru" loading="lazy" width="58" height="58"><div class="bub"><div class="who">Trợ lý Haru<span>Thiết kế phòng thủ</span></div><div class="txt">Bắt đầu từ việc lưu mật khẩu, chúng ta đã đi đến hạn chót của mật mã kháng lượng tử.</div></div></div>
+<div class="say right x"><img src="assets/chars/x1/E13.webp" alt="X1" loading="lazy" width="58" height="58"><div class="bub"><div class="who">X1<span>Vai đóng thế · lừa đảo · mạo danh</span></div><div class="txt">Trong suốt thời gian đó, ta chưa từng phá một ổ khóa nào.</div></div></div>
+<div class="say left"><img src="assets/chars/doctor/E10.webp" alt="Tiến sĩ" loading="lazy" width="58" height="58"><div class="bub"><div class="who">Tiến sĩ<span>Giải thích · phán quyết</span></div><div class="txt">Đó chính là kết luận của loạt bài này. Thứ tự: sự thay đổi của ổ khóa → thiệt hại đến từ đâu → việc cần làm theo vai trò → bảng kiểm tra chìa khóa của tôi → bản đồ cuốn sách → những câu hỏi còn lại.</div></div></div>
+</section><section class="big"><h3>Bức tranh lớn — chúng ta đang ở đâu</h3><div class="bigrow"><div><small>Trước đó</small>Chương 14: ba tầng và vòng khuếch đại, kịch bản và chỉ báo</div><div class="now"><small>Bài này</small>16 bài trong một trang — chìa khóa mà cá nhân, tổ chức, xã hội cần nắm</div><div><small>Tiếp theo</small>Tiếp tục với sân tập thực chiến và bảng theo dõi chỉ báo rủi ro</div></div><p class="mute">Dừng lại ở đây một chút cũng không sao. Ba tầng rủi ro (tầng 1 công nghệ · tầng 2 danh tính và cổng vào · tầng 3 thể chế và thị trường) có trong <a href="index.html#layers">bảng ở trang chính</a>.</p></section><section class="step" id="s1"><div class="lab">Bước 1</div><h2>① Ổ khóa thay đổi</h2><span class="tag">Niên biểu</span><figure class="fig scene"><img src="assets/img/ch15_s1.webp" alt="Tủ trưng bày ổ khóa qua các thời kỳ — từ sổ ghi văn bản thuần đến ổ khóa mạng tinh thể, bệ cuối cùng có đèn chiếu dấu hỏi" width="1200" height="675" loading="lazy"><figcaption>Tủ trưng bày ổ khóa qua các thời kỳ — từ sổ ghi văn bản thuần đến ổ khóa mạng tinh thể, bệ cuối cùng có đèn chiếu dấu hỏi</figcaption></figure><table>
+<thead>
+<tr>
+<th>Thời kỳ</th>
+<th>Ổ khóa</th>
+<th>Điều gì đã thay đổi nó</th>
+<th>Chương</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1979</td>
+<td>Văn bản thuần → băm + salt 12 bit</td>
+<td>Tấn công từ điển trên Unix</td>
+<td>Chương 1</td>
+</tr>
+<tr>
+<td>1976~1978</td>
+<td>Khóa đối xứng → khóa công khai (Diffie·Hellman, RSA)</td>
+<td>Chi phí giao dịch của việc chuyển giao khóa</td>
+<td>Chương 6</td>
+</tr>
+<tr>
+<td>1985~</td>
+<td>RSA → đường cong elliptic (khóa nhỏ)</td>
+<td>Kích thước·tốc độ</td>
+<td>Chương 7</td>
+</tr>
+<tr>
+<td>1999~2021</td>
+<td>Băm nhanh → băm chậm (bcrypt·Argon2)</td>
+<td>Tốc độ của GPU</td>
+<td>Chương 1</td>
+</tr>
+<tr>
+<td>2024~2035</td>
+<td>Khóa công khai → mật mã kháng lượng tử (ML-KEM·ML-DSA·SLH-DSA, KpqC)</td>
+<td>Shor và ước tính qubit</td>
+<td>Chương 10·12</td>
+</tr>
+<tr>
+<td>Tiếp theo</td>
+<td>?</td>
+<td>Như kết quả mạng tinh thể tháng 11 cho thấy, ổ khóa mới cũng không vĩnh cửu</td>
+<td>Chương 11</td>
+</tr>
+</tbody>
+</table>
+<div class="say left"><img src="assets/chars/moa/E07.webp" alt="Thực tập sinh Moa" loading="lazy" width="58" height="58"><div class="bub"><div class="who">Thực tập sinh Moa<span>Thể chế · luật · thời hạn</span></div><div class="txt">Ổ khóa do chuyên gia và cơ quan tiêu chuẩn thay đổi. Vì vậy cần <strong>tính linh hoạt</strong> — thiết kế sao cho có thể thay được (Chương 12).</div></div></div>
+<div class="quiz" data-a="2"><div class="q">Câu hỏi kiểm tra · Vì sao cần “tính linh hoạt” mà loạt bài này nói đến?</div><button type="button">① Vì ổ khóa không còn thay đổi nữa</button><button type="button">② Vì con người không cầm chìa khóa</button><button type="button">③ Vì ổ khóa mới cũng không vĩnh cửu, có thể phải thay lần nữa</button><div class="ex" hidden><b></b>Như kết quả mạng tinh thể tháng 11, ổ khóa mới cũng xuất hiện tấn công lý thuyết.</div></div></section><section class="step" id="s2"><div class="lab">Bước 2</div><h2>② Chìa khóa do con người nắm giữ</h2><span class="tag">Ôn lại Chương 13</span><figure class="fig scene"><img src="assets/img/ch15_s2.webp" alt="Ổ khóa chắc chắn vẫn nguyên, nhưng các thành viên phòng thí nghiệm lại đưa chìa khóa cho X1, và AbaBot chỉ vào bàn tay đang trao chứ không phải ổ khóa" width="1200" height="675" loading="lazy"><figcaption>Ổ khóa chắc chắn vẫn nguyên, nhưng các thành viên phòng thí nghiệm lại đưa chìa khóa cho X1, và AbaBot chỉ vào bàn tay đang trao chứ không phải ổ khóa</figcaption></figure><div class="say left"><img src="assets/chars/jupanbot/E16.webp" alt="AbaBot" loading="lazy" width="58" height="58"><div class="bub"><div class="who">AbaBot<span>Tính toán phía phòng thủ</span></div><div class="txt">Trong khoảng 20.88 tỷ đô la thiệt hại được báo cáo ở Mỹ năm 2025, <strong>không có mục nào được phân loại là giải mã mật mã.</strong> Phần lớn là lừa đảo đầu tư và mạo danh (Chương 13).</div></div></div>
+<div class="say left"><img src="assets/chars/doctor/E10.webp" alt="Tiến sĩ" loading="lazy" width="58" height="58"><div class="bub"><div class="who">Tiến sĩ<span>Giải thích · phán quyết</span></div><div class="txt">Đó là vì <strong>lấy được chìa khóa rẻ hơn nhiều</strong> so với phá ổ khóa. Việc dùng lại mật khẩu ở Chương 1, cookie và khôi phục tài khoản ở Chương 3, cái tôi bị phân mảnh ở Chương 4, brain wallet ở Chương 8, màn hình Bybit ở Chương 9, tin nhắn mạo danh ở Chương 13. Tất cả đều nằm ở phía chìa khóa.</div></div></div>
+<aside class="box analogy" style="background:#fffaf0;border-color:#c98318"><div class="bt" style="color:#c98318">Sự thật và ẩn dụ<span class="stamp">Sơ đồ</span></div><p>“Chìa khóa do con người nắm giữ” là một phép ẩn dụ. Thực tế khóa thường do máy tạo và lưu giữ, nhưng <strong>trao quyền dùng khóa cho ai và khi nào là do thủ tục con người đặt ra quyết định.</strong></p></aside>
+<div class="quiz" data-a="0"><div class="q">Câu hỏi kiểm tra · Việc thống kê IC3 2025 không có mục thiệt hại “giải mã mật mã” có nghĩa là gì?</div><button type="button">① Tội phạm chọn con đường rẻ là lấy chìa khóa thay vì phá ổ khóa</button><button type="button">② Không có thiệt hại về tiền mã hóa</button><button type="button">③ Thống kê bị sai</button><div class="ex" hidden><b></b>Theo mô hình Becker, chi phí của lừa đảo và mạo danh rẻ hơn nhiều so với giải mã.</div></div></section><section class="step" id="s3"><div class="lab">Bước 3</div><h2>③ Ôn lại bốn công cụ</h2><span class="tag">Tổng hợp khái niệm</span><figure class="fig scene"><img src="assets/img/ch15_s3.webp" alt="Bốn thẻ công cụ trên bàn — hộp tọa độ, trạm thu phí và đồng xu, cân thêm quả cân từng chút, bánh donut và vòng" width="1200" height="675" loading="lazy"><figcaption>Bốn thẻ công cụ trên bàn — hộp tọa độ, trạm thu phí và đồng xu, cân thêm quả cân từng chút, bánh donut và vòng</figcaption></figure><table>
+<thead>
+<tr>
+<th>Công cụ</th>
+<th>Nơi dùng trong loạt bài</th>
+<th>Tóm tắt một dòng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tọa độ không gian</td>
+<td>Biểu đồ phân tán salt Chương 1, không gian thuộc tính Chương 4, mạng tinh thể Chương 7</td>
+<td>Chìa khóa là một điểm trong không gian khổng lồ, và tấn công là thu hẹp không gian đó</td>
+</tr>
+<tr>
+<td>Chi phí giao dịch · Sự khan hiếm</td>
+<td>Băm chậm Chương 1, số nguyên tố Chương 5, chuyển giao khóa Chương 6, phí Chương 9, mô hình Becker Chương 13</td>
+<td>Phòng thủ là nâng chi phí tấn công, còn tội phạm chọn con đường rẻ nhất</td>
+</tr>
+<tr>
+<td>Bayes</td>
+<td>Tin đồn ở Mở đầu, suy luận danh tính Chương 4, bốn bước kiểm chứng Chương 11, kịch bản Chương 14</td>
+<td>Đừng lật ngược phán đoán chỉ vì một tin mới, hãy điều chỉnh từng chút</td>
+</tr>
+<tr>
+<td>Tô pô học</td>
+<td>Tính gián đoạn của hàm băm Chương 1·8, hình xuyến Chương 7, vòng lặp Chương 14 (ẩn dụ)</td>
+<td>Cái gì nối với cái gì sẽ quyết định chỗ yếu</td>
+</tr>
+</tbody>
+</table>
+<div class="say left"><img src="assets/chars/fruitfly/E09.webp" alt="Nhà nghiên cứu Ruồi giấm" loading="lazy" width="58" height="58"><div class="bub"><div class="who">Nhà nghiên cứu Ruồi giấm<span>Phân tích phía tấn công (chỉ đến nguyên lý)</span></div><div class="txt">Dàn ý bản thảo ghi số bài theo công cụ hơi khác, tớ sửa lại cho khớp cấu trúc bản đăng web rồi.</div></div></div>
+<div class="panel"><h4>Bản đồ sách 3D: tầng rủi ro × công cụ × vai trò người đọc — bấm vào điểm để xem</h4><div data-w="scatter3d" data-c="{&quot;axes&quot;: [&quot;Tầng rủi ro (1~3)&quot;, &quot;Công cụ (1 tọa độ 2 chi phí 3 Bayes 4 tô-pô)&quot;, &quot;Vai trò người đọc (1 cá nhân 2 tổ chức 3 xã hội)&quot;], &quot;range&quot;: [[0.5, 3.5], [0.5, 4.5], [0.5, 3.5]], &quot;pts&quot;: [{&quot;x&quot;: 3, &quot;y&quot;: 3, &quot;z&quot;: 3, &quot;l&quot;: &quot;Mở đầu&quot;, &quot;c&quot;: &quot;#c98318&quot;, &quot;n&quot;: &quot;Ba gương mặt của “mật mã”&quot;}, {&quot;x&quot;: 2, &quot;y&quot;: 2, &quot;z&quot;: 1, &quot;l&quot;: &quot;Chương 1&quot;, &quot;c&quot;: &quot;#d6453d&quot;, &quot;n&quot;: &quot;Lưu trữ mật khẩu&quot;}, {&quot;x&quot;: 2, &quot;y&quot;: 2, &quot;z&quot;: 2, &quot;l&quot;: &quot;Chương 2&quot;, &quot;c&quot;: &quot;#d6453d&quot;, &quot;n&quot;: &quot;Tổ chức&quot;}, {&quot;x&quot;: 2, &quot;y&quot;: 2, &quot;z&quot;: 1.2, &quot;l&quot;: &quot;Chương 3&quot;, &quot;c&quot;: &quot;#d6453d&quot;, &quot;n&quot;: &quot;Xác minh danh tính&quot;}, {&quot;x&quot;: 2.2, &quot;y&quot;: 3, &quot;z&quot;: 1, &quot;l&quot;: &quot;Chương 4&quot;, &quot;c&quot;: &quot;#d6453d&quot;, &quot;n&quot;: &quot;Cái tôi phân mảnh&quot;}, {&quot;x&quot;: 1, &quot;y&quot;: 2, &quot;z&quot;: 2, &quot;l&quot;: &quot;Chương 5&quot;, &quot;c&quot;: &quot;#7a5bd1&quot;, &quot;n&quot;: &quot;Số nguyên tố&quot;}, {&quot;x&quot;: 1, &quot;y&quot;: 2, &quot;z&quot;: 3, &quot;l&quot;: &quot;Chương 6&quot;, &quot;c&quot;: &quot;#7a5bd1&quot;, &quot;n&quot;: &quot;Khóa công khai&quot;}, {&quot;x&quot;: 1, &quot;y&quot;: 1, &quot;z&quot;: 2.2, &quot;l&quot;: &quot;Chương 7&quot;, &quot;c&quot;: &quot;#7a5bd1&quot;, &quot;n&quot;: &quot;Ổ khóa toán học&quot;}, {&quot;x&quot;: 1.5, &quot;y&quot;: 4, &quot;z&quot;: 1, &quot;l&quot;: &quot;Chương 8&quot;, &quot;c&quot;: &quot;#7a5bd1&quot;, &quot;n&quot;: &quot;Băm và chữ ký&quot;}, {&quot;x&quot;: 2.5, &quot;y&quot;: 2, &quot;z&quot;: 2, &quot;l&quot;: &quot;Chương 9&quot;, &quot;c&quot;: &quot;#d6453d&quot;, &quot;n&quot;: &quot;Cổng&quot;}, {&quot;x&quot;: 1, &quot;y&quot;: 3, &quot;z&quot;: 2, &quot;l&quot;: &quot;Chương 10&quot;, &quot;c&quot;: &quot;#7a5bd1&quot;, &quot;n&quot;: &quot;Mosca&quot;}, {&quot;x&quot;: 1, &quot;y&quot;: 3, &quot;z&quot;: 3, &quot;l&quot;: &quot;Chương 11&quot;, &quot;c&quot;: &quot;#7a5bd1&quot;, &quot;n&quot;: &quot;AI và toán học&quot;}, {&quot;x&quot;: 2.8, &quot;y&quot;: 2, &quot;z&quot;: 2.4, &quot;l&quot;: &quot;Chương 12&quot;, &quot;c&quot;: &quot;#c98318&quot;, &quot;n&quot;: &quot;Chuẩn và hạn chót&quot;}, {&quot;x&quot;: 2.5, &quot;y&quot;: 2, &quot;z&quot;: 1.5, &quot;l&quot;: &quot;Chương 13&quot;, &quot;c&quot;: &quot;#d6453d&quot;, &quot;n&quot;: &quot;Bài toán của tội phạm&quot;}, {&quot;x&quot;: 3, &quot;y&quot;: 3, &quot;z&quot;: 2.6, &quot;l&quot;: &quot;Chương 14&quot;, &quot;c&quot;: &quot;#c98318&quot;, &quot;n&quot;: &quot;Ba tầng và vòng nối&quot;}, {&quot;x&quot;: 2, &quot;y&quot;: 2.5, &quot;z&quot;: 2, &quot;l&quot;: &quot;Kết&quot;, &quot;c&quot;: &quot;#1d2430&quot;, &quot;n&quot;: &quot;Chìa khóa trong tay con người&quot;}], &quot;aria&quot;: &quot;Bản đồ đặt 16 bài lên ba trục tầng rủi ro·công cụ·vai trò người đọc&quot;}"></div></div>
+<div class="quiz" data-a="0"><div class="q">Câu hỏi kiểm tra · “Đừng lật ngược phán đoán vì một tin mới, hãy sửa từng chút” là câu tóm tắt của công cụ nào?</div><button type="button">① Bayes</button><button type="button">② Tọa độ không gian</button><button type="button">③ Tô-pô học</button><div class="ex" hidden><b></b>Cập nhật Bayes điều chỉnh niềm tin từng chút theo mỗi bằng chứng.</div></div></section><section class="step" id="s4"><div class="lab">Bước 4</div><h2>④ Việc cần làm theo vai trò</h2><span class="tag">Cá nhân · Tổ chức · Xã hội</span><figure class="fig scene"><img src="assets/img/ch15_s4.webp" alt="Cảnh đường phố — Sia cúp cuộc gọi đáng ngờ rồi gọi lại, Moa viết danh sách bên cửa sổ văn phòng, Tiến sĩ dán lịch lên bảng tin quảng trường" width="1200" height="675" loading="lazy"><figcaption>Cảnh đường phố — Sia cúp cuộc gọi đáng ngờ rồi gọi lại, Moa viết danh sách bên cửa sổ văn phòng, Tiến sĩ dán lịch lên bảng tin quảng trường</figcaption></figure><table>
+<thead>
+<tr>
+<th>Vai trò</th>
+<th>Việc cần làm</th>
+<th>Bài căn cứ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cá nhân</td>
+<td>Trình quản lý mật khẩu và passkey · cuộc gọi bảo chuyển tiền thì cúp máy rồi gọi lại · câu hỏi xác minh đã thống nhất với gia đình</td>
+<td>Chương 1·3·4·13</td>
+</tr>
+<tr>
+<td>Tổ chức</td>
+<td>Kiểm kê mật mã · ưu tiên theo tuổi thọ dữ liệu · áp dụng lai (hybrid) · thiết kế linh hoạt · yêu cầu đối với chuỗi cung ứng</td>
+<td>Chương 10·12</td>
+</tr>
+<tr>
+<td>Xã hội</td>
+<td>Lịch chính thức và kiểm chứng sự thật · công khai thống kê thiệt hại · giúp việc trình báo dễ dàng · phòng ngừa riêng cho người cao tuổi</td>
+<td>Chương 13·14</td>
+</tr>
+</tbody>
+</table>
+<div class="say left"><img src="assets/chars/moa/E07.webp" alt="Thực tập sinh Moa" loading="lazy" width="58" height="58"><div class="bub"><div class="who">Thực tập sinh Moa<span>Thể chế · luật · thời hạn</span></div><div class="txt">Hạn chót theo chuẩn liên bang Mỹ là <strong>trao đổi khóa cuối năm 2030 · chữ ký cuối năm 2031</strong>, theo NIST là <strong>cấm từ năm 2035</strong>, còn các doanh nghiệp lớn đặt mốc <strong>năm 2029</strong> (Chương 12).</div></div></div>
+<div class="say left"><img src="assets/chars/sia/E01.webp" alt="Thực tập sinh Sia" loading="lazy" width="58" height="58"><div class="bub"><div class="who">Thực tập sinh Sia<span>Tình huống thực tế</span></div><div class="txt">Ba việc của cá nhân <strong>giảm thiệt hại ngay hôm nay</strong>, dù máy tính lượng tử có đến hay không.</div></div></div>
+<div class="quiz" data-a="1"><div class="q">Câu hỏi kiểm tra · Điều nào KHÔNG nằm trong những việc bài này nêu ra để giảm thiệt hại cá nhân ngay hôm nay, bất kể máy tính lượng tử?</div><button type="button">① Cuộc gọi bảo chuyển tiền thì cúp máy rồi gọi lại</button><button type="button">② Chờ đến năm 2035</button><button type="button">③ Bật passkey</button><div class="ex" hidden><b></b>Quản lý chìa khóa và thủ tục xác minh của cá nhân có hiệu quả ngay lập tức.</div></div></section><section class="step" id="s5"><div class="lab">Bước 5</div><h2>⑤ Bảng kiểm tra chìa khóa của tôi</h2><span class="tag">Thực hành (nhập môn): 10 câu</span><figure class="fig scene"><img src="assets/img/ch15_s5.webp" alt="Haru vừa đánh dấu một mục trong danh sách kiểm tra 10 dòng có biểu tượng (chìa khóa dài, két sắt, passkey, bộ định tuyến, gia đình...)" width="1200" height="675" loading="lazy"><figcaption>Haru vừa đánh dấu một mục trong danh sách kiểm tra 10 dòng có biểu tượng (chìa khóa dài, két sắt, passkey, bộ định tuyến, gia đình...)</figcaption></figure><div class="panel"><h4>Bảng kiểm tra chìa khóa của tôi — từng mục một cho đến khi thành “Có”</h4><div data-w="checklist" data-c="{&quot;items&quot;: [&quot;Mật khẩu email·tài khoản tài chính là cụm từ 15 ký tự trở lên (chương 1)&quot;, &quot;Không dùng cùng một mật khẩu ở hai nơi trở lên (chương 1)&quot;, &quot;Dùng trình quản lý mật khẩu (chương 1·3)&quot;, &quot;Đã bật passkey ở dịch vụ hỗ trợ (chương 3)&quot;, &quot;Email·số khôi phục tài khoản vẫn là của tôi (chương 3)&quot;, &quot;Không để lộ cùng lúc ngày sinh·trường học·khu phố trên mạng xã hội (chương 4)&quot;, &quot;Luôn cập nhật firmware router·NAS (chương 5)&quot;, &quot;Ngắt mọi liên lạc đòi chuyển tiền·coin, kiểm tra lại qua kênh chính thức (chương 13)&quot;, &quot;Đã thống nhất câu hỏi xác minh với gia đình (chương 13)&quot;, &quot;Tin “mật mã đã bị phá” cần kiểm tra qua bốn bước rồi mới chia sẻ (chương 11)&quot;]}"></div></div>
+<aside class="box daily" style="background:#fff4f2;border-color:#d6453d"><div class="bt" style="color:#d6453d">Áp dụng vào đời sống của tôi — việc cần làm hôm nay</div><p>Trong 10 câu của bảng kiểm tra, hãy đổi <strong>một câu “Không” thành “Có” ngay hôm nay</strong>. Nếu là người phụ trách của tổ chức, hãy tải mẫu kế hoạch 90 ngày (kiểm kê 30 ngày · ưu tiên 60 ngày · thử nghiệm lai 90 ngày) ở <a href="practice/index.html">sân tập thực chiến</a>.</p></aside>
+<div class="quiz" data-a="2"><div class="q">Câu hỏi kiểm tra · Kết quả bảng kiểm tra được lưu ở đâu?</div><button type="button">① Được lưu trên máy chủ</button><button type="button">② Được gửi cho tác giả</button><button type="button">③ Chỉ ở lại trong trình duyệt này, không gửi đi đâu cả</button><div class="ex" hidden><b></b>Các thí nghiệm của loạt bài không gửi dữ liệu nhập lên máy chủ.</div></div></section><section class="step" id="s6"><div class="lab">Bước 6</div><h2>⑥ Những câu hỏi còn lại</h2><span class="tag">Tiếp tục trên bản web</span><figure class="fig scene"><img src="assets/img/ch15_s6.webp" alt="Cả phòng thí nghiệm đứng bên cửa sổ nhìn đường chân trời lúc bình minh có những bóng bay hình dấu hỏi" width="1200" height="675" loading="lazy"><figcaption>Cả phòng thí nghiệm đứng bên cửa sổ nhìn đường chân trời lúc bình minh có những bóng bay hình dấu hỏi</figcaption></figure><div class="say left"><img src="assets/chars/doctor/E07.webp" alt="Tiến sĩ" loading="lazy" width="58" height="58"><div class="bub"><div class="who">Tiến sĩ<span>Giải thích · phán quyết</span></div><div class="txt">Tôi cũng ghi lại những điều loạt bài này chưa trả lời được nhé.</div></div></div>
+<ul>
+<li>Ước tính qubit sẽ còn giảm đến đâu? (Chương 10)</li>
+<li>Mật mã mạng tinh thể có trụ vững không? (Chương 7·11)</li>
+<li>Tác tử nghiên cứu AI sẽ thay đổi tốc độ nghiên cứu mật mã đến mức nào? (Chương 11)</li>
+<li>Điều gì đã thúc đẩy khuyến nghị của NSA ngày 2 tháng 12? Số liệu thị trường ngày 3 tháng 12 sẽ nói gì qua tài liệu gốc? (Chương 11·14)</li>
+</ul>
+<div class="say left"><img src="assets/chars/doctor/E10.webp" alt="Tiến sĩ" loading="lazy" width="58" height="58"><div class="bub"><div class="who">Tiến sĩ<span>Giải thích · phán quyết</span></div><div class="txt">Trên bản web, các câu hỏi này sẽ tiếp tục được cập nhật trên <a href="signals.html">bảng theo dõi chỉ báo rủi ro</a>, còn sự kiện mới sẽ được đưa lên <a href="reports/index.html">kiểm chứng báo cáo</a> trước.</div></div></div>
+<div class="quiz" data-a="1"><div class="q">Câu hỏi kiểm tra · Điều gì loạt bài này chưa xác minh được nên không ghi bằng con số?</div><button type="button">① Tổng thiệt hại IC3 2025</button><button type="button">② Tỷ lệ giảm của Bitcoin ngày 3 tháng 12</button><button type="button">③ Hạn chót của Sắc lệnh hành pháp 14412</button><div class="ex" hidden><b></b>Các số liệu không có tài liệu gốc hoặc kiểm chứng chéo thì không được ghi bằng con số trong bài.</div></div></section><section class="step" id="duel"><div class="lab">Đối đầu</div><h2>Đối đầu — Đổi sang mật mã kháng lượng tử là xong</h2><figure class="fig scene"><img src="assets/img/ch15_duel.webp" alt="Sân khấu đối đầu — biển ổ khóa mới·vạch đích và biển ổ khóa thay thế·chìa khóa trong tay" width="1200" height="675" loading="lazy"><figcaption>Sân khấu đối đầu — biển ổ khóa mới·vạch đích và biển ổ khóa thay thế·chìa khóa trong tay</figcaption></figure><div class="duel"><div class="dt">Chủ đề đối đầu · “Đổi sang mật mã kháng lượng tử là xong”</div><div class="vs"><div class="side xs"><div class="sl">Đội ủng hộ</div><div class="sd"><img src="assets/chars/jupanbot/E04.webp" alt="AbaBot" loading="lazy" width="48" height="48"><div><b>AbaBot</b> Đổi hết sang ổ khóa mới là hết lo rồi nhé!</div></div><div class="sd"><img src="assets/chars/x1/E16.webp" alt="X1" loading="lazy" width="48" height="48"><div><b>X1</b> Cứ tin như thế đi. Người ta yên tâm thì ta lại gửi thêm một tin nhắn.</div></div></div><div class="v">VS</div><div class="side ts"><div class="sl">Đội phản đối</div><div class="sd"><img src="assets/chars/fruitfly/E09.webp" alt="Nhà nghiên cứu Ruồi giấm" loading="lazy" width="48" height="48"><div><b>Nhà nghiên cứu Ruồi giấm</b> Ổ khóa mới cũng dính tấn công lý thuyết rồi. Mà thiệt hại vốn đâu có đến từ ổ khóa.</div></div><div class="sd"><img src="assets/chars/haru/E10.webp" alt="Trợ lý Haru" loading="lazy" width="48" height="48"><div><b>Trợ lý Haru</b> Ổ khóa thì thay nhưng phải để sẵn khả năng thay tiếp, còn chìa khóa thì phải giữ mỗi ngày ạ.</div></div></div></div><div class="verdict"><img src="assets/chars/doctor/E10.webp" alt="Tiến sĩ" loading="lazy" width="52" height="52"><div>Phán quyết · Tiến sĩ<br><span style="font-weight:400">Phe phản đối thắng. Ổ khóa có đổi, chìa khóa vẫn trong tay con người. Ổ khóa do chuyên gia thay, nhưng trao chìa khóa cho ai thì lần nào cũng do con người quyết định. Bốn công cụ của loạt bài này là để hỗ trợ phán đoán đó.</span></div></div></div></section><section class="step" id="outro"><div class="lab">Kết</div><h2>Kết — Tắt đèn phòng thí nghiệm</h2><div class="say left"><img src="assets/chars/sia/E01.webp" alt="Thực tập sinh Sia" loading="lazy" width="58" height="58"><div class="bub"><div class="who">Thực tập sinh Sia<span>Tình huống thực tế</span></div><div class="txt">Bắt đầu từ việc phân biệt ba nghĩa của “mật mã”, rốt cuộc lại là chuyện con người.</div></div></div>
+<div class="say left"><img src="assets/chars/moa/E07.webp" alt="Thực tập sinh Moa" loading="lazy" width="58" height="58"><div class="bub"><div class="who">Thực tập sinh Moa<span>Thể chế · luật · thời hạn</span></div><div class="txt">Hạn chót ghi vào lịch, kiểm kê bắt đầu từ dòng đầu tiên.</div></div></div>
+<div class="say left"><img src="assets/chars/jupanbot/E15.webp" alt="AbaBot" loading="lazy" width="58" height="58"><div class="bub"><div class="who">AbaBot<span>Tính toán phía phòng thủ</span></div><div class="txt">Cần gạt lật ngược bảng tính là π, c, p đấy!</div></div></div>
+<div class="say left"><img src="assets/chars/fruitfly/E09.webp" alt="Nhà nghiên cứu Ruồi giấm" loading="lazy" width="58" height="58"><div class="bub"><div class="who">Nhà nghiên cứu Ruồi giấm<span>Phân tích phía tấn công (chỉ đến nguyên lý)</span></div><div class="txt">Có tin là phải lọc qua bốn bước.</div></div></div>
+<div class="say left"><img src="assets/chars/haru/E10.webp" alt="Trợ lý Haru" loading="lazy" width="58" height="58"><div class="bub"><div class="who">Trợ lý Haru<span>Thiết kế phòng thủ</span></div><div class="txt">Và hôm nay đổi một mục trong bảng kiểm tra thành “Có”.</div></div></div>
+<div class="say left"><img src="assets/chars/doctor/E10.webp" alt="Tiến sĩ" loading="lazy" width="58" height="58"><div class="bub"><div class="who">Tiến sĩ<span>Giải thích · phán quyết</span></div><div class="txt">Cảm ơn bạn đã đồng hành đến đây. Hẹn gặp lại ở sân tập thực chiến nhé.</div></div></div></section><section class="step" id="wrap"><div class="lab">Tổng kết</div><h2>Điều mang về từ bài này</h2><table><tr><th>Từ</th><th>Nghĩa một dòng</th></tr><tr><td><b>Ổ khóa</b></td><td>Thuật toán (hàm băm, khóa công khai, mật mã kháng lượng tử) — chuyên gia thay đổi</td></tr><tr><td><b>Chìa khóa</b></td><td>Mật khẩu, khóa riêng, thủ tục xác minh, phán đoán của con người — con người nắm giữ</td></tr><tr><td><b>Tính linh hoạt</b></td><td>Thói quen thiết kế để theo kịp ổ khóa thay đổi</td></tr><tr><td><b>Thủ tục xác minh</b></td><td>Thói quen ngắt liên lạc và xác minh lại trước khi chuyển tiền hay chìa khóa</td></tr><tr><td><b>Bốn công cụ</b></td><td>Tọa độ không gian · Chi phí giao dịch·khan hiếm · Bayes · Tô-pô</td></tr></table><details class="fold lecture"><summary>Dành cho giảng dạy · Mục tiêu học tập và câu hỏi thảo luận</summary><h4>Mục tiêu học tập</h4><ol><li>Tổng hợp bốn công cụ của cả cuốn sách thành một bảng</li><li>Chọn ba việc cần làm theo vai trò của mình (cá nhân, tổ chức, xã hội)</li></ol><h4>Câu hỏi thảo luận</h4><ol><li>Giữa ổ khóa và chìa khóa, tổ chức của chúng ta hiện yếu hơn ở phía nào?</li><li>Trong bốn công cụ của loạt bài, công cụ nào hữu ích nhất để đọc sự kiện tiếp theo?</li></ol></details></section><section class="step kg" id="kg"><div class="lab">Chỉ mục tri thức</div><h2>Các nút khái niệm của bài này</h2><p class="mute">Lĩnh vực:ID là nút của bản thể học ahnboat. <code>crypt:</code> là gói chuyên ngành mật mã học mà loạt bài này đề xuất mới, còn các nút <code>crime:</code> được dùng chung với <a href="https://adminmrobo.github.io/ai_crime_lab/ontology.html">Phòng thí nghiệm Tội phạm AI</a>. Bản đồ toàn thể ở <a href="ontology.html">Bản đồ bản thể học</a>.</p><table><tr><th>Nút</th><th>Tên</th><th>Nghĩa</th><th>Bài liên quan</th></tr><tr><td><code>crypt:crypto-agility</code></td><td>Tính linh hoạt mật mã</td><td>Theo kịp ổ khóa thay đổi</td><td><a href="ch07.html">Chương 7</a> <a href="ch12.html">Chương 12</a> <a href="ch15.html">Chương kết</a></td></tr><tr><td><code>crypt:passkey</code></td><td>Passkey</td><td>Chìa khóa cổng do cá nhân nắm giữ</td><td><a href="ch03.html">Chương 3</a> <a href="ch15.html">Chương kết</a></td></tr><tr><td><code>crime:expected-utility-crime</code></td><td>Lợi ích kỳ vọng của tội phạm</td><td>Chìa khóa rẻ hơn ổ khóa</td><td><a href="ch01.html">Chương 1</a> <a href="ch13.html">Chương 13</a> <a href="ch15.html">Chương kết</a></td></tr><tr><td><code>crime:area/triển vọng rủi ro</code></td><td>Triển vọng rủi ro</td><td>Cập nhật các câu hỏi còn lại bằng chỉ báo</td><td><a href="ch14.html">Chương 14</a> <a href="ch15.html">Chương kết</a></td></tr><tr><td><code>econ:scarcity</code></td><td>Khan hiếm</td><td>Không gian khóa khan hiếm nhưng dồi dào</td><td><a href="ch05.html">Chương 5</a> <a href="ch15.html">Chương cuối</a></td></tr></table></section><section class="step" id="src"><div class="lab">Nguồn</div><h2>Nguồn và mức xác minh của bài này</h2><p class="mute">A đã xác minh nguyên văn · trang chính thức · B xác minh qua báo chí trích dẫn · C thư mục tiêu chuẩn · D chưa xác minh. Các sự thật chưa xác minh không được viết thành con số trong bài.</p><table><tr><th>Sự thật</th><th>Nguồn</th><th>Mức</th></tr><tr><td>Bài này không thêm sự thật mới</td><td>Con số theo bảng kiểm chứng chéo ở Chương 12 (hạn chót) và Chương 13 (IC3 2025)</td><td><span class="badge gC">C</span></td></tr></table></section><section class="step export" id="export"><div class="lab">Gói</div><h2>Gói bản thể học · thư mục</h2><p class="mute">Hãy dùng khi chuyển sang tài liệu giảng dạy hoặc đồ thị tri thức.</p><details><summary>JSON-LD (schema.org)</summary><button class="copy" data-t="jl-ch15">Sao chép</button><pre id="jl-ch15">{
+ &quot;@context&quot;: &quot;https://schema.org&quot;,
+ &quot;@type&quot;: &quot;LearningResource&quot;,
+ &quot;name&quot;: &quot;Chương kết Ổ khóa có đổi, chìa khóa vẫn trong tay con người&quot;,
+ &quot;description&quot;: &quot;**Ổ khóa (thuật toán) liên tục thay đổi.** Hàm băm → khóa công khai → mật mã kháng lượng tử, và còn cái tiếp theo nữa.&quot;,
+ &quot;inLanguage&quot;: &quot;ko&quot;,
+ &quot;isPartOf&quot;: {
+  &quot;@type&quot;: &quot;CreativeWorkSeries&quot;,
+  &quot;name&quot;: &quot;Phòng thí nghiệm Ổ khóa và Chìa khóa&quot;,
+  &quot;url&quot;: &quot;https://adminmrobo.github.io/lock_and_key_lab/&quot;
+ },
+ &quot;author&quot;: {
+  &quot;@type&quot;: &quot;Person&quot;,
+  &quot;name&quot;: &quot;Ahn Sangsun&quot;,
+  &quot;url&quot;: &quot;https://adminmrobo.github.io/who_am_i/who_am_i.html&quot;
+ },
+ &quot;dateModified&quot;: &quot;2026-12-04&quot;,
+ &quot;teaches&quot;: [
+  &quot;Ổ khóa&quot;,
+  &quot;Chìa khóa&quot;,
+  &quot;Tính linh hoạt&quot;,
+  &quot;Thủ tục xác minh&quot;,
+  &quot;Bốn công cụ&quot;
+ ],
+ &quot;educationalLevel&quot;: &quot;Nhập môn&quot;,
+ &quot;url&quot;: &quot;https://adminmrobo.github.io/lock_and_key_lab/ch15.html&quot;,
+ &quot;about&quot;: [
+  &quot;crypt:crypto-agility&quot;,
+  &quot;crypt:passkey&quot;,
+  &quot;crime:expected-utility-crime&quot;,
+  &quot;crime:area/triển vọng rủi ro&quot;,
+  &quot;econ:scarcity&quot;
+ ],
+ &quot;license&quot;: &quot;https://creativecommons.org/licenses/by-nc/4.0/deed.vi&quot;
+}</pre></details><details><summary>BibTeX</summary><button class="copy" data-t="bib-ch15">Sao chép</button><pre id="bib-ch15">@misc{ahn2026lock_ch15,
+  author = {Ahn Sangsun},
+  title = {Phòng thí nghiệm Ổ khóa và Chìa khóa — Chương kết Ổ khóa có đổi, chìa khóa vẫn trong tay con người},
+  howpublished = {Đăng nhiều kỳ trên web},
+  year = {2026},
+  note = {v0.3 (bản đăng web đầu tiên, 2026-12-04)},
+  url = {https://adminmrobo.github.io/lock_and_key_lab/ch15.html}
+}</pre></details><details><summary>RIS</summary><button class="copy" data-t="ris-ch15">Sao chép</button><pre id="ris-ch15">TY  - ELEC
+AU  - Ahn Sangsun
+TI  - Phòng thí nghiệm Ổ khóa và Chìa khóa — Chương kết Ổ khóa có đổi, chìa khóa vẫn trong tay con người
+PY  - 2026
+UR  - https://adminmrobo.github.io/lock_and_key_lab/ch15.html
+LA  - ko
+ER  - </pre></details><details><summary>CSV Chỉ mục tri thức</summary><button class="copy" data-t="csv-ch15">Sao chép</button><pre id="csv-ch15">node,name,meaning,chapters
+&quot;crypt:crypto-agility&quot;,&quot;Tính linh hoạt mật mã&quot;,&quot;Theo kịp ổ khóa thay đổi&quot;,&quot;ch07 ch12 ch15&quot;
+&quot;crypt:passkey&quot;,&quot;Passkey&quot;,&quot;Chìa khóa cổng do cá nhân nắm giữ&quot;,&quot;ch03 ch15&quot;
+&quot;crime:expected-utility-crime&quot;,&quot;Lợi ích kỳ vọng của tội phạm&quot;,&quot;Chìa khóa rẻ hơn ổ khóa&quot;,&quot;ch01 ch13 ch15&quot;
+&quot;crime:area/triển vọng rủi ro&quot;,&quot;Triển vọng rủi ro&quot;,&quot;Cập nhật các câu hỏi còn lại bằng chỉ báo&quot;,&quot;ch14 ch15&quot;
+&quot;econ:scarcity&quot;,&quot;Khan hiếm&quot;,&quot;Không gian khóa khan hiếm nhưng dồi dào&quot;,&quot;ch05 ch15&quot;</pre></details></section><div class="pn"><a href="ch14.html">← Chương 14 Ba tầng rủi ro và vòng khuếch đại</a><a href="practice/index.html">Sân tập thực chiến →</a></div><footer class="foot">Bài viết · Ahn Sangsun (Giám đốc điều hành M-Robo) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">Giới thiệu tác giả</a> · v0.3 (bản đầu loạt bài web, 2026-12-04)<br>Đây là bản đăng web của 『Ổ khóa và Chìa khóa』. Bản gốc là một bản thảo sách, và các bài web được tạo bằng cách phủ thêm hội thoại · thí nghiệm · Chỉ mục tri thức lên bản thảo đó. Các con số đánh dấu 'giá trị mô phỏng' · 'mô hình' là giá trị giả định để minh họa, không phải thống kê thật. X1~X3 không phải tội phạm thật mà là vai đóng thế. Tấn công chỉ được bàn đến mức 'vì sao nó hiệu quả', không viết quy trình. Giá trị nhập trong thí nghiệm không được gửi lên máy chủ. · <a href="references.html">Tài liệu tham khảo</a> · <a href="data.html">Dữ liệu mô phỏng</a> · <a href="https://adminmrobo.github.io/ai_crime_lab/">Loạt bài chị em: Phòng thí nghiệm Tội phạm AI</a><br>Nội dung © 2026 Ahn Sangsun, <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.vi">CC BY-NC 4.0</a></footer></main></div><script src="assets/lk.vi.js"></script></body></html>

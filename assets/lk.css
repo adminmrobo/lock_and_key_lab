@@ -54,3 +54,7 @@ canvas.ulam{max-width:480px;width:100%;image-rendering:pixelated;border:1px soli
 
 @media(max-width:700px){.top{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;white-space:nowrap;gap:14px;-webkit-overflow-scrolling:touch;scrollbar-width:none}.top::-webkit-scrollbar{display:none}.top>*{flex:0 0 auto;min-width:max-content}.top .brand{margin-right:8px}}
 .fig.scene{margin:12px 0 18px}.fig.scene img{image-rendering:pixelated;aspect-ratio:16/9;object-fit:cover}
+
+/* 좁은 화면에서 숫자 카드 넘침 방지 */
+.num{min-width:0;overflow-wrap:anywhere}
+main p,main li{overflow-wrap:anywhere}

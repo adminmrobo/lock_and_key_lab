@@ -1,0 +1,609 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "data.html", "en": "data.en.html", "zh": "data.zh.html", "ja": "data.ja.html", "uz": "data.uz.html", "ru": "data.ru.html", "vi": "data.vi.html"}, "cur": "ja", "auto": true, "key": "lock_key_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher --><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>模擬データと再現コード · 錠前と鍵の研究室</title><meta name="description" content="模擬データと再現コード">
+<meta property="og:title" content="模擬データと再現コード · 錠前と鍵の研究室"><meta property="og:description" content="模擬データと再現コード">
+<meta property="og:image" content="https://adminmrobo.github.io/lock_and_key_lab/assets/lineup.webp"><meta property="og:url" content="https://adminmrobo.github.io/lock_and_key_lab/data.html"><meta property="og:type" content="article">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="assets/lab.css"><link rel="stylesheet" href="assets/lk.css"><!-- lab-kg:head -->
+<meta name="citation_title" content="模擬データと再現コード">
+<meta name="dc.title" content="模擬データと再現コード">
+<meta name="dc.date" content="2026-12-05">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="錠と鍵の研究室">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="data.html"><link rel="alternate" hreflang="en" href="data.en.html"><link rel="alternate" hreflang="zh-CN" href="data.zh.html"><link rel="alternate" hreflang="ja" href="data.ja.html"><link rel="alternate" hreflang="uz" href="data.uz.html"><link rel="alternate" hreflang="ru" href="data.ru.html"><link rel="alternate" hreflang="vi" href="data.vi.html"><link rel="alternate" hreflang="x-default" href="data.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+</head><body>
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="top"><a class="brand" href="index.html">🔐 錠と鍵の研究室</a>
+<a href="index.html#chapters">目次</a><a href="practice/index.html">実践練習帳</a><a href="signals.html">リスク指標ボード</a><a href="reports/index.html">レポート検証</a><a href="ontology.html">オントロジー地図</a><a href="glossary.html">用語辞典</a><a href="teach.html">講師ガイド</a><a href="workbook.html">統合作業本</a><a href="references.html">参考文献</a><a href="data.html">模擬データ</a></header><div class="wrap"><main id="main"><h1>模擬データと再現コード</h1>
+<p>このシリーズの実験はすべて<strong>ブラウザの中で</strong>動き、入力値はサーバーに送りません。コードは<code>assets/lk.js</code>の1ファイルにあり、外部ライブラリは使いません。以下は、実験ごとに使った仮定と、「実際の値か、模擬値か」の区別です。</p>
+<h2>実際の出典がある値</h2>
+<table>
+<thead>
+<tr>
+<th>実験</th>
+<th>値</th>
+<th>出典（等級）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第1章 ハッシュ速度・計算機</td>
+<td>RTX 5090 MD5 219.5 GH/s、SHA-256 約27.7 GH/s、bcrypt コスト5 304.8 kH/s</td>
+<td>hashcatの測定の報道（B）</td>
+</tr>
+<tr>
+<td>第1章 計算機</td>
+<td>bcrypt コスト12 = コスト5の1/128</td>
+<td>計算（コストが1増える = 計算が2倍）</td>
+</tr>
+<tr>
+<td>第2章 電話番号</td>
+<td>010の後ろ8桁 = 1億通り</td>
+<td>計算</td>
+</tr>
+<tr>
+<td>第4章 何ビット</td>
+<td>韓国の人口 約5,170万人</td>
+<td>公開統計の近似</td>
+</tr>
+<tr>
+<td>第7章 記録の棒グラフ</td>
+<td>RSA-250 829ビット、RSA-260 862ビット、RSA-896 896ビット</td>
+<td>報道（B、相互一致）</td>
+</tr>
+<tr>
+<td>第9章 署名の手数料</td>
+<td>シュノア 64バイト、ML-DSA-44 2,420バイト、SLH-DSA-128s 7,856バイト</td>
+<td>標準文書（BIP-340、FIPS 204・205）</td>
+</tr>
+<tr>
+<td>第10章 量子ビットの棒グラフ</td>
+<td>2,000万（2019）、100万未満（2025）、50万未満（2026.3）、1万（下限の主張）</td>
+<td>論文 A · 報道 B</td>
+</tr>
+<tr>
+<td>第12章 期限のタイムライン</td>
+<td>FIPS 2024.8, EO 14412, M-26-15, IR 8547, CNSA 2.0, KpqC</td>
+<td>原文 A · 報道 B</td>
+</tr>
+<tr>
+<td>第13章 IC3の棒グラフ</td>
+<td>208.8億、113.7億、72億、44億、14億ドル</td>
+<td>IC3を引用した報道（B、相互一致）</td>
+</tr>
+</tbody>
+</table>
+<h2>模擬値（説明用の仮想の数値）</h2>
+<table>
+<thead>
+<tr>
+<th>実験</th>
+<th>何が模擬値か</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>序章・第3・4・9・11・12・13・14章・終章の3D図</td>
+<td>点の座標（著者の判断）。実際の測定値ではない</td>
+</tr>
+<tr>
+<td>第1章 ソルトの散布図</td>
+<td>会員16人とパスワード、簡易ハッシュ関数（FNV）で作った座標</td>
+</tr>
+<tr>
+<td>第1章 計算機 Argon2id</td>
+<td>毎秒15回は、メモリ設定によって大きく変わるモデル値</td>
+</tr>
+<tr>
+<td>第2章 人の箱</td>
+<td>模擬人口（年代・地域の分布は任意）、固定シードの乱数</td>
+</tr>
+<tr>
+<td>第2章 チャイニーズウォール</td>
+<td>架空の会社6社</td>
+</tr>
+<tr>
+<td>第3章 OTP</td>
+<td>掛け算で作ったおもちゃのコード（実際のHMACではない）</td>
+</tr>
+<tr>
+<td>第4章 リスクスコア</td>
+<td>手がかりごとの尤度比</td>
+</tr>
+<tr>
+<td>第4章 属性空間</td>
+<td>模擬人口 4,000人</td>
+</tr>
+<tr>
+<td>第5章 重複確率</td>
+<td>誕生日問題の近似式 1−e^(−M²/2P)</td>
+</tr>
+<tr>
+<td>第9章 手数料</td>
+<td>取引の基本サイズと手数料の比例関係</td>
+</tr>
+<tr>
+<td>第9章 合意 vs 量子</td>
+<td>すべての年のデフォルト値</td>
+</tr>
+<tr>
+<td>第11章 実用限界面</td>
+<td>約2^80〜2^100の間で著者が設定</td>
+</tr>
+<tr>
+<td>第13章 ベッカーの計算書</td>
+<td>π·g·p·f·c のデフォルト値</td>
+</tr>
+<tr>
+<td>第14章 増幅ループ</td>
+<td>増幅係数</td>
+</tr>
+</tbody>
+</table>
+<h2>再現方法</h2>
+<ol>
+<li>リポジトリをダウンロードします。</li>
+<li><code>python3 scripts/build.py</code>で、<code>content/*.md</code>からすべてのHTMLを作り直します（必要なパッケージ：<code>markdown</code>）。</li>
+<li>実験コードは<code>assets/lk.js</code>に、編ごとのデータは各編の原稿（<code>content/chNN.md</code>）の<code>!w</code>行にJSONで入っています。</li>
+<li>編ごとの知識索引は<code>data/kg.json</code>、暗号学分野パックの草案は<code>data/backbone_crypt.json</code>にあります。</li>
+</ol><!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知識索引 — このページで探す</h2>
+<p class="kgx-sub">このページに出てきた概念、方法、生物での対応、主張、未解決の問いを1か所に集めました。検索し、項目をクリックして隣接関係を見て、「説明を見に行く」で本文に戻ります。</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>オントロジー・書誌パッケージ — このページの知識を持ち帰る</h2>
+<p class="kgx-sub">知識索引を出典とともにファイルでダウンロードします。Zotero（BibTeX・RIS）、Protégé（Turtle）、Neo4j・Gephi（CSV）、複数ページの統合（kg.json）に使えます。</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "data", "nodes": [{"id": "lab:concept/real-vs-mock-values", "type": "Concept", "label": {"ko": "실제 값과 모의값의 구분", "en": "Real values versus mock values", "ja": "実際の値と模擬値の区別"}, "page": "data", "anchor": "#main", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "실험마다 실제 출처가 있는 값과 설명용 가상 수치(모의값)를 나눠 적는 원칙.", "ja": "実験ごとに、実際の出典がある値と説明用の仮想の数値（模擬値）を分けて書く原則。"}, "family": "series", "match": [], "domain": ["data", "stats"]}, {"id": "lab:concept/in-browser-reproducibility", "type": "Method", "label": {"ko": "브라우저 안 재현", "en": "In-browser reproducibility", "ja": "ブラウザ内での再現"}, "page": "data", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "실험은 외부 라이브러리 없이 assets/lk.js 한 파일로 브라우저 안에서 돌고, scripts/build.py로 content/*.md에서 모든 HTML을 다시 만든다.", "ja": "実験は外部ライブラリなしでassets/lk.jsの1ファイルによってブラウザ内で動き、scripts/build.pyでcontent/*.mdからすべてのHTMLを作り直す。"}, "family": "series", "match": [], "domain": ["data"]}, {"id": "lab:dataset/chapter-kg", "type": "Dataset", "label": {"ko": "편별 지식 색인 data/kg.json", "en": "Per-chapter knowledge index", "ja": "編ごとの知識索引 data/kg.json"}, "page": "data", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "definition": {"ko": "편별 지식 색인을 담은 데이터 파일.", "ja": "編ごとの知識索引を収めたデータファイル。"}, "family": "series", "match": [], "domain": ["data"]}, {"id": "lab:dataset/backbone-crypt", "type": "Dataset", "label": {"ko": "암호학 분야 팩 초안 data/backbone_crypt.json", "en": "Cryptography domain pack draft", "ja": "暗号学分野パックの草案 data/backbone_crypt.json"}, "page": "data", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "definition": {"ko": "암호학 분야 팩 초안 파일.", "ja": "暗号学分野パックの草案ファイル。"}, "family": "series", "match": [], "domain": ["data", "crime"]}, {"id": "crypt:password-hashing", "type": "Concept", "label": {"ko": "비밀번호 해싱", "en": "Password hashing", "ja": "パスワードハッシュ化"}, "page": "data", "anchor": "#main", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "definition": {"ko": "해시 방식별 GPU 속도로 비밀번호를 다 맞춰 보는 시간을 어림하는 1장 주제.", "ja": "ハッシュ方式ごとのGPU速度から、パスワードを総当たりする時間を見積もる第1章のテーマ。"}, "family": "passwords", "match": [], "domain": ["crime", "data"]}, {"id": "crypt:slow-hash", "type": "Concept", "label": {"ko": "느린 해시", "en": "Slow hash", "ja": "低速ハッシュ"}, "page": "data", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "bcrypt 비용을 1 올리면 계산이 2배가 되어 비용 12는 비용 5의 1/128 속도가 되는 해시.", "ja": "bcryptのコストを1上げると計算が2倍になり、コスト12はコスト5の1/128の速度になるハッシュ。"}, "family": "passwords", "match": [], "domain": ["crime", "econ"]}, {"id": "crypt:salt", "type": "Concept", "label": {"ko": "솔트", "en": "Salt", "ja": "ソルト"}, "page": "data", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "definition": {"ko": "1장 산점도에서 회원 16명의 해시 좌표를 흩어 놓는 값.", "ja": "第1章の散布図で、会員16人のハッシュ座標をばらけさせる値。"}, "family": "passwords", "match": [], "domain": ["crime", "data"]}, {"id": "lab:concept/birthday-problem", "type": "Concept", "label": {"ko": "생일 문제", "en": "Birthday problem", "ja": "誕生日問題"}, "page": "data", "anchor": "#main", "level": 3, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "뽑을 수 있는 소수가 줄 때 겹칠 확률을 1−e^(−M²/2P)로 근사하는 문제.", "ja": "選べる素数が減ったときに重なる確率を、1−e^(−M²/2P)で近似する問題。"}, "family": "math", "match": [], "domain": ["math", "stats"]}, {"id": "crypt:factoring-records", "type": "Concept", "label": {"ko": "인수분해 기록", "en": "Factoring records", "ja": "素因数分解の記録"}, "page": "data", "anchor": "#main", "level": 3, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "RSA-250(829비트)·RSA-260(862비트)·RSA-896(896비트) 같은 공개 인수분해 기록.", "ja": "RSA-250（829ビット）・RSA-260（862ビット）・RSA-896（896ビット）のような、公開された素因数分解の記録。"}, "family": "cryptanalysis-ai", "match": [], "domain": ["math", "crime"]}, {"id": "crypt:pqc-standards", "type": "Concept", "label": {"ko": "양자내성 표준", "en": "Post-quantum standards", "ja": "耐量子標準"}, "page": "data", "anchor": "#main", "level": 3, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "FIPS 204(ML-DSA)·FIPS 205(SLH-DSA)처럼 서명 크기가 기존보다 훨씬 큰 양자내성 표준.", "ja": "FIPS 204（ML-DSA）・FIPS 205（SLH-DSA）のように、署名サイズが従来よりはるかに大きい耐量子標準。"}, "family": "lattice-pqc", "match": [], "domain": ["crime", "math"]}, {"id": "crime:expected-utility-crime", "type": "Concept", "label": {"ko": "범죄의 기대효용", "en": "Expected utility of crime", "ja": "犯罪の期待効用"}, "page": "data", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "13장 베커 계산서의 π·g·p·f·c 기본값으로 기대이익을 계산한다(모의값).", "ja": "第13章のベッカーの計算書の π·g·p·f·c のデフォルト値で期待利益を計算する（模擬値）。"}, "family": "crime", "match": [], "domain": ["crime", "econ"]}, {"id": "lab:concept/information-bits", "type": "Concept", "label": {"ko": "정보량(비트)", "en": "Information in bits", "ja": "情報量（ビット）"}, "page": "data", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "한국 인구 약 5,170만 명을 기준으로 나를 특정하는 데 필요한 비트를 계산한다.", "ja": "韓国の人口約5,170万人を基準に、私を特定するのに必要なビットを計算する。"}, "family": "crime", "match": [], "domain": ["stats", "math"]}, {"id": "lab:concept/amplification-loop", "type": "Concept", "label": {"ko": "증폭 고리", "en": "Amplification loop", "ja": "増幅の循環"}, "page": "data", "anchor": "#main", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "definition": {"ko": "14장에서 증폭 계수(모의값)를 바꿔 위험이 번지는 정도를 보는 고리.", "ja": "第14章で増幅係数（模擬値）を変えて、リスクが広がる度合いを見るループ。"}, "family": "series", "match": [], "domain": ["crime", "econ"]}, {"id": "lab:sim/salt-scatter", "type": "Simulation", "label": {"ko": "솔트 산점도", "en": "Salt scatter plot", "ja": "ソルトの散布図"}, "page": "data", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "회원 16명과 비밀번호를 간이 해시 함수(FNV)로 좌표로 만든 모의 실험.", "ja": "会員16人とパスワードを、簡易ハッシュ関数（FNV）で座標にした模擬実験。"}, "family": "passwords", "match": [], "domain": ["crime", "data"]}, {"id": "lab:sim/crack-time-calculator", "type": "Simulation", "label": {"ko": "다 푸는 시간 계산기", "en": "Crack-time calculator", "ja": "総当たり時間計算機"}, "page": "data", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "RTX 5090 MD5 219.5 GH/s 등 측정 보도 값과 Argon2id 모형값으로 공격 시간을 계산하는 실험.", "ja": "RTX 5090 MD5 219.5 GH/sなどの測定報道の値と、Argon2idのモデル値で攻撃時間を計算する実験。"}, "family": "passwords", "match": [], "domain": ["crime", "data"]}, {"id": "lab:sim/phone-hash", "type": "Simulation", "label": {"ko": "전화번호 해시", "en": "Hashed phone numbers", "ja": "電話番号のハッシュ"}, "page": "data", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "010 뒤 8자리 1억 개 후보를 모두 해시해 보는 데 걸리는 시간 계산.", "ja": "010の後ろ8桁、候補1億通りをすべてハッシュしてみるのにかかる時間の計算。"}, "family": "crime", "match": [], "domain": ["crime", "data"]}, {"id": "lab:sim/bits-calculator", "type": "Simulation", "label": {"ko": "몇 비트 계산기", "en": "How-many-bits calculator", "ja": "何ビット計算機"}, "page": "data", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "인구 근사값으로 나를 특정하는 정보량을 계산하는 4장 실험.", "ja": "人口の近似値から、私を特定する情報量を計算する第4章の実験。"}, "family": "crime", "match": [], "domain": ["stats"]}, {"id": "lab:sim/overlap-probability", "type": "Simulation", "label": {"ko": "겹침 확률", "en": "Collision probability", "ja": "重複確率"}, "page": "data", "anchor": "#main", "level": 3, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "생일 문제 근사식으로 소수가 겹칠 확률을 보는 5장 실험(모의값).", "ja": "誕生日問題の近似式で、素数が重なる確率を見る第5章の実験（模擬値）。"}, "family": "math", "match": [], "domain": ["math", "stats"]}, {"id": "lab:sim/factoring-bars", "type": "Simulation", "label": {"ko": "인수분해 기록 막대", "en": "Factoring record bars", "ja": "素因数分解記録の棒グラフ"}, "page": "data", "anchor": "#main", "level": 3, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "공개 인수분해 기록 비트 수를 막대로 비교하는 7장 실험.", "ja": "公開された素因数分解記録のビット数を棒グラフで比べる第7章の実験。"}, "family": "cryptanalysis-ai", "match": [], "domain": ["math"]}, {"id": "lab:sim/signature-fee", "type": "Simulation", "label": {"ko": "서명 수수료", "en": "Signature fee simulator", "ja": "署名の手数料"}, "page": "data", "anchor": "#main", "level": 3, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "서명 크기와 수수료 비례 관계로 블록 공간 비용을 보는 9장 실험.", "ja": "署名サイズと手数料の比例関係から、ブロック空間のコストを見る第9章の実験。"}, "family": "fin", "match": [], "domain": ["fin", "econ"]}, {"id": "lab:sim/qubit-bars", "type": "Simulation", "label": {"ko": "큐비트 막대", "en": "Qubit estimate bars", "ja": "量子ビットの棒グラフ"}, "page": "data", "anchor": "#main", "level": 3, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "RSA-2048 해독에 필요한 큐비트 추정치 2,000만(2019)·100만 미만(2025) 등을 비교하는 10장 실험.", "ja": "RSA-2048の解読に必要な量子ビットの推定値、2,000万（2019）・100万未満（2025）などを比べる第10章の実験。"}, "family": "cryptanalysis-ai", "match": [], "domain": ["crime", "math"]}, {"id": "lab:sim/becker-ledger", "type": "Simulation", "label": {"ko": "베커 계산서", "en": "Becker ledger", "ja": "ベッカーの計算書"}, "page": "data", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "π·g·p·f·c 기본값을 바꿔 범죄 기대이익을 보는 13장 실험.", "ja": "π·g·p·f·c のデフォルト値を変えて、犯罪の期待利益を見る第13章の実験。"}, "family": "crime", "match": [], "domain": ["crime", "econ"]}, {"id": "lab:sim/amplification-loop", "type": "Simulation", "label": {"ko": "증폭 고리 실험", "en": "Amplification loop simulator", "ja": "増幅ループの実験"}, "page": "data", "anchor": "#main", "level": 3, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "증폭 계수를 바꾸며 위험이 번지는 정도를 보는 14장 실험.", "ja": "増幅係数を変えながら、リスクが広がる度合いを見る第14章の実験。"}, "family": "series", "match": [], "domain": ["crime", "econ"]}, {"id": "lab:claim/signature-sizes", "type": "Claim", "label": {"ko": "슨노르 64바이트, ML-DSA-44 2,420바이트, SLH-DSA-128s 7,856바이트", "en": "Schnorr 64 B, ML-DSA-44 2,420 B, SLH-DSA-128s 7,856 B", "ja": "シュノア 64バイト、ML-DSA-44 2,420バイト、SLH-DSA-128s 7,856バイト"}, "page": "data", "anchor": "#main", "level": 3, "status": "known", "confidence": "high", "coverage": "explained", "family": "lattice-pqc", "match": [], "domain": ["crime", "fin"], "source": [{"ref": "bip340", "loc": ""}, {"ref": "fips204", "loc": ""}, {"ref": "fips205", "loc": ""}]}, {"id": "lab:work/bip340", "type": "Work", "label": {"ko": "BIP-340", "en": "BIP-340"}, "page": "data", "anchor": "#main", "level": 3, "status": "known", "confidence": "high", "coverage": "explained", "match": []}, {"id": "lab:work/fips204", "type": "Work", "label": {"ko": "FIPS 204", "en": "FIPS 204"}, "page": "data", "anchor": "#main", "level": 3, "status": "known", "confidence": "high", "coverage": "explained", "match": []}, {"id": "lab:work/fips205", "type": "Work", "label": {"ko": "FIPS 205", "en": "FIPS 205"}, "page": "data", "anchor": "#main", "level": 3, "status": "known", "confidence": "high", "coverage": "explained", "match": []}], "edges": [{"s": "crypt:salt", "p": "lab:demonstratedBy", "o": "lab:sim/salt-scatter", "anchor": "#main", "confidence": "high"}, {"s": "crypt:slow-hash", "p": "lab:demonstratedBy", "o": "lab:sim/crack-time-calculator", "anchor": "#main", "confidence": "high"}, {"s": "crypt:password-hashing", "p": "lab:demonstratedBy", "o": "lab:sim/phone-hash", "anchor": "#main", "confidence": "high"}, {"s": "lab:concept/information-bits", "p": "lab:demonstratedBy", "o": "lab:sim/bits-calculator", "anchor": "#main", "confidence": "high"}, {"s": "lab:concept/birthday-problem", "p": "lab:demonstratedBy", "o": "lab:sim/overlap-probability", "anchor": "#main", "confidence": "high"}, {"s": "crypt:factoring-records", "p": "lab:demonstratedBy", "o": "lab:sim/factoring-bars", "anchor": "#main", "confidence": "high"}, {"s": "crypt:pqc-standards", "p": "lab:demonstratedBy", "o": "lab:sim/signature-fee", "anchor": "#main", "confidence": "high"}, {"s": "crime:expected-utility-crime", "p": "lab:demonstratedBy", "o": "lab:sim/becker-ledger", "anchor": "#main", "confidence": "high"}, {"s": "lab:concept/amplification-loop", "p": "lab:demonstratedBy", "o": "lab:sim/amplification-loop", "anchor": "#main", "confidence": "high"}, {"s": "crypt:slow-hash", "p": "lab:partOf", "o": "crypt:password-hashing", "anchor": "#main", "confidence": "high"}, {"s": "crypt:salt", "p": "lab:partOf", "o": "crypt:password-hashing", "anchor": "#main", "confidence": "high"}, {"s": "lab:claim/signature-sizes", "p": "lab:supports", "o": "crypt:pqc-standards", "anchor": "#main", "confidence": "high"}, {"s": "lab:claim/signature-sizes", "p": "lab:assertedIn", "o": "lab:work/bip340", "anchor": "#main", "confidence": "high"}, {"s": "lab:claim/signature-sizes", "p": "lab:assertedIn", "o": "lab:work/fips204", "anchor": "#main", "confidence": "high"}, {"s": "lab:claim/signature-sizes", "p": "lab:assertedIn", "o": "lab:work/fips205", "anchor": "#main", "confidence": "high"}, {"s": "lab:sim/qubit-bars", "p": "lab:relatedTo", "o": "crypt:factoring-records", "anchor": "#main", "confidence": "medium"}, {"s": "lab:concept/real-vs-mock-values", "p": "lab:partOf", "o": "lab:concept/in-browser-reproducibility", "anchor": "#main", "confidence": "high"}, {"s": "lab:dataset/chapter-kg", "p": "lab:partOf", "o": "lab:concept/in-browser-reproducibility", "anchor": "#main", "confidence": "high"}, {"s": "lab:dataset/backbone-crypt", "p": "lab:partOf", "o": "lab:concept/in-browser-reproducibility", "anchor": "#main", "confidence": "high"}, {"s": "lab:sim/becker-ledger", "p": "lab:evaluatedBy", "o": "lab:concept/real-vs-mock-values", "anchor": "#main", "confidence": "medium"}, {"s": "lab:sim/amplification-loop", "p": "lab:evaluatedBy", "o": "lab:concept/real-vs-mock-values", "anchor": "#main", "confidence": "medium"}, {"s": "lab:sim/crack-time-calculator", "p": "lab:evaluatedBy", "o": "lab:concept/real-vs-mock-values", "anchor": "#main", "confidence": "medium"}, {"s": "lab:concept/in-browser-reproducibility", "p": "lab:broader", "o": "lab:topic/reproducibility", "anchor": "#main", "confidence": "high"}, {"s": "lab:concept/information-bits", "p": "lab:broader", "o": "lab:topic/information-theory", "anchor": "#main", "confidence": "high"}, {"s": "lab:concept/birthday-problem", "p": "lab:broader", "o": "lab:topic/probability-statistics", "anchor": "#main", "confidence": "high"}, {"s": "lab:dataset/chapter-kg", "p": "lab:relatedTo", "o": "lab:dataset/backbone-crypt", "anchor": "#main", "confidence": "high"}], "topicLabels": {"lab:area/math": "수학 기초", "lab:topic/linear-algebra": "선형대수", "lab:topic/probability-statistics": "확률·통계", "lab:topic/calculus-optimization-math": "미적분과 최적화 수학", "lab:topic/information-theory": "정보 이론", "lab:area/ml-basics": "머신러닝 기초", "lab:topic/supervised-learning": "지도 학습", "lab:topic/unsupervised-learning": "비지도 학습 개념", "lab:topic/generalization": "일반화·과적합", "lab:topic/bias-variance": "편향-분산 균형", "lab:topic/data-splitting": "훈련·검증·시험 분리", "lab:topic/feature-engineering": "특징 공학", "lab:topic/rule-vs-learning": "규칙 기반 vs 학습 기반", "lab:area/classical": "고전 모델", "lab:topic/linear-regression": "선형 회귀", "lab:topic/logistic-regression": "로지스틱 회귀", "lab:topic/svm": "서포트 벡터 머신", "lab:topic/knn": "k-최근접 이웃", "lab:topic/decision-tree": "결정 트리", "lab:topic/naive-bayes": "나이브 베이즈", "lab:area/ensemble": "앙상블", "lab:topic/bagging": "배깅", "lab:topic/random-forest": "랜덤 포레스트", "lab:topic/boosting": "부스팅", "lab:topic/stacking": "스태킹", "lab:area/nn-basics": "신경망 기초", "lab:topic/weights-and-biases": "가중치와 편향", "lab:topic/perceptron": "퍼셉트론", "lab:topic/mlp": "다층 퍼셉트론", "lab:topic/activation-function": "활성화 함수", "lab:topic/loss-function": "손실 함수", "lab:topic/backpropagation": "역전파", "lab:topic/universal-approximation": "보편 근사 정리", "lab:area/optimization": "최적화", "lab:topic/gradient-descent": "경사하강법", "lab:topic/sgd-minibatch": "확률적 경사하강·미니배치", "lab:topic/momentum-adam": "모멘텀·Adam", "lab:topic/learning-rate-schedule": "학습률 조정", "lab:area/regularization": "정규화·일반화 기법", "lab:topic/weight-decay": "가중치 감쇠(L2)", "lab:topic/dropout": "드롭아웃", "lab:topic/early-stopping": "조기 종료", "lab:topic/normalization-layers": "정규화 층", "lab:topic/data-augmentation": "데이터 증강", "lab:area/vision": "합성곱·시각", "lab:topic/convolution": "합성곱·가중치 공유", "lab:topic/pooling": "풀링", "lab:topic/receptive-field": "수용 영역", "lab:topic/residual-connections": "잔차 연결", "lab:topic/object-detection": "객체 탐지", "lab:topic/segmentation": "분할", "lab:area/sequence": "시퀀스 모델", "lab:topic/rnn": "순환 신경망", "lab:topic/lstm-gru": "LSTM·GRU", "lab:topic/seq2seq": "시퀀스-투-시퀀스", "lab:topic/time-series": "시계열 예측", "lab:area/attention": "어텐션·트랜스포머", "lab:topic/attention-mechanism": "어텐션 메커니즘", "lab:topic/self-attention": "셀프 어텐션", "lab:topic/multi-head-attention": "멀티헤드 어텐션", "lab:topic/positional-encoding": "위치 인코딩", "lab:topic/transformer": "트랜스포머", "lab:area/language": "언어 모델·자연어 처리", "lab:topic/tokenization": "토큰화", "lab:topic/word-embedding": "단어 임베딩", "lab:topic/pretrained-lm": "사전학습 언어 모델", "lab:topic/transfer-learning": "전이 학습·파인튜닝", "lab:topic/lora": "LoRA·어댑터", "lab:topic/prompting": "프롬프팅", "lab:topic/rag": "검색 증강 생성", "lab:area/generative": "생성 모델", "lab:topic/autoencoder": "오토인코더", "lab:topic/vae": "변분 오토인코더", "lab:topic/gan": "적대적 생성 신경망", "lab:topic/diffusion": "확산 모델", "lab:topic/autoregressive-generation": "자기회귀 생성", "lab:area/representation": "표현 학습", "lab:topic/embedding-space": "임베딩 공간", "lab:topic/self-supervised": "자기지도 학습", "lab:topic/contrastive": "대조 학습", "lab:topic/sparse-representation": "희소 표현", "lab:topic/random-features": "무작위 특징", "lab:topic/multi-task-learning": "멀티태스크 학습", "lab:area/rl": "강화 학습", "lab:topic/mdp": "마르코프 결정 과정", "lab:topic/reward": "보상", "lab:topic/value-function": "가치 함수", "lab:topic/q-learning": "Q-러닝", "lab:topic/policy-gradient": "정책 경사", "lab:topic/exploration": "탐험과 활용", "lab:topic/reward-prediction-error": "보상 예측 오차", "lab:area/unsupervised": "비지도 기법", "lab:topic/clustering": "군집화", "lab:topic/pca": "주성분 분석", "lab:topic/tsne-umap": "t-SNE·UMAP", "lab:topic/density-estimation": "밀도 추정", "lab:topic/anomaly-detection": "이상 탐지", "lab:area/evaluation": "평가", "lab:topic/accuracy-metrics": "정확도·손실 지표", "lab:topic/precision-recall": "정밀도·재현율", "lab:topic/roc-auc": "ROC·AUC", "lab:topic/confusion-matrix": "혼동 행렬", "lab:topic/data-leakage": "데이터 누수", "lab:topic/ablation": "절제 실험", "lab:area/graph": "그래프 학습", "lab:topic/gnn": "그래프 신경망", "lab:topic/message-passing": "메시지 전달", "lab:topic/knowledge-graph": "지식 그래프", "lab:area/systems": "시스템·MLOps", "lab:topic/deployment": "배포", "lab:topic/distribution-shift": "분포 이동", "lab:topic/monitoring": "모니터링", "lab:topic/reproducibility": "재현성", "lab:area/responsible": "책임 있는 AI", "lab:topic/fairness": "공정성", "lab:topic/interpretability": "설명 가능성·해석", "lab:topic/ai-safety": "안전성", "lab:topic/privacy": "프라이버시", "lab:area/neuro": "신경과학과 AI", "lab:topic/biological-neuron": "생물 뉴런과 스파이크", "lab:topic/synaptic-plasticity": "시냅스 가소성", "lab:topic/connectome": "커넥톰", "lab:topic/sensory-processing": "감각 처리", "lab:topic/learning-memory-circuits": "학습·기억 회로", "lab:topic/circuit-methods": "신경 회로 실험 기법"}}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/data","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"모의 데이터와 재현 코드","schema:inLanguage":["ko"],"schema:dateCreated":"2026-12-05","schema:version":"1.1","dct:isPartOf":"자물쇠와 열쇠 연구실","schema:about":[{"@id":"lab:concept/real-vs-mock-values"},{"@id":"lab:concept/in-browser-reproducibility"},{"@id":"lab:sim/crack-time-calculator"},{"@id":"lab:sim/becker-ledger"}],"schema:educationalLevel":"입문~중급","schema:learningResourceType":"interactive explainer","dct:source":[]},{"@id":"lab:concept/real-vs-mock-values","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"실제 값과 모의값의 구분","@language":"ko"},{"@value":"Real values versus mock values","@language":"en"}],"skos:definition":[{"@value":"실험마다 실제 출처가 있는 값과 설명용 가상 수치(모의값)를 나눠 적는 원칙.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"series","lab:page":"data","lab:anchor":"#main","lab:partOf":[{"@id":"lab:concept/in-browser-reproducibility"}]},{"@id":"lab:concept/in-browser-reproducibility","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"브라우저 안 재현","@language":"ko"},{"@value":"In-browser reproducibility","@language":"en"}],"skos:definition":[{"@value":"실험은 외부 라이브러리 없이 assets/lk.js 한 파일로 브라우저 안에서 돌고, scripts/build.py로 content/*.md에서 모든 HTML을 다시 만든다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"series","lab:page":"data","lab:anchor":"#main","lab:broader":[{"@id":"lab:topic/reproducibility"}],"skos:broader":[{"@id":"lab:topic/reproducibility"}]},{"@id":"lab:dataset/chapter-kg","@type":["lab:Dataset","schema:Dataset"],"skos:prefLabel":[{"@value":"편별 지식 색인 data/kg.json","@language":"ko"},{"@value":"Per-chapter knowledge index","@language":"en"}],"skos:definition":[{"@value":"편별 지식 색인을 담은 데이터 파일.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:family":"series","lab:page":"data","lab:anchor":"#main","lab:partOf":[{"@id":"lab:concept/in-browser-reproducibility"}],"lab:relatedTo":[{"@id":"lab:dataset/backbone-crypt"}],"skos:related":[{"@id":"lab:dataset/backbone-crypt"}]},{"@id":"lab:dataset/backbone-crypt","@type":["lab:Dataset","schema:Dataset"],"skos:prefLabel":[{"@value":"암호학 분야 팩 초안 data/backbone_crypt.json","@language":"ko"},{"@value":"Cryptography domain pack draft","@language":"en"}],"skos:definition":[{"@value":"암호학 분야 팩 초안 파일.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:family":"series","lab:page":"data","lab:anchor":"#main","lab:partOf":[{"@id":"lab:concept/in-browser-reproducibility"}]},{"@id":"crypt:password-hashing","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"비밀번호 해싱","@language":"ko"},{"@value":"Password hashing","@language":"en"}],"skos:definition":[{"@value":"해시 방식별 GPU 속도로 비밀번호를 다 맞춰 보는 시간을 어림하는 1장 주제.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:family":"passwords","lab:page":"data","lab:anchor":"#main","lab:demonstratedBy":[{"@id":"lab:sim/phone-hash"}]},{"@id":"crypt:slow-hash","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"느린 해시","@language":"ko"},{"@value":"Slow hash","@language":"en"}],"skos:definition":[{"@value":"bcrypt 비용을 1 올리면 계산이 2배가 되어 비용 12는 비용 5의 1/128 속도가 되는 해시.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"passwords","lab:page":"data","lab:anchor":"#main","lab:demonstratedBy":[{"@id":"lab:sim/crack-time-calculator"}],"lab:partOf":[{"@id":"crypt:password-hashing"}]},{"@id":"crypt:salt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"솔트","@language":"ko"},{"@value":"Salt","@language":"en"}],"skos:definition":[{"@value":"1장 산점도에서 회원 16명의 해시 좌표를 흩어 놓는 값.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:family":"passwords","lab:page":"data","lab:anchor":"#main","lab:demonstratedBy":[{"@id":"lab:sim/salt-scatter"}],"lab:partOf":[{"@id":"crypt:password-hashing"}]},{"@id":"lab:concept/birthday-problem","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"생일 문제","@language":"ko"},{"@value":"Birthday problem","@language":"en"}],"skos:definition":[{"@value":"뽑을 수 있는 소수가 줄 때 겹칠 확률을 1−e^(−M²/2P)로 근사하는 문제.","@language":"ko"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"math","lab:page":"data","lab:anchor":"#main","lab:demonstratedBy":[{"@id":"lab:sim/overlap-probability"}],"lab:broader":[{"@id":"lab:topic/probability-statistics"}],"skos:broader":[{"@id":"lab:topic/probability-statistics"}]},{"@id":"crypt:factoring-records","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"인수분해 기록","@language":"ko"},{"@value":"Factoring records","@language":"en"}],"skos:definition":[{"@value":"RSA-250(829비트)·RSA-260(862비트)·RSA-896(896비트) 같은 공개 인수분해 기록.","@language":"ko"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"cryptanalysis-ai","lab:page":"data","lab:anchor":"#main","lab:demonstratedBy":[{"@id":"lab:sim/factoring-bars"}]},{"@id":"crypt:pqc-standards","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"양자내성 표준","@language":"ko"},{"@value":"Post-quantum standards","@language":"en"}],"skos:definition":[{"@value":"FIPS 204(ML-DSA)·FIPS 205(SLH-DSA)처럼 서명 크기가 기존보다 훨씬 큰 양자내성 표준.","@language":"ko"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"lattice-pqc","lab:page":"data","lab:anchor":"#main","lab:demonstratedBy":[{"@id":"lab:sim/signature-fee"}]},{"@id":"crime:expected-utility-crime","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"범죄의 기대효용","@language":"ko"},{"@value":"Expected utility of crime","@language":"en"}],"skos:definition":[{"@value":"13장 베커 계산서의 π·g·p·f·c 기본값으로 기대이익을 계산한다(모의값).","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"crime","lab:page":"data","lab:anchor":"#main","lab:demonstratedBy":[{"@id":"lab:sim/becker-ledger"}]},{"@id":"lab:concept/information-bits","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"정보량(비트)","@language":"ko"},{"@value":"Information in bits","@language":"en"}],"skos:definition":[{"@value":"한국 인구 약 5,170만 명을 기준으로 나를 특정하는 데 필요한 비트를 계산한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"crime","lab:page":"data","lab:anchor":"#main","lab:demonstratedBy":[{"@id":"lab:sim/bits-calculator"}],"lab:broader":[{"@id":"lab:topic/information-theory"}],"skos:broader":[{"@id":"lab:topic/information-theory"}]},{"@id":"lab:concept/amplification-loop","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"증폭 고리","@language":"ko"},{"@value":"Amplification loop","@language":"en"}],"skos:definition":[{"@value":"14장에서 증폭 계수(모의값)를 바꿔 위험이 번지는 정도를 보는 고리.","@language":"ko"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:family":"series","lab:page":"data","lab:anchor":"#main","lab:demonstratedBy":[{"@id":"lab:sim/amplification-loop"}]},{"@id":"lab:sim/salt-scatter","@type":["lab:Simulation","schema:SoftwareApplication"],"skos:prefLabel":[{"@value":"솔트 산점도","@language":"ko"},{"@value":"Salt scatter plot","@language":"en"}],"skos:definition":[{"@value":"회원 16명과 비밀번호를 간이 해시 함수(FNV)로 좌표로 만든 모의 실험.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"passwords","lab:page":"data","lab:anchor":"#main"},{"@id":"lab:sim/crack-time-calculator","@type":["lab:Simulation","schema:SoftwareApplication"],"skos:prefLabel":[{"@value":"다 푸는 시간 계산기","@language":"ko"},{"@value":"Crack-time calculator","@language":"en"}],"skos:definition":[{"@value":"RTX 5090 MD5 219.5 GH/s 등 측정 보도 값과 Argon2id 모형값으로 공격 시간을 계산하는 실험.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"passwords","lab:page":"data","lab:anchor":"#main","lab:evaluatedBy":[{"@id":"lab:concept/real-vs-mock-values"}]},{"@id":"lab:sim/phone-hash","@type":["lab:Simulation","schema:SoftwareApplication"],"skos:prefLabel":[{"@value":"전화번호 해시","@language":"ko"},{"@value":"Hashed phone numbers","@language":"en"}],"skos:definition":[{"@value":"010 뒤 8자리 1억 개 후보를 모두 해시해 보는 데 걸리는 시간 계산.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"crime","lab:page":"data","lab:anchor":"#main"},{"@id":"lab:sim/bits-calculator","@type":["lab:Simulation","schema:SoftwareApplication"],"skos:prefLabel":[{"@value":"몇 비트 계산기","@language":"ko"},{"@value":"How-many-bits calculator","@language":"en"}],"skos:definition":[{"@value":"인구 근사값으로 나를 특정하는 정보량을 계산하는 4장 실험.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"crime","lab:page":"data","lab:anchor":"#main"},{"@id":"lab:sim/overlap-probability","@type":["lab:Simulation","schema:SoftwareApplication"],"skos:prefLabel":[{"@value":"겹침 확률","@language":"ko"},{"@value":"Collision probability","@language":"en"}],"skos:definition":[{"@value":"생일 문제 근사식으로 소수가 겹칠 확률을 보는 5장 실험(모의값).","@language":"ko"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"math","lab:page":"data","lab:anchor":"#main"},{"@id":"lab:sim/factoring-bars","@type":["lab:Simulation","schema:SoftwareApplication"],"skos:prefLabel":[{"@value":"인수분해 기록 막대","@language":"ko"},{"@value":"Factoring record bars","@language":"en"}],"skos:definition":[{"@value":"공개 인수분해 기록 비트 수를 막대로 비교하는 7장 실험.","@language":"ko"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"cryptanalysis-ai","lab:page":"data","lab:anchor":"#main"},{"@id":"lab:sim/signature-fee","@type":["lab:Simulation","schema:SoftwareApplication"],"skos:prefLabel":[{"@value":"서명 수수료","@language":"ko"},{"@value":"Signature fee simulator","@language":"en"}],"skos:definition":[{"@value":"서명 크기와 수수료 비례 관계로 블록 공간 비용을 보는 9장 실험.","@language":"ko"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"fin","lab:page":"data","lab:anchor":"#main"},{"@id":"lab:sim/qubit-bars","@type":["lab:Simulation","schema:SoftwareApplication"],"skos:prefLabel":[{"@value":"큐비트 막대","@language":"ko"},{"@value":"Qubit estimate bars","@language":"en"}],"skos:definition":[{"@value":"RSA-2048 해독에 필요한 큐비트 추정치 2,000만(2019)·100만 미만(2025) 등을 비교하는 10장 실험.","@language":"ko"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"cryptanalysis-ai","lab:page":"data","lab:anchor":"#main","lab:relatedTo":[{"@id":"crypt:factoring-records"}],"skos:related":[{"@id":"crypt:factoring-records"}]},{"@id":"lab:sim/becker-ledger","@type":["lab:Simulation","schema:SoftwareApplication"],"skos:prefLabel":[{"@value":"베커 계산서","@language":"ko"},{"@value":"Becker ledger","@language":"en"}],"skos:definition":[{"@value":"π·g·p·f·c 기본값을 바꿔 범죄 기대이익을 보는 13장 실험.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"crime","lab:page":"data","lab:anchor":"#main","lab:evaluatedBy":[{"@id":"lab:concept/real-vs-mock-values"}]},{"@id":"lab:sim/amplification-loop","@type":["lab:Simulation","schema:SoftwareApplication"],"skos:prefLabel":[{"@value":"증폭 고리 실험","@language":"ko"},{"@value":"Amplification loop simulator","@language":"en"}],"skos:definition":[{"@value":"증폭 계수를 바꾸며 위험이 번지는 정도를 보는 14장 실험.","@language":"ko"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"series","lab:page":"data","lab:anchor":"#main","lab:evaluatedBy":[{"@id":"lab:concept/real-vs-mock-values"}]},{"@id":"lab:claim/signature-sizes","@type":["lab:Claim","schema:Claim"],"skos:prefLabel":[{"@value":"슨노르 64바이트, ML-DSA-44 2,420바이트, SLH-DSA-128s 7,856바이트","@language":"ko"},{"@value":"Schnorr 64 B, ML-DSA-44 2,420 B, SLH-DSA-128s 7,856 B","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"lattice-pqc","lab:page":"data","lab:anchor":"#main","lab:supports":[{"@id":"crypt:pqc-standards"}],"lab:assertedIn":[{"@id":"lab:work/bip340"},{"@id":"lab:work/fips204"},{"@id":"lab:work/fips205"}],"prov:wasDerivedFrom":[{"@id":"lab:work/bip340"},{"@id":"lab:work/fips204"},{"@id":"lab:work/fips205"}]},{"@id":"lab:work/bip340","@type":["lab:Work","schema:ScholarlyArticle"],"skos:prefLabel":[{"@value":"BIP-340","@language":"ko"},{"@value":"BIP-340","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"data","lab:anchor":"#main"},{"@id":"lab:work/fips204","@type":["lab:Work","schema:ScholarlyArticle"],"skos:prefLabel":[{"@value":"FIPS 204","@language":"ko"},{"@value":"FIPS 204","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"data","lab:anchor":"#main"},{"@id":"lab:work/fips205","@type":["lab:Work","schema:ScholarlyArticle"],"skos:prefLabel":[{"@value":"FIPS 205","@language":"ko"},{"@value":"FIPS 205","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"data","lab:anchor":"#main"}]}</script>
+<script type="application/json" id="refs-csl">[{"id": "bip340", "type": "report", "title": "BIP-340", "lab": {"work": "lab:work/bip340", "role": "data", "supports": ["lab:claim/signature-sizes"], "locs": [], "verified": {"title": true, "author": false, "year": false, "container": false, "pages": false, "doi": false}, "checkedBy": "페이지 참고문헌 목록에서 옮김 (외부 대조 안 함)", "checkedSource": "page"}}, {"id": "fips204", "type": "report", "title": "FIPS 204", "lab": {"work": "lab:work/fips204", "role": "data", "supports": ["lab:claim/signature-sizes"], "locs": [], "verified": {"title": true, "author": false, "year": false, "container": false, "pages": false, "doi": false}, "checkedBy": "페이지 참고문헌 목록에서 옮김 (외부 대조 안 함)", "checkedSource": "page"}}, {"id": "fips205", "type": "report", "title": "FIPS 205", "lab": {"work": "lab:work/fips205", "role": "data", "supports": ["lab:claim/signature-sizes"], "locs": [], "verified": {"title": true, "author": false, "year": false, "container": false, "pages": false, "doi": false}, "checkedBy": "페이지 참고문헌 목록에서 옮김 (외부 대조 안 함)", "checkedSource": "page"}}]</script>
+<script type="application/json" id="page-meta">{"title": "模擬データと再現コード", "number": "data", "series": "錠と鍵の研究室", "about": ["lab:concept/real-vs-mock-values", "lab:concept/in-browser-reproducibility", "lab:sim/crack-time-calculator", "lab:sim/becker-ledger"], "basedOn": [], "educationalLevel": "입문~중급", "creator": [{"name": "Ahn Sangsun", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "date": "2026-12-05", "version": "1.1", "language": ["ja"], "license": "https://creativecommons.org/licenses/by-nc/4.0/deed.ja", "url": "https://adminmrobo.github.io/lock_and_key_lab/data.html", "registry": "KG_00_registry 0.2", "learningResourceType": "interactive explainer", "seeAlso": "", "suggestedCitation": "Ahn Sangsun (2026). 模擬データと再現コード. 錠前と鍵の研究室 data, v1.1.", "title_ko": "모의 데이터와 재현 코드", "series_ko": "자물쇠와 열쇠 연구실", "suggestedCitation_ko": "Ahn Sangsun (2026). 모의 데이터와 재현 코드. 자물쇠와 열쇠 연구실 data, v1.1.", "translationOf": "data.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">文 · Ahn Sangsun (株式会社M-Robo 代表) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">著者紹介</a> · v0.3（Web連載初版、2026-12-04）<br>『錠と鍵』のWeb連載版です。原本は1つの書籍原稿で、Web版はその原稿に対話・実験・知識索引を重ねて作っています。「模擬値」・「モデル」と表示した数値は説明用の仮の値で、実際の統計ではありません。X1〜X3は実在の犯罪者ではなく、役を演じる代役です。攻撃は「なぜ通用するのか」までしか扱わず、手順は書きません。実験の入力値はサーバーに送りません。 · <a href="references.html">参考文献</a> · <a href="data.html">模擬データ</a> · <a href="https://adminmrobo.github.io/ai_crime_lab/">姉妹シリーズ: AI犯罪研究室</a><br>本文 © 2026 Ahn Sangsun, <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.ja">CC BY-NC 4.0</a></footer></main></div><script src="assets/lk.ja.js"></script><!-- lab-kg:script -->
+<script>
+/* ai-lab-retrofit 휴대판 (색 변수가 없는 페이지에서도 동작) */
+/* ══ KG: 지식 색인(#kg) + 온톨로지·서지 꾸러미(#export) — 공용 모듈 ══
+   데이터 블록: #kg-raw(중립 JSON), #refs-csl(CSL-JSON), #page-meta, #kg-ld(빌드 때 생성)
+   외부 라이브러리 없음. 모든 내보내기는 kg-raw에서 만든다. */
+var KGX=(function(){
+'use strict';
+function $id(i){return document.getElementById(i);}
+function J(id){var e=$id(id); return e?JSON.parse(e.textContent):null;}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function el(tag,cls,html){var e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e;}
+
+var TYPE={Concept:['概念','#82b8ff'],Method:['方法','#5ee39c'],BioAnalogue:['生物での対応','#ef5b5b'],Claim:['主張','#f1b646'],
+  Question:['開いた問い','#d672d6'],Limitation:['限界','#ff9a7a'],Task:['課題','#7fe0c8'],Metric:['指標','#b9a8ff'],
+  Dataset:['データ','#c9c4a4'],Simulation:['シミュレーション','#8a88a8'],QuizItem:['クイズ','#6f6d8c'],Work:['文献','#e0d7a8'],
+  Area:['領域','#eceaf3'],Topic:['テーマ','#9d9bb8'],Analogy:['比喩','#ff86b8'],Term:['用語','#82b8ff'],
+  Theory:['理論・モデル','#9ab0d0'],Assumption:['仮定','#c9b8ff'],Identity:['恒等式','#b8a27a'],Standard:['基準・法令','#d9a066'],
+  Account:['勘定科目','#b8a27a'],Indicator:['公式指標','#7fd1a8'],Distribution:['確率分布','#9ab0d0'],Framework:['分析枠組み','#d98c6a']};
+var REL={prerequisiteOf:'先に知るべきこと',hasLimitation:'限界',addressedBy:'解決済み',partOf:'部分',bioAnalogueOf:'生物での対応',
+  contrastsWith:'対比',supports:'裏づけ',assertedIn:'出典',evaluatedBy:'指標で評価',evaluatedOn:'データで評価',
+  demonstratedBy:'シミュレーション',raises:'問いを生む',relatedTo:'関連',solves:'解決課題',analogyOf:'比喩',assesses:'クイズで確認',
+  broader:'上位テーマ',explainedIn:'説明箇所',inspiredBy:'着想',assumes:'仮定',derivedFrom:'導出',governedBy:'基準',
+  supersededBy:'改訂で置換',measuredBy:'指標で測る',appliesIn:'適用管轄'};
+function tl(t){return (TYPE[t]||[t])[0];} function tc(t){return (TYPE[t]||[0,'#9d9bb8'])[1];}
+function pn(p){return p.replace(/^lab:/,'');}
+function lab(n){return n.label?(n.label['ja']||n.label.en||n.label.ko):n.id;}
+
+/* ── 변환기 ─────────────────────────────────────────── */
+var NS='urn:lab:';
+var CTX={'@vocab':NS,lab:NS,skos:'http://www.w3.org/2004/02/skos/core#',schema:'https://schema.org/',
+  dct:'http://purl.org/dc/terms/',prov:'http://www.w3.org/ns/prov#',rdfs:'http://www.w3.org/2000/01/rdf-schema#'};
+var SKOS_T={Concept:1,Method:1,Task:1,Term:1,Limitation:1,BioAnalogue:1,Metric:1,Area:1,Topic:1,Theory:1,Assumption:1,Identity:1,Account:1,Distribution:1,Framework:1};
+var SCH_T={Work:'schema:ScholarlyArticle',Claim:'schema:Claim',Dataset:'schema:Dataset',QuizItem:'schema:Question',Question:'schema:Question',Simulation:'schema:SoftwareApplication',Standard:'schema:Legislation',Indicator:'schema:StatisticalVariable'};
+function lit(o){var a=[]; Object.keys(o||{}).forEach(function(k){ var v=o[k]; (Array.isArray(v)?v:[v]).forEach(function(x){a.push({'@value':x,'@language':k});});}); return a;}
+function toJsonLd(g,meta){
+  var graph=g.nodes.map(function(n){
+    var t=['lab:'+n.type]; if(SKOS_T[n.type])t.push('skos:Concept'); if(SCH_T[n.type])t.push(SCH_T[n.type]);
+    var o={'@id':n.id,'@type':t,'skos:prefLabel':lit(n.label)};
+    if(n.altLabel)o['skos:altLabel']=lit(n.altLabel);
+    if(n.definition)o['skos:definition']=lit(n.definition);
+    ['level','status','confidence','coverage','family','page','anchor'].forEach(function(k){ if(n[k]!=null)o['lab:'+k]=n[k];});
+    (n.match||[]).forEach(function(m){ var p=m.rel==='exact'?'skos:exactMatch':'skos:closeMatch'; (o[p]=o[p]||[]).push({'@id':m.iri});});
+    return o;});
+  var byS={}; graph.forEach(function(o){byS[o['@id']]=o;});
+  g.edges.forEach(function(e){ var s=byS[e.s]; if(!s)return; var k=e.p; (s[k]=s[k]||[]).push({'@id':e.o});
+    if(e.p==='lab:broader')(s['skos:broader']=s['skos:broader']||[]).push({'@id':e.o});
+    if(e.p==='lab:assertedIn')(s['prov:wasDerivedFrom']=s['prov:wasDerivedFrom']||[]).push({'@id':e.o});
+    if(e.p==='lab:relatedTo')(s['skos:related']=s['skos:related']||[]).push({'@id':e.o}); });
+  if(meta)graph.unshift({'@id':NS+'page/'+meta.number,'@type':['schema:LearningResource','schema:WebPage'],'schema:name':meta.title,
+    'schema:inLanguage':meta.language,'schema:dateCreated':meta.date,'schema:version':meta.version,'dct:isPartOf':meta.series,
+    'schema:about':(meta.about||[]).map(function(a){return {'@id':a};}),'schema:educationalLevel':meta.educationalLevel,
+    'schema:learningResourceType':meta.learningResourceType,'dct:source':(meta.basedOn||[]).map(function(b){return {'@id':'lab:work/'+b};})});
+  return {'@context':CTX,'@graph':graph};
+}
+function ttlS(s){return '"'+String(s).replace(/\\/g,'\\\\').replace(/"/g,'\\"').replace(/\n/g,'\\n')+'"';}
+function ttlI(id){return id.indexOf('lab:')===0?'lab:'+id.slice(4).replace(/[^A-Za-z0-9_\-]/g,function(c){return c==='/'?'_':encodeURIComponent(c).replace(/%/g,'_');}):'<'+id+'>';}
+function toTurtle(g){
+  var L=['@prefix lab: <'+NS+'> .','@prefix skos: <http://www.w3.org/2004/02/skos/core#> .','@prefix schema: <https://schema.org/> .',
+    '@prefix prov: <http://www.w3.org/ns/prov#> .',''];
+  var out={}; g.edges.forEach(function(e){(out[e.s]=out[e.s]||[]).push(e);});
+  g.nodes.forEach(function(n){
+    var P=['a lab:'+n.type+(SKOS_T[n.type]?', skos:Concept':'')];
+    Object.keys(n.label||{}).forEach(function(k){P.push('skos:prefLabel '+ttlS(n.label[k])+'@'+k);});
+    Object.keys(n.altLabel||{}).forEach(function(k){[].concat(n.altLabel[k]).forEach(function(v){P.push('skos:altLabel '+ttlS(v)+'@'+k);});});
+    Object.keys(n.definition||{}).forEach(function(k){P.push('skos:definition '+ttlS(n.definition[k])+'@'+k);});
+    if(n.status)P.push('lab:status '+ttlS(n.status)); if(n.level!=null)P.push('lab:level '+n.level);
+    if(n.anchor)P.push('lab:anchor '+ttlS(n.anchor));
+    (out[n.id]||[]).forEach(function(e){P.push(ttlI(e.p)+' '+ttlI(e.o)); if(e.p==='lab:broader')P.push('skos:broader '+ttlI(e.o));});
+    L.push(ttlI(n.id)+'\n  '+P.join(' ;\n  ')+' .\n');});
+  return L.join('\n');
+}
+function csvq(v){v=v==null?'':String(v); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
+function toNodesCsv(g){return ['id,type,label_ko,label_en,status,level,family,page,anchor,coverage,confidence'].concat(g.nodes.map(function(n){
+  return [n.id,n.type,n.label&&n.label.ko,n.label&&n.label.en,n.status,n.level,n.family,n.page,n.anchor,n.coverage,n.confidence].map(csvq).join(',');})).join('\r\n');}
+function toEdgesCsv(g){return ['source,predicate,target,anchor,confidence'].concat(g.edges.map(function(e){return [e.s,e.p,e.o,e.anchor,e.confidence].map(csvq).join(',');})).join('\r\n');}
+function toMermaid(g){
+  var keep=g.nodes.filter(function(n){return n.type!=='QuizItem'&&n.type!=='Simulation'&&n.type!=='Work';}).slice(0,40);
+  var ix={}; keep.forEach(function(n,i){ix[n.id]='n'+i;});
+  var L=['graph LR']; keep.forEach(function(n){L.push('  '+ix[n.id]+'["'+lab(n).replace(/"/g,"'")+'"]');});
+  g.edges.forEach(function(e){ if(ix[e.s]&&ix[e.o])L.push('  '+ix[e.s]+' -- '+(REL[pn(e.p)]||pn(e.p))+' --> '+ix[e.o]);});
+  return L.join('\n');
+}
+function toProvCsv(g,refs){
+  var R={}; refs.forEach(function(r){R[r.id]=r;});
+  var L=['item,kind,work,loc,confidence,verified,pageAnchor'];
+  g.nodes.forEach(function(n){(n.source||[]).forEach(function(s){ var r=R[s.ref]; var v=r&&r.lab&&r.lab.verified;
+    L.push([n.id,'node',s.ref,s.loc||'',n.confidence,v?(v.title&&v.year&&v.venue?'bib-checked':'partial'):'no',n.anchor].map(csvq).join(','));});});
+  g.edges.forEach(function(e){ if(e.p==='lab:assertedIn')L.push([e.s+' '+e.p+' '+e.o,'edge',e.o.replace('lab:work/',''),'',e.confidence,'',e.anchor].map(csvq).join(','));});
+  return L.join('\r\n');
+}
+/* CSL → BibTeX · RIS · 문장 */
+var BIBT={'article-journal':'article','paper-conference':'inproceedings','book':'book','chapter':'incollection','webpage':'misc','dataset':'misc','report':'techreport','thesis':'phdthesis','software':'misc'};
+var RIST={'article-journal':'JOUR','paper-conference':'CPAPER','book':'BOOK','chapter':'CHAP','webpage':'ELEC','dataset':'DATA','report':'RPRT','thesis':'THES','software':'COMP'};
+function names(a){return (a||[]).map(function(p){return p.literal||(p.family+(p.given?', '+p.given:''));});}
+function yr(r){return r.issued&&r.issued['date-parts']&&r.issued['date-parts'][0][0];}
+function toBib(r){var f=[],add=function(k,v){ if(v!==undefined&&v!==null&&v!=='')f.push('  '+k+' = {'+v+'}');};
+  add('title',r.title); add('author',names(r.author).map(function(n){return n==='et al.'?'others':n;}).join(' and ')); add('year',yr(r));
+  add(r.type==='article-journal'?'journal':'booktitle',r['container-title']); add('volume',r.volume); add('number',r.issue);
+  add('pages',(r.page||'').replace('-','--')); add('publisher',r.publisher); add('doi',r.DOI); add('url',r.URL);
+  if(r.lab&&r.lab.note)add('note',r.lab.note);
+  return '@'+(BIBT[r.type]||'misc')+'{'+r.id+',\n'+f.join(',\n')+'\n}';}
+function toRis(r){var L=['TY  - '+(RIST[r.type]||'GEN')],add=function(t,v){ if(v)L.push(t+'  - '+v);};
+  add('TI',r.title); names(r.author).forEach(function(n){add('AU',n);}); add('PY',yr(r)); add('T2',r['container-title']);
+  add('VL',r.volume); add('IS',r.issue); var pg=(r.page||'').split('-'); add('SP',pg[0]); add('EP',pg[1]); add('DO',r.DOI); add('UR',r.URL);
+  if(r.lab&&r.lab.note)add('N1',r.lab.note); L.push('ER  - '); return L.join('\r\n');}
+function toText(r){ var a=names(r.author), first=a[0]?a[0].split(',')[0]:''; var au=a.length>2||a.indexOf('et al.')>=0?first+' ほか':a.map(function(x){return x.split(',')[0];}).join(' & ');
+  return au+' ('+(yr(r)||'年不明')+'). '+r.title+'. '+(r['container-title']||'')+(r.volume?', '+r.volume:'')+(r.issue?'('+r.issue+')':'')+(r.page?', '+r.page:'')+'.'+(r.DOI?' https://doi.org/'+r.DOI:'');}
+function pageBib(m){var f=['  title = {'+m.title+'}','  year = {'+m.date.slice(0,4)+'}','  howpublished = {'+m.series+' '+m.number+', v'+m.version+'}'];
+  if(m.creator&&m.creator.length&&m.creator[0].name)f.unshift('  author = {'+m.creator.map(function(c){return c.name;}).join(' and ')+'}'); if(m.url)f.push('  url = {'+m.url+'}');
+  return '@misc{lab_page_'+m.number+',\n'+f.join(',\n')+'\n}';}
+function pageRis(m){var L=['TY  - ELEC','TI  - '+m.title]; (m.creator||[]).forEach(function(c){ if(c.name)L.push('AU  - '+c.name);}); L.push('PY  - '+m.date.slice(0,4),'T2  - '+m.series,'ET  - '+m.version); if(m.url)L.push('UR  - '+m.url); L.push('ER  - '); return L.join('\r\n');}
+function pageText(m){ var who=(m.creator||[]).filter(function(c){return c.name;}).map(function(c){return c.name;}).join(', ')||'{著者}';
+  return who+' ('+m.date.slice(0,4)+'). '+m.title+'. '+m.series+' '+m.number+', v'+m.version+'.'+(m.url?' '+m.url:'');}
+
+/* ── ZIP (압축 없음) ─────────────────────────────────── */
+var CRC=(function(){var t=[],c;for(var n=0;n<256;n++){c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}
+  return function(u8){var x=0xFFFFFFFF;for(var i=0;i<u8.length;i++)x=t[(x^u8[i])&255]^(x>>>8);return (x^0xFFFFFFFF)>>>0;};})();
+function makeZip(files){
+  var enc=new TextEncoder(),parts=[],central=[],off=0;
+  function u16(v){return [v&255,(v>>8)&255];} function u32(v){return [v&255,(v>>8)&255,(v>>16)&255,(v>>>24)&255];}
+  files.forEach(function(f){var name=enc.encode(f.name),data=enc.encode(f.text),crc=CRC(data);
+    var head=[].concat(u32(0x04034b50),u16(20),u16(0x0800),u16(0),u16(0),u16(0),u32(crc),u32(data.length),u32(data.length),u16(name.length),u16(0));
+    parts.push(new Uint8Array(head),name,data);
+    central.push(new Uint8Array([].concat(u32(0x02014b50),u16(20),u16(20),u16(0x0800),u16(0),u16(0),u16(0),u32(crc),u32(data.length),u32(data.length),
+      u16(name.length),u16(0),u16(0),u16(0),u16(0),u32(0),u32(off))),name);
+    off+=head.length+name.length+data.length;});
+  var cdLen=0; central.forEach(function(c){parts.push(c); cdLen+=c.length;});
+  parts.push(new Uint8Array([].concat(u32(0x06054b50),u16(0),u16(0),u16(files.length),u16(files.length),u32(cdLen),u32(off),u16(0))));
+  return new Blob(parts,{type:'application/zip'});
+}
+/* 내려받기: claude.ai 아티팩트 안에서는 downloads 능력, 파일로 열면 일반 링크 */
+var DLP=(window.claude&&typeof window.claude.use==='function')?window.claude.use('downloads').catch(function(){return null;}):Promise.resolve(null);
+var OKX=/\.(json|txt|csv|md|zip|html|svg|pdf)$/i;
+function anchorSave(blob,name){var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name;
+  document.body.appendChild(a); a.click(); setTimeout(function(){URL.revokeObjectURL(a.href); a.remove();},800);}
+function download(blob,name){
+  return DLP.then(function(d){
+    if(!d){anchorSave(blob,name); return;}
+    var fn=OKX.test(name)?name:name+'.txt';   // .bib .ris .ttl .jsonld 은 .txt를 붙여 저장 (확장자만 지우면 원래 형식)
+    return d.save({filename:fn,data:blob}).catch(function(e){ if(e&&e.code==='declined')return;
+      if(e&&(e.code==='unavailable'||e.code==='not_granted'))anchorSave(blob,name);
+      else console.warn('保存失敗',e&&e.code);});
+  });
+}
+function dlText(text,name,type){download(new Blob([text],{type:(type||'text/plain')+';charset=utf-8'}),name);}
+
+/* ── 범위 ───────────────────────────────────────────── */
+function filterScope(KG,scope){
+  if(scope==='all')return KG;
+  var keepT={terms:{Concept:1,Method:1,BioAnalogue:1,Limitation:1,Task:1,Metric:1,Dataset:1},
+             claims:{Claim:1,Work:1},prereq:null}[scope];
+  var nodes,edges;
+  if(scope==='prereq'){ edges=KG.edges.filter(function(e){return e.p==='lab:prerequisiteOf'||e.p==='lab:hasLimitation'||e.p==='lab:addressedBy';});
+    var ids={}; edges.forEach(function(e){ids[e.s]=1;ids[e.o]=1;}); nodes=KG.nodes.filter(function(n){return ids[n.id];}); }
+  else { nodes=KG.nodes.filter(function(n){return keepT[n.type];}); var ix={}; nodes.forEach(function(n){ix[n.id]=1;});
+    if(scope==='claims'){ KG.edges.forEach(function(e){ if(e.p==='lab:supports'&&ix[e.s])ix[e.o]=2;});
+      nodes=KG.nodes.filter(function(n){return ix[n.id];}); }
+    edges=KG.edges.filter(function(e){return ix[e.s]&&(ix[e.o]||/^lab:(topic|area)\//.test(e.o));}); }
+  return {version:KG.version,page:KG.page,scope:scope,nodes:nodes,edges:edges};
+}
+function readme(meta,g,refs){
+  var un=refs.filter(function(r){var v=r.lab&&r.lab.verified; return !v||Object.keys(v).some(function(k){return !v[k];});});
+  return ['オントロジー・書誌パッケージ — '+meta.title,'シリーズ: '+meta.series+' '+meta.number+' · バージョン '+meta.version+' · 作成日 '+meta.date,'',
+   '範囲: '+(g.scope||'all')+' · ノード '+g.nodes.length+' · 関係 '+g.edges.length+' · 文献 '+refs.length,'',
+   '[ファイル]','manifest.json 一覧 · page_meta.json ページ書誌 · kg.json 中立グラフ（原本） · kg.jsonld JSON-LD · kg.ttl Turtle',
+   'nodes.csv / edges.csv 表（UTF-8 BOM） · references.csl.json 参考文献原本 · references.bib BibTeX · references.ris RIS',
+   'provenance.csv 主張↔文献の対応 · mermaid.md 図用','',
+   '[このページの引用]',pageText(meta),'',
+   '[要確認]',(un.length?un.map(function(r){var v=r.lab.verified;return '- '+r.id+': '+Object.keys(v).filter(function(k){return !v[k];}).join(', ');}).join('\n'):'- 文献の書誌項目はすべて確認済み'),
+   '- 主張（Claim）の原文の位置（ページ・図番号）はまだ空です。原文を見てprovenance.csvのlocを埋めること。',
+   '- ページの著者名・ライセンス・公開URLは空欄にしてあります。ユーザーが記入すること。','',
+   '[ルール] lab: 接頭辞のIRIは '+NS+' （仮）。外部オントロジーIDは確認したものだけskos:exactMatch/closeMatchで入れる。',
+   '[注意] 骨格領域（lab:topic/*、lab:area/*）は作成者の草案であり、公式の分類体系ではありません。'].join('\n');
+}
+function buildPackage(scope){
+  var KG=J('kg-raw'),REF=J('refs-csl'),META=J('page-meta'); var g=filterScope(KG,scope);
+  var used={}; g.nodes.forEach(function(n){(n.source||[]).forEach(function(s){used[s.ref]=1;}); if(n.type==='Work')used[n.id.replace('lab:work/','')]=1;});
+  var refs=scope==='all'?REF:REF.filter(function(r){return used[r.id];});
+  var files=[{name:'page_meta.json',text:JSON.stringify(META,null,2)},{name:'kg.json',text:JSON.stringify(g,null,2)},
+    {name:'kg.jsonld',text:JSON.stringify(toJsonLd(g,META),null,2)},{name:'kg.ttl',text:toTurtle(g)},
+    {name:'nodes.csv',text:'﻿'+toNodesCsv(g)},{name:'edges.csv',text:'﻿'+toEdgesCsv(g)},
+    {name:'references.csl.json',text:JSON.stringify(refs,null,2)},{name:'references.bib',text:[pageBib(META)].concat(refs.map(toBib)).join('\n\n')},
+    {name:'references.ris',text:[pageRis(META)].concat(refs.map(toRis)).join('\r\n')},{name:'provenance.csv',text:'﻿'+toProvCsv(g,refs)},
+    {name:'mermaid.md',text:'```mermaid\n'+toMermaid(g)+'\n```\n'},{name:'README.txt',text:readme(META,g,refs)}];
+  files.unshift({name:'manifest.json',text:JSON.stringify({package:'lab-kg',packageVersion:'1.0',page:META.number,pageId:KG.page,pageVersion:META.version,
+    registry:META.registry||'',created:META.date,scope:scope,counts:{nodes:g.nodes.length,edges:g.edges.length,refs:refs.length},
+    files:files.map(function(f){return f.name;})},null,2)});
+  return files;
+}
+
+/* ── 공통 화면 조각 ─────────────────────────────────── */
+var CSS='.kgx-sec{background:var(--bg,#13141f);color:var(--text,#eceaf3);padding:48px 0;font-family:inherit}.kgx-sec .kgx-wrap{max-width:1080px;margin:0 auto;padding:0 16px}.kgx-sec h2{margin:0 0 6px;font-size:24px}.kgx-sec .kgx-sub{color:var(--muted,#9d9bb8);margin:0 0 18px}\
+\
+.kgx .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}\
+.kgx input[type=search]{flex:1 1 220px;min-width:0;background:var(--panel2,#25283a);border:1px solid var(--rule,#363a52);color:var(--text,#eceaf3);border-radius:8px;padding:8px 12px;font:inherit;font-size:15px}\
+.kgx .tchip{font-size:12.5px;border-radius:999px;padding:3px 10px;border:1px solid var(--rule,#363a52);background:var(--panel2,#25283a);color:var(--muted,#9d9bb8);cursor:pointer}\
+.kgx .tchip[aria-pressed=true]{color:#13141f;font-weight:700}\
+.kgx .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px}\
+@media (max-width:860px){.kgx .grid2{grid-template-columns:1fr}}\
+.kgx .list{max-height:520px;overflow:auto;border:1px solid var(--rule,#363a52);border-radius:10px;background:var(--panel,#1c1e2d)}\
+.kgx .it{padding:10px 14px;border-bottom:1px solid var(--rule,#363a52);cursor:pointer}\
+.kgx .it:last-child{border-bottom:0}.kgx .it:hover{background:var(--panel2,#25283a)}\
+.kgx .it.sel{background:var(--panel2,#25283a);box-shadow:inset 3px 0 0 var(--gfp,#5ee39c)}\
+.kgx .it .h{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}\
+.kgx .it .nm{font-weight:700}.kgx .it .en{color:var(--muted,#9d9bb8);font-size:13px}\
+.kgx .ty{font-size:11.5px;border-radius:5px;padding:0 6px;color:#13141f;font-weight:700;white-space:nowrap}\
+.kgx .it .df{color:#d7d4e6;font-size:14px;margin:3px 0 0}\
+.kgx .it .more{display:none;margin-top:6px;font-size:13.5px;color:var(--muted,#9d9bb8)}.kgx .it.sel .more{display:block}\
+.kgx .it a{color:var(--gfp,#5ee39c)}\
+.kgx .rel{display:inline-block;margin:2px 6px 2px 0;padding:1px 8px;border-radius:6px;background:var(--bg,#13141f);border:1px solid var(--rule,#363a52);font-size:12.5px;cursor:pointer;color:var(--text,#eceaf3)}\
+.kgx .gbox{position:relative;border:1px solid var(--rule,#363a52);border-radius:10px;background:#101119;overflow:hidden}\
+.kgx .gbox canvas{display:block;width:100%;height:420px}\
+.kgx .legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--muted,#9d9bb8);margin-top:8px}\
+.kgx .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}\
+.kgx .path{display:flex;flex-wrap:wrap;gap:6px;align-items:center}\
+.kgx .path span.s{background:var(--panel2,#25283a);border:1px solid var(--rule,#363a52);border-radius:8px;padding:4px 10px;font-size:14px}\
+.kgx .path span.a{color:var(--muted,#9d9bb8)}.kgx .path span.lim{border-color:#ff9a7a;color:#ffbda8}\
+.kgx .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}\
+.kgx .stats div{background:var(--panel,#1c1e2d);border:1px solid var(--rule,#363a52);border-radius:10px;padding:10px 12px}\
+.kgx .stats b{display:block;font-size:24px;font-variant-numeric:tabular-nums}.kgx .stats span{color:var(--muted,#9d9bb8);font-size:13px}\
+.kgx .say{display:flex;gap:12px;align-items:flex-start;margin:6px 0 14px}\
+.kgx .say .who{flex:none;width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:13px;color:#13141f}\
+.kgx .say p{margin:0;background:var(--panel2,#25283a);border:1px solid var(--rule,#363a52);border-radius:12px;padding:10px 14px;font-size:15px}\
+.kgx .refs .r{padding:12px 14px;border-bottom:1px solid var(--rule,#363a52)}.kgx .refs .r:last-child{border-bottom:0}\
+.kgx .badge{display:inline-block;font-size:11.5px;border-radius:5px;padding:0 6px;margin-left:6px;font-weight:700}\
+.kgx .badge.ok{background:var(--gfp,#5ee39c);color:#0d2419}.kgx .badge.no{background:transparent;border:1px solid var(--amber,#f1b646);color:var(--amber,#f1b646)}\
+.kgx .badge.role{background:var(--panel2,#25283a);color:var(--muted,#9d9bb8);border:1px solid var(--rule,#363a52)}\
+.kgx pre.cite{white-space:pre-wrap;word-break:break-word;background:#101119;border:1px solid var(--rule,#363a52);border-radius:8px;padding:10px 12px;font-size:13px;margin:8px 0;max-height:220px;overflow:auto}\
+.kgx .files{display:flex;flex-wrap:wrap;gap:6px}\
+.kgx .todo li{margin:4px 0;color:#d7d4e6}\
+.kgx h3{font-size:17px;margin:20px 0 8px}\
+';
+function addCss(){ if($id('kgx-css'))return; var s=el('style'); s.id='kgx-css'; s.textContent=CSS; document.head.appendChild(s);}
+function copy(text,btn){ function ok(){var o=btn.textContent; btn.textContent='コピーしました'; setTimeout(function(){btn.textContent=o;},1200);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(ok,fallback);} else fallback();
+  function fallback(){var p=btn.parentNode.parentNode.querySelector('pre.cite'); if(p){var r=document.createRange(); r.selectNodeContents(p); var s=getSelection(); s.removeAllRanges(); s.addRange(r);} btn.textContent='選択済み — Ctrl+C';}}
+
+/* ── 지식 색인 ──────────────────────────────────────── */
+function mountIndex(root){
+  var KG=J('kg-raw'); var N={},OUT={},IN={};
+  KG.nodes.forEach(function(n){N[n.id]=n;OUT[n.id]=[];IN[n.id]=[];});
+  KG.edges.forEach(function(e){ if(OUT[e.s])OUT[e.s].push(e); if(IN[e.o])IN[e.o].push(e);});
+  var types=Object.keys(KG.nodes.reduce(function(a,n){a[n.type]=(a[n.type]||0)+1;return a;},{}));
+  var count={}; KG.nodes.forEach(function(n){count[n.type]=(count[n.type]||0)+1;});
+  var on={}; types.forEach(function(t){on[t]=t!=='QuizItem'&&t!=='Simulation'&&t!=='Work';});
+  var sel=null,q='';
+  root.classList.add('kgx');
+  var topics=0; KG.edges.forEach(function(e){if(e.p==='lab:broader')topics++;});
+  var claims=KG.nodes.filter(function(n){return n.type==='Claim';}), csrc=claims.filter(function(n){return (n.source||[]).length;}).length;
+  root.innerHTML='<div class="stats"><div><b>'+KG.nodes.length+'</b><span>項目（ノード）</span></div><div><b>'+KG.edges.length+'</b><span>関係</span></div>'+
+    '<div><b>'+(count.Concept||0)+(count.Method||0)+'</b><span>概念・方法</span></div><div><b>'+(count.BioAnalogue||0)+'</b><span>生物での対応</span></div>'+
+    '<div><b>'+csrc+'/'+claims.length+'</b><span>出典のある主張</span></div><div><b>'+topics+'</b><span>骨格テーマとの接続</span></div></div>'+
+    '<div class="tools"><input type="search" placeholder="検索 — 重み, overfitting, ケニオン細胞, 匂いの記憶ノート …" aria-label="知識索引の検索"></div>'+
+    '<div class="tools chips" role="group" aria-label="種類"></div>'+
+    '<div class="grid2"><div class="list" role="listbox" aria-label="検索結果"></div>'+
+    '<div><div class="gbox"><canvas aria-label="選択した項目と隣接関係のグラフ"></canvas></div><div class="legend"></div>'+
+    '<p class="note gnote">項目を選ぶと、その項目と直接つながった隣接項目だけを表示します。グラフの点をクリックしてもかまいません。</p></div></div>'+
+    '<h3>前提経路 — 先に知るべきことと限界の連鎖</h3><div class="path ladder"></div>'+
+    '<h3>未解決の問い · 要確認</h3><ul class="todo qs"></ul>';
+  // 칸 수 계산 오류 방지: 개념+방법 합
+  root.querySelector('.stats div:nth-child(3) b').textContent=(count.Concept||0)+(count.Method||0);
+  var inp=root.querySelector('input'), chips=root.querySelector('.chips'), list=root.querySelector('.list'), cv=root.querySelector('canvas');
+  types.forEach(function(t){var b=el('button','tchip',tl(t)+' '+count[t]); b.type='button'; b.setAttribute('aria-pressed',on[t]);
+    if(on[t])b.style.background=tc(t),b.style.borderColor=tc(t);
+    b.onclick=function(){on[t]=!on[t]; b.setAttribute('aria-pressed',on[t]); b.style.background=on[t]?tc(t):''; b.style.borderColor=on[t]?tc(t):''; render();};
+    chips.appendChild(b);});
+  var lg=root.querySelector('.legend'); types.forEach(function(t){lg.insertAdjacentHTML('beforeend','<span><i style="background:'+tc(t)+'"></i>'+tl(t)+'</span>');});
+  lg.insertAdjacentHTML('beforeend','<span>── 矢印: 関係の向き</span>');
+  inp.addEventListener('input',function(){q=inp.value.trim().toLowerCase(); render();});
+  function hay(n){return [n.id,n.label&&n.label.ko,n.label&&n.label.en,n.definition&&n.definition.ko,n.altLabel&&[].concat(n.altLabel.ko||[]).join(' ')].join(' ').toLowerCase();}
+  function relHtml(n){
+    var h=[]; OUT[n.id].forEach(function(e){ var o=N[e.o]; var nm=o?lab(o):((KG.topicLabels||{})[e.o]||e.o.replace(/^lab:(topic|area)\//,'').replace(/-/g,' '));
+      h.push('<span class="rel" data-go="'+esc(o?e.o:'')+'">'+esc(REL[pn(e.p)]||pn(e.p))+' → '+esc(nm)+'</span>');});
+    IN[n.id].forEach(function(e){ var s=N[e.s]; if(!s)return; h.push('<span class="rel" data-go="'+esc(e.s)+'">'+esc(lab(s))+' → '+esc(REL[pn(e.p)]||pn(e.p))+'</span>');});
+    return h.join('');}
+  function render(){
+    var arr=KG.nodes.filter(function(n){return on[n.type]&&(!q||hay(n).indexOf(q)>=0);});
+    list.innerHTML=arr.length?'':'<div class="it">該当する項目がありません。種類のチップがオフになっていないか確認しましょう。</div>';
+    arr.forEach(function(n){var d=el('div','it'+(sel===n.id?' sel':'')); d.setAttribute('role','option'); d.dataset.id=n.id;
+      var alt=n.altLabel&&n.altLabel['ja']?' · '+[].concat(n.altLabel['ja']).join(', '):'';
+      var src=(n.source||[]).length?' · 出典 '+n.source.length:'';
+      d.innerHTML='<div class="h"><span class="ty" style="background:'+tc(n.type)+'">'+tl(n.type)+'</span><span class="nm">'+esc(lab(n))+'</span><span class="en">'+esc((n.label&&n.label.en)||'')+esc(alt)+'</span></div>'+
+        (n.definition?'<p class="df">'+esc(n.definition['ja']||n.definition.ko)+'</p>':'')+
+        '<div class="more">'+(n.anchor?'<a href="'+n.anchor+'">説明を見に行く →</a>':'')+' <span>'+esc(src)+(n.confidence&&n.confidence!=='high'?' · 確信度 '+n.confidence:'')+'</span><div style="margin-top:6px">'+relHtml(n)+'</div></div>';
+      d.onclick=function(ev){var g=ev.target.closest('.rel'); if(g){ if(g.dataset.go)pick(g.dataset.go,true); ev.stopPropagation(); return;}
+        if(ev.target.tagName==='A')return; pick(n.id);};
+      list.appendChild(d);});
+    draw();
+  }
+  function pick(id,scroll){ sel=id; var n=N[id]; if(n&&!on[n.type]){on[n.type]=true; var b=[].slice.call(chips.children)[types.indexOf(n.type)]; b.setAttribute('aria-pressed',true); b.style.background=tc(n.type); b.style.borderColor=tc(n.type);}
+    if(scroll&&q){q='';inp.value='';} render(); var it=list.querySelector('.it.sel'); if(it)it.scrollIntoView({block:'nearest'});}
+  // 그래프
+  var G={pts:[]};
+  function layout(){
+    var center=sel||KG.edges.reduce(function(best,e){return best;},null);
+    var ids={},pts=[];
+    if(!sel){ // 개요: 퀴즈·시뮬·문헌 빼고 연결 많은 순 최대 60
+      var deg={}; KG.edges.forEach(function(e){deg[e.s]=(deg[e.s]||0)+1;deg[e.o]=(deg[e.o]||0)+1;});
+      KG.nodes.filter(function(n){return on[n.type];}).sort(function(a,b){return (deg[b.id]||0)-(deg[a.id]||0);}).slice(0,60).forEach(function(n){ids[n.id]=1;});
+    } else { ids[sel]=1; OUT[sel].forEach(function(e){if(N[e.o])ids[e.o]=1;}); IN[sel].forEach(function(e){ids[e.s]=1;}); }
+    var r=mulberry(7); Object.keys(ids).forEach(function(id){pts.push({id:id,x:r()-.5,y:r()-.5,vx:0,vy:0});});
+    var ix={}; pts.forEach(function(p,i){ix[p.id]=i;});
+    var es=KG.edges.filter(function(e){return ix[e.s]!=null&&ix[e.o]!=null;});
+    for(var it=0;it<220;it++){
+      for(var i=0;i<pts.length;i++)for(var j=i+1;j<pts.length;j++){var a=pts[i],b=pts[j],dx=a.x-b.x,dy=a.y-b.y,d2=dx*dx+dy*dy+1e-4,f=0.0016/d2;
+        a.vx+=dx*f;a.vy+=dy*f;b.vx-=dx*f;b.vy-=dy*f;}
+      es.forEach(function(e){var a=pts[ix[e.s]],b=pts[ix[e.o]],dx=b.x-a.x,dy=b.y-a.y,d=Math.sqrt(dx*dx+dy*dy)+1e-6,f=(d-0.22)*0.04;
+        a.vx+=dx/d*f;a.vy+=dy/d*f;b.vx-=dx/d*f;b.vy-=dy/d*f;});
+      pts.forEach(function(p){ if(p.id===sel){p.x*=.9;p.y*=.9;} p.vx-=p.x*0.004;p.vy-=p.y*0.004; p.x+=p.vx;p.y+=p.vy;p.vx*=.6;p.vy*=.6;});
+    }
+    G={pts:pts,es:es,ix:ix};
+  }
+  function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  function draw(){
+    layout(); var dpr=Math.min(2,window.devicePixelRatio||1), W=cv.clientWidth||600, H=cv.clientHeight||420;
+    cv.width=W*dpr; cv.height=H*dpr; var c=cv.getContext('2d'); c.setTransform(dpr,0,0,dpr,0,0); c.clearRect(0,0,W,H);
+    var xs=G.pts.map(function(p){return p.x;}),ys=G.pts.map(function(p){return p.y;});
+    var mx=Math.min.apply(0,xs),Mx=Math.max.apply(0,xs),my=Math.min.apply(0,ys),My=Math.max.apply(0,ys);
+    var pad=54, sx=(W-2*pad)/Math.max(1e-3,Mx-mx), sy=(H-2*pad)/Math.max(1e-3,My-my);
+    G.pts.forEach(function(p){p.X=pad+(p.x-mx)*sx; p.Y=pad+(p.y-my)*sy; if(G.pts.length===1){p.X=W/2;p.Y=H/2;}});
+    c.lineWidth=1;
+    G.es.forEach(function(e){var a=G.pts[G.ix[e.s]],b=G.pts[G.ix[e.o]]; var hot=sel&&(e.s===sel||e.o===sel);
+      c.strokeStyle=hot?'rgba(236,234,243,.55)':'rgba(157,155,184,.22)'; c.beginPath(); c.moveTo(a.X,a.Y); c.lineTo(b.X,b.Y); c.stroke();
+      var ang=Math.atan2(b.Y-a.Y,b.X-a.X), ex=b.X-Math.cos(ang)*9, ey=b.Y-Math.sin(ang)*9;
+      c.fillStyle=c.strokeStyle; c.beginPath(); c.moveTo(ex,ey); c.lineTo(ex-Math.cos(ang-.4)*7,ey-Math.sin(ang-.4)*7); c.lineTo(ex-Math.cos(ang+.4)*7,ey-Math.sin(ang+.4)*7); c.fill();
+      if(sel&&hot&&G.pts.length<26){c.fillStyle='#9d9bb8'; c.font='11px '+getComputedStyle(document.body).fontFamily; c.textAlign='center';
+        c.fillText(REL[pn(e.p)]||pn(e.p),(a.X+b.X)/2,(a.Y+b.Y)/2-4);} });
+    c.textAlign='center'; c.font='12.5px '+getComputedStyle(document.body).fontFamily;
+    G.pts.forEach(function(p){var n=N[p.id]; var R=p.id===sel?9:6; c.fillStyle=tc(n.type); c.beginPath(); c.arc(p.X,p.Y,R,0,7); c.fill();
+      if(p.id===sel){c.strokeStyle='#eceaf3';c.lineWidth=2;c.stroke();c.lineWidth=1;}
+      var t=lab(n); if(t.length>14)t=t.slice(0,13)+'…'; c.fillStyle=p.id===sel?'#fff':'#d7d4e6'; c.fillText(t,p.X,p.Y-R-5);});
+    c.fillStyle='rgba(241,182,70,.9)'; c.font='11px '+getComputedStyle(document.body).fontFamily; c.textAlign='left';
+    c.fillText(sel?'隣接 '+(G.pts.length-1)+'件':'概要 — つながりの多い項目 '+G.pts.length+'件',10,18);
+  }
+  cv.addEventListener('click',function(ev){var r=cv.getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top,best=null,bd=400;
+    G.pts.forEach(function(p){var d=(p.X-x)*(p.X-x)+(p.Y-y)*(p.Y-y); if(d<bd){bd=d;best=p;}}); if(best)pick(best.id,true);});
+  var rt; window.addEventListener('resize',function(){clearTimeout(rt); rt=setTimeout(draw,150);});
+  // 사다리 경로
+  var lad=root.querySelector('.ladder'), chainE=KG.edges.filter(function(e){return (e.p==='lab:prerequisiteOf'&&N[e.s].type==='Method'&&N[e.o]&&N[e.o].type==='Method');});
+  var nexts={},has={}; chainE.forEach(function(e){nexts[e.s]=e.o;has[e.o]=1;});
+  var start=Object.keys(nexts).filter(function(k){return !has[k];})[0], seen={};
+  var html=[]; for(var cur=start;cur&&!seen[cur];cur=nexts[cur]){ seen[cur]=1;
+    html.push('<span class="s" data-go="'+cur+'" style="border-color:'+tc('Method')+'">'+esc(lab(N[cur]))+'</span>');
+    var lim=OUT[cur].filter(function(e){return e.p==='lab:hasLimitation';})[0];
+    if(lim)html.push('<span class="a">→ 限界</span><span class="s lim" data-go="'+lim.o+'">'+esc(lab(N[lim.o]))+'</span>');
+    if(nexts[cur])html.push('<span class="a">→ 解決</span>');}
+  lad.innerHTML=html.length?html.join(''):'<span class="note">このページには前提の連鎖がありません。</span>';
+  lad.addEventListener('click',function(ev){var s=ev.target.closest('[data-go]'); if(s)pick(s.dataset.go,true);});
+  var qs=root.querySelector('.qs'); KG.nodes.filter(function(n){return n.type==='Question';}).forEach(function(n){
+    var li=el('li',null,'<b>'+esc(lab(n))+'</b>'+(n.definition?' — '+esc(n.definition['ja']||n.definition.ko):'')+(n.confidence==='low'?' <span class="badge no">要確認</span>':'')+(n.anchor?' <a href="'+n.anchor+'" style="color:var(--gfp,#5ee39c)">本文</a>':''));
+    qs.appendChild(li);});
+  render();
+}
+
+/* ── 꾸러미 ─────────────────────────────────────────── */
+function mountExport(root){
+  var KG=J('kg-raw'),REF=J('refs-csl'),META=J('page-meta'); root.classList.add('kgx');
+  var verifiedAll=function(r){var v=r.lab&&r.lab.verified; return v&&Object.keys(v).every(function(k){return v[k];});};
+  var vb=REF.filter(verifiedAll).length;
+  var claims=KG.nodes.filter(function(n){return n.type==='Claim';});
+  var todo=[]; REF.forEach(function(r){var v=r.lab&&r.lab.verified||{}; Object.keys(v).forEach(function(k){if(!v[k])todo.push(r.id+' — '+k+' 未確認（空欄のまま）');});});
+  todo.push('主張 '+claims.length+'件の原文の位置（ページ・図番号） — provenance.csvのloc欄が空です');
+  todo.push('ページの著者名・ライセンス・公開URL — page_meta.jsonで空欄');
+  var sup={}; KG.edges.forEach(function(e){ if(e.p==='lab:assertedIn'){var k=e.o.replace('lab:work/',''); (sup[k]=sup[k]||[]).push(e.s);} });
+  KG.nodes.forEach(function(n){(n.source||[]).forEach(function(s){(sup[s.ref]=sup[s.ref]||[]); if(sup[s.ref].indexOf(n.id)<0)sup[s.ref].push(n.id);});});
+  var N={}; KG.nodes.forEach(function(n){N[n.id]=n;});
+  root.innerHTML='<div class="say"><div class="who" style="background:var(--c-asst,#ff86b8)">助手</div><p>出典のない主張はパッケージに入れていません。人が確認すべき項目 '+todo.length+'件は下にあります。</p></div>'+
+    '<div class="stats"><div><b>'+KG.nodes.length+'</b><span>ノード</span></div><div><b>'+KG.edges.length+'</b><span>関係</span></div><div><b>'+REF.length+'</b><span>文献</span></div>'+
+    '<div><b>'+Math.round(100*vb/Math.max(1,REF.length))+'%</b><span>書誌がすべて確認された文献</span></div>'+
+    '<div><b>'+Math.round(100*claims.filter(function(n){return (n.source||[]).length;}).length/Math.max(1,claims.length))+'%</b><span>出典のある主張</span></div></div>'+
+    '<h3>このページを引用する</h3><div class="tools"><button class="tchip cf" data-f="text" aria-pressed="true" style="background:var(--gfp,#5ee39c);border-color:var(--gfp,#5ee39c)">一般的な文</button><button class="tchip cf" data-f="bib" aria-pressed="false">BibTeX</button><button class="tchip cf" data-f="ris" aria-pressed="false">RIS</button><button class="bt cp" type="button">コピー</button></div><pre class="cite pc"></pre>'+
+    '<h3>参考文献 — 確認バッジと裏づける概念</h3><div class="refs list"></div>'+
+    '<h3>範囲と形式を選ぶ</h3><div class="tools sc" role="group" aria-label="範囲"></div><div class="tools"><button class="bt primary zip" type="button">パッケージZIPをダウンロード</button><span class="note zc"></span></div>'+
+    '<div class="files"></div><p class="note">claude.aiの画面で個別ファイルをダウンロードすると、.bib・.ris・.ttl・.jsonldの名前の末尾に.txtが付きます（末尾の.txtだけ消せば元の形式）。ZIP内のファイルは元の名前のままです。</p>'+
+    (META.seeAlso?'<p class="note">複数ページのパッケージを統合して領域地図と突き合わせるには → <a style="color:var(--gfp,#5ee39c)" href="'+esc(META.seeAlso)+'"'+(/^https?:/.test(META.seeAlso)?' target="_blank" rel="noopener"':'')+'>領域地図の統合 (KG_00)</a></p>':'')+
+    '<h3>人が確認すべき項目</h3><ul class="todo">'+todo.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul>'+
+    '<p class="note">パッケージ バージョン 1.0 · 作成日 '+esc(META.date)+' · 登録簿 '+esc(META.registry||'KG_00_registry（試作品）')+' · lab: 接頭辞 '+NS+' （仮） · 骨格テーマ（lab:topic/*）は作成者の草案</p>';
+  var fmt='text', pc=root.querySelector('.pc');
+  function cite(){pc.textContent=fmt==='bib'?pageBib(META):fmt==='ris'?pageRis(META):pageText(META);}
+  [].forEach.call(root.querySelectorAll('.cf'),function(b){b.onclick=function(){fmt=b.dataset.f; [].forEach.call(root.querySelectorAll('.cf'),function(x){var o=x===b; x.setAttribute('aria-pressed',o); x.style.background=o?'var(--gfp,#5ee39c)':''; x.style.borderColor=o?'var(--gfp,#5ee39c)':'';}); cite();};});
+  root.querySelector('.cp').onclick=function(){copy(pc.textContent,this);}; cite();
+  var RL=root.querySelector('.refs');
+  REF.forEach(function(r){var v=r.lab&&r.lab.verified||{}; var bad=Object.keys(v).filter(function(k){return !v[k];});
+    var d=el('div','r','<div>'+esc(toText(r))+'<span class="badge role">'+esc({primary:'主資料',background:'背景',data:'数値',figure:'図'}[r.lab&&r.lab.role]||'背景')+'</span>'+
+      (bad.length?'<span class="badge no">要確認: '+esc(bad.join(', '))+'</span>':'<span class="badge ok">書誌確認済み</span>')+'</div>'+
+      '<div style="margin-top:6px">'+(sup[r.id]||[]).map(function(id){var n=N[id]; return n?'<a class="rel" href="'+(n.anchor||'#kg')+'">'+esc(lab(n))+'</a>':'';}).join('')+'</div>');
+    RL.appendChild(d);});
+  var scope='all', SC=root.querySelector('.sc'), zc=root.querySelector('.zc');
+  [['all','全体'],['terms','概念・方法のみ'],['claims','主張 + 出典のみ'],['prereq','先行関係のみ']].forEach(function(s,i){
+    var b=el('button','tchip',s[1]); b.type='button'; b.setAttribute('aria-pressed',i===0); if(i===0)b.style.background='var(--gfp,#5ee39c)',b.style.borderColor='var(--gfp,#5ee39c)';
+    b.onclick=function(){scope=s[0]; [].forEach.call(SC.children,function(x){var o=x===b; x.setAttribute('aria-pressed',o); x.style.background=o?'var(--gfp,#5ee39c)':''; x.style.borderColor=o?'var(--gfp,#5ee39c)':'';}); info();};
+    SC.appendChild(b);});
+  var FL=root.querySelector('.files');
+  function info(){var f=buildPackage(scope), m=JSON.parse(f[0].text); zc.textContent='ノード '+m.counts.nodes+' · 関係 '+m.counts.edges+' · 文献 '+m.counts.refs+' · ファイル '+f.length+'件';
+    FL.innerHTML=''; f.forEach(function(x){var b=el('button','bt',esc(x.name)); b.type='button'; b.onclick=function(){dlText(x.text,x.name);}; FL.appendChild(b);});}
+  root.querySelector('.zip').onclick=function(){download(makeZip(buildPackage(scope)),'kg_'+META.number+'_'+scope+'.zip');};
+  info();
+}
+function init(){addCss(); var a=$id('kg-mount'),b=$id('export-mount'); if(a)mountIndex(a); if(b)mountExport(b);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init); else init();
+return {download:download,buildPackage:buildPackage,makeZip:makeZip,toJsonLd:toJsonLd,toTurtle:toTurtle,toBib:toBib,toRis:toRis};
+})();
+
+</script>
+<!-- /lab-kg:script -->
+</body></html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch01.html", "en": "ch01.en.html", "zh": "ch01.zh.html", "ja": "ch01.ja.html", "uz": "ch01.uz.html", "ru": "ch01.ru.html", "vi": "ch01.vi.html"}, "cur": "zh", "auto": true, "key": "lock_key_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher --><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第1章 我的密码在哪里、以什么形式存在 · 锁与钥匙实验室</title><meta name="description" content="公司知道我的密码吗？泄露了会丢掉什么？">
+<meta property="og:title" content="第1章 我的密码在哪里、以什么形式存在 · 锁与钥匙实验室"><meta property="og:description" content="公司知道我的密码吗？泄露了会丢掉什么？">
+<meta property="og:image" content="https://adminmrobo.github.io/lock_and_key_lab/assets/lineup.webp"><meta property="og:url" content="https://adminmrobo.github.io/lock_and_key_lab/ch01.html"><meta property="og:type" content="article">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="assets/lab.css"><link rel="stylesheet" href="assets/lk.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "1장 내 비밀번호는 어디에 어떻게 있나", "description": "잘 만든 서비스는 내 비밀번호가 아니라 그 **지문(해시)**만 갖고 있다.", "inLanguage": "ko", "isPartOf": {"@type": "CreativeWorkSeries", "name": "자물쇠와 열쇠 연구실", "url": "https://adminmrobo.github.io/lock_and_key_lab/"}, "author": {"@type": "Person", "name": "Ahn Sangsun", "url": "https://adminmrobo.github.io/who_am_i/who_am_i.html"}, "dateModified": "2026-12-04", "teaches": ["평문", "해시", "눈사태 효과", "레인보우 테이블", "솔트", "느린 해시", "비용 계수", "페퍼(비밀 키)", "크리덴셜 스터핑"], "educationalLevel": "입문", "url": "https://adminmrobo.github.io/lock_and_key_lab/ch01.html", "about": ["crypt:password-hashing", "crypt:salt", "crypt:pepper", "crypt:avalanche-effect", "crime:expected-utility-crime", "geom:continuity-topology", "geom:coordinates"], "license": "https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hans"}</script><link rel="alternate" hreflang="ko" href="ch01.html"><link rel="alternate" hreflang="en" href="ch01.en.html"><link rel="alternate" hreflang="zh-CN" href="ch01.zh.html"><link rel="alternate" hreflang="ja" href="ch01.ja.html"><link rel="alternate" hreflang="uz" href="ch01.uz.html"><link rel="alternate" hreflang="ru" href="ch01.ru.html"><link rel="alternate" hreflang="vi" href="ch01.vi.html"><link rel="alternate" hreflang="x-default" href="ch01.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+</head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="top"><a class="brand" href="index.html">🔐 锁与钥匙实验室</a>
+<a href="index.html#chapters">目录</a><a href="practice/index.html">实战练习场</a><a href="signals.html">风险指标看板</a><a href="reports/index.html">报告核查</a><a href="ontology.html">本体地图</a><a href="glossary.html">术语词典</a><a href="teach.html">讲师指南</a><a href="workbook.html">综合工作本</a><a href="references.html">参考文献</a><a href="data.html">模拟数据</a></header><div class="wrap"><nav class="toc" aria-label="本页目录"><b>第1章</b><a href='#three'>初次来访</a><a href='#cast'>登场人物</a><a href='#why'>为什么是这个主题</a><a href="#s1">步骤 1 · 明文账本 — 一台服务器成了所</a><a href="#s2">步骤 2 · 指纹 — 哈希不可逆</a><a href="#s3">步骤 3 · 盐 — 让预先做好的答案表</a><a href="#s4">步骤 4 · 故意放慢的哈希与秘密密钥</a><a href="#s5">步骤 5 · 攻击者的账单 — 全部破解</a><a href="#s6">步骤 6 · 量子时代也相对坚固的理</a><a href="#duel">对决 · 量子计算机来了，我的密码</a><a href="#outro">尾声 · 下一站是人与组织</a><a href='#wrap'>总结</a><a href='#kg'>知识索引</a><a href='#src'>出处</a><a href='#export'>资料包</a></nav><main id="main"><section class="hero"><div><div class="no">第1章 <span class="lb" style="background:#d6453d">第2层</span></div><h1>我的密码在哪里、以什么形式存在</h1><p class="sub">公司知道我的密码吗？泄露了会丢掉什么？</p><div class="meta">风险层：第2层（身份与关口） · 分析工具：交易成本 · 空间坐标<br>主持：Haru、算盘宝、X2 · 锚点：实验室：被盗指纹账本 · 基准日 2026-12-04</div></div><figure class="cvf"><img class="cover" src="assets/img/cover_ch01.webp" alt="摊开的账本上印着指纹图案，X2和X3的剪影正凑近查看账本，Haru拿放大镜指着指纹、算盘宝在一旁观察的场景" width="1600" height="900"></figure></section><div class="nums" aria-label="数字摘要"><div class="num"><b>3,260万</b><span>2009年以明文泄露的RockYou账户数</span><small>报道 B</small></div><div class="num"><b>86%</b><span>1979年Unix样本中容易被猜中的密码</span><small>论文 A</small></div><div class="num"><b>15位</b><span>仅用密码时NIST的最低长度</span><small>原文 A</small></div><div class="num"><b>32比特</b><span>NIST要求的最小盐值长度</span><small>原文 A</small></div><div class="num"><b>约9000万倍</b><span>与MD5相比，bcrypt（成本12）拖慢攻击者的倍数</span><small>计算</small></div></div><section class="three" id="three"><h2>初次来访 — 用3句话了解本篇</h2><ol><li>设计良好的服务保存的不是我的密码，而只是它的<strong>指纹（哈希）</strong>。</li><li>光有指纹还不够。<strong>盐值和慢哈希</strong>能把攻击者的比对速度降到几千万分之一。</li><li>这种防御到了量子时代也不会大幅动摇。真正的弱点是<strong>短密码和重复使用</strong>。</li></ol><p class="note">不懂公式和代码也没关系。不认识的词可以展开下面的“新词”，或在<a href="glossary.html">术语词典</a>里查找。</p><details><summary>本篇新词9个</summary><ul><li><b>明文</b> — 人能读懂的原始字符</li><li><b>哈希</b> — 把输入变成固定长度指纹的不可逆函数</li><li><b>雪崩效应</b> — 输入只变一个字符，输出就完全不同的性质</li><li><b>彩虹表</b> — 预先算好常见密码的哈希并压缩保存的答案表</li><li><b>盐值</b> — 每人各不相同的随机值。不是用来隐藏的值</li><li><b>慢哈希</b> — 故意重复计算或占用大量内存的密码哈希方式（bcrypt·Argon2）</li><li><b>成本系数</b> — bcrypt中每加1计算量就翻倍的旋钮</li><li><b>胡椒（秘密密钥）</b> — 单独保存在数据库之外的秘密值</li><li><b>撞库攻击</b> — 把在别处泄露的账号·密码原样拿来尝试的攻击</li></ul></details></section><h2 id="cast" style="margin-top:30px">登场人物</h2><div class="cast"><figure><img src="assets/chars/doctor/E07.webp" alt="博士" loading="lazy" width="72" height="72"><b>博士</b><span>讲解·判定</span></figure><figure><img src="assets/chars/haru/E10.webp" alt="助手Haru" loading="lazy" width="72" height="72"><b>助手Haru</b><span>防御设计</span></figure><figure><img src="assets/chars/sia/E09.webp" alt="实习生西娅" loading="lazy" width="72" height="72"><b>实习生西娅</b><span>现场案例</span></figure><figure><img src="assets/chars/moa/E07.webp" alt="实习生茉雅" loading="lazy" width="72" height="72"><b>实习生茉雅</b><span>制度·法律·截止期限</span></figure><figure><img src="assets/chars/jupanbot/E16.webp" alt="算盘宝" loading="lazy" width="72" height="72"><b>算盘宝</b><span>防守方计算</span></figure><figure><img src="assets/chars/fruitfly/E09.webp" alt="果蝇研究员" loading="lazy" width="72" height="72"><b>果蝇研究员</b><span>攻击方分析（仅限原理）</span></figure><figure><img src="assets/chars/x1/E13.webp" alt="X1" loading="lazy" width="72" height="72"><b>X1</b><span>替身 · 诈骗·冒充</span></figure><figure><img src="assets/chars/x2/E13.webp" alt="X2" loading="lazy" width="72" height="72"><b>X2</b><span>替身 · 自动化攻击</span></figure><figure><img src="assets/chars/x3/E13.webp" alt="X3" loading="lazy" width="72" height="72"><b>X3</b><span>替身 · 信息掮客·洗钱</span></figure></div><p class="mute">X1~X3不是真正的犯罪者，而是扮演角色的替身。替身只讲攻击的“算计”和“动机”，不讲具体步骤。</p><section class="why" id="why"><h2>为什么是这个主题</h2>
+<div class="say left"><img src="assets/chars/sia/E09.webp" alt="实习生西娅" loading="lazy" width="58" height="58"><div class="bub"><div class="who">实习生西娅<span>现场案例</span></div><div class="txt">博士，昨天我在购物网站点了“找回密码”，结果<strong>原来的密码直接通过邮件发了过来</strong>。挺贴心的吧？</div></div></div>
+<div class="say left"><img src="assets/chars/doctor/E03.webp" alt="博士" loading="lazy" width="58" height="58"><div class="bub"><div class="who">博士<span>讲解·判定</span></div><div class="txt">看起来贴心，但这说明那个服务把西娅你的密码<strong>以可读的形式保存着</strong>。设计良好的服务是无法显示原密码的，只会让你重新设置。</div></div></div>
+<div class="say right x"><img src="assets/chars/x2/E16.webp" alt="X2" loading="lazy" width="58" height="58"><div class="bub"><div class="who">X2<span>替身 · 自动化攻击</span></div><div class="txt">我喜欢这种服务。只要攻破一台服务器，所有人的钥匙就一下子全出来了。</div></div></div>
+<div class="say left"><img src="assets/chars/haru/E04.webp" alt="助手Haru" loading="lazy" width="58" height="58"><div class="bub"><div class="who">助手Haru<span>防御设计</span></div><div class="txt">那设计良好的服务到底是以什么形式保存密码的呢？</div></div></div>
+<div class="say left"><img src="assets/chars/doctor/E10.webp" alt="博士" loading="lazy" width="58" height="58"><div class="bub"><div class="who">博士<span>讲解·判定</span></div><div class="txt">今天就来追踪这个问题。按明文账本 → 指纹（哈希） → 盐（盐值） → 故意放慢的哈希 → 攻击者的账单的顺序。最后还会以“量子计算机来了，是不是要先换密码？”为题进行对决。</div></div></div>
+</section><section class="big"><h3>全局图 — 现在走到哪里了</h3><div class="bigrow"><div><small>前面</small>序章：“密码”一词的三副面孔与风险的三层</div><div class="now"><small>本篇</small>密码在服务器上是什么形式，泄露后多快会被破解</div><div><small>下一篇</small>第2章：技术再完美，人和组织出了漏洞怎么办？</div></div><p class="mute">在这里停一下也没关系。风险的三层（第1层 技术 · 第2层 身份与关口 · 第3层 制度与市场）见<a href="index.html#layers">主页的表格</a>。</p></section><section class="step" id="s1"><div class="lab">步骤 1</div><h2>① 明文账本 — 当一台服务器成了所有钥匙</h2><span class="tag">案例：Unix 1979 · RockYou 2009 · SKT 2025</span><figure class="fig scene"><img src="assets/img/ch01_s1.webp" alt="服务器上的明文账本里涌出一串串钥匙，X2一把抓住，西娅举起装着钥匙的邮件信封的场景" width="1200" height="675" loading="lazy"><figcaption>服务器上的明文账本里涌出一串串钥匙，X2一把抓住，西娅举起装着钥匙的邮件信封的场景</figcaption></figure><div class="say left"><img src="assets/chars/doctor/E07.webp" alt="博士" loading="lazy" width="58" height="58"><div class="bub"><div class="who">博士<span>讲解·判定</span></div><div class="txt">起点是明文。早期Unix把密码原文直接放在密码文件里，靠禁止读取这个文件来保护。莫里斯和汤普森在1979年的论文中记录了把它改成加密形式的过程。</div></div></div>
+<aside class="box fact" style="background:#f4f7fd;border-color:#3d63c9"><div class="bt" style="color:#3d63c9">事实卡 · RockYou，2009</div><div class="fm">基准：2009年报道 · 统计主体：媒体报道 · 资料性质：事件报道 · 等级 B</div><p>一个老旧漏洞导致约<strong>3,260万个</strong>账户的密码以明文形式泄露。公司方面承认没有用不可逆的哈希存储密码，也没有对数据库加密。这份名单后来作为比对其他地方泄露哈希的<strong>词表</strong>流传开来。一个服务的事故，降低了所有服务的攻击成本。</p></aside>
+<div class="say left"><img src="assets/chars/sia/E09.webp" alt="实习生西娅" loading="lazy" width="58" height="58"><div class="bub"><div class="who">实习生西娅<span>现场案例</span></div><div class="txt">韩国也有。据报道，2025年SK电讯的调查发现，被恶意代码感染的服务器上<strong>以明文存储着其他服务器的账户信息（ID·密码）</strong>，攻击者被认为是借此进入了其他服务器。泄露规模为USIM信息25种，按IMSI计约2,696万条。</div></div></div>
+<div class="say left"><img src="assets/chars/moa/E07.webp" alt="实习生茉雅" loading="lazy" width="58" height="58"><div class="bub"><div class="who">实习生茉雅<span>制度·法律·截止期限</span></div><div class="txt">关键在于以明文存放的不是客户密码，而是<strong>管理员的钥匙</strong>。这一点会在第2章“组织”里再看。法律也有要求。《个人信息保护法施行令》把“密码的单向加密存储”列为安全性确保措施，具体标准由个人信息保护委员会告示规定。</div></div></div>
+<aside class="box analogy" style="background:#fffaf0;border-color:#c98318"><div class="bt" style="color:#c98318">事实与比喻<span class="stamp">示意</span></div><p>法规中的“单向加密”用技术术语说就是<strong>哈希</strong>。加密必须能用钥匙还原，所以本系列称之为“哈希”。个人信息保护委员会问答汇编（2024.12）指出，存储密码等认证信息时的加密义务依据《个人信息安全性确保措施标准》<strong>第7条（个人信息的加密）第1款</strong>。由于2025年发布了修订预告，最新告示的款号还需在国家法令信息中心原文中再确认一次。</p></aside>
+<div class="pair"><div><b>在实验室中</b>明文账本一旦有一台服务器被攻破，所有人的钥匙就会一下子全部外泄。</div><div><b>用犯罪者的账单来看</b>只花一次偷窃成本就能拿到几千万把钥匙。单件成本c几乎为0。</div></div>
+<div class="quiz" data-a="1"><div class="q">确认测验 · 点了“找回密码”，原来的密码通过邮件发了过来。这意味着什么？</div><button type="button">① 邮件是加密的</button><button type="button">② 服务以可还原的形式保存着密码</button><button type="button">③ 服务用哈希安全地存储密码</button><div class="ex" hidden><b></b>设计良好的服务不知道原密码，所以无法显示，只会让你重新设置。</div></div></section><section class="step" id="s2"><div class="lab">步骤 2</div><h2>② 指纹 — 哈希不可逆</h2><span class="tag">工具：空间坐标（比喻） · 拓扑（不连续）</span><figure class="fig scene"><img src="assets/img/ch01_s2.webp" alt="密码卡穿过机器变成指纹图案，Haru比较只差一个点的两张卡片、发现指纹完全不同的场景" width="1200" height="675" loading="lazy"><figcaption>密码卡穿过机器变成指纹图案，Haru比较只差一个点的两张卡片、发现指纹完全不同的场景</figcaption></figure><div class="say left"><img src="assets/chars/haru/E04.webp" alt="助手Haru" loading="lazy" width="58" height="58"><div class="bub"><div class="who">助手Haru<span>防御设计</span></div><div class="txt">说哈希是“指纹”，是什么意思？</div></div></div>
+<div class="say left"><img src="assets/chars/doctor/E10.webp" alt="博士" loading="lazy" width="58" height="58"><div class="bub"><div class="who">博士<span>讲解·判定</span></div><div class="txt">用指纹可以确认一个人，但没法从指纹画出这个人的脸。哈希也一样，相同输入总是给出相同的值，但没有从这个值倒推出输入的路。</div></div></div>
+<p><strong>登录就是比对。</strong>注册时服务器只留下密码的哈希。登录时把输入值再哈希一次，与留存的值比较，只知道相同还是不同。</p>
+<div class="panel"><h4>实验：改一个字符比较哈希（SHA-256）</h4><div data-w="hashcmp" data-c="{}"></div></div>
+<div class="say left"><img src="assets/chars/jupanbot/E16.webp" alt="算盘宝" loading="lazy" width="58" height="58"><div class="bub"><div class="who">算盘宝<span>防守方计算</span></div><div class="txt">确认了！能看到三个性质。① 相同输入相同输出 ② 只改一个字符输出就完全不同（雪崩） ③ 不管输入长短，输出长度固定。</div></div></div>
+<div class="say left"><img src="assets/chars/fruitfly/E09.webp" alt="果蝇研究员" loading="lazy" width="58" height="58"><div class="bub"><div class="who">果蝇研究员<span>攻击方分析（仅限原理）</span></div><div class="txt">不过虽然没法倒推，<strong>猜一个再哈希一下去比对</strong>还是可以的。1979年的调查里，3,289个密码中有2,831个（86%）属于短的或字典里有的那类，用大约5分钟的字典检索就找出了三分之一。</div></div></div>
+<aside class="box analogy" style="background:#fffaf0;border-color:#c98318"><div class="bt" style="color:#c98318">事实与比喻<span class="stamp">示意</span></div><p>“指纹”是比喻。真实的哈希在数学上存在不同输入产生相同输出的碰撞，但在好的哈希里实际上不可能找到。用拓扑学来说，哈希是<strong>故意做成不连续的函数</strong>，相近的输入会去到遥远的输出（第8章会用3D再看）。</p></aside>
+<div class="quiz" data-a="1"><div class="q">确认测验 · 哈希与加密最大的区别是？</div><button type="button">① 加密的输出长度固定</button><button type="button">② 哈希没有还原用的钥匙</button><button type="button">③ 哈希更快</button><div class="ex" hidden><b></b>加密必须能用钥匙重新打开。哈希从一开始就是无法还原的指纹。</div></div></section><section class="step" id="s3"><div class="lab">步骤 3</div><h2>③ 盐 — 让预先做好的答案表失效</h2><span class="tag">工具：空间坐标 · 交易成本（固定成本）</span><figure class="fig scene"><img src="assets/img/ch01_s3.webp" alt="加盐前重叠在一个点上的灰点，Haru一撒盐就四散开来 — 果蝇的答案表变得毫无用处的场景" width="1200" height="675" loading="lazy"><figcaption>加盐前重叠在一个点上的灰点，Haru一撒盐就四散开来 — 果蝇的答案表变得毫无用处的场景</figcaption></figure><div class="say left"><img src="assets/chars/fruitfly/E09.webp" alt="果蝇研究员" loading="lazy" width="58" height="58"><div class="bub"><div class="who">果蝇研究员<span>攻击方分析（仅限原理）</span></div><div class="txt">攻击者会提前算好。把几亿个常见密码的哈希做好，偷来的哈希只要<strong>查一下</strong>就行。算一次，用无数次。</div></div></div>
+<div class="say left"><img src="assets/chars/doctor/E07.webp" alt="博士" loading="lazy" width="58" height="58"><div class="bub"><div class="who">博士<span>讲解·判定</span></div><div class="txt">把这张表以存储空间换计算时间压缩后，就是彩虹表。原理我只说到“只保存链的终点”这一句为止。</div></div></div>
+<aside class="box fact" style="background:#f4f7fd;border-color:#3d63c9"><div class="bt" style="color:#3d63c9">事实卡 · LinkedIn，2012</div><div class="fm">基准：2016年报道 · 资料性质：事件报道 · 等级 B</div><p>据报道，以无盐SHA-1存储的约1.17亿条记录在2016年被整体挂牌出售，由于没有加盐，几十万个很快被破解。相同的密码就是相同的哈希，所以<strong>破解一个，使用该密码的所有人就一起被破解</strong>。</p></aside>
+<div class="panel"><h4>实验：开关盐值开关（模拟会员16人）</h4><div data-w="salt" data-c="{}"></div></div>
+<div class="say left"><img src="assets/chars/haru/E01.webp" alt="助手Haru" loading="lazy" width="58" height="58"><div class="bub"><div class="who">助手Haru<span>防御设计</span></div><div class="txt">打开盐值后，重叠的点都散开了！</div></div></div>
+<div class="say left"><img src="assets/chars/doctor/E10.webp" alt="博士" loading="lazy" width="58" height="58"><div class="bub"><div class="who">博士<span>讲解·判定</span></div><div class="txt">这就是1979年的发明。莫里斯和汤普森把从时钟取来的<strong>12比特随机数</strong>附加到密码上。同一个密码也会以4,096种不同方式存储，字典攻击的工作量变成了4,096倍。如今的标准要长得多。NIST建议至少<strong>32比特</strong>，IETF草案建议随机部分在<strong>16字节（128比特）</strong>以上。</div></div></div>
+<div class="say left"><img src="assets/chars/moa/E09.webp" alt="实习生茉雅" loading="lazy" width="58" height="58"><div class="bub"><div class="who">实习生茉雅<span>制度·法律·截止期限</span></div><div class="txt">盐值不是秘密，直接存在哈希旁边也没关系。目的不是隐藏，而是<strong>让每个人都得单独计算</strong>。</div></div></div>
+<aside class="box crime" style="background:#f4f4f6;border-color:#2b2b33"><div class="bt" style="color:#2b2b33">用犯罪者的账单来看</div><p>付一次固定成本做好答案表，单件成本c就趋近于0。盐值让这笔固定成本必须<strong>按会员人数</strong>重新支付。</p></aside>
+<div class="say left"><img src="assets/chars/fruitfly/E09.webp" alt="果蝇研究员" loading="lazy" width="58" height="58"><div class="bub"><div class="who">果蝇研究员<span>攻击方分析（仅限原理）</span></div><div class="txt">不过盐值只能挡住预先计算。集中攻破一个人的哈希它挡不住。常见密码就算加了盐也很快会被猜中。</div></div></div>
+<div class="quiz" data-a="1"><div class="q">确认测验 · 盐值能挡住的是？</div><button type="button">① 密码重复使用</button><button type="button">② 重复利用预先算好的答案表（彩虹表）</button><button type="button">③ 集中比对一个人的哈希</button><div class="ex" hidden><b></b>盐值让每个人都得单独计算，使预先做好的表失效。集中攻击和重复使用它挡不住。</div></div>
+<div class="quiz" data-a="0"><div class="q">确认测验 · 盐值一定要作为秘密隐藏起来。</div><button type="button">① 不对。存在哈希旁边也可以</button><button type="button">② 对。一旦泄露就毫无用处</button><button type="button">③ 盐值需要用户记住</button><div class="ex" hidden><b></b>盐值的目的不是隐藏，而是让每个人都得单独计算。</div></div></section><section class="step" id="s4"><div class="lab">步骤 4</div><h2>④ 故意放慢的哈希与秘密密钥</h2><span class="tag">工具：交易成本 · 对数柱状图</span><figure class="fig scene"><img src="assets/img/ch01_s4.webp" alt="闪电般飞转的轮子与带沙漏的沉重齿轮（慢哈希）形成对比，茉雅守着另放在一处的保险柜里的胡椒钥匙" width="1200" height="675" loading="lazy"><figcaption>闪电般飞转的轮子与带沙漏的沉重齿轮（慢哈希）形成对比，茉雅守着另放在一处的保险柜里的胡椒钥匙</figcaption></figure><div class="say left"><img src="assets/chars/jupanbot/E16.webp" alt="算盘宝" loading="lazy" width="58" height="58"><div class="bub"><div class="who">算盘宝<span>防守方计算</span></div><div class="txt">哈希快不是好事吗？越快越好嘛！</div></div></div>
+<div class="say left"><img src="assets/chars/doctor/E03.webp" alt="博士" loading="lazy" width="58" height="58"><div class="bub"><div class="who">博士<span>讲解·判定</span></div><div class="txt">在别的地方是这样。可在密码上，这种快就站到了<strong>攻击者那边</strong>。有测量显示，一张游戏用GPU（RTX 5090）每秒能算约2,195亿次MD5、约277亿次SHA-256。</div></div></div>
+<div class="panel"><h4>各哈希方式每秒尝试次数（一张GPU，对数轴）</h4><div data-w="bars" data-c="{&quot;log&quot;: true, &quot;items&quot;: [[&quot;MD5&quot;, 219500000000, &quot;#d6453d&quot;, &quot;约 2195亿/秒&quot;], [&quot;SHA-256&quot;, 27700000000, &quot;#f08a5d&quot;, &quot;约 277亿/秒&quot;], [&quot;bcrypt 成本 5&quot;, 304800, &quot;#3d63c9&quot;, &quot;约 30万/秒&quot;], [&quot;bcrypt 成本 12&quot;, 2381, &quot;#1f8a5b&quot;, &quot;约 2,400/秒（计算）&quot;]], &quot;note&quot;: &quot;来源：hashcat 实测（Specops，B）。bcrypt 成本 12 按成本 5 的 1/128 计算。柱状图为对数轴，一格为 10 倍。&quot;}"></div></div>
+<div class="say left"><img src="assets/chars/haru/E04.webp" alt="助手Haru" loading="lazy" width="58" height="58"><div class="bub"><div class="who">助手Haru<span>防御设计</span></div><div class="txt">bcrypt怎么会那么慢？</div></div></div>
+<div class="say left"><img src="assets/chars/doctor/E10.webp" alt="博士" loading="lazy" width="58" height="58"><div class="bub"><div class="who">博士<span>讲解·判定</span></div><div class="txt">bcrypt（1999）的<strong>成本系数</strong>每加1，计算量就翻倍。电脑变快了只要调高系数就行，是面向未来可扩展的设计。Argon2更进一步，要求占用大量<strong>内存</strong>。GPU·专用芯片算力便宜，但内存贵。RFC 9106以Argon2id为默认，建议一般环境用2GiB、内存受限环境用64MiB。</div></div></div>
+<div class="say left"><img src="assets/chars/moa/E07.webp" alt="实习生茉雅" loading="lazy" width="58" height="58"><div class="bub"><div class="who">实习生茉雅<span>制度·法律·截止期限</span></div><div class="txt">还有一个，<strong>胡椒（秘密密钥）</strong>。盐值放在哈希旁边，胡椒则单独放在数据库之外。NIST建议用只有验证方知道的秘密密钥再处理一次，若使用，密钥要单独保管，尽量放在硬件保护区（HSM）。只偷到数据库的攻击者连比对都开始不了。</div></div></div>
+<table>
+<thead>
+<tr>
+<th>建议</th>
+<th>NIST SP 800-63B-4</th>
+<th>IETF 密码存储草案第13版</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>盐</td>
+<td>必需，32比特以上</td>
+<td>每用户不同，随机部分16字节以上</td>
+</tr>
+<tr>
+<td>哈希方式</td>
+<td>合适的密码哈希方式（必需）</td>
+<td>推荐Argon2id，不行则用scrypt</td>
+</tr>
+<tr>
+<td>bcrypt</td>
+<td>—</td>
+<td>新系统不推荐，既有系统成本12以上</td>
+</tr>
+<tr>
+<td>成本系数</td>
+<td>尽可能高，随时间调高</td>
+<td>随硬件发展调高</td>
+</tr>
+<tr>
+<td>秘密密钥（胡椒）</td>
+<td>建议，单独保管</td>
+<td>16字节以上，单独保管在密钥库·HSM</td>
+</tr>
+</tbody>
+</table>
+<aside class="box analogy" style="background:#fffaf0;border-color:#c98318"><div class="bt" style="color:#c98318">事实与比喻<span class="stamp">示意</span></div><p>“慢哈希”不是说哈希函数本身慢，而是让同一计算重复数千次或占用大量内存的<strong>密码哈希方式</strong>。NIST文件不用“胡椒”一词，而是写作“秘密密钥”。</p></aside>
+<details class="fold dev"><summary>开发者专栏 · 从bcrypt迁移到Argon2id时</summary><p>因为无法一次性重新哈希（不知道原密码），所以在<strong>下次登录时</strong>把输入的密码用新方式重新存储。在此之前两种方式同时校验。代码放在实战练习场的进阶阶段。</p></details>
+<div class="quiz" data-a="2"><div class="q">确认测验 · 存储密码用的哈希为什么要故意放慢？</div><button type="button">① 为了故意让登录变慢</button><button type="button">② 为了节省服务器电费</button><button type="button">③ 只让要比对几十亿次的攻击者付出巨大成本</button><div class="ex" hidden><b></b>单次登录感觉不到，但对大量比对的攻击者来说，成本会随尝试次数累积。</div></div></section><section class="step" id="s5"><div class="lab">步骤 5</div><h2>⑤ 攻击者的账单 — 全部破解要多久</h2><span class="tag">工具：交易成本 · 贝克尔模型初探</span><figure class="fig scene"><img src="assets/img/ch01_s5.webp" alt="算盘宝打出账单，X2看着短密码旁的小钟和长密码旁堆得高高的日历皱起眉头的场景" width="1200" height="675" loading="lazy"><figcaption>算盘宝打出账单，X2看着短密码旁的小钟和长密码旁堆得高高的日历皱起眉头的场景</figcaption></figure><div class="say left"><img src="assets/chars/jupanbot/E16.webp" alt="算盘宝" loading="lazy" width="58" height="58"><div class="bub"><div class="who">算盘宝<span>防守方计算</span></div><div class="txt">我来算算看！全部比对完的时间 = <strong>可能的密码数 ÷ 每秒尝试次数</strong>。防守方能动的旋钮就只有这两个。</div></div></div>
+<div class="panel"><h4>算盘宝的计算器：比对所有情况所需的时间</h4><div data-w="crack" data-c="{}"></div></div>
+<table>
+<thead>
+<tr>
+<th>密码类型</th>
+<th>可能数</th>
+<th>MD5</th>
+<th>bcrypt 成本5</th>
+<th>bcrypt 成本12</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8位 小写+数字</td>
+<td>2.8×10¹²</td>
+<td>13秒</td>
+<td>107天</td>
+<td>约38年</td>
+</tr>
+<tr>
+<td>8位，95种字符</td>
+<td>6.6×10¹⁵</td>
+<td>8.4小时</td>
+<td>约690年</td>
+<td>约8.8万年</td>
+</tr>
+<tr>
+<td>12位小写</td>
+<td>9.5×10¹⁶</td>
+<td>5天</td>
+<td>约1万年</td>
+<td>约127万年</td>
+</tr>
+<tr>
+<td>15位小写（NIST最低）</td>
+<td>1.7×10²¹</td>
+<td>约240年</td>
+<td>约1.7亿年</td>
+<td>约220亿年</td>
+</tr>
+</tbody>
+</table>
+<div class="say left"><img src="assets/chars/haru/E02.webp" alt="助手Haru" loading="lazy" width="58" height="58"><div class="bub"><div class="who">助手Haru<span>防御设计</span></div><div class="txt">同样是8位密码，服务用MD5的话13秒，用bcrypt成本12就要约38年！就算我不换密码，<strong>服务的存储方式</strong>也能造成几千万倍的差距。</div></div></div>
+<div class="say left"><img src="assets/chars/doctor/E10.webp" alt="博士" loading="lazy" width="58" height="58"><div class="bub"><div class="who">博士<span>讲解·判定</span></div><div class="txt">而且<strong>长度占上风。</strong>即使在最差的存储（MD5）下，15位小写也要约240年。比起增加字符种类，增加长度效果更大。这就是NIST用长度要求取代组合规则的原因。仅用密码时要15位以上，配合多因素认证时8位以上，禁止组合规则和强制定期更换，只有存在泄露记录时才要求更换。</div></div></div>
+<div class="say left"><img src="assets/chars/haru/E04.webp" alt="助手Haru" loading="lazy" width="58" height="58"><div class="bub"><div class="who">助手Haru<span>防御设计</span></div><div class="txt">写成公式是什么样？请把符号一个一个读给我听。</div></div></div>
+<div class="say left"><img src="assets/chars/doctor/E10.webp" alt="博士" loading="lazy" width="58" height="58"><div class="bub"><div class="who">博士<span>讲解·判定</span></div><div class="txt">T是时间，N是可能的密码数，R是1秒比对的次数。全部就是“一个除法”。</div></div></div>
+<details class="fold math"><summary>用公式来看（不懂也没关系） · 全部破解时间公式</summary><p>T = N ÷ R。N = (字符种类)^(长度)，R = 每秒尝试次数 × GPU台数。例：8位小写+数字 → N = 36⁸ ≈ 2.8×10¹²。MD5（R ≈ 2.2×10¹¹/秒）时 T ≈ 13秒，bcrypt 成本12（R ≈ 2,400/秒）时 T ≈ 1.2×10⁹秒 ≈ 38年。平均是这个时间的一半。</p></details>
+<div class="say left"><img src="assets/chars/fruitfly/E09.webp" alt="果蝇研究员" loading="lazy" width="58" height="58"><div class="bub"><div class="who">果蝇研究员<span>攻击方分析（仅限原理）</span></div><div class="txt">不过，表里是<strong>上限</strong>。人可不是随机挑的。分析约7000万雅虎用户分布的博诺研究推算，人选的密码面对在线猜测的强度还不到10比特。也有总结说，只猜10次就能攻破1%的账户。</div></div></div>
+<div class="say right x"><img src="assets/chars/x2/E16.webp" alt="X2" loading="lazy" width="58" height="58"><div class="bub"><div class="who">X2<span>替身 · 自动化攻击</span></div><div class="txt">而且很多时候我连哈希都不用破。因为总有人原样使用在别处泄露的密码。</div></div></div>
+<div class="say left"><img src="assets/chars/doctor/E07.webp" alt="博士" loading="lazy" width="58" height="58"><div class="bub"><div class="who">博士<span>讲解·判定</span></div><div class="txt">那就是撞库攻击。这时服务的慢哈希也没用。我们只讲原理，不涉及工具和步骤（第3章·第13章）。</div></div></div>
+<aside class="box crime" style="background:#f4f4f6;border-color:#2b2b33"><div class="bt" style="color:#2b2b33">用犯罪者的账单来看 · 贝克尔模型初探</div><p>犯罪者会比较期望收益（π·g）与期望成本（p·f + c）。<strong>慢哈希改变的是c，多因素认证改变的是成功概率π</strong>。重复使用又会让c归零。→ 第13章</p></aside>
+<aside class="box daily" style="background:#fff4f2;border-color:#d6453d"><div class="bt" style="color:#d6453d">落到我的日常 — 今日待办</div><ol>
+<li>如果想起某个点“找回密码”就把原密码发回来的服务，那里的密码不要在别处使用。</li>
+<li>从邮箱·金融账户开始，换成<strong>15位以上的短语式</strong>密码。</li>
+<li>如果同一个密码在两个以上的地方使用，就逐个更换（密码管理器和通行密钥见第3章）。</li>
+</ol></aside>
+<div class="quiz" data-a="0"><div class="q">确认测验 · 花同样的力气，哪种做法让密码更强？</div><button type="button">① 增加长度</button><button type="button">② 加一个特殊字符</button><button type="button">③ 每三个月更换一次</button><div class="ex" hidden><b></b>可能的情况数随长度呈指数增长。NIST禁止组合规则和强制定期更换。</div></div>
+<div class="quiz" data-a="0"><div class="q">确认测验 · 面对重复使用的密码，服务的慢哈希会怎样？</div><button type="button">① 没用。攻击者已经知道原文</button><button type="button">② 变得更慢来挡住</button><button type="button">③ 由盐值代为阻挡</button><div class="ex" hidden><b></b>把在别处泄露的原文直接输入，根本不需要破解哈希。</div></div></section><section class="step" id="s6"><div class="lab">步骤 6</div><h2>⑥ 量子时代也相对坚固的理由</h2><span class="tag">工具：区分事实与比喻</span><figure class="fig scene"><img src="assets/img/ch01_s6.webp" alt="拿着量子装置的果蝇推保险柜门却纹丝不动，博士指着用同一把钥匙打开多扇门的X3剪影的场景" width="1200" height="675" loading="lazy"><figcaption>拿着量子装置的果蝇推保险柜门却纹丝不动，博士指着用同一把钥匙打开多扇门的X3剪影的场景</figcaption></figure><div class="say left"><img src="assets/chars/sia/E09.webp" alt="实习生西娅" loading="lazy" width="58" height="58"><div class="bub"><div class="who">实习生西娅<span>现场案例</span></div><div class="txt">12月第一周的新闻全是“密码要被破解了”，我的密码也是吗？</div></div></div>
+<div class="say left"><img src="assets/chars/doctor/E10.webp" alt="博士" loading="lazy" width="58" height="58"><div class="bub"><div class="who">博士<span>讲解·判定</span></div><div class="txt">那些新闻里的“密码”主要是在说<strong>公钥密码（密钥交换·签名）</strong>。密码哈希是另一把锁。肖尔算法解决的是因数分解·离散对数这类有数学周期的问题，而哈希被设计成没有这种结构。</div></div></div>
+<div class="say left"><img src="assets/chars/fruitfly/E04.webp" alt="果蝇研究员" loading="lazy" width="58" height="58"><div class="bub"><div class="who">果蝇研究员<span>攻击方分析（仅限原理）</span></div><div class="txt">那格罗弗呢？听说能用约√N次找到N个候选之一。</div></div></div>
+<div class="say left"><img src="assets/chars/doctor/E07.webp" alt="博士" loading="lazy" width="58" height="58"><div class="bub"><div class="who">博士<span>讲解·判定</span></div><div class="txt">理论上是这样。但量子纠错的成本很高，而且分到多台设备上运行时，每台设备的时间并不会如预期般减少。2026年针对比特币·以太坊的量子威胁评估指出，加入纠错的SHA-256原像攻击比简单估算贵得多，结论是“哈希不是薄弱环节”。像bcrypt·Argon2这样故意做重的函数，更难用量子电路运行，这样看是合理的，但我要限定一句：这是<strong>就目前已知的估算而言</strong>。</div></div></div>
+<aside class="box analogy" style="background:#fffaf0;border-color:#c98318"><div class="bt" style="color:#c98318">事实与比喻<span class="stamp">示意</span></div><p>“减少到平方根”是按尝试次数看的理论极限。实际成本要把电路深度·纠错·并行化都算进去，这样一算，优势就小得多。</p></aside>
+<div class="say left"><img src="assets/chars/moa/E09.webp" alt="实习生茉雅" loading="lazy" width="58" height="58"><div class="bub"><div class="who">实习生茉雅<span>制度·法律·截止期限</span></div><div class="txt">应对也很简单：增加长度、调高成本系数就行，不必像公钥密码那样把算法整个推倒重来。NIST也写道，键盘输入截获·钓鱼·社会工程对又长又复杂的密码同样有效。所以接下来是组织（第2章）和身份验证（第3章）。</div></div></div>
+<div class="quiz" data-a="1"><div class="q">确认测验 · 肖尔算法能直接破解密码哈希吗？</div><button type="button">① 能。哈希最先被破解</button><button type="button">② 不能。肖尔针对的是有周期结构的问题（因数分解·离散对数）</button><button type="button">③ 能。它能破解所有密码</button><div class="ex" hidden><b></b>哈希被设计成没有那种结构。格罗弗的优势在计入实际成本后也小得多。</div></div></section><section class="step" id="duel"><div class="lab">对决</div><h2>对决 — 量子计算机来了，要先换我的密码</h2><figure class="fig scene"><img src="assets/img/ch01_duel.webp" alt="对决舞台 — 举着量子装置牌子的果蝇·X2与举着长钥匙牌子的算盘宝·Haru，中间是博士" width="1200" height="675" loading="lazy"><figcaption>对决舞台 — 举着量子装置牌子的果蝇·X2与举着长钥匙牌子的算盘宝·Haru，中间是博士</figcaption></figure><div class="duel"><div class="dt">对决主题 · “量子计算机来了，要先换我的密码”</div><div class="vs"><div class="side xs"><div class="sl">正方</div><div class="sd"><img src="assets/chars/fruitfly/E04.webp" alt="果蝇研究员" loading="lazy" width="48" height="48"><div><b>果蝇研究员</b> 有了格罗弗算法，比对次数会降到平方根。准备得越早越好。</div></div><div class="sd"><img src="assets/chars/x2/E16.webp" alt="X2" loading="lazy" width="48" height="48"><div><b>X2</b> 恐慌站在我这边。发一条“量子防范密码检查”短信，总会有人点。</div></div></div><div class="v">VS</div><div class="side ts"><div class="sl">反方</div><div class="sd"><img src="assets/chars/jupanbot/E16.webp" alt="算盘宝" loading="lazy" width="48" height="48"><div><b>算盘宝</b> 平方根是理论极限。加上纠错·并行化，优势小得多，而且有评估说哈希不是薄弱环节。</div></div><div class="sd"><img src="assets/chars/haru/E10.webp" alt="助手Haru" loading="lazy" width="48" height="48"><div><b>助手Haru</b> 现在马上要换密码另有原因：短密码和重复使用。</div></div></div></div><div class="verdict"><img src="assets/chars/doctor/E10.webp" alt="博士" loading="lazy" width="52" height="52"><div>判定 · 博士<br><span style="font-weight:400">反方胜。现在要换密码的理由不是量子，而是<strong>重复使用和长度</strong>。不过正如正方X2所说，以量子恐慌为诱饵的冒充短信是真实的风险（序章·第13章）。</span></div></div></div></section><section class="step" id="outro"><div class="lab">尾声</div><h2>尾声 — 下一站是人与组织</h2><div class="say left"><img src="assets/chars/haru/E01.webp" alt="助手Haru" loading="lazy" width="58" height="58"><div class="bub"><div class="who">助手Haru<span>防御设计</span></div><div class="txt">总结一下，设计良好的服务只保存指纹、加盐，并故意让比对变慢。</div></div></div>
+<div class="say left"><img src="assets/chars/jupanbot/E15.webp" alt="算盘宝" loading="lazy" width="58" height="58"><div class="bub"><div class="who">算盘宝<span>防守方计算</span></div><div class="txt">而且长度多一个字符，账单就能差几十倍！</div></div></div>
+<div class="say left"><img src="assets/chars/moa/E07.webp" alt="实习生茉雅" loading="lazy" width="58" height="58"><div class="bub"><div class="who">实习生茉雅<span>制度·法律·截止期限</span></div><div class="txt">不过SKT的案例里，以明文存放的不是客户密码，而是管理员钥匙。技术再完美，人和规则出了漏洞怎么办？</div></div></div>
+<div class="say left"><img src="assets/chars/doctor/E10.webp" alt="博士" loading="lazy" width="58" height="58"><div class="bub"><div class="who">博士<span>讲解·判定</span></div><div class="txt">这就是第2章“技术之外的锁：组织”。下一篇见。</div></div></div></section><section class="step" id="wrap"><div class="lab">总结</div><h2>本篇要带走的内容</h2><table><tr><th>词语</th><th>一句话含义</th></tr><tr><td><b>明文</b></td><td>人能读懂的原始字符</td></tr><tr><td><b>哈希</b></td><td>把输入变成固定长度指纹的不可逆函数</td></tr><tr><td><b>雪崩效应</b></td><td>输入只变一个字符，输出就完全不同的性质</td></tr><tr><td><b>彩虹表</b></td><td>预先算好常见密码的哈希并压缩保存的答案表</td></tr><tr><td><b>盐值</b></td><td>每人各不相同的随机值。不是用来隐藏的值</td></tr><tr><td><b>慢哈希</b></td><td>故意重复计算或占用大量内存的密码哈希方式（bcrypt·Argon2）</td></tr><tr><td><b>成本系数</b></td><td>bcrypt中每加1计算量就翻倍的旋钮</td></tr><tr><td><b>胡椒（秘密密钥）</b></td><td>单独保存在数据库之外的秘密值</td></tr><tr><td><b>撞库攻击</b></td><td>把在别处泄露的账号·密码原样拿来尝试的攻击</td></tr></table><details class="fold lecture"><summary>教学用 · 学习目标与讨论问题</summary><h4>学习目标</h4><ol><li>用图解释明文·哈希·盐值+慢哈希存储的区别</li><li>用长度和哈希速度估算攻击时间</li><li>根据外在可见的信号判断服务如何处理密码</li></ol><h4>讨论问题</h4><ol><li>慢哈希也会抬高服务的服务器成本。防守方与攻击方的成本比会如何变化？</li><li>法律指定哈希方式的名称，与只要求“不可解密”这一结果，哪种更好？</li></ol></details></section><section class="step kg" id="kg"><div class="lab">知识索引</div><h2>本篇的概念节点</h2><p class="mute">领域:ID 是 ahnboat 本体节点。<code>crypt:</code> 是本系列新提议的密码学领域包，<code>crime:</code> 节点与<a href="https://adminmrobo.github.io/ai_crime_lab/ontology.html">AI犯罪实验室</a>共用。完整地图见<a href="ontology.html">本体地图</a>。</p><table><tr><th>节点</th><th>名称</th><th>含义</th><th>相关篇章</th></tr><tr><td><code>crypt:password-hashing</code></td><td>密码哈希</td><td>用慢哈希存储密码的方式</td><td><a href="ch01.html">第1章</a> <a href="ch02.html">第2章</a> <a href="ch08.html">第8章</a></td></tr><tr><td><code>crypt:salt</code></td><td>盐</td><td>每人各不相同的随机值</td><td><a href="ch01.html">第1章</a> <a href="ch02.html">第2章</a></td></tr><tr><td><code>crypt:pepper</code></td><td>胡椒（秘密密钥）</td><td>放在数据库之外的秘密值</td><td><a href="ch01.html">第1章</a> <a href="ch02.html">第2章</a></td></tr><tr><td><code>crypt:avalanche-effect</code></td><td>雪崩效应</td><td>故意做成不连续的函数</td><td><a href="ch01.html">第1章</a> <a href="ch08.html">第8章</a></td></tr><tr><td><code>crime:expected-utility-crime</code></td><td>犯罪的期望效用</td><td>慢哈希抬高攻击成本c</td><td><a href="ch01.html">第1章</a> <a href="ch13.html">第13章</a></td></tr><tr><td><code>geom:continuity-topology</code></td><td>连续与拓扑</td><td>哈希把相近的输入送往遥远的输出（比喻）</td><td><a href="ch01.html">第1章</a> <a href="ch08.html">第8章</a></td></tr><tr><td><code>geom:coordinates</code></td><td>坐标</td><td>把哈希值画成坐标的盐值图</td><td><a href="ch01.html">第1章</a> <a href="ch04.html">第4章</a></td></tr></table></section><section class="step" id="src"><div class="lab">出处</div><h2>本篇的出处与核实等级</h2><p class="mute">A 已核对原文·官方页面 · B 经引用报道确认 · C 标准书目 · D 未核实。未核实的事实没有以数字写入正文。</p><table><tr><th>事实</th><th>出处</th><th>等级</th></tr><tr><td>莫里斯·汤普森 1979，86%·盐值12比特</td><td>Morris &amp; Thompson, Password Security (CACM 1979)</td><td><span class="badge gA">A</span></td></tr><tr><td>RockYou 3,260万条明文泄露</td><td>TechCrunch·bit-tech 2009 报道</td><td><span class="badge gB">B</span></td></tr><tr><td>SKT服务器账户信息明文存储</td><td><a href="https://m.seoul.co.kr/news/2025/07/04/20250704500152" target="_blank" rel="noopener">首尔新闻 2025-07-04</a></td><td><span class="badge gB">B</span></td></tr><tr><td>SKT USIM 25种·IMSI约2,696万条</td><td><a href="https://www.segye.com/newsView/20250704510430" target="_blank" rel="noopener">世界日报 2025-07-04</a></td><td><span class="badge gB">B</span></td></tr><tr><td>NIST 15位·盐值32比特·禁止组合规则</td><td><a href="https://pages.nist.gov/800-63-4/sp800-63b/authenticators" target="_blank" rel="noopener">NIST SP 800-63B-4</a></td><td><span class="badge gA">A</span></td></tr><tr><td>推荐Argon2id·bcrypt成本12以上·盐值16字节</td><td>IETF 密码存储草案第13版（2026-08-07）</td><td><span class="badge gA">A</span></td></tr><tr><td>Argon2id 默认值（RFC 9106）</td><td><a href="https://www.rfc-editor.org/rfc/rfc9106" target="_blank" rel="noopener">RFC 9106 (2021)</a></td><td><span class="badge gA">A</span></td></tr><tr><td>RTX 5090 MD5 219.5 GH/s·SHA-256 约277亿/秒</td><td><a href="https://specopssoft.com/blog/gpu-password-cracking-nvidia-amd/" target="_blank" rel="noopener">Specops hashcat 测量</a></td><td><span class="badge gB">B</span></td></tr><tr><td>GPU哈希速度交叉核实</td><td><a href="https://www.bleepingcomputer.com/news/security/is-a-30-000-gpu-good-at-password-cracking/amp/" target="_blank" rel="noopener">BleepingComputer</a></td><td><span class="badge gB">B</span></td></tr><tr><td>LinkedIn 无盐 SHA-1 约1.17亿条</td><td>TechCrunch·Krebs 2016 报道</td><td><span class="badge gB">B</span></td></tr><tr><td>人选密码不足10比特</td><td>Bonneau 2012, IEEE S&amp;P</td><td><span class="badge gA">A</span></td></tr><tr><td>哈希面对量子也不是薄弱环节</td><td><a href="https://arxiv.org/pdf/2606.14484" target="_blank" rel="noopener">arXiv:2606.14484</a></td><td><span class="badge gC">C</span></td></tr><tr><td>格罗弗并行化成本</td><td><a href="https://arxiv.org/abs/1902.02332" target="_blank" rel="noopener">arXiv:1902.02332</a></td><td><span class="badge gC">C</span></td></tr><tr><td>密码加密 = 告示第7条第1款</td><td><a href="https://www.nepla.ai/wiki/it-정보-방송통신/개인정보-위치정보-신용정보/-일문일답-어떤-개인정보를-암호화해야-할까-rv5n72qx08zm" target="_blank" rel="noopener">引自个人信息保护委员会问答汇编（2024.12）</a></td><td><span class="badge gB">B</span></td></tr><tr><td>施行令第30条（安全性确保措施）</td><td><a href="https://law.go.kr/LSW/lsLinkCommonInfo.do?lspttninfSeq=66999" target="_blank" rel="noopener">国家法令信息中心</a></td><td><span class="badge gA">A</span></td></tr></table></section><section class="step export" id="export"><div class="lab">资料包</div><h2>本体·文献包</h2><p class="mute">迁移到教学资料或知识图谱时使用。</p><details><summary>JSON-LD (schema.org)</summary><button class="copy" data-t="jl-ch01">复制</button><pre id="jl-ch01">{
+ &quot;@context&quot;: &quot;https://schema.org&quot;,
+ &quot;@type&quot;: &quot;LearningResource&quot;,
+ &quot;name&quot;: &quot;第1章 我的密码在哪里、以什么形式存在&quot;,
+ &quot;description&quot;: &quot;设计良好的服务保存的不是我的密码，而只是它的**指纹（哈希）**。&quot;,
+ &quot;inLanguage&quot;: &quot;ko&quot;,
+ &quot;isPartOf&quot;: {
+  &quot;@type&quot;: &quot;CreativeWorkSeries&quot;,
+  &quot;name&quot;: &quot;锁与钥匙实验室&quot;,
+  &quot;url&quot;: &quot;https://adminmrobo.github.io/lock_and_key_lab/&quot;
+ },
+ &quot;author&quot;: {
+  &quot;@type&quot;: &quot;Person&quot;,
+  &quot;name&quot;: &quot;Ahn Sangsun&quot;,
+  &quot;url&quot;: &quot;https://adminmrobo.github.io/who_am_i/who_am_i.html&quot;
+ },
+ &quot;dateModified&quot;: &quot;2026-12-04&quot;,
+ &quot;teaches&quot;: [
+  &quot;明文&quot;,
+  &quot;哈希&quot;,
+  &quot;雪崩效应&quot;,
+  &quot;彩虹表&quot;,
+  &quot;盐值&quot;,
+  &quot;慢哈希&quot;,
+  &quot;成本系数&quot;,
+  &quot;胡椒（秘密密钥）&quot;,
+  &quot;撞库攻击&quot;
+ ],
+ &quot;educationalLevel&quot;: &quot;入门&quot;,
+ &quot;url&quot;: &quot;https://adminmrobo.github.io/lock_and_key_lab/ch01.html&quot;,
+ &quot;about&quot;: [
+  &quot;crypt:password-hashing&quot;,
+  &quot;crypt:salt&quot;,
+  &quot;crypt:pepper&quot;,
+  &quot;crypt:avalanche-effect&quot;,
+  &quot;crime:expected-utility-crime&quot;,
+  &quot;geom:continuity-topology&quot;,
+  &quot;geom:coordinates&quot;
+ ],
+ &quot;license&quot;: &quot;https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hans&quot;
+}</pre></details><details><summary>BibTeX</summary><button class="copy" data-t="bib-ch01">复制</button><pre id="bib-ch01">@misc{ahn2026lock_ch01,
+  author = {Ahn Sangsun},
+  title = {锁与钥匙实验室 — 第1章 我的密码在哪里、以什么形式存在},
+  howpublished = {网络连载},
+  year = {2026},
+  note = {v0.3（网络连载初版，2026-12-04）},
+  url = {https://adminmrobo.github.io/lock_and_key_lab/ch01.html}
+}</pre></details><details><summary>RIS</summary><button class="copy" data-t="ris-ch01">复制</button><pre id="ris-ch01">TY  - ELEC
+AU  - Ahn Sangsun
+TI  - 锁与钥匙实验室 — 第1章 我的密码在哪里、以什么形式存在
+PY  - 2026
+UR  - https://adminmrobo.github.io/lock_and_key_lab/ch01.html
+LA  - ko
+ER  - </pre></details><details><summary>知识索引 CSV</summary><button class="copy" data-t="csv-ch01">复制</button><pre id="csv-ch01">node,name,meaning,chapters
+&quot;crypt:password-hashing&quot;,&quot;密码哈希&quot;,&quot;用慢哈希存储密码的方式&quot;,&quot;ch01 ch02 ch08&quot;
+&quot;crypt:salt&quot;,&quot;盐值&quot;,&quot;每人各不相同的随机值&quot;,&quot;ch01 ch02&quot;
+&quot;crypt:pepper&quot;,&quot;胡椒（秘密密钥）&quot;,&quot;放在数据库之外的秘密值&quot;,&quot;ch01 ch02&quot;
+&quot;crypt:avalanche-effect&quot;,&quot;雪崩效应&quot;,&quot;故意做成不连续的函数&quot;,&quot;ch01 ch08&quot;
+&quot;crime:expected-utility-crime&quot;,&quot;犯罪的期望效用&quot;,&quot;慢哈希抬高攻击成本c&quot;,&quot;ch01 ch13&quot;
+&quot;geom:continuity-topology&quot;,&quot;连续与拓扑&quot;,&quot;哈希把相近的输入送往遥远的输出（比喻）&quot;,&quot;ch01 ch08&quot;
+&quot;geom:coordinates&quot;,&quot;坐标&quot;,&quot;把哈希值画成坐标的盐值图&quot;,&quot;ch01 ch04&quot;</pre></details></section><div class="pn"><a href="ch00.html">← 序章 “密码”一词的三副面孔</a><a href="ch02.html">第2章 技术之外的锁：组织 →</a></div><footer class="foot">文 · Ahn Sangsun（M-Robo 公司 CEO） · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">作者介绍</a> · v0.3（网络连载初版，2026-12-04）<br>这是《锁与钥匙》的网络连载版。原本是一份书稿，网络版是在书稿基础上加入对话·实验·知识索引制作而成。标为“模拟值”·“模型”的数值是用于说明的假想值，并非真实统计。X1~X3不是真正的犯罪者，而是扮演角色的替身。攻击只讲到“为什么能得逞”，不写具体步骤。实验输入值不会发送到服务器。 · <a href="references.html">参考文献</a> · <a href="data.html">模拟数据</a> · <a href="https://adminmrobo.github.io/ai_crime_lab/">姊妹系列：AI犯罪实验室</a><br>正文 © 2026 Ahn Sangsun，<a href="https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hans">CC BY-NC 4.0</a></footer></main></div><script src="assets/lk.zh.js"></script></body></html>

@@ -1,0 +1,2030 @@
+<!DOCTYPE html><html lang="uz"><head><meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "teach.html", "en": "teach.en.html", "zh": "teach.zh.html", "ja": "teach.ja.html", "uz": "teach.uz.html", "ru": "teach.ru.html", "vi": "teach.vi.html"}, "cur": "uz", "auto": true, "key": "lock_key_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher --><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oʻqituvchi uchun qoʻllanma · Qulf va kalit laboratoriyasi</title><meta name="description" content="Oʻqituvchi uchun qoʻllanma">
+<meta property="og:title" content="Oʻqituvchi uchun qoʻllanma · Qulf va kalit laboratoriyasi"><meta property="og:description" content="Oʻqituvchi uchun qoʻllanma">
+<meta property="og:image" content="https://adminmrobo.github.io/lock_and_key_lab/assets/lineup.webp"><meta property="og:url" content="https://adminmrobo.github.io/lock_and_key_lab/teach.html"><meta property="og:type" content="article">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="assets/lab.css"><link rel="stylesheet" href="assets/lk.css"><!-- lab-kg:head -->
+<meta name="citation_title" content="Oʻqituvchi uchun qoʻllanma">
+<meta name="dc.title" content="Oʻqituvchi uchun qoʻllanma">
+<meta name="dc.date" content="2026-12-05">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Qulf va kalit laboratoriyasi">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="teach.html"><link rel="alternate" hreflang="en" href="teach.en.html"><link rel="alternate" hreflang="zh-CN" href="teach.zh.html"><link rel="alternate" hreflang="ja" href="teach.ja.html"><link rel="alternate" hreflang="uz" href="teach.uz.html"><link rel="alternate" hreflang="ru" href="teach.ru.html"><link rel="alternate" hreflang="vi" href="teach.vi.html"><link rel="alternate" hreflang="x-default" href="teach.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+</head><body>
+<a class="skip" href="#main">Asosiy matnga oʻtish</a>
+<header class="top"><a class="brand" href="index.html">🔐 Qulf va kalit laboratoriyasi</a>
+<a href="index.html#chapters">Mundarija</a><a href="practice/index.html">Amaliy mashqlar</a><a href="signals.html">Xavf koʻrsatkichlari paneli</a><a href="reports/index.html">Hisobotlarni tekshirish</a><a href="ontology.html">Ontologiya xaritasi</a><a href="glossary.html">Atamalar lugʻati</a><a href="teach.html">Oʻqituvchi uchun qoʻllanma</a><a href="workbook.html">Umumiy ish daftari</a><a href="references.html">Adabiyotlar</a><a href="data.html">Namunaviy maʼlumotlar</a></header><div class="wrap"><main id="main"><h1>Oʻqituvchi uchun qoʻllanma</h1>
+<p>Har bir bob <strong>50 daqiqalik bitta dars</strong>ga moʻljallab tuzilgan. Kirish 5 daqiqa (nega bu mavzu · 3 qatorli xulosa) → tajriba 25 daqiqa (bosqich tajribalaridan 2~3 tasini tanlab, oʻzlari boshqaradi) → bellashuv munozarasi 10 daqiqa → test va xulosa 10 daqiqa. Barcha tajribalar brauzerda ishlaydi va oʻrnatish talab qilmaydi. Test variantlari ekranda aralash tartibda chiqadi, shuning uchun quyidagi javoblar variant raqami bilan emas, toʻgʻri javob matni bilan yozilgan.</p>
+<table>
+<thead>
+<tr>
+<th>Bob</th>
+<th>Xavf qatlami</th>
+<th>Asosiy savol</th>
+<th>Tavsiya etilgan tajriba</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="ch00.html">Muqaddima</a></td>
+<td>3-daraja (institut va bozor)</td>
+<td>2026-yil dekabrining birinchi haftasida nima fakt edi-yu, nima qoʻrquv edi?</td>
+<td>Bir haftalik xronologiya — sanalarni surib koʻrish · Tajriba: 2 ning n-darajasini kundalik sonlar bilan solishtirish · 3D xavf fazosi: hodisalarni uch oʻqqa joylash</td>
+</tr>
+<tr>
+<td><a href="ch01.html">1-bob</a></td>
+<td>2-daraja (shaxs va darvoza)</td>
+<td>Kompaniya parolimni biladimi? Oʻgʻirlansa, nima oʻgʻirlanadi?</td>
+<td>Tajriba: bitta harfni oʻzgartirib, xeshlarni solishtirish (SHA-256) · Tajriba: salt tugmasini yoqish va oʻchirish (16 ta simulyatsiya aʼzosi) · Xesh usullari boʻyicha soniyasiga urinishlar soni (bitta GPU, logarifmik oʻq)</td>
+</tr>
+<tr>
+<td><a href="ch02.html">2-bob</a></td>
+<td>2-daraja (shaxs va darvoza)</td>
+<td>Texnologiya mukammal boʻlsa-yu, odam sizdirsa-chi? Taxallusga aylantirish xavfsizmi?</td>
+<td>Tajriba: xodim boʻlib, hujjatlarni ochib koʻrish (simulyatsiya maʼlumotlari) · Tajriba: xeshlangan telefon raqamini qaytarishga ketadigan vaqt · 3D odamlar qutisi: yosh guruhi (10) × viloyat (17) × jins (2) = 340 ta quti</td>
+</tr>
+<tr>
+<td><a href="ch03.html">3-bob</a></td>
+<td>2-daraja (shaxs va darvoza)</td>
+<td>Bilgan narsa, bor narsa va oʻzingiz — qaysi biri eng ishonchli?</td>
+<td>Tajriba: oʻyinchoq 30 soniyalik OTP (haqiqiy HMAC emas) · 3D autentifikatsiya vositalari fazosi: qulaylik × fishingga chidamlilik × tiklash osonligi · Tajriba: sessiya uzunligi, qayta autentifikatsiya davri va oʻgʻirlash vaqtini oʻzgartirib koʻrish</td>
+</tr>
+<tr>
+<td><a href="ch04.html">4-bob</a></td>
+<td>2-daraja (kuchaytiruvchi omil)</td>
+<td>Sochilgan axborot boʻlaklarim qanday qilib yana “men”ga yigʻiladi? LLM bu xarajatni qanchalik pasaytirdi?</td>
+<td>Tajriba: necha bit kalkulyatori (kiritilgan maʼlumot saqlanmaydi) · 3D atributlar fazosi: 4,000 kishilik simulyatsiya aholisida shart qutisini toraytirish · Shaxs grafi: tarqoq hisoblar ishora chiziqlari orqali bitta toʻdaga aylanadi (simulyatsiya)</td>
+</tr>
+<tr>
+<td><a href="ch05.html">5-bob</a></td>
+<td>1-darajali xavf asoslari</td>
+<td>Tub sonlar kam uchraydimi yoki moʻlmi? Riman gipotezasi isbotlansa, RSA buziladimi?</td>
+<td>Tajriba: kalit hajmini oʻzgartirib, tub sonlar ulushi va sonini koʻrish · Ulam spirali: 1 dan boshlab sonlarni spiral boʻylab yozib, faqat tub sonlarni boʻyash · 3D xatolik egri chizigʻi (konseptual): yaqinlashishda ishlatilgan nollar koʻpaygan sari xatolik kamayadi</td>
+</tr>
+<tr>
+<td><a href="ch06.html">6-bob</a></td>
+<td>1-darajali xavf asoslari</td>
+<td>Kalitni oldindan boʻlishib olmagan ikki kishi qanday qilib sir almashadi?</td>
+<td>Tajriba: Sezar shifrlagichi — shifrlangan matndagi harflar chastotasi standart chastotaga qanday mos tushadi · Tajriba: bitta bloknotni ikki marta ishlatsa nima boʻladi · Kerakli kalitlar soni: simmetrik kalit n(n−1)/2 vs ochiq kalit n juft (logarifmik oʻq)</td>
+</tr>
+<tr>
+<td><a href="ch07.html">7-bob</a></td>
+<td>1-darajali xavf asoslari</td>
+<td>Nega kvant kompyuter oldingi ikki qulfni ochadi-yu, uchinchisini hali amalda ocholmaydi?</td>
+<td>Ochiq faktorlash rekordlari (bit soni) va RSA-2048 gacha masofa · Tajriba: kichik chekli maydon (p=97) ustidagi egri chiziqda G ni k marta qoʻshish · Tajriba: bir xil panjara, boshqa bazis vektorlari bilan eng yaqin nuqtani topish</td>
+</tr>
+<tr>
+<td><a href="ch08.html">8-bob</a></td>
+<td>1·2-qatlam</td>
+<td>Bitkoinda nima mustahkam, nima boʻsh?</td>
+<td>Tajriba: bitta blokdagi harfni oʻzgartirib koʻrish (brauzerda SHA-256) · 3D xesh nuqtalari: bir harfi farq qiladigan kirishlar qayerga tarqaladi · Brain wallet taqdiri (umumlashtirilgan statistika)</td>
+</tr>
+<tr>
+<td><a href="ch09.html">9-bob</a></td>
+<td>2·3-qatlam</td>
+<td>Hech kim oʻzgartirishni buyura olmaydigan tizim qanday yangilanadi? Xavf nega kirish eshiklarida oʻsadi?</td>
+<td>Amaliyot (oʻrta): imzo usuli, kirishlar soni va blok joyini oʻzgartirib koʻrish · Tajriba: konsensus boshlanishi, konsensus davri, oʻtish davri va kvant davri kelish yilini oʻzgartirib koʻrish · 3D oʻtish fazosi: oʻtish xarajati × oʻtmagan tangalar ulushi × kvant davri kelish yili (model)</td>
+</tr>
+<tr>
+<td><a href="ch10.html">10-bob</a></td>
+<td>1-qatlam</td>
+<td>Kvant kompyuter qachon va nimani buzadi? Nega hozirdan tayyorlanish kerak?</td>
+<td>RSA-2048 · ECC-256 ni buzish uchun kerakli fizik kubitlar bahosi (logarifmik oʻq) · Amaliyot (oʻrta): maʼlumot turini tanlab, x ni kiritib, y va z ni oʻzgartirish · 3D Mosca fazosi: x+y=z tekisligidan yuqorida boʻlsa — xavf</td>
+</tr>
+<tr>
+<td><a href="ch11.html">11-bob</a></td>
+<td>1-daraja (tezlik oʻzgarishi)</td>
+<td>AI shifrni “hisoblash” bilan ochadimi yoki “matematika” bilanmi? Mish-mishlar qanday tekshiriladi?</td>
+<td>Panel: 2026-yildagi kashfiyotlar tezligi xronologiyasi · Tajriba: 2^n ni kundalik sonlar bilan solishtirish · 3D hujum xaritasi: eʼlon qilingan vaqt × nishon hajmi × log₂(ish hajmi)</td>
+</tr>
+<tr>
+<td><a href="ch12.html">12-bob</a></td>
+<td>1·3-qatlam</td>
+<td>Kim, qachongacha va nimaga almashtirishni talab qiladi?</td>
+<td>Muddatlar xronologiyasi — 5 ta yoʻlak, sanani surib koʻrish · 3D oʻtish ustuvorligi: maʼlumotlar umri × almashtirish qiyinligi × tashqi taʼsirga ochiqlik (simulyatsiya inventarizatsiyasi)</td>
+</tr>
+<tr>
+<td><a href="ch13.html">13-bob</a></td>
+<td>2·3-qatlam</td>
+<td>Nega jinoyatchilar qulfni buzishdan koʻra kalitni oʻgʻirlaydi? AI bu hisob-kitobni qanday oʻzgartiradi?</td>
+<td>Amaliyot (oʻrta): beshta dastakni burab, kutilgan foyda va sezgirlikni koʻrish (simulyatsiya qiymatlari) · FBI IC3 2025 — xabar qilingan zararlar tarkibi (100 mln dollar) · 3D hujum yoʻllari fazosi: log(xarajat) × muvaffaqiyat ehtimoli × qoʻlga tushish ehtimoli (simulyatsiya)</td>
+</tr>
+<tr>
+<td><a href="ch14.html">14-bob</a></td>
+<td>1, 2, 3-darajalar hammasi</td>
+<td>Texnologik voqea qanday qilib bozor va institutlar voqeasiga aylanib ketadi? Nimani kuzatib, buni oldindan bilish mumkin?</td>
+<td>Amaliyot (boshlangʻich): 6 ta simulyatsiya maqola sarlavhasini uch qatlamga joylash · Tajriba: bir aylanishdagi kuchaytirish koeffitsientini oʻzgartirib, uch marta aylantirib koʻrish (simulyatsiya) · Qatlamlar boʻyicha koʻrsatkichlar paneli — ssenariy tugmalarini bosib koʻrish</td>
+</tr>
+<tr>
+<td><a href="ch15.html">Yakuniy bob</a></td>
+<td>Barcha uch qatlam</td>
+<td>Kriptografiya oʻzgarayotgan davrda shaxs, tashkilot va jamiyat har biri qoʻlida nimani ushlab turishi kerak?</td>
+<td>3D kitob xaritasi: xavf qatlami × vosita × oʻquvchi roli — nuqtani bosib koʻring · Kalitlarimni tekshirish roʻyxati — birma-bir “Ha” boʻlsin · Qatlamlar boʻyicha koʻrsatkichlar paneli — ssenariy tugmalarini bosib koʻrish</td>
+</tr>
+</tbody>
+</table>
+<h2>Kirish. “Amho” soʻzining uch qiyofasi</h2>
+<p class="mute">Olib boruvchi qahramonlar: Doktor, Sia · Tahlil vositasi: Bayes (mish-mishlarni tekshirish) · axborot asimmetriyasi</p>
+
+<p><strong>Oʻquv maqsadlari</strong></p>
+<ol>
+<li>Uch xil «shifr»ni farqlaydi</li>
+<li>Voqealarni fakt, talqin va qoʻrquvga ajratib oʻqiydi</li>
+<li>Voqealarni xavfning uch qatlamiga joylashtiradi</li>
+</ol>
+<p><strong>Dars tartibi (50 daqiqa)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Vaqt</th>
+<th>Faoliyat</th>
+<th>Materiallar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0~5 daqiqa</td>
+<td>Asosiy savolni berish: “2026-yil dekabrning birinchi haftasida nima haqiqat edi, nima qoʻrquv edi?”</td>
+<td>Bosh qism · 3 qatorli xulosa</td>
+</tr>
+<tr>
+<td>5~30 daqiqa</td>
+<td>Tajribani boshqargach, juftlikda muhokama</td>
+<td>Bir haftalik xronologiya — sanalarni surib koʻrish · Tajriba: 2 ning n-darajasini kundalik sonlar bilan solishtirish · 3D xavf fazosi: hodisalarni uch oʻqqa joylash · Amaliyot (boshlangʻich): bu maqola nechanchi darajali xavf?</td>
+</tr>
+<tr>
+<td>30~40 daqiqa</td>
+<td>Bellashuv: tarafdor va qarshi jamoalarga boʻlinib dalil keltirish → Doktor hukmi bilan solishtirish</td>
+<td>Bellashuv qutisi</td>
+</tr>
+<tr>
+<td>40~50 daqiqa</td>
+<td>Test va “bugungi vazifa”dan bittasini belgilash</td>
+<td>Bosqich testlari · qizil quti</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Munozara savollari</strong></p>
+<ol>
+<li>Kompaniya xavf tadqiqotlarini oshkor qilishi yoki yashirishi — qaysi birining ijtimoiy xarajati kattaroq?</li>
+<li>Bozordagi keskin tushish axborotning aksimi yoki hikoyaning aksimi?</li>
+</ol>
+<details>
+<summary>Test javoblari va izohlarni ochish</summary>
+<table>
+<thead>
+<tr>
+<th>savol</th>
+<th>Toʻgʻri javob</th>
+<th>Izoh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bu seriyada koreyscha “amho” (shifr) soʻzi nimani anglatmaydi?</td>
+<td>Xabar almashish ilovasining nomi</td>
+<td>Koreyscha “amho” soʻzi parol, kriptografiya va kriptovalyuta — uchalasini birga anglatadi.</td>
+</tr>
+<tr>
+<td>30-noyabrda eʼlon qilingan maqolalar nima haqida edi?</td>
+<td>Panjara kriptografiyasiga qarshi nazariy kvant algoritmi</td>
+<td>Toʻrttala maqola ham panjara kriptografiyasi nazariyasiga oid boʻlib, faktorlash va RSA ga aloqasi yoʻq edi.</td>
+</tr>
+<tr>
+<td>2^1000 taxminan 2^128 dan necha baravar katta?</td>
+<td>Taxminan 10 ning 262-darajasi baravar</td>
+<td>2^1000 ÷ 2^128 = 2^872 ≈ 10^262. Daraja koʻrsatkichi 1 ga oshgan sari ikki baravar ortadi.</td>
+</tr>
+<tr>
+<td>“Kvant-xavfsiz hamyonga oʻtkazing” degan SMS nechanchi darajali xavf?</td>
+<td>2-qatlam: shaxs va kirish eshiklari</td>
+<td>1-darajali yangilik va 3-darajali qoʻrquv yaratgan sharoitdan foydalanadigan 2-darajali soxta shaxs nomidan firibgarlik.</td>
+</tr>
+<tr>
+<td>Mish-mishni tekshirishning birinchi bosqichi?</td>
+<td>Maqola yoki kod haqiqatan eʼlon qilinganini tekshirish</td>
+<td>Eʼlon qilingan asl matn boʻlmasa, keyingi bosqichga oʻtib boʻlmaydi. RSA haqidagi mish-mish shu bosqichda toʻxtadi.</td>
+</tr>
+</tbody>
+</table>
+</details>
+<h2>1-bob. Mening parolim qayerda va qanday saqlanadi</h2>
+<p class="mute">Olib boruvchi qahramonlar: Haru, AbaBot, X2 · Tahlil vositasi: tranzaksiya xarajatlari · fazoviy koordinatalar</p>
+
+<p><strong>Oʻquv maqsadlari</strong></p>
+<ol>
+<li>Ochiq matn, xesh, tuz+sekin xesh bilan saqlash farqini rasm bilan tushuntiradi</li>
+<li>Uzunlik va xesh tezligi asosida hujum vaqtini chamalaydi</li>
+<li>Xizmat parollar bilan qanday ishlashini tashqaridan koʻrinadigan belgilarga qarab baholaydi</li>
+</ol>
+<p><strong>Dars tartibi (50 daqiqa)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Vaqt</th>
+<th>Faoliyat</th>
+<th>Materiallar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0~5 daqiqa</td>
+<td>Asosiy savolni berish: “Kompaniya mening parolimni biladimi? Sizib chiqsa, nima sizib chiqadi?”</td>
+<td>Bosh qism · 3 qatorli xulosa</td>
+</tr>
+<tr>
+<td>5~30 daqiqa</td>
+<td>Tajribani boshqargach, juftlikda muhokama</td>
+<td>Tajriba: bitta harfni oʻzgartirib, xeshlarni solishtirish (SHA-256) · Tajriba: salt tugmasini yoqish va oʻchirish (16 ta simulyatsiya aʼzosi) · Xesh usullari boʻyicha soniyasiga urinishlar soni (bitta GPU, logarifmik oʻq) · AbaBot kalkulyatori: barcha variantlarni sinab chiqish vaqti</td>
+</tr>
+<tr>
+<td>30~40 daqiqa</td>
+<td>Bellashuv: tarafdor va qarshi jamoalarga boʻlinib dalil keltirish → Doktor hukmi bilan solishtirish</td>
+<td>Bellashuv qutisi</td>
+</tr>
+<tr>
+<td>40~50 daqiqa</td>
+<td>Test va “bugungi vazifa”dan bittasini belgilash</td>
+<td>Bosqich testlari · qizil quti</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Munozara savollari</strong></p>
+<ol>
+<li>Sekin xesh xizmatning server xarajatini ham oshiradi. Himoyachi va hujumchi xarajatlari nisbati qanday oʻzgaradi?</li>
+<li>Qonun xesh usulining nomini belgilagani yaxshimi yoki faqat «qayta ochib boʻlmaslik» natijasini talab qilgani yaxshimi?</li>
+</ol>
+<details>
+<summary>Test javoblari va izohlarni ochish</summary>
+<table>
+<thead>
+<tr>
+<th>savol</th>
+<th>Toʻgʻri javob</th>
+<th>Izoh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“Parolni tiklash”ni bosganimda asl parol elektron pochtaga keldi. Bu nimani anglatadi?</td>
+<td>Xizmat parolni ortga qaytarish mumkin boʻlgan shaklda saqlaydi</td>
+<td>Yaxshi qurilgan xizmat asl parolni bilmaydi, shuning uchun uni koʻrsata olmaydi va faqat yangisini oʻrnatishni taklif qiladi.</td>
+</tr>
+<tr>
+<td>Xesh va shifrlashning eng katta farqi?</td>
+<td>Xeshda ortga qaytaradigan kalit yoʻq</td>
+<td>Shifrlangan maʼlumotni kalit bilan qayta ochish mumkin boʻlishi kerak. Xesh esa boshidanoq ortga qaytish yoʻli yoʻq barmoq izi.</td>
+</tr>
+<tr>
+<td>Salt nimaning oldini oladi?</td>
+<td>Oldindan hisoblab qoʻyilgan javoblar jadvalini (rainbow table) qayta ishlatishning</td>
+<td>Salt hisoblashni har bir inson uchun alohida qilib, oldindan tayyorlangan jadvallarni befoyda qiladi. Muayyan odamga qaratilgan hujum va parolni qayta ishlatishning oldini olmaydi.</td>
+</tr>
+<tr>
+<td>Saltni albatta sir saqlash kerak.</td>
+<td>Yoʻq. Uni xesh yonida saqlasa ham boʻladi</td>
+<td>Saltning maqsadi yashirish emas, hisoblashni har bir inson uchun alohida qilishdir.</td>
+</tr>
+<tr>
+<td>Parol saqlash uchun xeshlar nega ataylab sekin qilinadi?</td>
+<td>Milliardlab marta sinab koʻradigan hujumchi uchungina katta xarajat boʻlishi uchun</td>
+<td>Bitta kirishda bu sezilmaydi, ammo ommaviy sinab koʻradigan hujumchida urinishlar soniga qarab xarajat toʻplanadi.</td>
+</tr>
+<tr>
+<td>Bir xil kuch sarflab parolni kuchliroq qiladigan yoʻl qaysi?</td>
+<td>Uzunligini oshirish</td>
+<td>Mumkin boʻlgan variantlar soni uzunlikka nisbatan darajali oʻsadi. NIST kombinatsiya qoidalari va muntazam almashtirishni majburlashni taqiqlaydi.</td>
+</tr>
+<tr>
+<td>Qayta ishlatilgan parol oldida xizmatning sekin xeshi?</td>
+<td>Foydasiz. Hujumchi asl parolni allaqachon biladi</td>
+<td>Boshqa joydan sizib chiqqan asl parolni aynan kiritsa, xeshni ochishning hojati yoʻq.</td>
+</tr>
+<tr>
+<td>Shor algoritmi parol xeshlarini darhol buzadimi?</td>
+<td>Yoʻq. Shor davriy tuzilishga ega masalalarni (faktorlash, diskret logarifm) nishonga oladi</td>
+<td>Xeshlar bunday tuzilish boʻlmaydigan qilib loyihalangan. Groverning ustunligi ham real xarajatlar hisobga olinsa ancha kichik.</td>
+</tr>
+</tbody>
+</table>
+</details>
+<h2>2-bob. Texnologiyadan tashqaridagi qulf — tashkilot</h2>
+<p class="mute">Olib boruvchi qahramonlar: Moa, X3 · Tahlil vositasi: oʻyinlar nazariyasi (tekshiruv oʻyini) · toʻplamlar va boʻlinmalar</p>
+
+<p><strong>Oʻquv maqsadlari</strong></p>
+<ol>
+<li>Eng kam imtiyoz, vazifalarni ajratish va Xitoy devorini tushuntiradi</li>
+<li>Psevdonim, anonim, maskalash va tokenlashtirishni farqlaydi</li>
+<li>Xeshlangan telefon raqami nega qaytariladi — buni hisoblaydi</li>
+</ol>
+<p><strong>Dars tartibi (50 daqiqa)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Vaqt</th>
+<th>Faoliyat</th>
+<th>Materiallar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0~5 daqiqa</td>
+<td>Asosiy savolni berish: “Texnologiya mukammal boʻlsa-yu, odam sizdirsa-chi? Taxallusga oʻtkazish xavfsizmi?”</td>
+<td>Bosh qism · 3 qatorli xulosa</td>
+</tr>
+<tr>
+<td>5~30 daqiqa</td>
+<td>Tajribani boshqargach, juftlikda muhokama</td>
+<td>Tajriba: xodim boʻlib, hujjatlarni ochib koʻrish (simulyatsiya maʼlumotlari) · Tajriba: xeshlangan telefon raqamini qaytarishga ketadigan vaqt · 3D odamlar qutisi: yosh guruhi (10) × viloyat (17) × jins (2) = 340 ta quti</td>
+</tr>
+<tr>
+<td>30~40 daqiqa</td>
+<td>Bellashuv: tarafdor va qarshi jamoalarga boʻlinib dalil keltirish → Doktor hukmi bilan solishtirish</td>
+<td>Bellashuv qutisi</td>
+</tr>
+<tr>
+<td>40~50 daqiqa</td>
+<td>Test va “bugungi vazifa”dan bittasini belgilash</td>
+<td>Bosqich testlari · qizil quti</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Munozara savollari</strong></p>
+<ol>
+<li>Xeshlangan telefon raqami shaxsiy maʼlumotmi?</li>
+<li>Ichki sizib chiqishning oldini olishda texnik nazorat yoki jazo — qaysi biri xarajatiga nisbatan samaraliroq?</li>
+</ol>
+<details>
+<summary>Test javoblari va izohlarni ochish</summary>
+<table>
+<thead>
+<tr>
+<th>savol</th>
+<th>Toʻgʻri javob</th>
+<th>Izoh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vazifalarni ajratish ichki jinoyatlarga qanday taʼsir qiladi?</td>
+<td>Yolgʻiz oxiriga yetkazib boʻlmaydigan qilib, jinoyat xarajatini oshiradi</td>
+<td>Bir kishi boshidan oxirigacha bajara olmasa, pora yoki til biriktirish kerak boʻladi, bu esa xarajat va fosh boʻlish xavfini oshiradi.</td>
+</tr>
+<tr>
+<td>Xitoy devori (Chinese Wall) modelining mohiyati nima?</td>
+<td>Allaqachon koʻrilgan hujjatlarga qarab koʻrish mumkin boʻlgan hujjatlar oʻzgaradi</td>
+<td>Bir xil manfaatlar toʻqnashuvi toʻplamida bitta kompaniyani koʻrsangiz, qolganlari yopiladi. Boshqa toʻqnashuv toʻplamlariga taʼsiri yoʻq.</td>
+</tr>
+<tr>
+<td>Taxallusli va anonim maʼlumotlarning farqi?</td>
+<td>Taxallusli maʼlumotni qoʻshimcha maʼlumot bilan qayta aniqlash mumkin, anonimini esa boshqa maʼlumotlar bilan ham aniqlab boʻlmaydi</td>
+<td>Taxallusli maʼlumot baribir shaxsiy maʼlumot sifatida himoya qilinadi, anonim maʼlumot esa shaxsni aniqlab boʻlmaydigan holatda boʻlishi kerak.</td>
+</tr>
+<tr>
+<td>Telefon raqamlarini SHA-256 bilan xeshlab qoʻysak, xavfsizmi?</td>
+<td>Yoʻq. Nomzodlar bor-yoʻgʻi 100 million ta, hammasini bir zumda sinab chiqish mumkin</td>
+<td>Teskari hisoblab boʻlmasa ham, barcha nomzodlarni xeshlab koʻrsa boʻldi. Nomzodlar kam boʻlsa, barmoq izi yashirish vositasi boʻla olmaydi.</td>
+</tr>
+<tr>
+<td>k-anonimlikda k=1 boʻlgan ekvivalentlik sinfi?</td>
+<td>Oʻsha bitta odamni koʻrsatib beradi</td>
+<td>Bir xil atributlar guruhida bitta odam boʻlsa, faqat atributlar orqali oʻsha odam aniqlanadi.</td>
+</tr>
+<tr>
+<td>Bir xil taxallusli maʼlumot bir necha yildan keyin nega “kamroq anonim” boʻlib qolishi mumkin?</td>
+<td>Birlashtirish uchun ketadigan hisoblash va axborot xarajatlari arzonlashgani uchun</td>
+<td>Qonun aniqlash uchun ketadigan xarajat, vaqt va texnologiyaga qarab baholaydi; texnologiya arzonlashsa, bir xil maʼlumotni aniqlash ehtimoli oshadi.</td>
+</tr>
+</tbody>
+</table>
+</details>
+<h2>3-bob. Men menligimni qanday isbotlayman</h2>
+<p class="mute">Olib boruvchi qahramonlar: Sia, X1 · Tahlil vositasi: Bekker modeli · signal nazariyasi</p>
+
+<p><strong>Oʻquv maqsadlari</strong></p>
+<ol>
+<li>Uch omilni va har birining hujum usulini juftlaydi</li>
+<li>30 soniyalik OTP qanday yaratilishini qoʻlda hisoblaydi</li>
+<li>Cookie oʻgʻirlash nega koʻp omilli autentifikatsiyani chetlab oʻtishini tushuntiradi</li>
+</ol>
+<p><strong>Dars tartibi (50 daqiqa)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Vaqt</th>
+<th>Faoliyat</th>
+<th>Materiallar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0~5 daqiqa</td>
+<td>Asosiy savolni berish: “Biladigan narsa, ega boʻlgan narsa va oʻzim — qaysi biri eng ishonchli?”</td>
+<td>Bosh qism · 3 qatorli xulosa</td>
+</tr>
+<tr>
+<td>5~30 daqiqa</td>
+<td>Tajribani boshqargach, juftlikda muhokama</td>
+<td>Tajriba: oʻyinchoq 30 soniyalik OTP (haqiqiy HMAC emas) · 3D autentifikatsiya vositalari fazosi: qulaylik × fishingga chidamlilik × tiklash osonligi · Tajriba: sessiya uzunligi, qayta autentifikatsiya davri va oʻgʻirlash vaqtini oʻzgartirib koʻrish</td>
+</tr>
+<tr>
+<td>30~40 daqiqa</td>
+<td>Bellashuv: tarafdor va qarshi jamoalarga boʻlinib dalil keltirish → Doktor hukmi bilan solishtirish</td>
+<td>Bellashuv qutisi</td>
+</tr>
+<tr>
+<td>40~50 daqiqa</td>
+<td>Test va “bugungi vazifa”dan bittasini belgilash</td>
+<td>Bosqich testlari · qizil quti</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Munozara savollari</strong></p>
+<ol>
+<li>Biometrik maʼlumot sizib chiqsa almashtirib boʻlmaydi. Shunda ham undan foydalanish foydalimi?</li>
+<li>Hisobni tiklashni osonlashtirish bilan oʻzini boshqa qilib koʻrsatishning oldini olish oʻrtasida muvozanatni qanday topamiz?</li>
+</ol>
+<details>
+<summary>Test javoblari va izohlarni ochish</summary>
+<table>
+<thead>
+<tr>
+<th>savol</th>
+<th>Toʻgʻri javob</th>
+<th>Izoh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sizib chiqsa, almashtirib boʻlmaydigan omil qaysi?</td>
+<td>Oʻzim (biometriya)</td>
+<td>Parolni oʻzgartirish, qurilmani almashtirish mumkin, ammo yuz va barmoq izini oʻzgartirib boʻlmaydi.</td>
+</tr>
+<tr>
+<td>Telefon va server nega bir xil OTP raqamini yaratadi?</td>
+<td>Bir xil maxfiy kalit va bir xil vaqt oraligʻidan foydalangani uchun</td>
+<td>30 soniyalik vaqt oraligʻi va umumiy maxfiy kalit bilan bir xil hisoblashni bajaradi.</td>
+</tr>
+<tr>
+<td>Sertifikat bilan kirishda hujumchi “men” boʻlishi uchun nima kerak?</td>
+<td>Sertifikat fayli (kalit) va uning parolini birga qoʻlga kiritishi kerak</td>
+<td>Sertifikat — elektron imzoning maxfiy kaliti. Fayl va parol birga sizib chiqsa, imzoni soxtalashtirish mumkin.</td>
+</tr>
+<tr>
+<td>Passkey nega fishingga chidamli?</td>
+<td>Soxta saytda qurilma imzosi mos kelmagani uchun</td>
+<td>Passkey imzosi haqiqiy sayt manziliga bogʻlangan, serverda esa faqat ochiq kalit bor, shuning uchun oʻgʻirlansa ham sinab koʻradigan narsa yoʻq.</td>
+</tr>
+<tr>
+<td>Cookie oʻgʻirlansa, koʻp omilli autentifikatsiya nega foyda bermaydi?</td>
+<td>Cookie autentifikatsiyadan allaqachon oʻtgan “men”ning oʻrnini bosgani uchun</td>
+<td>Kirishdan keyingi soʻrovlarda faqat cookie orqali shaxs isbotlanadi. Shuning uchun sessiyalar qisqa qilinadi va muhim ishlar oldidan qayta tekshiriladi.</td>
+</tr>
+<tr>
+<td>Biometrik autentifikatsiya mezoni qatʼiylashtirilsa nima boʻladi?</td>
+<td>Begonani men deb qabul qilish ulushi kamayadi, meni rad etish ulushi esa oshadi</td>
+<td>FAR va FRR oʻzaro murosa (trade-off) munosabatida.</td>
+</tr>
+</tbody>
+</table>
+</details>
+<h2>4-bob. Parchalangan men — mozaikadan qayta yigʻiladigan shaxs</h2>
+<p class="mute">Olib boruvchi qahramonlar: Meva pashshasi, X3 · Tahlil vositasi: Bayes · graflar · axborot miqdori (bit)</p>
+
+<p><strong>Oʻquv maqsadlari</strong></p>
+<ol>
+<li>Bitlar bilan “meni aniqlaydigan axborot miqdori”ni hisoblaydi</li>
+<li>Bayes teoremasi orqali boʻlak axborot nomzodlarni qanday kamaytirishini tushuntiradi</li>
+<li>KYC nega sintetik shaxs oldida tebranishini aytib beradi</li>
+</ol>
+<p><strong>Dars tartibi (50 daqiqa)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Vaqt</th>
+<th>Faoliyat</th>
+<th>Materiallar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0~5 daqiqa</td>
+<td>Asosiy savolni berish: “Tarqoq maʼlumot parchalarim qanday qilib yana “men”ga yigʻiladi? LLM bu xarajatni qanchalik pasaytirdi?”</td>
+<td>Bosh qism · 3 qatorli xulosa</td>
+</tr>
+<tr>
+<td>5~30 daqiqa</td>
+<td>Tajribani boshqargach, juftlikda muhokama</td>
+<td>Tajriba: necha bit kalkulyatori (kiritilgan maʼlumot saqlanmaydi) · 3D atributlar fazosi: 4,000 kishilik simulyatsiya aholisida shart qutisini toraytirish · Shaxs grafi: tarqoq hisoblar ishora chiziqlari orqali bitta toʻdaga aylanadi (simulyatsiya) · Tajriba: kirish ishoralarini yoqib-oʻchirib, “egasi boʻlish ehtimoli”ni tuzatish (simulyatsiya)</td>
+</tr>
+<tr>
+<td>30~40 daqiqa</td>
+<td>Bellashuv: tarafdor va qarshi jamoalarga boʻlinib dalil keltirish → Doktor hukmi bilan solishtirish</td>
+<td>Bellashuv qutisi</td>
+</tr>
+<tr>
+<td>40~50 daqiqa</td>
+<td>Test va “bugungi vazifa”dan bittasini belgilash</td>
+<td>Bosqich testlari · qizil quti</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Munozara savollari</strong></p>
+<ol>
+<li>Axborotni birlashtirish xarajati pasaygan davrda “psevdonimli maʼlumot” tizimi qanday oʻzgarishi kerak?</li>
+<li>Hujumchi va himoyachidan qaysi biri koʻproq ishoraga ega?</li>
+</ol>
+<details>
+<summary>Test javoblari va izohlarni ochish</summary>
+<table>
+<thead>
+<tr>
+<th>savol</th>
+<th>Toʻgʻri javob</th>
+<th>Izoh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nomzodlar har safar yarmiga qisqarganda olinadigan axborot miqdori?</td>
+<td>1 bit</td>
+<td>Axborot miqdori log₂(1/p) da p=1/2 boʻlsa, 1 bit. Shuning uchun “Yigirma savol” oʻyinidagi bitta savol — 1 bit.</td>
+</tr>
+<tr>
+<td>Kasb va daromad kabi oʻzaro bogʻliq ishoralarni birga bilsak-chi?</td>
+<td>Axborot miqdori oddiy yigʻindidan kamroq oshadi</td>
+<td>Ustma-ust tushadigan ishoralar allaqachon maʼlum narsani qayta aytgandek boʻladi, shuning uchun qoʻshiladigan bitlar kamayadi.</td>
+</tr>
+<tr>
+<td>Maʼlumotlarning tarqoq boʻlishi nega himoya qalqoni vazifasini oʻtaydi?</td>
+<td>Ularni yigʻib birlashtirish xarajati yuqori boʻlgani uchun</td>
+<td>Birlashtirish xarajati yuqori boʻlsa, parchalar sizib chiqsa ham bitta odamga yigʻilmaydi.</td>
+</tr>
+<tr>
+<td>LLM xulosa chiqarishi boʻyicha tadqiqot nimani koʻrsatdi?</td>
+<td>Faqat matn kontekstidan atributlarni arzon va tez taxmin qilish mumkin</td>
+<td>Taxminan 1/100 xarajat va taxminan 1/240 vaqt bilan yashash joyi, daromad kabilar taxmin qilindi.</td>
+</tr>
+<tr>
+<td>Qayta identifikatsiya va sintetik shaxsning umumiy jihati?</td>
+<td>Ikkalasi ham tarqoq maʼlumot parchalarini xomashyo sifatida ishlatadi</td>
+<td>Qayta identifikatsiya parchalar orqali real odamni topadi, sintetik shaxs esa parchalardan yoʻq odamni yaratadi.</td>
+</tr>
+<tr>
+<td>Shubhali tranzaksiyalarni aniqlashda himoyachi hujumchidan qaysi jihati bilan ustun boʻlishi mumkin?</td>
+<td>Qurilma, joylashuv, xatti-harakat namunalari kabi koʻproq ishoralarga ega</td>
+<td>Bayes tamoyili bir xil boʻlsa ham, ishoralari koʻp tomon aniqroq tuzata oladi.</td>
+</tr>
+</tbody>
+</table>
+</details>
+<h2>5-bob. Kalit boʻla oladigan sonlar siyrakmi</h2>
+<p class="mute">Olib boruvchi qahramonlar: AbaBot, Doktor · Tahlil vositasi: kamyoblik · sonlar nazariyasi · tugʻilgan kun masalasi</p>
+
+<p><strong>Oʻquv maqsadlari</strong></p>
+<ol>
+<li>Kamyoblik va taqchillikni farqlaydi</li>
+<li>Tub sonlar teoremasi bilan tub sonlar ulushini chamalaydi</li>
+<li>Umumiy tub son nega xavfli ekanini EKUB orqali tushuntiradi</li>
+</ol>
+<p><strong>Dars tartibi (50 daqiqa)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Vaqt</th>
+<th>Faoliyat</th>
+<th>Materiallar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0~5 daqiqa</td>
+<td>Asosiy savolni berish: “Tub sonlar kammi yoki juda koʻpmi? Riman gipotezasi isbotlansa, RSA buziladimi?”</td>
+<td>Bosh qism · 3 qatorli xulosa</td>
+</tr>
+<tr>
+<td>5~30 daqiqa</td>
+<td>Tajribani boshqargach, juftlikda muhokama</td>
+<td>Tajriba: kalit hajmini oʻzgartirib, tub sonlar ulushi va sonini koʻrish · Ulam spirali: 1 dan boshlab sonlarni spiral boʻylab yozib, faqat tub sonlarni boʻyash · 3D xatolik egri chizigʻi (konseptual): yaqinlashishda ishlatilgan nollar koʻpaygan sari xatolik kamayadi · Tajriba: tanlash mumkin boʻlgan tub sonlar kamaysa, ustma-ust tushish qanchalik osonlashadi · Amaliyot (ilgʻor): bitta tub sonni boʻlishgan ikki oʻyinchoq kalitni EKUB bilan birdaniga ochish</td>
+</tr>
+<tr>
+<td>30~40 daqiqa</td>
+<td>Bellashuv: tarafdor va qarshi jamoalarga boʻlinib dalil keltirish → Doktor hukmi bilan solishtirish</td>
+<td>Bellashuv qutisi</td>
+</tr>
+<tr>
+<td>40~50 daqiqa</td>
+<td>Test va “bugungi vazifa”dan bittasini belgilash</td>
+<td>Bosqich testlari · qizil quti</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Munozara savollari</strong></p>
+<ol>
+<li>“Kamyob, lekin moʻl” resursning boshqa misollari qanday?</li>
+<li>Apparat ishlab chiqaruvchilarni tezlik uchun tasodifiylikni kamaytirishga nima undaydi va xarajatni kim toʻlaydi?</li>
+</ol>
+<details>
+<summary>Test javoblari va izohlarni ochish</summary>
+<table>
+<thead>
+<tr>
+<th>savol</th>
+<th>Toʻgʻri javob</th>
+<th>Izoh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tub sonlar “kamyob, ammo yetishmaydigan emas” degan gapning maʼnosi?</td>
+<td>Ulushi past, ammo soni kerakli miqdordan ancha koʻp</td>
+<td>1024 bit atrofidagi sonlarning taxminan 710 tasidan bittasi tub, ammo ularning soni taxminan 10^305 ta.</td>
+</tr>
+<tr>
+<td>1024 bit atrofida tasodifiy toq sonning tub boʻlish ehtimoli taxminan qancha?</td>
+<td>355 dan 1</td>
+<td>ln N ≈ 710, faqat toq sonlar tanlansa ehtimol ikki baravar oshib, taxminan 1/355 boʻladi.</td>
+</tr>
+<tr>
+<td>Riman gipotezasi isbotlansa-chi?</td>
+<td>RSA oʻz holicha qoladi, aksincha tub sonlikni tekshirish kabi himoyachi tomondagi hisob-kitoblar foyda koʻrishi mumkin</td>
+<td>Riman gipotezasi taqsimotning bir tekisligi haqida, koʻpaytuvchilarni topish usuli emas.</td>
+</tr>
+<tr>
+<td>RSA tub sonlari qanoatlantirishi shart boʻlmagan narsa qaysi?</td>
+<td>Inson oson eslab qolishi</td>
+<td>Ular katta, tasodifiy va hech qanday maxsus tuzilishsiz boʻlishi kerak. Eslab qolish oson sonlar aksincha xavfli.</td>
+</tr>
+<tr>
+<td>2012-yilgi umumiy tub sonlar hodisasining sababi?</td>
+<td>Yuklanishdan soʻng darhol tasodifiylik yetishmagan qurilmalar bir xil tub sonlarni tanlagan</td>
+<td>Yaxshi tasodifiy sonlar boʻlsa, ustma-ust tushish amalda boʻlmaydi. Tasodifiylik yetishmasa, nomzodlar keskin kamayib, takrorlanadi.</td>
+</tr>
+<tr>
+<td>ROCA ning sababi?</td>
+<td>Tezlik uchun tub sonlar maxsus tuzilishda yasalgan</td>
+<td>ROCA tasodifiylik yetishmasligi emas, tub sonlar tuzilishi muammosi edi.</td>
+</tr>
+<tr>
+<td>1-bobdagi parollar va 5-bobdagi tub sonlar bilan bogʻliq hodisalarning umumiy tamoyili?</td>
+<td>Nomzodlar koʻp boʻlsa ham, tanlash usuli bir tomonga ogʻsa, zaiflashadi</td>
+<td>Inson tanlagan parollar ham, yomon tasodifiy son generatori tanlagan tub sonlar ham bir qismga toʻplanib qoladi.</td>
+</tr>
+</tbody>
+</table>
+</details>
+<h2>6-bob. Sirlarni yashirish tarixi va ochiq kalitning tugʻilishi</h2>
+<p class="mute">Olib boruvchi qahramonlar: Haru, Sia · Tahlil vositasi: axborot nazariyasi · modulli arifmetika · tranzaksiya xarajatlari</p>
+
+<p><strong>Oʻquv maqsadlari</strong></p>
+<ol>
+<li>Chastota tahlili nega ishlashini tushuntiradi</li>
+<li>Bir martalik bloknot ikki marta ishlatilsa nega buzilishini koʻrsatadi</li>
+<li>Kichik sonlar bilan RSAni oʻzi hisoblaydi</li>
+</ol>
+<p><strong>Dars tartibi (50 daqiqa)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Vaqt</th>
+<th>Faoliyat</th>
+<th>Materiallar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0~5 daqiqa</td>
+<td>Asosiy savolni berish: “Oldindan kalit boʻlishib olmagan ikki kishi qanday qilib sir almashadi?”</td>
+<td>Bosh qism · 3 qatorli xulosa</td>
+</tr>
+<tr>
+<td>5~30 daqiqa</td>
+<td>Tajribani boshqargach, juftlikda muhokama</td>
+<td>Tajriba: Sezar shifrlagichi — shifrlangan matndagi harflar chastotasi standart chastotaga qanday mos tushadi · Tajriba: bitta bloknotni ikki marta ishlatsa nima boʻladi · Kerakli kalitlar soni: simmetrik kalit n(n−1)/2 vs ochiq kalit n juft (logarifmik oʻq) · Tajriba: ranglarni aralashtirib bir xil maxfiy rang hosil qilish + xuddi shuni kichik sonlar bilan · Amaliyot (oʻrta): kichik sonli RSA bilan qulflash va ochish</td>
+</tr>
+<tr>
+<td>30~40 daqiqa</td>
+<td>Bellashuv: tarafdor va qarshi jamoalarga boʻlinib dalil keltirish → Doktor hukmi bilan solishtirish</td>
+<td>Bellashuv qutisi</td>
+</tr>
+<tr>
+<td>40~50 daqiqa</td>
+<td>Test va “bugungi vazifa”dan bittasini belgilash</td>
+<td>Bosqich testlari · qizil quti</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Munozara savollari</strong></p>
+<ol>
+<li>Mukammal maxfiylik mumkin boʻlsa, nega hamma uni ishlatmaydi?</li>
+<li>Hukumat shifr ixtirolarini maxfiy saqlashining ijtimoiy xarajati qanday?</li>
+</ol>
+<details>
+<summary>Test javoblari va izohlarni ochish</summary>
+<table>
+<thead>
+<tr>
+<th>savol</th>
+<th>Toʻgʻri javob</th>
+<th>Izoh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Almashtirish shifri kalitlari koʻp boʻlsa ham nega ochiladi?</td>
+<td>Har bir tilda harflar chastotasi degan naqsh saqlanib qolgani uchun</td>
+<td>Harflarni almashtirsangiz ham, “koʻp uchraydigan harflar” naqshi oʻz holicha qoladi.</td>
+</tr>
+<tr>
+<td>Enigma shifrini ochishda ishlatilgan katta ishora nima edi?</td>
+<td>Odamlar takror ishlatgan qolip iboralar kabi foydalanish odatlari</td>
+<td>Mashina qanchalik murakkab boʻlmasin, inson odatlari naqsh qoldiradi.</td>
+</tr>
+<tr>
+<td>Mutlaq maxfiylik sharti boʻlmagan narsa qaysi?</td>
+<td>Kalitni bir necha marta qayta ishlatish</td>
+<td>Faqat bir marta ishlatish kerak. Venona qayta ishlatish qanday qilib shifr ochilishiga olib kelishini koʻrsatadi.</td>
+</tr>
+<tr>
+<td>1,000 kishi oʻzaro simmetrik kalit boʻlishishi uchun taxminan nechta kalit kerak?</td>
+<td>Taxminan 500 ming ta</td>
+<td>n(n−1)/2 = 1000×999/2 = 499,500.</td>
+</tr>
+<tr>
+<td>Diffie–Hellman qaysi masalani hal qildi?</td>
+<td>Oldindan kalit boʻlishmasdan, ochiq kanal orqali bir xil sirni yaratish</td>
+<td>Faqat ochiq maʼlumot almashilsa ham, bir xil maxfiy qiymatni faqat ikki kishi oladi.</td>
+</tr>
+<tr>
+<td>RSA dagi “orqa eshik (trapdoor)” nima?</td>
+<td>Eʼlon qilingan koʻpaytma n ni tashkil etuvchi ikki tub son</td>
+<td>Ikki tub sonni bilsangiz, maxfiy kalit d ni hisoblash mumkin. Shuning uchun faqat koʻpaytma eʼlon qilinadi.</td>
+</tr>
+<tr>
+<td>Elektron imzoda ochiq kalitning vazifasi?</td>
+<td>Har kim imzoning haqiqiyligini tekshiradi</td>
+<td>Imzo maxfiy kalit bilan yaratiladi, tekshiruvni esa ochiq kalit bilan har kim bajaradi.</td>
+</tr>
+</tbody>
+</table>
+</details>
+<h2>7-bob. Uchta matematik qulf</h2>
+<p class="mute">Olib boruvchi qahramonlar: Meva pashshasi, Doktor · Tahlil vositasi: fazoviy koordinatalar · topologiya (torus) · ishlab chiqarish imkoniyatlari chegarasi</p>
+
+<p><strong>Oʻquv maqsadlari</strong></p>
+<ol>
+<li>Uchta qulfning «qiyin masalasi»ni bir qatorda aytib beradi</li>
+<li>Yaxshi va yomon asos vektorlarni chizma orqali farqlaydi</li>
+<li>Faktorlash rekordlari RSA-2048 dan qanchalik uzoqda ekanini oʻqiy oladi</li>
+</ol>
+<p><strong>Dars tartibi (50 daqiqa)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Vaqt</th>
+<th>Faoliyat</th>
+<th>Materiallar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0~5 daqiqa</td>
+<td>Asosiy savolni berish: “Kvant kompyuteri nega oldingi ikki qulfni ochadi-yu, uchinchisini hali amalda ocha olmaydi?”</td>
+<td>Bosh qism · 3 qatorli xulosa</td>
+</tr>
+<tr>
+<td>5~30 daqiqa</td>
+<td>Tajribani boshqargach, juftlikda muhokama</td>
+<td>Ochiq faktorlash rekordlari (bit soni) va RSA-2048 gacha masofa · Tajriba: kichik chekli maydon (p=97) ustidagi egri chiziqda G ni k marta qoʻshish · Tajriba: bir xil panjara, boshqa bazis vektorlari bilan eng yaqin nuqtani topish · 3D panjara: nuqtalar oʻz joyida, faqat bazis vektorlari oʻzgaradi (konseptual) · Xavfsizlik, hajm va tezlik oʻrtasidagi murosa (konseptual) · 3D torus: parallelogrammni bukib yasalgan donut</td>
+</tr>
+<tr>
+<td>30~40 daqiqa</td>
+<td>Bellashuv: tarafdor va qarshi jamoalarga boʻlinib dalil keltirish → Doktor hukmi bilan solishtirish</td>
+<td>Bellashuv qutisi</td>
+</tr>
+<tr>
+<td>40~50 daqiqa</td>
+<td>Test va “bugungi vazifa”dan bittasini belgilash</td>
+<td>Bosqich testlari · qizil quti</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Munozara savollari</strong></p>
+<ol>
+<li>Matematik isboti yoʻq «qiyinlik»ka internetni tikish oqilonami?</li>
+<li>Standartlarning bitta matematik oilaga (panjara) toʻplanishining xavfi va muqobillari qanday?</li>
+</ol>
+<details>
+<summary>Test javoblari va izohlarni ochish</summary>
+<table>
+<thead>
+<tr>
+<th>savol</th>
+<th>Toʻgʻri javob</th>
+<th>Izoh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-yilgi faktorlash rekordi yangilanishining tabiati?</td>
+<td>Mavjud algoritmni GPU ga koʻchirgan muhandislik yaxshilanishi</td>
+<td>AI agent kod ishlarini bajargan, ammo son maydoni gʻalviri (NFS) algoritmi oʻsha-oʻsha edi.</td>
+</tr>
+<tr>
+<td>Elliptik egri chiziqli kriptografiyaning qiyin masalasi?</td>
+<td>P nuqtani k marta qoʻshib hosil boʻlgan Q dan k ni topish</td>
+<td>Bu elliptik egri chiziq diskret logarifm masalasi deyiladi. Oldinga oson, orqaga qiyin.</td>
+</tr>
+<tr>
+<td>Panjara kriptografiyasida maxfiy kalit vazifasini nima bajaradi?</td>
+<td>Qisqa va tekis, yaxshi bazis vektorlari</td>
+<td>Yaxshi bazis bilan yaqin nuqtani topish oson, eʼlon qilinadigan yomon bazis bilan esa qiyin.</td>
+</tr>
+<tr>
+<td>NIST kvantga chidamli standartlaridan qaysi biri panjaraga asoslanmagan?</td>
+<td>SLH-DSA(FIPS 205)</td>
+<td>SLH-DSA — xeshga asoslangan imzo. Bitta matematik oilaga tayanib qolmaslik uchun shunday loyihalangan.</td>
+</tr>
+<tr>
+<td>Panjara kriptografiyasi haqidagi eng toʻgʻri ifoda?</td>
+<td>Uni amalda ochish usuli maʼlum emas</td>
+<td>2026-yil noyabridagi nazariy natija standart parametrlarda bajarib boʻlmaydi deb baholandi.</td>
+</tr>
+</tbody>
+</table>
+</details>
+<h2>8-bob. Xesh va imzo — barmoq izi va muhr</h2>
+<p class="mute">Olib boruvchi qahramonlar: Haru, X2 · Tahlil vositasi: fazoviy koordinatalar · tashqi effektlar · ish isboti (proof of work)</p>
+
+<p><strong>Oʻquv maqsadlari</strong></p>
+<ol>
+<li>Xesh zanjiri yozuvlarni soxtalashtirishni qanday fosh qilishini tushuntiradi</li>
+<li>Manzil turlariga koʻra ochiq kalit oshkor boʻlishini farqlaydi</li>
+<li>Brain wallet 1-bobdagi parol muammosi bilan bir xil ekanini ayta oladi</li>
+</ol>
+<p><strong>Dars tartibi (50 daqiqa)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Vaqt</th>
+<th>Faoliyat</th>
+<th>Materiallar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0~5 daqiqa</td>
+<td>Asosiy savolni berish: “Bitkoinda nima mustahkam, nima boʻsh?”</td>
+<td>Bosh qism · 3 qatorli xulosa</td>
+</tr>
+<tr>
+<td>5~30 daqiqa</td>
+<td>Tajribani boshqargach, juftlikda muhokama</td>
+<td>Tajriba: bitta blokdagi harfni oʻzgartirib koʻrish (brauzerda SHA-256) · 3D xesh nuqtalari: bir harfi farq qiladigan kirishlar qayerga tarqaladi · Brain wallet taqdiri (umumlashtirilgan statistika) · Amaliyot (boshlangʻich): manzilimning faqat boshlangʻich belgilarini kiritib, turini bilish</td>
+</tr>
+<tr>
+<td>30~40 daqiqa</td>
+<td>Bellashuv: tarafdor va qarshi jamoalarga boʻlinib dalil keltirish → Doktor hukmi bilan solishtirish</td>
+<td>Bellashuv qutisi</td>
+</tr>
+<tr>
+<td>40~50 daqiqa</td>
+<td>Test va “bugungi vazifa”dan bittasini belgilash</td>
+<td>Bosqich testlari · qizil quti</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Munozara savollari</strong></p>
+<ol>
+<li>Egasi yoʻq tangalarni muzlatish yaxshimi yoki oʻgʻirlanishiga yoʻl qoʻyishmi?</li>
+<li>Blokcheynning «oʻzgarmasligi» afzallikmi yoki zaiflikmi?</li>
+</ol>
+<details>
+<summary>Test javoblari va izohlarni ochish</summary>
+<table>
+<thead>
+<tr>
+<th>savol</th>
+<th>Toʻgʻri javob</th>
+<th>Izoh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Blok oʻrtasidagi yozuvni oʻzgartirsak nima boʻladi?</td>
+<td>Undan keyingi barcha bloklarning barmoq izlari daftarga mos kelmay qoladi</td>
+<td>Har bir blok oldingi blokning xeshini oʻz ichiga olgani uchun oʻzgarish zanjir boʻylab tarqaladi.</td>
+</tr>
+<tr>
+<td>Bitkoinda tanga egasini nima isbotlaydi?</td>
+<td>Elektron imzo</td>
+<td>Xesh yozuvlar yaxlitligi uchun, imzo esa egalik uchun javob beradi.</td>
+</tr>
+<tr>
+<td>Brain walletlar nega tez talon-taroj qilindi?</td>
+<td>Inson tanlagan jumlalarning nomzodlari kam va lugʻat bilan sinab koʻrish mumkin boʻlgani uchun</td>
+<td>Bu 1-bobdagi parol muammosining aynan oʻzi. Zaiflik matematikada emas, kalit tanlash usulida edi.</td>
+</tr>
+<tr>
+<td>Eski turdagi manzillarda ochiq kalit yozuvda qachon oshkor boʻladi?</td>
+<td>Oʻsha manzildan bir marta pul yuborilganda</td>
+<td>Yuborishda imzo bilan birga ochiq kalit ham yoziladi. Shuning uchun har safar qabul qilishda yangi manzil ishlatadigan hamyonlar tavsiya etiladi.</td>
+</tr>
+<tr>
+<td>BIP-361 ning hozirgi holati?</td>
+<td>Loyiha holatida va faollashtirish sanasi yoʻq</td>
+<td>2026-yil aprelda loyiha sifatida eʼlon qilingan. Sanalar raqam berilishi va loyihaning eʼlon qilinishini ajratgan holda yoziladi.</td>
+</tr>
+<tr>
+<td>“Kvant kompyuteri bitkoin xeshini buzib, tangalarni oʻgʻirlaydi” degan gapning muammosi nimada?</td>
+<td>Egalikni xesh emas, imzo himoya qiladi va kvant xavfi ham imzo tomonida</td>
+<td>Xesh nisbatan mustahkam, Shor nishonga oladigani esa elliptik egri chiziqli imzolar.</td>
+</tr>
+</tbody>
+</table>
+</details>
+<h2>9-bob. Markazsizlashuvning tranzaksiya xarajatlari va darvoza xavfi</h2>
+<p class="mute">Olib boruvchi qahramonlar: Moa, X3 · Tahlil vositasi: tranzaksiya xarajatlari (Coase, Williamson) · muvofiqlashtirish muvaffaqiyatsizligi</p>
+
+<p><strong>Oʻquv maqsadlari</strong></p>
+<ol>
+<li>Tekshirish xarajati va tarmoq xarajatini farqlaydi</li>
+<li>Imzo hajmining komissiyaga taʼsirini hisoblaydi</li>
+<li>Hodisalarni darvozalar qatlami xaritasiga joylashtiradi</li>
+</ol>
+<p><strong>Dars tartibi (50 daqiqa)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Vaqt</th>
+<th>Faoliyat</th>
+<th>Materiallar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0~5 daqiqa</td>
+<td>Asosiy savolni berish: “Hech kim oʻzgartirishga buyruq bera olmaydigan tizim qanday yangilanadi? Xavf nega kirish eshiklarida oʻsadi?”</td>
+<td>Bosh qism · 3 qatorli xulosa</td>
+</tr>
+<tr>
+<td>5~30 daqiqa</td>
+<td>Tajribani boshqargach, juftlikda muhokama</td>
+<td>Amaliyot (oʻrta): imzo usuli, kirishlar soni va blok joyini oʻzgartirib koʻrish · Tajriba: konsensus boshlanishi, konsensus davri, oʻtish davri va kvant davri kelish yilini oʻzgartirib koʻrish · 3D oʻtish fazosi: oʻtish xarajati × oʻtmagan tangalar ulushi × kvant davri kelish yili (model) · Amaliyot (boshlangʻich): hodisa kartalarini bosib, qaysi qatlam qulaganini koʻrish</td>
+</tr>
+<tr>
+<td>30~40 daqiqa</td>
+<td>Bellashuv: tarafdor va qarshi jamoalarga boʻlinib dalil keltirish → Doktor hukmi bilan solishtirish</td>
+<td>Bellashuv qutisi</td>
+</tr>
+<tr>
+<td>40~50 daqiqa</td>
+<td>Test va “bugungi vazifa”dan bittasini belgilash</td>
+<td>Bosqich testlari · qizil quti</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Munozara savollari</strong></p>
+<ol>
+<li>Markazlashgan darvozalar qanchalik mustahkamlansa, markazsizlashuvning maʼnosi shunchalik kamayadimi?</li>
+<li>Kvantga oʻtish xarajatini kim koʻtarishi kerak (egalar · qazib oluvchilar · birjalar)?</li>
+</ol>
+<details>
+<summary>Test javoblari va izohlarni ochish</summary>
+<table>
+<thead>
+<tr>
+<th>savol</th>
+<th>Toʻgʻri javob</th>
+<th>Izoh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chrome bitta yangilanish bilan kalit almashinuvini oʻzgartira oladi, bitkoin uchun esa bu nega qiyin?</td>
+<td>Buyruq beradigan subyekt yoʻq va koʻplab ishtirokchilarning konsensusi kerak boʻlgani uchun</td>
+<td>Kompaniyalar buyruq bilan, bozor esa konsensus bilan oʻzgaradi. Konsensus muvofiqlashtirish xarajatlarini talab qiladi.</td>
+</tr>
+<tr>
+<td>Kvantga chidamli imzolarga oʻtilsa, blokcheynning qaysi xarajatlari yana oshadi?</td>
+<td>Tekshirish xarajatlari va tarmoq xarajatlari</td>
+<td>Imzolar kattalashsa tekshirish va saqlash, konsensus choʻzilsa muvofiqlashtirish xarajatlari oshadi.</td>
+</tr>
+<tr>
+<td>Bitkoin shaxsiy kalitida nega “oʻta yuqori aktiv oʻziga xosligi” bor?</td>
+<td>Oʻsha kalitsiz tangalarni harakatlantirib boʻlmaydi va uning oʻrniga yangisini yaratib beradigan joy ham yoʻq</td>
+<td>Muqobil vosita yoʻqligi uchun oʻtishda ham egalarning oʻzlari harakat qilishi kerak.</td>
+</tr>
+<tr>
+<td>Blok joyi bir xil boʻlganda imzolar kattalashsa-chi?</td>
+<td>Bitta blokka sigʻadigan tranzaksiyalar kamayib, komissiyalar oshadi</td>
+<td>Imzo tranzaksiya hajmining katta qismini egallasa, blokdagi tranzaksiyalar soni kamayadi.</td>
+</tr>
+<tr>
+<td>BIP-361 atrofidagi bahsning mohiyati?</td>
+<td>Zaif tangalarni muzlatish yoki oʻgʻirlanish xavfi ostida qoldirish</td>
+<td>Muzlatish mavjud tranzaksiyalarni bekor qiladigan birinchi yangilanish boʻlishi mumkinligi sababli “musodara” degan tanqid bor.</td>
+</tr>
+<tr>
+<td>Bybit hodisasida nima qulagan edi?</td>
+<td>Imzolovchilar koʻradigan ekran va inson (ijtimoiy muhandislik)</td>
+<td>Multiimzo matematikasi joyida edi, ammo imzolovchilar koʻradigan ekran kodi oʻzgartirilib, hamma aldandi.</td>
+</tr>
+</tbody>
+</table>
+</details>
+<h2>10-bob. Kvant kompyuter va Shor</h2>
+<p class="mute">Olib boruvchi qahramonlar: AbaBot, Meva pashshasi · Tahlil vositasi: Mosca tengsizligi · joriy qiymat · ssenariylar</p>
+
+<p><strong>Oʻquv maqsadlari</strong></p>
+<ol>
+<li>Shor va Grover nishonga oladigan obyektlarni farqlaydi</li>
+<li>Mantiqiy va fizik kubitlarni farqlaydi</li>
+<li>Mosca tengsizligi bilan oʻz maʼlumotlarining xavfini baholaydi</li>
+</ol>
+<p><strong>Dars tartibi (50 daqiqa)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Vaqt</th>
+<th>Faoliyat</th>
+<th>Materiallar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0~5 daqiqa</td>
+<td>Asosiy savolni berish: “Kvant kompyuteri qachon va nimani buzadi? Nega hoziroq tayyorlanish kerak?”</td>
+<td>Bosh qism · 3 qatorli xulosa</td>
+</tr>
+<tr>
+<td>5~30 daqiqa</td>
+<td>Tajribani boshqargach, juftlikda muhokama</td>
+<td>RSA-2048 · ECC-256 ni buzish uchun kerakli fizik kubitlar bahosi (logarifmik oʻq) · Amaliyot (oʻrta): maʼlumot turini tanlab, x ni kiritib, y va z ni oʻzgartirish · 3D Mosca fazosi: x+y=z tekisligidan yuqorida boʻlsa — xavf</td>
+</tr>
+<tr>
+<td>30~40 daqiqa</td>
+<td>Bellashuv: tarafdor va qarshi jamoalarga boʻlinib dalil keltirish → Doktor hukmi bilan solishtirish</td>
+<td>Bellashuv qutisi</td>
+</tr>
+<tr>
+<td>40~50 daqiqa</td>
+<td>Test va “bugungi vazifa”dan bittasini belgilash</td>
+<td>Bosqich testlari · qizil quti</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Munozara savollari</strong></p>
+<ol>
+<li>z nomaʼlum boʻlganda eng oqilona qaror mezoni qanday?</li>
+<li>Kompaniyalarning kvant resurslari baholarini oshkor qilishi hujumchiga yordam beradimi yoki himoyachigami?</li>
+</ol>
+<details>
+<summary>Test javoblari va izohlarni ochish</summary>
+<table>
+<thead>
+<tr>
+<th>savol</th>
+<th>Toʻgʻri javob</th>
+<th>Izoh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shor algoritmi nimaga tahdid soladi?</td>
+<td>RSA va elliptik egri chiziqlar kabi ochiq kalitli shifrlarga</td>
+<td>Shor davriy tuzilishga ega faktorlash va diskret logarifm masalalarini yechadi. Simmetrik kalitlar va xeshlar faqat Groverning kvadrat ildizli tezlashuviga duch keladi.</td>
+</tr>
+<tr>
+<td>Yangiliklarda “1 million kubit”ni koʻrsangiz, avval nimani tekshirish kerak?</td>
+<td>Fizik kubitmi yoki mantiqiy kubitmi, qanday farazlarga asoslangan</td>
+<td>Bitta mantiqiy kubitga yuzlab fizik kubitlar kerak boʻlishi mumkin va farazlarga qarab baholar keskin farq qiladi.</td>
+</tr>
+<tr>
+<td>Kvantga tayyorgarlikda kalit almashinuvi nega imzodan oldin almashtiriladi?</td>
+<td>Bugun ushlab olingan shifrlangan matnni keyin ochish mumkinligi uchun (HNDL)</td>
+<td>Imzo kelajakda soxtalashtirilsa ham oʻtmishdagi hujjatlarni oʻzgartira olmaydi, ammo bugun eshitib olingan sirlar keyinroq ochiladi.</td>
+</tr>
+<tr>
+<td>x=10, y=5, z=12 boʻlsa, hukm qanday?</td>
+<td>Allaqachon 3 yil kech</td>
+<td>x+y = 15 &gt; z = 12. Maxfiylik muddati tugashidan oldin ochilishi mumkin.</td>
+</tr>
+<tr>
+<td>AQSh farmonida kalit almashinuvi va imzo uchun turli muddatlar qoʻyilganining sababiga eng yaqini?</td>
+<td>Bugun eshitib olinayotgan sirlarni himoya qiladigan kalit almashinuvi shoshilinchroq, imzoda esa oʻzgartiriladigan narsa koʻp boʻlib, uzoq vaqt oladi</td>
+<td>Kalit almashinuvi HNDL sababli shoshilinch, imzo uchun esa sertifikatlar, apparat taʼminoti va hatto blokcheynni ham oʻzgartirish kerak.</td>
+</tr>
+</tbody>
+</table>
+</details>
+<h2>11-bob. AI matematikka aylanganda</h2>
+<p class="mute">Olib boruvchi qahramonlar: Doktor, Haru · Tahlil vositasi: Bayes (mish-mishlarni tekshirish) · asimptotik murakkablik · marjinal xarajat</p>
+
+<p><strong>Oʻquv maqsadlari</strong></p>
+<ol>
+<li>AI ning kriptografiyaga hissasini uch turga ajratadi</li>
+<li>2^128 va 2^1000 ni oʻqib, “amaliy” soʻzining maʼnosini tushuntiradi</li>
+<li>Mish-mishlarni tekshirish roʻyxatini qoʻllaydi</li>
+</ol>
+<p><strong>Dars tartibi (50 daqiqa)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Vaqt</th>
+<th>Faoliyat</th>
+<th>Materiallar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0~5 daqiqa</td>
+<td>Asosiy savolni berish: “AI shifrni “hisoblash” bilan ochadimi yoki “matematika” bilanmi? Mish-mishlar qanday tekshiriladi?”</td>
+<td>Bosh qism · 3 qatorli xulosa</td>
+</tr>
+<tr>
+<td>5~30 daqiqa</td>
+<td>Tajribani boshqargach, juftlikda muhokama</td>
+<td>Panel: 2026-yildagi kashfiyotlar tezligi xronologiyasi · Tajriba: 2^n ni kundalik sonlar bilan solishtirish · 3D hujum xaritasi: eʼlon qilingan vaqt × nishon hajmi × log₂(ish hajmi) · Amaliyot (maʼruza): xayoliy yangilikka toʻrt bosqichni qoʻllab koʻrish</td>
+</tr>
+<tr>
+<td>30~40 daqiqa</td>
+<td>Bellashuv: tarafdor va qarshi jamoalarga boʻlinib dalil keltirish → Doktor hukmi bilan solishtirish</td>
+<td>Bellashuv qutisi</td>
+</tr>
+<tr>
+<td>40~50 daqiqa</td>
+<td>Test va “bugungi vazifa”dan bittasini belgilash</td>
+<td>Bosqich testlari · qizil quti</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Munozara savollari</strong></p>
+<ol>
+<li>AI kompaniyasi shifrdagi zaiflikni topganda, oshkor qilish va oshkor qilmaslik mezoni qanday boʻlishi kerak?</li>
+<li>Mashinada tekshirilgan isbot inson ekspertlarining tekshiruvini almashtira oladimi?</li>
+</ol>
+<details>
+<summary>Test javoblari va izohlarni ochish</summary>
+<table>
+<thead>
+<tr>
+<th>savol</th>
+<th>Toʻgʻri javob</th>
+<th>Izoh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-yilgi RSA faktorlash rekordida AI nima qildi?</td>
+<td>Mavjud algoritmni GPU ga koʻchirish boʻyicha kod ishlari</td>
+<td>Hisoblashni topshirish xarajatlarni pasaytiradi, ammo xarajatlarning oʻsish shakli (subeksponensial) oʻzgarmaydi.</td>
+</tr>
+<tr>
+<td>HAWK natijasining toʻgʻri izohi?</td>
+<td>Standart nomzodning samarali kalit hajmini yarmiga qisqartirdi, ammo HAWK-512 uchun hali ham 2^108 kerak</td>
+<td>HAWK qoʻshimcha imzo nomzodi edi va katta parametrlar hali ham amaliy chegaradan oshib ketadi.</td>
+</tr>
+<tr>
+<td>Formal verifikatsiya (Lean) nimani tasdiqlay olmaydi?</td>
+<td>Isbotlangan teorema bayoni biz bilmoqchi boʻlgan savol bilan bir xilmi</td>
+<td>Mashina isbot bayonga mos kelishini tekshiradi, ammo bayon toʻgʻri savolmi — buni inson hal qiladi.</td>
+</tr>
+<tr>
+<td>“Nazariy hujum” va “amaliy hujum”ni ajratadigan eng mos mezon qaysi?</td>
+<td>Haqiqiy parametrlarda kerak boʻladigan ish hajmi real resurslar bilan amalga oshadimi</td>
+<td>Asimptotik jihatdan tez boʻlsa ham, haqiqiy oʻlchamda 2^1000 kerak boʻlsa, bu amaliy tahdid emas.</td>
+</tr>
+<tr>
+<td>Mish-mishni tekshirishning toʻrt bosqichi toʻgʻri tartibi qaysi?</td>
+<td>Eʼlon qilish → qayta takrorlash → mustaqil koʻrib chiqish → standart tashkilot tavsiyasi</td>
+<td>Asl matn eʼlon qilinmasa, qolganlarini tekshirib boʻlmaydi.</td>
+</tr>
+<tr>
+<td>Eʼlon qilingan AI kriptografiya tadqiqoti misolida insonning roli sifatida toʻgʻri kelmaydigani qaysi?</td>
+<td>Inson hech qanday rol oʻynamagan</td>
+<td>Inson yoʻnalish, resurs va tekshiruvni, AI esa gipoteza yaratish va sinovni oʻz zimmasiga olgan.</td>
+</tr>
+</tbody>
+</table>
+</details>
+<h2>12-bob. Standartlar va muddatlar</h2>
+<p class="mute">Boshlovchilar: Moa, Sia · Tahlil vositasi: institutsional dizayn · muvofiqlashtirish muammosi va fokus nuqtasi</p>
+
+<p><strong>Oʻquv maqsadlari</strong></p>
+<ol>
+<li>Tavsiya etilmaslik va taqiqni farqlaydi</li>
+<li>AQSh va Koreya muddatlarini bitta xronologiyaga joylaydi</li>
+<li>Oʻz brauzerining kalit almashinuvi usulini tekshiradi</li>
+</ol>
+<p><strong>Dars tartibi (50 daqiqa)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Vaqt</th>
+<th>Faoliyat</th>
+<th>Materiallar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0~5 daqiqa</td>
+<td>Asosiy savolni berish: “Kim, qachongacha, nimaga almashtirishni talab qilyapti?”</td>
+<td>Bosh qism · 3 qatorli xulosa</td>
+</tr>
+<tr>
+<td>5~30 daqiqa</td>
+<td>Tajribani boshqargach, juftlikda muhokama</td>
+<td>Muddatlar xronologiyasi — 5 ta yoʻlak, sanani surib koʻrish · 3D oʻtish ustuvorligi: maʼlumotlar umri × almashtirish qiyinligi × tashqi taʼsirga ochiqlik (simulyatsiya inventarizatsiyasi)</td>
+</tr>
+<tr>
+<td>30~40 daqiqa</td>
+<td>Bellashuv: tarafdor va qarshi jamoalarga boʻlinib dalil keltirish → Doktor hukmi bilan solishtirish</td>
+<td>Bellashuv qutisi</td>
+</tr>
+<tr>
+<td>40~50 daqiqa</td>
+<td>Test va “bugungi vazifa”dan bittasini belgilash</td>
+<td>Bosqich testlari · qizil quti</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Munozara savollari</strong></p>
+<ol>
+<li>Koreyaning oʻz algoritmlariga (KpqC) ega boʻlishining foydasi va xarajati (moslik) qanday?</li>
+<li>Kompaniyalarni hukumatdan erta muddat belgilashga nima undaydi?</li>
+</ol>
+<details>
+<summary>Test javoblari va izohlarni ochish</summary>
+<table>
+<thead>
+<tr>
+<th>savol</th>
+<th>Toʻgʻri javob</th>
+<th>Izoh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NISTda “eskirgan (deprecated)” va “taqiqlangan (disallowed)” farqi nima?</td>
+<td>Eskirgan deb belgilanganini xavfni oʻz zimmasiga olib ishlatish mumkin, taqiqlanganini esa ishlatib boʻlmaydi</td>
+<td>IR 8547 bosqichlarni 2030-yildan keyin eskirgan, 2035-yildan keyin taqiqlangan deb ajratdi.</td>
+</tr>
+<tr>
+<td>14412-son Prezident farmonida kalit almashinuviga oʻtish muddati qachon?</td>
+<td>2030-yil 31-dekabr</td>
+<td>Yuqori qiymatli va yuqori taʼsirli tizimlarda kalit almashinuvi 2030-yil oxirigacha, imzo esa 2031-yil oxirigacha.</td>
+</tr>
+<tr>
+<td>Yirik texnologiya kompaniyalari oʻzlari belgilagan oʻtish maqsad yili qaysi?</td>
+<td>2029-yil</td>
+<td>Hukumat muddatidan oldinroq — 2029-yil.</td>
+</tr>
+<tr>
+<td>Gibrid kalit almashinuvining afzalligi nima?</td>
+<td>Anʼanaviy usul yoki kvantga bardoshli usuldan biri buzilsa ham xavfsiz qoladi</td>
+<td>Ikki usulda yaratilgan sirlar birga ishlatiladi, shuning uchun ikkalasi ham buzilgandagina himoya yorib oʻtiladi.</td>
+</tr>
+<tr>
+<td>Koreyaning 4 ta kvantga bardoshli kriptografiya algoritmidan qaysilari kalit almashinuvi algoritmi?</td>
+<td>SMAUG-T va NTRU+</td>
+<td>HAETAE va AIMer — imzo, SMAUG-T va NTRU+ — kalit almashinuvi.</td>
+</tr>
+<tr>
+<td>Tashkilotning kvantga oʻtishdagi asosiy qadamlari orasida eng birinchi nima qilinadi?</td>
+<td>Qayerda qanday shifr ishlatilayotgani boʻyicha inventarizatsiya tuziladi</td>
+<td>Nima ishlatilayotganini bilmasangiz, ustuvorlikni ham belgilay olmaysiz.</td>
+</tr>
+</tbody>
+</table>
+</details>
+<h2>13-bob. Jinoyatchi hisob-kitob qiladi</h2>
+<p class="mute">Boshlovchilar: AbaBot, X1~X3 · Tahlil vositasi: Bekker modeli · tranzaksiya xarajatlari · tashqi effektlar</p>
+
+<p><strong>Oʻquv maqsadlari</strong></p>
+<ol>
+<li>Becker modelining beshta oʻzgaruvchisini tushuntiradi</li>
+<li>Zarar statistikasini hisoblash mezoni va maxraj bilan birga oʻqiydi</li>
+<li>Hujum yoʻllari boʻyicha xarajatlarni solishtiradi</li>
+</ol>
+<p><strong>Dars tartibi (50 daqiqa)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Vaqt</th>
+<th>Faoliyat</th>
+<th>Materiallar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0~5 daqiqa</td>
+<td>Asosiy savolni berish: “Nega jinoyatchi qulfni buzishdan koʻra kalitni oʻgʻirlaydi? AI bu hisobni qanday oʻzgartiradi?”</td>
+<td>Bosh qism · 3 qatorli xulosa</td>
+</tr>
+<tr>
+<td>5~30 daqiqa</td>
+<td>Tajribani boshqargach, juftlikda muhokama</td>
+<td>Mashq (oʻrta): beshta tutqichni burab, kutilgan foyda va sezgirlikni koʻrish (namunaviy qiymatlar) · FBI IC3 2025 — xabar qilingan zarar tarkibi (100 mln dollar birligida) · 3D hujum yoʻllari fazosi: log(xarajat) × muvaffaqiyat ehtimoli × qoʻlga tushish ehtimoli (namunaviy) · Mashq (boshlangʻich): soxta xabarni aniqlash (namunaviy xabarlar)</td>
+</tr>
+<tr>
+<td>30~40 daqiqa</td>
+<td>Bellashuv: tarafdor va qarshi jamoalarga boʻlinib dalil keltirish → Doktor hukmi bilan solishtirish</td>
+<td>Bellashuv qutisi</td>
+</tr>
+<tr>
+<td>40~50 daqiqa</td>
+<td>Test va “bugungi vazifa”dan bittasini belgilash</td>
+<td>Bosqich testlari · qizil quti</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Munozara savollari</strong></p>
+<ol>
+<li>Jazoni kuchaytirish va qoʻlga olish darajasini oshirishdan qaysi biri kiberjinoyatga qarshi samaraliroq?</li>
+<li>Agar AI firibgarlikni shaxsiylashtirish xarajatini kamaytirsa, himoya tomonidagi AI nimani kamaytirishi kerak?</li>
+</ol>
+<details>
+<summary>Test javoblari va izohlarni ochish</summary>
+<table>
+<thead>
+<tr>
+<th>savol</th>
+<th>Toʻgʻri javob</th>
+<th>Izoh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>p=1% boʻlganda jazo f ni ikki baravar oshirsa ham kutilgan foyda deyarli kamaymasligining sababi nima?</td>
+<td>Jazoning taʼsiri p·f, p esa juda kichik</td>
+<td>Kutilgan jazo p va f ning koʻpaytmasi. Qoʻlga tushish ehtimoli past boʻlsa, jazo hajmining taʼsiri kichik.</td>
+</tr>
+<tr>
+<td>Sekin xesh (1-bob) jinoyatning qaysi xarajatini oshiradi?</td>
+<td>Texnik (hisoblash) xarajati</td>
+<td>Bir marta taxmin qilib tekshirishning hisoblash xarajatini oshirib, c ni koʻtaradi.</td>
+</tr>
+<tr>
+<td>Generativ AI Herlining “saralash effekti”ni nega zaiflashtiradi?</td>
+<td>Shaxsiylashtirilgan firibgarlik matnlarini deyarli tekin va ommaviy yaratish mumkin boʻlgani uchun</td>
+<td>Shaxsiylashtirish arzonlashsa, qoʻpol xatlar bilan saralab olish zarurati kamayadi.</td>
+</tr>
+<tr>
+<td>Xizmat sifatidagi jinoyat bozori kirish toʻsigʻini qanday pasaytiradi?</td>
+<td>Texnik xarajatni autsorsing mahsulotiga aylantiradi</td>
+<td>Vositalar, maʼlumotlar va pul yuvish xizmatlarini sotib olish mumkin boʻlsa, oʻzida texnik mahorat boʻlmasa ham jinoyat boshlash mumkin.</td>
+</tr>
+<tr>
+<td>IC3 statistikasini oʻqishda nimaga eʼtibor berish kerak?</td>
+<td>Faqat xabar qilingan zararlar sanaladi, shuning uchun haqiqiy zarardan kam boʻlishi mumkin</td>
+<td>Maxraj — AQShdagi ariza beruvchilar, toifalar esa bir-birini qoplashi mumkin.</td>
+</tr>
+<tr>
+<td>Bekker modelidagi qaysi oʻzgaruvchini shaxs eng bevosita oʻzgartira oladi?</td>
+<td>Muvaffaqiyat ehtimoli π (tasdiqlash tartibi, passkey)</td>
+<td>Jazo va qoʻlga olish — tizim zimmasida, shaxs esa aldanmaslik tartibi orqali π ni pasaytira oladi.</td>
+</tr>
+</tbody>
+</table>
+</details>
+<h2>14-bob. Xavfning uch qatlami va kuchaytirish halqasi</h2>
+<p class="mute">Boshlovchilar: Doktor, AbaBot · Tahlil vositasi: hodisa tadqiqi (event study) · narrativ iqtisodiyot · Bayes yondashuvi</p>
+
+<p><strong>Oʻquv maqsadlari</strong></p>
+<ol>
+<li>Uch qatlamni misollar orqali farqlaydi</li>
+<li>Kuchaytirish halqasini rasm orqali tushuntiradi</li>
+<li>Uchta ssenariyni qatlamlar boʻyicha koʻrsatkichlar bilan juftlaydi</li>
+</ol>
+<p><strong>Dars tartibi (50 daqiqa)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Vaqt</th>
+<th>Faoliyat</th>
+<th>Materiallar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0~5 daqiqa</td>
+<td>Asosiy savolni berish: “Texnik hodisa qanday qilib bozor va institutlar hodisasiga aylanadi? Nimaga qarab buni oldindan bilish mumkin?”</td>
+<td>Bosh qism · 3 qatorli xulosa</td>
+</tr>
+<tr>
+<td>5~30 daqiqa</td>
+<td>Tajribani boshqargach, juftlikda muhokama</td>
+<td>Mashq (boshlangʻich): 6 ta namunaviy maqola sarlavhasini uch qatlamga joylashtirish · Tajriba: bir aylanishdagi kuchaytirish koeffitsiyentini oʻzgartirib, uch aylanish yurgizib koʻrish (namunaviy) · Qatlamlar boʻyicha koʻrsatkichlar paneli — ssenariy tugmalarini bosib koʻring · 3D ssenariy fazosi: texnologik taraqqiyot tezligi × oʻtish tezligi × bozor ishonchi (namunaviy koordinatalar)</td>
+</tr>
+<tr>
+<td>30~40 daqiqa</td>
+<td>Bellashuv: tarafdor va qarshi jamoalarga boʻlinib dalil keltirish → Doktor hukmi bilan solishtirish</td>
+<td>Bellashuv qutisi</td>
+</tr>
+<tr>
+<td>40~50 daqiqa</td>
+<td>Test va “bugungi vazifa”dan bittasini belgilash</td>
+<td>Bosqich testlari · qizil quti</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Munozara savollari</strong></p>
+<ol>
+<li>Rasmiy muddatlar qoʻrquvni kamaytiradimi yoki kuchaytiradimi?</li>
+<li>Agar AI xulosalari va tavsiyalari hikoyalarning tarqalish tezligini oʻzgartirsa, faktlarni qayerda tekshirish kerak?</li>
+</ol>
+<details>
+<summary>Test javoblari va izohlarni ochish</summary>
+<table>
+<thead>
+<tr>
+<th>savol</th>
+<th>Toʻgʻri javob</th>
+<th>Izoh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“Salt qoʻshilmagan xesh → sizib chiqqan parol bilan kirish → jarima” zanjirida 2-qatlamga qaysi biri toʻgʻri keladi?</td>
+<td>Sizib chiqqan parol bilan tizimga kirish</td>
+<td>Darvoza (login) yorib oʻtilgan bosqich — 2-qatlam.</td>
+</tr>
+<tr>
+<td>Qaysi biri kuchaytirish halqasini uzadigan vosita emas?</td>
+<td>Qoʻrquv uygʻotuvchi sarlavhalarni tezroq ulashish</td>
+<td>Faktlarni tekshirish, darvozani mustahkamlash va muddatlarni eʼlon qilish koeffitsiyentni 1 dan pastga tushiradi.</td>
+</tr>
+<tr>
+<td>“Kvant bitkoinni buzadi” degan gap nega tez tarqalishiga bu qism qanday sabab keltirgan?</td>
+<td>Qisqa, qoʻrqinchli, raddiyasi esa uzun</td>
+<td>Shiller nuqtai nazaridan, tarqalish faktning kattaligidan alohida harakatlanishi mumkin.</td>
+</tr>
+<tr>
+<td>Hodisa tadqiqida birinchi navbatda qaysi savolni berish kerak?</td>
+<td>Shu davrda boshqa hodisalar boʻlmadimi</td>
+<td>Bir vaqtga toʻgʻri kelgan hodisalar boʻlsa, taʼsirni bitta sababga bogʻlab boʻlmaydi.</td>
+</tr>
+<tr>
+<td>“Birjalar kvantga bardoshli manzillarga oʻtish haqida eʼlon bermayapti, BIP toʻxtab turibdi, zarar statistikasi oʻsyapti” degan signallar qaysi ssenariy tomonida?</td>
+<td>(C) Kechikkan oʻtish</td>
+<td>Darvoza qimirlamasa va kechikuvchi zarar koʻrsatkichlari oʻssa, bu kechikish ssenariysining signalidir.</td>
+</tr>
+<tr>
+<td>Bu qism shaxsga qaysi qatlamni topshirgan?</td>
+<td>2-daraja shaxs va darvoza</td>
+<td>Shaxs uchun eng samaralisi — passkey va tasdiqlash tartibi bilan darvozani qoʻriqlash.</td>
+</tr>
+</tbody>
+</table>
+</details>
+<h2>Yakun. Qulf oʻzgarsa ham, kalit inson qoʻlida</h2>
+<p class="mute">Boshlovchilar: hamma · Tahlil vositasi: toʻrt vositani qayta koʻrib chiqish</p>
+
+<p><strong>Oʻquv maqsadlari</strong></p>
+<ol>
+<li>Butun kitobning toʻrt vositasini bitta jadvalda jamlaydi</li>
+<li>Oʻz rolida (shaxs, tashkilot, jamiyat) uchta vazifani tanlaydi</li>
+</ol>
+<p><strong>Dars tartibi (50 daqiqa)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Vaqt</th>
+<th>Faoliyat</th>
+<th>Materiallar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0~5 daqiqa</td>
+<td>Asosiy savolni berish: “Shifrlar oʻzgarayotgan davrda shaxs, tashkilot va jamiyat har biri nimani qoʻlda tutib turishi kerak?”</td>
+<td>Bosh qism · 3 qatorli xulosa</td>
+</tr>
+<tr>
+<td>5~30 daqiqa</td>
+<td>Tajribani boshqargach, juftlikda muhokama</td>
+<td>3D kitob xaritasi: xavf qatlami × vosita × oʻquvchi roli — nuqtalarni bosib koʻring · Mening kalitlarim tekshiruv roʻyxati — birma-bir “ha”ga aylantiring · Qatlamlar boʻyicha koʻrsatkichlar paneli — ssenariy tugmalarini bosib koʻring · 3D sohalar xaritasi: soha × birinchi chiqqan qism × yoritilgan qismlar soni · Maqola sarlavhalarini uch qatlamga ajratish · Ikki kirishning SHA-256 taqqoslash · Shubhali xabarni tanlash · Uzunlik·belgilar turi·saqlash usuli·GPU soni · x + y &gt; z ? · Bekker hisob varagʻi · EKUB bilan ikki kalitni ochish</td>
+</tr>
+<tr>
+<td>30~40 daqiqa</td>
+<td>Bellashuv: tarafdor va qarshi jamoalarga boʻlinib dalil keltirish → Doktor hukmi bilan solishtirish</td>
+<td>Bellashuv qutisi</td>
+</tr>
+<tr>
+<td>40~50 daqiqa</td>
+<td>Test va “bugungi vazifa”dan bittasini belgilash</td>
+<td>Bosqich testlari · qizil quti</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Munozara savollari</strong></p>
+<ol>
+<li>Qulf va kalitdan hozir bizning tashkilotimizda qaysi biri zaifroq?</li>
+<li>Seriyadagi toʻrt vositadan qaysi biri keyingi hodisani tushunishda eng foydali?</li>
+</ol>
+<details>
+<summary>Test javoblari va izohlarni ochish</summary>
+<table>
+<thead>
+<tr>
+<th>savol</th>
+<th>Toʻgʻri javob</th>
+<th>Izoh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bu turkum aytayotgan “moslashuvchanlik” nega kerak?</td>
+<td>Yangi qulf ham abadiy emas, uni yana almashtirishga toʻgʻri kelishi mumkin</td>
+<td>Noyabrdagi panjara natijasi kabi, yangi qulflarga ham nazariy hujumlar chiqadi.</td>
+</tr>
+<tr>
+<td>IC3 2025 statistikasida “shifrni buzish” zarar toifasi yoʻqligi nimani anglatadi?</td>
+<td>Jinoyatchi qulfni buzishdan koʻra kalitni qoʻlga kiritishdek arzon yoʻlni tanlaydi</td>
+<td>Bekker modeli boʻyicha firibgarlik va oʻzini boshqa shaxs qilib koʻrsatish xarajati shifrni buzishdan ancha arzon.</td>
+</tr>
+<tr>
+<td>“Bitta yangilik bilan qarorni agʻdarmang, oz-ozdan tuzating” — bu qaysi vositaning bir qatorli xulosasi?</td>
+<td>Bayes yondashuvi</td>
+<td>Bayes yangilanishi har bir dalil bilan ishonchni oz-ozdan tuzatadi.</td>
+</tr>
+<tr>
+<td>Kvant kompyuterdan qatʼi nazar, bugun shaxs zararini kamaytirish uchun bu qism keltirmagan narsa qaysi?</td>
+<td>2035-yilgacha kutish</td>
+<td>Shaxsiy kalitlarni boshqarish va tasdiqlash tartibi hoziroq samara beradi.</td>
+</tr>
+<tr>
+<td>Tekshiruv roʻyxati natijalari qayerda saqlanadi?</td>
+<td>Faqat shu brauzerda qoladi va hech qayerga yuborilmaydi</td>
+<td>Bu turkumdagi tajribalar kiritilgan qiymatlarni serverga yubormaydi.</td>
+</tr>
+<tr>
+<td>Bu turkum hali tasdiqlay olmagani uchun raqam bilan yozmagan narsa qaysi?</td>
+<td>3-dekabrdagi bitkoin pasayish foizi</td>
+<td>Birlamchi hujjat yoki oʻzaro tekshiruvi boʻlmagan raqamlar matnda raqam bilan yozilmadi.</td>
+</tr>
+</tbody>
+</table>
+</details><!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Bilimlar indeksi — bu sahifadan izlab topish</h2>
+<p class="kgx-sub">Bu sahifadagi tushunchalar, usullar, biologik muqobillar, daʼvolar va ochiq savollar bir joyga jamlandi. Qidiring, elementni bosib qoʻshni bogʻlanishlarni koʻring, "Izohni koʻrish" orqali asosiy matnga qayting.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontologiya va bibliografiya toʻplami — bu sahifadagi bilimni olib ketish</h2>
+<p class="kgx-sub">Bilimlar indeksini manbalari bilan fayl sifatida yuklab oling. Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV), bir nechta sahifani birlashtirish (kg.json) uchun.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "teach", "nodes": [{"id": "lab:method/fifty-minute-lesson", "type": "Method", "label": {"ko": "50분 수업 구성", "en": "50-minute lesson plan", "uz": "50 daqiqalik dars tuzilishi"}, "page": "teach", "anchor": "#main", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "도입 5분 → 실험 25분 → 대결 토론 10분 → 퀴즈·정리 10분으로 편마다 한 차시를 짜는 수업 흐름.", "uz": "Kirish 5 daqiqa → tajriba 25 daqiqa → Bellashuv munozarasi 10 daqiqa → test va xulosa 10 daqiqa: har bir qismni bitta darsga moslab tuzadigan dars oqimi."}, "family": "series", "match": [], "domain": ["crime"]}, {"id": "lab:concept/risk-three-layers", "type": "Concept", "label": {"ko": "위험의 세 층", "en": "Three layers of risk", "uz": "Xavfning uch qatlami"}, "page": "teach", "anchor": "#main", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "편마다 1차 기술·2차 신원과 관문·3차 제도와 시장 중 어느 층을 다루는지 표시하는 틀.", "uz": "Har bir qism 1-qatlam texnologiya, 2-qatlam shaxs va darvoza, 3-qatlam institutlar va bozordan qaysi birini yoritishini belgilaydigan ramka."}, "family": "series", "match": [], "domain": ["crime", "econ"]}, {"id": "crypt:plaintext-storage", "type": "Limitation", "label": {"ko": "평문 저장", "en": "Plaintext storage", "uz": "Ochiq matnda saqlash"}, "page": "teach", "anchor": "#main", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "비밀번호를 되돌릴 수 있는 형태로 갖고 있어 “비밀번호 찾기”로 원래 비밀번호를 보여 줄 수 있는 저장 방식.", "uz": "Parolni qaytarib olinadigan shaklda saqlab, “parolni tiklash” orqali asl parolni koʻrsata oladigan saqlash usuli."}, "family": "passwords", "match": [], "domain": ["crime", "data"]}, {"id": "crypt:password-hashing", "type": "Concept", "label": {"ko": "비밀번호 해싱", "en": "Password hashing", "uz": "Parolni xeshlash"}, "page": "teach", "anchor": "#main", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "되돌리는 열쇠가 없는 지문(해시)으로 비밀번호를 저장하는 방식.", "uz": "Parolni orqaga qaytarish kaliti boʻlmagan barmoq izi (xesh) koʻrinishida saqlash usuli."}, "family": "passwords", "match": [], "domain": ["crime", "data"]}, {"id": "crypt:salt", "type": "Concept", "label": {"ko": "솔트", "en": "Salt", "uz": "Salt"}, "page": "teach", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "사람마다 계산을 따로 하게 만들어 미리 만든 답안지를 무력화하는 값으로, 비밀로 숨길 필요는 없다.", "uz": "Har bir odam uchun hisobni alohida bajarishga majbur qilib, oldindan tayyorlangan javoblar jadvalini befoyda qiladigan qiymat; uni sir saqlash shart emas."}, "family": "passwords", "match": [], "domain": ["crime", "data"]}, {"id": "lab:concept/rainbow-table", "type": "Limitation", "label": {"ko": "레인보우 테이블", "en": "Rainbow table", "uz": "Kamalak jadvali"}, "page": "teach", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "미리 계산해 둔 답안지로 해시를 되돌려 맞춰 보는 방법.", "uz": "Oldindan hisoblab qoʻyilgan javoblar jadvali yordamida xeshni orqaga qaytarib moslashtirish usuli."}, "family": "passwords", "match": [], "domain": ["crime"]}, {"id": "crypt:slow-hash", "type": "Concept", "label": {"ko": "느린 해시", "en": "Slow hash", "uz": "Sekin xesh"}, "page": "teach", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "로그인 한 번에는 티가 안 나지만 수십억 번 맞춰 보는 공격자에게만 큰 비용이 되도록 일부러 느리게 만든 해시.", "uz": "Bitta kirishda sezilmaydi, lekin milliardlab marta taxmin qiladigan hujumchi uchungina katta xarajatga aylanishi uchun ataylab sekin qilingan xesh."}, "family": "passwords", "match": [], "domain": ["crime", "econ"]}, {"id": "crypt:credential-stuffing", "type": "Limitation", "label": {"ko": "크리덴셜 스터핑", "en": "Credential stuffing", "uz": "Credential stuffing"}, "page": "teach", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "다른 곳에서 털린 원문 비밀번호를 그대로 넣는 공격으로, 서비스의 느린 해시가 소용없다.", "uz": "Boshqa joyda sizib chiqqan asl parollarni oʻzicha kiritadigan hujum; xizmatning sekin xeshi bunda foyda bermaydi."}, "family": "passwords", "match": [], "domain": ["crime"]}, {"id": "lab:concept/separation-of-duties", "type": "Concept", "label": {"ko": "직무 분리", "en": "Separation of duties", "uz": "Vazifalarni ajratish"}, "page": "teach", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "한 사람이 처음부터 끝까지 할 수 없게 해 매수·공모가 필요하도록 범죄 비용을 올리는 통제.", "uz": "Bir kishi ishni boshidan oxirigacha bajara olmasligini taʼminlab, pora yoki til biriktirishni talab qilish orqali jinoyat xarajatini oshiradigan nazorat."}, "family": "crime", "match": [], "domain": ["crime", "econ"]}, {"id": "lab:concept/chinese-wall", "type": "Concept", "label": {"ko": "차이니스 월", "en": "Chinese wall model", "uz": "Xitoy devori"}, "page": "teach", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "이미 본 자료에 따라 같은 충돌 집합의 다른 회사 자료가 막히는 접근 통제 모형.", "uz": "Oldin koʻrgan maʼlumotlarga qarab, oʻsha manfaatlar toʻqnashuvi guruhidagi boshqa kompaniya maʼlumotlari yopiladigan kirishni nazorat qilish modeli."}, "family": "crime", "match": [], "domain": ["crime"]}, {"id": "lab:concept/pseudonymization", "type": "Concept", "label": {"ko": "가명정보", "en": "Pseudonymized data", "uz": "Taxallusli maʼlumot"}, "page": "teach", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "추가 정보가 있으면 다시 알아볼 수 있어 여전히 개인정보로 보호되는 정보(익명정보와 대비).", "uz": "Qoʻshimcha maʼlumot boʻlsa, shaxsni qayta aniqlash mumkin boʻlgani uchun hali ham shaxsiy maʼlumot sifatida himoyalanadigan maʼlumot (anonim maʼlumotdan farqli)."}, "family": "crime", "match": [], "domain": ["crime", "data"]}, {"id": "stats:k-anonymity", "type": "Concept", "label": {"ko": "k-익명성(신규 제안)", "en": "k-anonymity", "uz": "k-anonimlik (yangi taklif)"}, "page": "teach", "anchor": "#main", "level": 3, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "같은 속성 묶음(동치류)에 몇 명이 있는지로 특정 위험을 재는 기준으로, k=1이면 그 한 사람을 가리킨다.", "uz": "Bir xil atributlar guruhida (ekvivalentlik sinfi) necha kishi borligiga qarab aniqlanish xavfini oʻlchaydigan mezon; k=1 boʻlsa, oʻsha bir kishini koʻrsatadi."}, "family": "stats", "match": [], "domain": ["stats", "crime"]}, {"id": "crypt:auth-factors", "type": "Concept", "label": {"ko": "인증 세 요소", "en": "Three authentication factors", "uz": "Autentifikatsiyaning uch omili"}, "page": "teach", "anchor": "#main", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "아는 것·가진 것·나 자체로 본인을 증명하며, 생체는 유출되면 바꿀 수 없다.", "uz": "Biladigan narsangiz, egalik qiladigan narsangiz va oʻzingiz bilan shaxsingizni isbotlaysiz; biometrik maʼlumot sizib chiqsa, uni almashtirib boʻlmaydi."}, "family": "authentication", "match": [], "domain": ["crime"]}, {"id": "crypt:totp", "type": "Concept", "label": {"ko": "TOTP", "en": "Time-based one-time password"}, "page": "teach", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "같은 비밀 키와 30초 시각 구간으로 휴대폰과 서버가 같은 숫자를 만드는 일회용 비밀번호.", "uz": "Bir xil maxfiy kalit va 30 soniyalik vaqt oraligʻi yordamida telefon va server bir xil raqamni hosil qiladigan bir martalik parol."}, "family": "authentication", "match": [], "domain": ["crime", "math"]}, {"id": "crypt:passkey", "type": "Concept", "label": {"ko": "패스키(WebAuthn)", "en": "Passkey (WebAuthn)", "uz": "Passkey (WebAuthn)"}, "page": "teach", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "서명이 진짜 사이트 주소와 묶여 있고 서버에는 공개키만 있어 피싱에 강한 로그인.", "uz": "Imzo haqiqiy sayt manziliga bogʻlangan va serverda faqat ochiq kalit saqlanadigan, fishingga chidamli kirish usuli."}, "family": "authentication", "match": [], "domain": ["crime"]}, {"id": "lab:concept/far-frr", "type": "Concept", "label": {"ko": "FAR과 FRR", "en": "False acceptance and false rejection rates", "uz": "FAR va FRR"}, "page": "teach", "anchor": "#main", "level": 3, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "생체 인증 기준을 엄격하게 하면 남을 받아들이는 비율은 줄고 나를 거부하는 비율은 느는 맞교환 관계.", "uz": "Biometrik autentifikatsiya mezoni qatʼiylashtirilsa, begonani qabul qilish ulushi kamayadi, sizni rad etish ulushi esa oshadi — bu oʻzaro almashuv munosabati."}, "family": "authentication", "match": [], "domain": ["crime", "stats"]}, {"id": "lab:concept/information-bits", "type": "Concept", "label": {"ko": "정보량(비트)", "en": "Information in bits", "uz": "Axborot miqdori (bit)"}, "page": "teach", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "후보가 절반으로 줄 때마다 1비트를 얻으며, 정보량은 log₂(1/p)로 잰다.", "uz": "Nomzodlar har safar ikki barobar kamayganda 1 bit olinadi; axborot miqdori log₂(1/p) bilan oʻlchanadi."}, "family": "crime", "match": [], "domain": ["stats", "math"]}, {"id": "stats:bayes-theorem", "type": "Concept", "label": {"ko": "베이즈 정리", "en": "Bayes theorem", "uz": "Bayes teoremasi"}, "page": "teach", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "단서마다 “이 사람일 확률”을 고쳐 조각 정보가 후보를 줄이는 과정을 설명한다.", "uz": "Har bir ishora bilan “aynan shu odam boʻlish ehtimoli”ni yangilab, parcha maʼlumotlar nomzodlarni qanday qisqartirishini tushuntiradi."}, "family": "stats", "match": [], "domain": ["stats"]}, {"id": "crime:reidentification", "type": "Concept", "label": {"ko": "재식별", "en": "Re-identification", "uz": "Qayta identifikatsiya"}, "page": "teach", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "흩어진 정보 조각으로 실제 사람을 찾는 일.", "uz": "Tarqoq maʼlumot parchalari orqali haqiqiy odamni topish."}, "family": "crime", "match": [], "domain": ["crime", "stats"]}, {"id": "crime:synthetic-identity", "type": "Concept", "label": {"ko": "합성 신원", "en": "Synthetic identity", "uz": "Sintetik shaxs"}, "page": "teach", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "흩어진 정보 조각으로 존재하지 않는 사람을 만드는 일.", "uz": "Tarqoq maʼlumot parchalaridan mavjud boʻlmagan odamni yaratish."}, "family": "crime", "match": [], "domain": ["crime"]}, {"id": "math:primes", "type": "Concept", "label": {"ko": "소수", "en": "Prime numbers", "uz": "Tub son"}, "page": "teach", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "1024비트 근처에서 비율은 약 710분의 1이지만 개수는 약 10^305개인, 희소하지만 부족하지 않은 수.", "uz": "1024 bit atrofida ulushi taxminan 710 dan 1, lekin soni taxminan 10^305 ta — siyrak, ammo kam emas sonlar."}, "family": "math", "match": [], "domain": ["math"]}, {"id": "crypt:key-generation", "type": "Concept", "label": {"ko": "난수와 키 생성", "en": "Randomness and key generation", "uz": "Tasodifiy sonlar va kalit yaratish"}, "page": "teach", "anchor": "#main", "level": 3, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "부팅 직후 난수가 부족하거나 소수를 특정 구조로 만들면 키가 겹치거나 약해진다(공유 소수 사건·ROCA).", "uz": "Yuklanishdan keyin darhol tasodifiy sonlar yetishmasa yoki tub sonlar maʼlum tuzilishda yaratilsa, kalitlar takrorlanadi yoki zaiflashadi (umumiy tub son hodisasi, ROCA)."}, "family": "public-key", "match": [], "domain": ["math", "crime"]}, {"id": "crypt:one-time-pad", "type": "Concept", "label": {"ko": "일회용 패드와 완전 비밀", "en": "One-time pad and perfect secrecy", "uz": "Bir martalik bloknot va mutlaq maxfiylik"}, "page": "teach", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "열쇠를 한 번만 쓰면 완전 비밀이 되지만 재사용하면 해독으로 이어진다.", "uz": "Kalitni faqat bir marta ishlatsangiz mukammal maxfiylik boʻladi, qayta ishlatsangiz esa shifr ochilishiga olib keladi."}, "family": "symmetric", "match": [], "domain": ["math", "crime"]}, {"id": "crypt:key-distribution", "type": "Concept", "label": {"ko": "키 배달 문제", "en": "Key distribution problem", "uz": "Kalit yetkazish muammosi"}, "page": "teach", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "1,000명이 서로 대칭키를 나누려면 n(n−1)/2 ≈ 50만 개의 열쇠가 필요하다.", "uz": "1,000 kishi oʻzaro simmetrik kalit almashishi uchun n(n−1)/2 ≈ 500,000 ta kalit kerak."}, "family": "symmetric", "match": [], "domain": ["math", "econ"]}, {"id": "crypt:diffie-hellman", "type": "Concept", "label": {"ko": "디피·헬먼", "en": "Diffie-Hellman", "uz": "Diffie-Hellman"}, "page": "teach", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "미리 열쇠를 나누지 않고 공개 통로로 같은 비밀을 만드는 방법.", "uz": "Oldindan kalit almashmasdan, ochiq kanal orqali bir xil sirni hosil qilish usuli."}, "family": "public-key", "match": [], "domain": ["math", "crime"]}, {"id": "crypt:rsa", "type": "Concept", "label": {"ko": "RSA", "en": "RSA"}, "page": "teach", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "공개된 곱 n을 이루는 두 소수가 뒷문(트랩도어)이 되는 공개키 암호.", "uz": "Eʼlon qilingan koʻpaytma n ni tashkil etuvchi ikki tub son yashirin eshik (trapdoor) vazifasini bajaradigan ochiq kalitli shifr."}, "family": "public-key", "match": [], "domain": ["math", "crime"]}, {"id": "crypt:digital-signatures", "type": "Concept", "label": {"ko": "전자서명", "en": "Digital signatures", "uz": "Elektron imzo"}, "page": "teach", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "비밀 키로 만들고 누구나 공개키로 확인하는 서명으로, 비트코인 소유를 증명한다.", "uz": "Maxfiy kalit bilan yaratiladigan va har kim ochiq kalit bilan tekshira oladigan imzo; u bitkoinga egalikni isbotlaydi."}, "family": "public-key", "match": [], "domain": ["math", "crime", "fin"]}, {"id": "crypt:elliptic-curve", "type": "Concept", "label": {"ko": "타원곡선 암호", "en": "Elliptic-curve cryptography", "uz": "Elliptik egri chiziqli kriptografiya"}, "page": "teach", "anchor": "#main", "level": 3, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "점 P를 k번 더한 Q에서 k를 찾기 어렵다는 타원곡선 이산로그 문제에 기댄 암호.", "uz": "P nuqtani k marta qoʻshib olingan Q dan k ni topish qiyin degan elliptik egri chiziq diskret logarifm muammosiga tayanadigan shifr."}, "family": "public-key", "match": [], "domain": ["math", "crime"]}, {"id": "crypt:lattice-lwe", "type": "Concept", "label": {"ko": "격자·LWE", "en": "Lattices and LWE", "uz": "Panjara · LWE"}, "page": "teach", "anchor": "#main", "level": 3, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "짧고 반듯한 좋은 기준 벡터가 비밀 키가 되고, 공개되는 나쁜 기저로는 가까운 점 찾기가 어려운 암호.", "uz": "Qisqa va tekis yaxshi bazis vektorlar maxfiy kalit boʻladigan, eʼlon qilinadigan yomon bazis bilan esa eng yaqin nuqtani topish qiyin boʻlgan shifr."}, "family": "lattice-pqc", "match": [], "domain": ["math", "crime"]}, {"id": "crypt:hash-chain", "type": "Concept", "label": {"ko": "해시 사슬", "en": "Hash chain", "uz": "Xesh zanjiri"}, "page": "teach", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "각 블록이 앞 블록의 해시를 품어 중간 기록을 바꾸면 그 뒤 모든 지문이 어긋나는 장부.", "uz": "Har bir blok oldingi blokning xeshini oʻz ichiga oladi, shuning uchun oradagi yozuvni oʻzgartirsangiz, undan keyingi barcha barmoq izlari mos kelmay qoladigan daftar."}, "family": "hash", "match": [], "domain": ["crime", "fin"]}, {"id": "lab:concept/brain-wallet", "type": "Limitation", "label": {"ko": "브레인 월렛", "en": "Brain wallet", "uz": "Brain wallet (miya hamyoni)"}, "page": "teach", "anchor": "#main", "level": 3, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "사람이 고른 문장으로 만든 지갑 키로, 후보가 적어 사전으로 맞춰 볼 수 있어 빨리 털린다.", "uz": "Inson tanlagan jumladan yaratilgan hamyon kaliti; nomzodlar kam boʻlgani uchun lugʻat bilan taxmin qilish mumkin va tez oʻgʻirlanadi."}, "family": "passwords", "match": [], "domain": ["crime", "fin"]}, {"id": "econ:transaction-costs", "type": "Concept", "label": {"ko": "거래비용(신규 제안)", "en": "Transaction costs", "uz": "Tranzaksiya xarajatlari (yangi taklif)"}, "page": "teach", "anchor": "#main", "level": 3, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "명령할 주체가 없는 시스템이 합의로 바꿀 때 드는 조정·검증·네트워킹 비용.", "uz": "Buyruq beradigan subyekt boʻlmagan tizim kelishuv asosida oʻzgarganda ketadigan muvofiqlashtirish, tekshirish va tarmoq xarajatlari."}, "family": "econ", "match": [], "domain": ["econ", "fin"]}, {"id": "crypt:shor-grover", "type": "Concept", "label": {"ko": "쇼어·그로버", "en": "Shor and Grover algorithms", "uz": "Shor · Grover"}, "page": "teach", "anchor": "#main", "level": 3, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "쇼어는 주기 구조가 있는 인수분해·이산로그를 풀고, 대칭키·해시는 그로버의 제곱근 가속만 받는다.", "uz": "Shor davriy tuzilishga ega faktorizatsiya va diskret logarifmni yechadi, simmetrik kalit va xeshlar esa faqat Groverning kvadrat ildizli tezlashuviga duch keladi."}, "family": "cryptanalysis-ai", "match": [], "domain": ["math", "crime"]}, {"id": "crypt:mosca-inequality", "type": "Concept", "label": {"ko": "모스카 부등식", "en": "Mosca inequality", "uz": "Mosca tengsizligi"}, "page": "teach", "anchor": "#main", "level": 3, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "x+y>z이면 비밀 유지 기간이 끝나기 전에 풀릴 수 있다는 판정식.", "uz": "x+y>z boʻlsa, sirni saqlash muddati tugashidan oldin ochilib qolishi mumkinligini koʻrsatadigan baholash formulasi."}, "family": "lattice-pqc", "match": [], "domain": ["crime", "math"]}, {"id": "crypt:hndl", "type": "Concept", "label": {"ko": "지금 훔치고 나중에 푼다", "en": "Harvest now, decrypt later", "uz": "Hozir oʻgʻirla, keyin och"}, "page": "teach", "anchor": "#main", "level": 3, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "오늘 가로챈 암호문을 나중에 풀 수 있어 키 교환을 서명보다 먼저 바꾸는 이유.", "uz": "Bugun ushlab olingan shifrlangan matnni keyinroq ochish mumkinligi — kalit almashinuvini imzodan oldin almashtirish sababi."}, "family": "cryptanalysis-ai", "match": [], "domain": ["crime"]}, {"id": "crypt:rumor-verification", "type": "Method", "label": {"ko": "루머 검증", "en": "Rumor verification", "uz": "Mish-mishlarni tekshirish"}, "page": "teach", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "공개 → 재현 → 독립 검토 → 표준기관 권고 네 단계로 암호 소문을 확인하는 절차.", "uz": "Eʼlon qilish → qayta takrorlash → mustaqil koʻrib chiqish → standart tashkilot tavsiyasi: shifr haqidagi mish-mishni toʻrt bosqichda tekshirish tartibi."}, "family": "cryptanalysis-ai", "match": [], "domain": ["crime", "stats"]}, {"id": "crypt:hybrid-kex", "type": "Concept", "label": {"ko": "하이브리드 키 교환", "en": "Hybrid key exchange", "uz": "Gibrid kalit almashinuvi"}, "page": "teach", "anchor": "#main", "level": 3, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "기존 방식과 양자내성 방식으로 만든 비밀을 함께 써 둘 다 깨져야 뚫리게 하는 키 교환.", "uz": "Anʼanaviy va kvantga bardoshli usullarda yaratilgan sirlarni birga ishlatib, ikkalasi ham buzilgandagina yorib oʻtiladigan kalit almashinuvi."}, "family": "lattice-pqc", "match": [], "domain": ["crime", "math"]}, {"id": "crypt:pqc-standards", "type": "Concept", "label": {"ko": "양자내성 표준", "en": "Post-quantum standards", "uz": "Kvantga chidamli standartlar"}, "page": "teach", "anchor": "#main", "level": 3, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "NIST 표준(SLH-DSA 등)과 한국형 4종(SMAUG-T·NTRU+·HAETAE·AIMer)처럼 양자 이후를 대비한 알고리즘 표준.", "uz": "NIST standartlari (SLH-DSA va boshqalar) va Koreyaning 4 ta algoritmi (SMAUG-T·NTRU+·HAETAE·AIMer) kabi kvantdan keyingi davrga tayyorlangan algoritm standartlari."}, "family": "lattice-pqc", "match": [], "domain": ["crime", "math"]}, {"id": "crime:expected-utility-crime", "type": "Concept", "label": {"ko": "범죄의 기대효용", "en": "Expected utility of crime", "uz": "Jinoyatning kutilgan foydaliligi"}, "page": "teach", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "베커 모형의 π·g − p·f − c로 범죄자의 기대이익을 계산하며, 개인은 확인 절차로 성공 확률 π를 낮출 수 있다.", "uz": "Bekker modelidagi π·g − p·f − c bilan jinoyatchining kutilgan foydasi hisoblanadi; shaxs tasdiqlash tartibi orqali muvaffaqiyat ehtimoli π ni pasaytira oladi."}, "family": "crime", "match": [], "domain": ["crime", "econ"]}, {"id": "lab:concept/amplification-loop", "type": "Concept", "label": {"ko": "증폭 고리", "en": "Amplification loop", "uz": "Kuchaytirish zanjiri"}, "page": "teach", "anchor": "#main", "level": 3, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "기술 사건이 공포 이야기로 번지고 사칭 사기의 미끼가 되는 고리로, 사실 확인·관문 강화·마감 공지가 계수를 1 아래로 낮춘다.", "uz": "Texnik hodisa qoʻrqinchli hikoyaga aylanib, oʻzini boshqa shaxs qilib koʻrsatuvchi firibgarlik uchun oʻljaga aylanadigan halqa; faktlarni tekshirish, darvozani mustahkamlash va muddatlarni eʼlon qilish koeffitsiyentni 1 dan pastga tushiradi."}, "family": "series", "match": [], "domain": ["crime", "econ"]}], "edges": [{"s": "crypt:plaintext-storage", "p": "lab:addressedBy", "o": "crypt:password-hashing", "anchor": "#main", "confidence": "high"}, {"s": "crypt:password-hashing", "p": "lab:hasLimitation", "o": "lab:concept/rainbow-table", "anchor": "#main", "confidence": "high"}, {"s": "lab:concept/rainbow-table", "p": "lab:addressedBy", "o": "crypt:salt", "anchor": "#main", "confidence": "high"}, {"s": "crypt:slow-hash", "p": "lab:partOf", "o": "crypt:password-hashing", "anchor": "#main", "confidence": "high"}, {"s": "crypt:password-hashing", "p": "lab:hasLimitation", "o": "crypt:credential-stuffing", "anchor": "#main", "confidence": "high"}, {"s": "crypt:credential-stuffing", "p": "lab:addressedBy", "o": "crypt:passkey", "anchor": "#main", "confidence": "medium"}, {"s": "crypt:slow-hash", "p": "lab:relatedTo", "o": "crime:expected-utility-crime", "anchor": "#main", "confidence": "high"}, {"s": "lab:concept/separation-of-duties", "p": "lab:relatedTo", "o": "crime:expected-utility-crime", "anchor": "#main", "confidence": "high"}, {"s": "lab:concept/chinese-wall", "p": "lab:contrastsWith", "o": "lab:concept/separation-of-duties", "anchor": "#main", "confidence": "medium"}, {"s": "lab:concept/pseudonymization", "p": "lab:hasLimitation", "o": "crime:reidentification", "anchor": "#main", "confidence": "high"}, {"s": "crime:reidentification", "p": "lab:evaluatedBy", "o": "stats:k-anonymity", "anchor": "#main", "confidence": "medium"}, {"s": "crypt:totp", "p": "lab:partOf", "o": "crypt:auth-factors", "anchor": "#main", "confidence": "high"}, {"s": "crypt:passkey", "p": "lab:partOf", "o": "crypt:auth-factors", "anchor": "#main", "confidence": "high"}, {"s": "lab:concept/far-frr", "p": "lab:partOf", "o": "crypt:auth-factors", "anchor": "#main", "confidence": "high"}, {"s": "crypt:digital-signatures", "p": "lab:prerequisiteOf", "o": "crypt:passkey", "anchor": "#main", "confidence": "high"}, {"s": "lab:concept/information-bits", "p": "lab:prerequisiteOf", "o": "crime:reidentification", "anchor": "#main", "confidence": "high"}, {"s": "stats:bayes-theorem", "p": "lab:prerequisiteOf", "o": "crime:reidentification", "anchor": "#main", "confidence": "high"}, {"s": "crime:reidentification", "p": "lab:contrastsWith", "o": "crime:synthetic-identity", "anchor": "#main", "confidence": "high"}, {"s": "math:primes", "p": "lab:prerequisiteOf", "o": "crypt:rsa", "anchor": "#main", "confidence": "high"}, {"s": "crypt:rsa", "p": "lab:hasLimitation", "o": "crypt:key-generation", "anchor": "#main", "confidence": "high"}, {"s": "crypt:one-time-pad", "p": "lab:hasLimitation", "o": "crypt:key-distribution", "anchor": "#main", "confidence": "high"}, {"s": "crypt:key-distribution", "p": "lab:addressedBy", "o": "crypt:diffie-hellman", "anchor": "#main", "confidence": "high"}, {"s": "crypt:diffie-hellman", "p": "lab:prerequisiteOf", "o": "crypt:rsa", "anchor": "#main", "confidence": "medium"}, {"s": "crypt:rsa", "p": "lab:prerequisiteOf", "o": "crypt:digital-signatures", "anchor": "#main", "confidence": "high"}, {"s": "crypt:elliptic-curve", "p": "lab:contrastsWith", "o": "crypt:lattice-lwe", "anchor": "#main", "confidence": "high"}, {"s": "crypt:digital-signatures", "p": "lab:prerequisiteOf", "o": "crypt:hash-chain", "anchor": "#main", "confidence": "medium"}, {"s": "lab:concept/brain-wallet", "p": "lab:relatedTo", "o": "crypt:credential-stuffing", "anchor": "#main", "confidence": "medium"}, {"s": "crypt:password-hashing", "p": "lab:prerequisiteOf", "o": "lab:concept/brain-wallet", "anchor": "#main", "confidence": "high"}, {"s": "econ:transaction-costs", "p": "lab:prerequisiteOf", "o": "crypt:pqc-standards", "anchor": "#main", "confidence": "medium"}, {"s": "crypt:shor-grover", "p": "lab:prerequisiteOf", "o": "crypt:hndl", "anchor": "#main", "confidence": "high"}, {"s": "crypt:rsa", "p": "lab:hasLimitation", "o": "crypt:shor-grover", "anchor": "#main", "confidence": "high"}, {"s": "crypt:elliptic-curve", "p": "lab:hasLimitation", "o": "crypt:shor-grover", "anchor": "#main", "confidence": "high"}, {"s": "crypt:hndl", "p": "lab:addressedBy", "o": "crypt:hybrid-kex", "anchor": "#main", "confidence": "high"}, {"s": "crypt:mosca-inequality", "p": "lab:prerequisiteOf", "o": "crypt:hndl", "anchor": "#main", "confidence": "high"}, {"s": "crypt:lattice-lwe", "p": "lab:partOf", "o": "crypt:pqc-standards", "anchor": "#main", "confidence": "high"}, {"s": "crypt:hybrid-kex", "p": "lab:partOf", "o": "crypt:pqc-standards", "anchor": "#main", "confidence": "high"}, {"s": "crime:synthetic-identity", "p": "lab:relatedTo", "o": "lab:concept/amplification-loop", "anchor": "#main", "confidence": "medium"}, {"s": "lab:concept/amplification-loop", "p": "lab:addressedBy", "o": "crypt:rumor-verification", "anchor": "#main", "confidence": "medium"}, {"s": "lab:method/fifty-minute-lesson", "p": "lab:relatedTo", "o": "lab:concept/risk-three-layers", "anchor": "#main", "confidence": "medium"}, {"s": "lab:concept/amplification-loop", "p": "lab:partOf", "o": "lab:concept/risk-three-layers", "anchor": "#main", "confidence": "high"}, {"s": "lab:concept/pseudonymization", "p": "lab:broader", "o": "lab:topic/privacy", "anchor": "#main", "confidence": "high"}, {"s": "stats:k-anonymity", "p": "lab:broader", "o": "lab:topic/privacy", "anchor": "#main", "confidence": "high"}, {"s": "crime:reidentification", "p": "lab:broader", "o": "lab:topic/privacy", "anchor": "#main", "confidence": "high"}, {"s": "stats:bayes-theorem", "p": "lab:broader", "o": "lab:topic/probability-statistics", "anchor": "#main", "confidence": "high"}, {"s": "lab:concept/information-bits", "p": "lab:broader", "o": "lab:topic/information-theory", "anchor": "#main", "confidence": "high"}, {"s": "crypt:one-time-pad", "p": "lab:broader", "o": "lab:topic/information-theory", "anchor": "#main", "confidence": "high"}, {"s": "lab:concept/far-frr", "p": "lab:broader", "o": "lab:topic/precision-recall", "anchor": "#main", "confidence": "medium"}, {"s": "crypt:lattice-lwe", "p": "lab:broader", "o": "lab:topic/linear-algebra", "anchor": "#main", "confidence": "medium"}], "topicLabels": {"lab:area/math": "수학 기초", "lab:topic/linear-algebra": "선형대수", "lab:topic/probability-statistics": "확률·통계", "lab:topic/calculus-optimization-math": "미적분과 최적화 수학", "lab:topic/information-theory": "정보 이론", "lab:area/ml-basics": "머신러닝 기초", "lab:topic/supervised-learning": "지도 학습", "lab:topic/unsupervised-learning": "비지도 학습 개념", "lab:topic/generalization": "일반화·과적합", "lab:topic/bias-variance": "편향-분산 균형", "lab:topic/data-splitting": "훈련·검증·시험 분리", "lab:topic/feature-engineering": "특징 공학", "lab:topic/rule-vs-learning": "규칙 기반 vs 학습 기반", "lab:area/classical": "고전 모델", "lab:topic/linear-regression": "선형 회귀", "lab:topic/logistic-regression": "로지스틱 회귀", "lab:topic/svm": "서포트 벡터 머신", "lab:topic/knn": "k-최근접 이웃", "lab:topic/decision-tree": "결정 트리", "lab:topic/naive-bayes": "나이브 베이즈", "lab:area/ensemble": "앙상블", "lab:topic/bagging": "배깅", "lab:topic/random-forest": "랜덤 포레스트", "lab:topic/boosting": "부스팅", "lab:topic/stacking": "스태킹", "lab:area/nn-basics": "신경망 기초", "lab:topic/weights-and-biases": "가중치와 편향", "lab:topic/perceptron": "퍼셉트론", "lab:topic/mlp": "다층 퍼셉트론", "lab:topic/activation-function": "활성화 함수", "lab:topic/loss-function": "손실 함수", "lab:topic/backpropagation": "역전파", "lab:topic/universal-approximation": "보편 근사 정리", "lab:area/optimization": "최적화", "lab:topic/gradient-descent": "경사하강법", "lab:topic/sgd-minibatch": "확률적 경사하강·미니배치", "lab:topic/momentum-adam": "모멘텀·Adam", "lab:topic/learning-rate-schedule": "학습률 조정", "lab:area/regularization": "정규화·일반화 기법", "lab:topic/weight-decay": "가중치 감쇠(L2)", "lab:topic/dropout": "드롭아웃", "lab:topic/early-stopping": "조기 종료", "lab:topic/normalization-layers": "정규화 층", "lab:topic/data-augmentation": "데이터 증강", "lab:area/vision": "합성곱·시각", "lab:topic/convolution": "합성곱·가중치 공유", "lab:topic/pooling": "풀링", "lab:topic/receptive-field": "수용 영역", "lab:topic/residual-connections": "잔차 연결", "lab:topic/object-detection": "객체 탐지", "lab:topic/segmentation": "분할", "lab:area/sequence": "시퀀스 모델", "lab:topic/rnn": "순환 신경망", "lab:topic/lstm-gru": "LSTM·GRU", "lab:topic/seq2seq": "시퀀스-투-시퀀스", "lab:topic/time-series": "시계열 예측", "lab:area/attention": "어텐션·트랜스포머", "lab:topic/attention-mechanism": "어텐션 메커니즘", "lab:topic/self-attention": "셀프 어텐션", "lab:topic/multi-head-attention": "멀티헤드 어텐션", "lab:topic/positional-encoding": "위치 인코딩", "lab:topic/transformer": "트랜스포머", "lab:area/language": "언어 모델·자연어 처리", "lab:topic/tokenization": "토큰화", "lab:topic/word-embedding": "단어 임베딩", "lab:topic/pretrained-lm": "사전학습 언어 모델", "lab:topic/transfer-learning": "전이 학습·파인튜닝", "lab:topic/lora": "LoRA·어댑터", "lab:topic/prompting": "프롬프팅", "lab:topic/rag": "검색 증강 생성", "lab:area/generative": "생성 모델", "lab:topic/autoencoder": "오토인코더", "lab:topic/vae": "변분 오토인코더", "lab:topic/gan": "적대적 생성 신경망", "lab:topic/diffusion": "확산 모델", "lab:topic/autoregressive-generation": "자기회귀 생성", "lab:area/representation": "표현 학습", "lab:topic/embedding-space": "임베딩 공간", "lab:topic/self-supervised": "자기지도 학습", "lab:topic/contrastive": "대조 학습", "lab:topic/sparse-representation": "희소 표현", "lab:topic/random-features": "무작위 특징", "lab:topic/multi-task-learning": "멀티태스크 학습", "lab:area/rl": "강화 학습", "lab:topic/mdp": "마르코프 결정 과정", "lab:topic/reward": "보상", "lab:topic/value-function": "가치 함수", "lab:topic/q-learning": "Q-러닝", "lab:topic/policy-gradient": "정책 경사", "lab:topic/exploration": "탐험과 활용", "lab:topic/reward-prediction-error": "보상 예측 오차", "lab:area/unsupervised": "비지도 기법", "lab:topic/clustering": "군집화", "lab:topic/pca": "주성분 분석", "lab:topic/tsne-umap": "t-SNE·UMAP", "lab:topic/density-estimation": "밀도 추정", "lab:topic/anomaly-detection": "이상 탐지", "lab:area/evaluation": "평가", "lab:topic/accuracy-metrics": "정확도·손실 지표", "lab:topic/precision-recall": "정밀도·재현율", "lab:topic/roc-auc": "ROC·AUC", "lab:topic/confusion-matrix": "혼동 행렬", "lab:topic/data-leakage": "데이터 누수", "lab:topic/ablation": "절제 실험", "lab:area/graph": "그래프 학습", "lab:topic/gnn": "그래프 신경망", "lab:topic/message-passing": "메시지 전달", "lab:topic/knowledge-graph": "지식 그래프", "lab:area/systems": "시스템·MLOps", "lab:topic/deployment": "배포", "lab:topic/distribution-shift": "분포 이동", "lab:topic/monitoring": "모니터링", "lab:topic/reproducibility": "재현성", "lab:area/responsible": "책임 있는 AI", "lab:topic/fairness": "공정성", "lab:topic/interpretability": "설명 가능성·해석", "lab:topic/ai-safety": "안전성", "lab:topic/privacy": "프라이버시", "lab:area/neuro": "신경과학과 AI", "lab:topic/biological-neuron": "생물 뉴런과 스파이크", "lab:topic/synaptic-plasticity": "시냅스 가소성", "lab:topic/connectome": "커넥톰", "lab:topic/sensory-processing": "감각 처리", "lab:topic/learning-memory-circuits": "학습·기억 회로", "lab:topic/circuit-methods": "신경 회로 실험 기법"}}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/teach","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"강의자용 가이드","schema:inLanguage":["ko"],"schema:dateCreated":"2026-12-05","schema:version":"1.1","dct:isPartOf":"자물쇠와 열쇠 연구실","schema:about":[{"@id":"lab:method/fifty-minute-lesson"},{"@id":"crypt:password-hashing"},{"@id":"crypt:auth-factors"},{"@id":"crypt:pqc-standards"},{"@id":"crime:expected-utility-crime"}],"schema:educationalLevel":"입문~중급","schema:learningResourceType":"interactive explainer","dct:source":[]},{"@id":"lab:method/fifty-minute-lesson","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"50분 수업 구성","@language":"ko"},{"@value":"50-minute lesson plan","@language":"en"}],"skos:definition":[{"@value":"도입 5분 → 실험 25분 → 대결 토론 10분 → 퀴즈·정리 10분으로 편마다 한 차시를 짜는 수업 흐름.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"series","lab:page":"teach","lab:anchor":"#main","lab:relatedTo":[{"@id":"lab:concept/risk-three-layers"}],"skos:related":[{"@id":"lab:concept/risk-three-layers"}]},{"@id":"lab:concept/risk-three-layers","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"위험의 세 층","@language":"ko"},{"@value":"Three layers of risk","@language":"en"}],"skos:definition":[{"@value":"편마다 1차 기술·2차 신원과 관문·3차 제도와 시장 중 어느 층을 다루는지 표시하는 틀.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"series","lab:page":"teach","lab:anchor":"#main"},{"@id":"crypt:plaintext-storage","@type":["lab:Limitation","skos:Concept"],"skos:prefLabel":[{"@value":"평문 저장","@language":"ko"},{"@value":"Plaintext storage","@language":"en"}],"skos:definition":[{"@value":"비밀번호를 되돌릴 수 있는 형태로 갖고 있어 “비밀번호 찾기”로 원래 비밀번호를 보여 줄 수 있는 저장 방식.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"passwords","lab:page":"teach","lab:anchor":"#main","lab:addressedBy":[{"@id":"crypt:password-hashing"}]},{"@id":"crypt:password-hashing","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"비밀번호 해싱","@language":"ko"},{"@value":"Password hashing","@language":"en"}],"skos:definition":[{"@value":"되돌리는 열쇠가 없는 지문(해시)으로 비밀번호를 저장하는 방식.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"passwords","lab:page":"teach","lab:anchor":"#main","lab:hasLimitation":[{"@id":"lab:concept/rainbow-table"},{"@id":"crypt:credential-stuffing"}],"lab:prerequisiteOf":[{"@id":"lab:concept/brain-wallet"}]},{"@id":"crypt:salt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"솔트","@language":"ko"},{"@value":"Salt","@language":"en"}],"skos:definition":[{"@value":"사람마다 계산을 따로 하게 만들어 미리 만든 답안지를 무력화하는 값으로, 비밀로 숨길 필요는 없다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"passwords","lab:page":"teach","lab:anchor":"#main"},{"@id":"lab:concept/rainbow-table","@type":["lab:Limitation","skos:Concept"],"skos:prefLabel":[{"@value":"레인보우 테이블","@language":"ko"},{"@value":"Rainbow table","@language":"en"}],"skos:definition":[{"@value":"미리 계산해 둔 답안지로 해시를 되돌려 맞춰 보는 방법.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"passwords","lab:page":"teach","lab:anchor":"#main","lab:addressedBy":[{"@id":"crypt:salt"}]},{"@id":"crypt:slow-hash","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"느린 해시","@language":"ko"},{"@value":"Slow hash","@language":"en"}],"skos:definition":[{"@value":"로그인 한 번에는 티가 안 나지만 수십억 번 맞춰 보는 공격자에게만 큰 비용이 되도록 일부러 느리게 만든 해시.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"passwords","lab:page":"teach","lab:anchor":"#main","lab:partOf":[{"@id":"crypt:password-hashing"}],"lab:relatedTo":[{"@id":"crime:expected-utility-crime"}],"skos:related":[{"@id":"crime:expected-utility-crime"}]},{"@id":"crypt:credential-stuffing","@type":["lab:Limitation","skos:Concept"],"skos:prefLabel":[{"@value":"크리덴셜 스터핑","@language":"ko"},{"@value":"Credential stuffing","@language":"en"}],"skos:definition":[{"@value":"다른 곳에서 털린 원문 비밀번호를 그대로 넣는 공격으로, 서비스의 느린 해시가 소용없다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"passwords","lab:page":"teach","lab:anchor":"#main","lab:addressedBy":[{"@id":"crypt:passkey"}]},{"@id":"lab:concept/separation-of-duties","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"직무 분리","@language":"ko"},{"@value":"Separation of duties","@language":"en"}],"skos:definition":[{"@value":"한 사람이 처음부터 끝까지 할 수 없게 해 매수·공모가 필요하도록 범죄 비용을 올리는 통제.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"crime","lab:page":"teach","lab:anchor":"#main","lab:relatedTo":[{"@id":"crime:expected-utility-crime"}],"skos:related":[{"@id":"crime:expected-utility-crime"}]},{"@id":"lab:concept/chinese-wall","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"차이니스 월","@language":"ko"},{"@value":"Chinese wall model","@language":"en"}],"skos:definition":[{"@value":"이미 본 자료에 따라 같은 충돌 집합의 다른 회사 자료가 막히는 접근 통제 모형.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"crime","lab:page":"teach","lab:anchor":"#main","lab:contrastsWith":[{"@id":"lab:concept/separation-of-duties"}]},{"@id":"lab:concept/pseudonymization","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"가명정보","@language":"ko"},{"@value":"Pseudonymized data","@language":"en"}],"skos:definition":[{"@value":"추가 정보가 있으면 다시 알아볼 수 있어 여전히 개인정보로 보호되는 정보(익명정보와 대비).","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"crime","lab:page":"teach","lab:anchor":"#main","lab:hasLimitation":[{"@id":"crime:reidentification"}],"lab:broader":[{"@id":"lab:topic/privacy"}],"skos:broader":[{"@id":"lab:topic/privacy"}]},{"@id":"stats:k-anonymity","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"k-익명성(신규 제안)","@language":"ko"},{"@value":"k-anonymity","@language":"en"}],"skos:definition":[{"@value":"같은 속성 묶음(동치류)에 몇 명이 있는지로 특정 위험을 재는 기준으로, k=1이면 그 한 사람을 가리킨다.","@language":"ko"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"stats","lab:page":"teach","lab:anchor":"#main","lab:broader":[{"@id":"lab:topic/privacy"}],"skos:broader":[{"@id":"lab:topic/privacy"}]},{"@id":"crypt:auth-factors","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"인증 세 요소","@language":"ko"},{"@value":"Three authentication factors","@language":"en"}],"skos:definition":[{"@value":"아는 것·가진 것·나 자체로 본인을 증명하며, 생체는 유출되면 바꿀 수 없다.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"authentication","lab:page":"teach","lab:anchor":"#main"},{"@id":"crypt:totp","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"TOTP","@language":"ko"},{"@value":"Time-based one-time password","@language":"en"}],"skos:definition":[{"@value":"같은 비밀 키와 30초 시각 구간으로 휴대폰과 서버가 같은 숫자를 만드는 일회용 비밀번호.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"authentication","lab:page":"teach","lab:anchor":"#main","lab:partOf":[{"@id":"crypt:auth-factors"}]},{"@id":"crypt:passkey","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"패스키(WebAuthn)","@language":"ko"},{"@value":"Passkey (WebAuthn)","@language":"en"}],"skos:definition":[{"@value":"서명이 진짜 사이트 주소와 묶여 있고 서버에는 공개키만 있어 피싱에 강한 로그인.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"authentication","lab:page":"teach","lab:anchor":"#main","lab:partOf":[{"@id":"crypt:auth-factors"}]},{"@id":"lab:concept/far-frr","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"FAR과 FRR","@language":"ko"},{"@value":"False acceptance and false rejection rates","@language":"en"}],"skos:definition":[{"@value":"생체 인증 기준을 엄격하게 하면 남을 받아들이는 비율은 줄고 나를 거부하는 비율은 느는 맞교환 관계.","@language":"ko"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"authentication","lab:page":"teach","lab:anchor":"#main","lab:partOf":[{"@id":"crypt:auth-factors"}],"lab:broader":[{"@id":"lab:topic/precision-recall"}],"skos:broader":[{"@id":"lab:topic/precision-recall"}]},{"@id":"lab:concept/information-bits","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"정보량(비트)","@language":"ko"},{"@value":"Information in bits","@language":"en"}],"skos:definition":[{"@value":"후보가 절반으로 줄 때마다 1비트를 얻으며, 정보량은 log₂(1/p)로 잰다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"crime","lab:page":"teach","lab:anchor":"#main","lab:prerequisiteOf":[{"@id":"crime:reidentification"}],"lab:broader":[{"@id":"lab:topic/information-theory"}],"skos:broader":[{"@id":"lab:topic/information-theory"}]},{"@id":"stats:bayes-theorem","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"베이즈 정리","@language":"ko"},{"@value":"Bayes theorem","@language":"en"}],"skos:definition":[{"@value":"단서마다 “이 사람일 확률”을 고쳐 조각 정보가 후보를 줄이는 과정을 설명한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"stats","lab:page":"teach","lab:anchor":"#main","lab:prerequisiteOf":[{"@id":"crime:reidentification"}],"lab:broader":[{"@id":"lab:topic/probability-statistics"}],"skos:broader":[{"@id":"lab:topic/probability-statistics"}]},{"@id":"crime:reidentification","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"재식별","@language":"ko"},{"@value":"Re-identification","@language":"en"}],"skos:definition":[{"@value":"흩어진 정보 조각으로 실제 사람을 찾는 일.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"crime","lab:page":"teach","lab:anchor":"#main","lab:evaluatedBy":[{"@id":"stats:k-anonymity"}],"lab:contrastsWith":[{"@id":"crime:synthetic-identity"}],"lab:broader":[{"@id":"lab:topic/privacy"}],"skos:broader":[{"@id":"lab:topic/privacy"}]},{"@id":"crime:synthetic-identity","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"합성 신원","@language":"ko"},{"@value":"Synthetic identity","@language":"en"}],"skos:definition":[{"@value":"흩어진 정보 조각으로 존재하지 않는 사람을 만드는 일.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"crime","lab:page":"teach","lab:anchor":"#main","lab:relatedTo":[{"@id":"lab:concept/amplification-loop"}],"skos:related":[{"@id":"lab:concept/amplification-loop"}]},{"@id":"math:primes","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"소수","@language":"ko"},{"@value":"Prime numbers","@language":"en"}],"skos:definition":[{"@value":"1024비트 근처에서 비율은 약 710분의 1이지만 개수는 약 10^305개인, 희소하지만 부족하지 않은 수.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"math","lab:page":"teach","lab:anchor":"#main","lab:prerequisiteOf":[{"@id":"crypt:rsa"}]},{"@id":"crypt:key-generation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"난수와 키 생성","@language":"ko"},{"@value":"Randomness and key generation","@language":"en"}],"skos:definition":[{"@value":"부팅 직후 난수가 부족하거나 소수를 특정 구조로 만들면 키가 겹치거나 약해진다(공유 소수 사건·ROCA).","@language":"ko"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"public-key","lab:page":"teach","lab:anchor":"#main"},{"@id":"crypt:one-time-pad","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"일회용 패드와 완전 비밀","@language":"ko"},{"@value":"One-time pad and perfect secrecy","@language":"en"}],"skos:definition":[{"@value":"열쇠를 한 번만 쓰면 완전 비밀이 되지만 재사용하면 해독으로 이어진다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"symmetric","lab:page":"teach","lab:anchor":"#main","lab:hasLimitation":[{"@id":"crypt:key-distribution"}],"lab:broader":[{"@id":"lab:topic/information-theory"}],"skos:broader":[{"@id":"lab:topic/information-theory"}]},{"@id":"crypt:key-distribution","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"키 배달 문제","@language":"ko"},{"@value":"Key distribution problem","@language":"en"}],"skos:definition":[{"@value":"1,000명이 서로 대칭키를 나누려면 n(n−1)/2 ≈ 50만 개의 열쇠가 필요하다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"symmetric","lab:page":"teach","lab:anchor":"#main","lab:addressedBy":[{"@id":"crypt:diffie-hellman"}]},{"@id":"crypt:diffie-hellman","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"디피·헬먼","@language":"ko"},{"@value":"Diffie-Hellman","@language":"en"}],"skos:definition":[{"@value":"미리 열쇠를 나누지 않고 공개 통로로 같은 비밀을 만드는 방법.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"public-key","lab:page":"teach","lab:anchor":"#main","lab:prerequisiteOf":[{"@id":"crypt:rsa"}]},{"@id":"crypt:rsa","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"RSA","@language":"ko"},{"@value":"RSA","@language":"en"}],"skos:definition":[{"@value":"공개된 곱 n을 이루는 두 소수가 뒷문(트랩도어)이 되는 공개키 암호.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"public-key","lab:page":"teach","lab:anchor":"#main","lab:hasLimitation":[{"@id":"crypt:key-generation"},{"@id":"crypt:shor-grover"}],"lab:prerequisiteOf":[{"@id":"crypt:digital-signatures"}]},{"@id":"crypt:digital-signatures","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"전자서명","@language":"ko"},{"@value":"Digital signatures","@language":"en"}],"skos:definition":[{"@value":"비밀 키로 만들고 누구나 공개키로 확인하는 서명으로, 비트코인 소유를 증명한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"public-key","lab:page":"teach","lab:anchor":"#main","lab:prerequisiteOf":[{"@id":"crypt:passkey"},{"@id":"crypt:hash-chain"}]},{"@id":"crypt:elliptic-curve","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"타원곡선 암호","@language":"ko"},{"@value":"Elliptic-curve cryptography","@language":"en"}],"skos:definition":[{"@value":"점 P를 k번 더한 Q에서 k를 찾기 어렵다는 타원곡선 이산로그 문제에 기댄 암호.","@language":"ko"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"public-key","lab:page":"teach","lab:anchor":"#main","lab:contrastsWith":[{"@id":"crypt:lattice-lwe"}],"lab:hasLimitation":[{"@id":"crypt:shor-grover"}]},{"@id":"crypt:lattice-lwe","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"격자·LWE","@language":"ko"},{"@value":"Lattices and LWE","@language":"en"}],"skos:definition":[{"@value":"짧고 반듯한 좋은 기준 벡터가 비밀 키가 되고, 공개되는 나쁜 기저로는 가까운 점 찾기가 어려운 암호.","@language":"ko"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"lattice-pqc","lab:page":"teach","lab:anchor":"#main","lab:partOf":[{"@id":"crypt:pqc-standards"}],"lab:broader":[{"@id":"lab:topic/linear-algebra"}],"skos:broader":[{"@id":"lab:topic/linear-algebra"}]},{"@id":"crypt:hash-chain","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"해시 사슬","@language":"ko"},{"@value":"Hash chain","@language":"en"}],"skos:definition":[{"@value":"각 블록이 앞 블록의 해시를 품어 중간 기록을 바꾸면 그 뒤 모든 지문이 어긋나는 장부.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"hash","lab:page":"teach","lab:anchor":"#main"},{"@id":"lab:concept/brain-wallet","@type":["lab:Limitation","skos:Concept"],"skos:prefLabel":[{"@value":"브레인 월렛","@language":"ko"},{"@value":"Brain wallet","@language":"en"}],"skos:definition":[{"@value":"사람이 고른 문장으로 만든 지갑 키로, 후보가 적어 사전으로 맞춰 볼 수 있어 빨리 털린다.","@language":"ko"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"passwords","lab:page":"teach","lab:anchor":"#main","lab:relatedTo":[{"@id":"crypt:credential-stuffing"}],"skos:related":[{"@id":"crypt:credential-stuffing"}]},{"@id":"econ:transaction-costs","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"거래비용(신규 제안)","@language":"ko"},{"@value":"Transaction costs","@language":"en"}],"skos:definition":[{"@value":"명령할 주체가 없는 시스템이 합의로 바꿀 때 드는 조정·검증·네트워킹 비용.","@language":"ko"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"econ","lab:page":"teach","lab:anchor":"#main","lab:prerequisiteOf":[{"@id":"crypt:pqc-standards"}]},{"@id":"crypt:shor-grover","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"쇼어·그로버","@language":"ko"},{"@value":"Shor and Grover algorithms","@language":"en"}],"skos:definition":[{"@value":"쇼어는 주기 구조가 있는 인수분해·이산로그를 풀고, 대칭키·해시는 그로버의 제곱근 가속만 받는다.","@language":"ko"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"cryptanalysis-ai","lab:page":"teach","lab:anchor":"#main","lab:prerequisiteOf":[{"@id":"crypt:hndl"}]},{"@id":"crypt:mosca-inequality","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"모스카 부등식","@language":"ko"},{"@value":"Mosca inequality","@language":"en"}],"skos:definition":[{"@value":"x+y>z이면 비밀 유지 기간이 끝나기 전에 풀릴 수 있다는 판정식.","@language":"ko"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"lattice-pqc","lab:page":"teach","lab:anchor":"#main","lab:prerequisiteOf":[{"@id":"crypt:hndl"}]},{"@id":"crypt:hndl","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"지금 훔치고 나중에 푼다","@language":"ko"},{"@value":"Harvest now, decrypt later","@language":"en"}],"skos:definition":[{"@value":"오늘 가로챈 암호문을 나중에 풀 수 있어 키 교환을 서명보다 먼저 바꾸는 이유.","@language":"ko"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"cryptanalysis-ai","lab:page":"teach","lab:anchor":"#main","lab:addressedBy":[{"@id":"crypt:hybrid-kex"}]},{"@id":"crypt:rumor-verification","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"루머 검증","@language":"ko"},{"@value":"Rumor verification","@language":"en"}],"skos:definition":[{"@value":"공개 → 재현 → 독립 검토 → 표준기관 권고 네 단계로 암호 소문을 확인하는 절차.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"cryptanalysis-ai","lab:page":"teach","lab:anchor":"#main"},{"@id":"crypt:hybrid-kex","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"하이브리드 키 교환","@language":"ko"},{"@value":"Hybrid key exchange","@language":"en"}],"skos:definition":[{"@value":"기존 방식과 양자내성 방식으로 만든 비밀을 함께 써 둘 다 깨져야 뚫리게 하는 키 교환.","@language":"ko"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"lattice-pqc","lab:page":"teach","lab:anchor":"#main","lab:partOf":[{"@id":"crypt:pqc-standards"}]},{"@id":"crypt:pqc-standards","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"양자내성 표준","@language":"ko"},{"@value":"Post-quantum standards","@language":"en"}],"skos:definition":[{"@value":"NIST 표준(SLH-DSA 등)과 한국형 4종(SMAUG-T·NTRU+·HAETAE·AIMer)처럼 양자 이후를 대비한 알고리즘 표준.","@language":"ko"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"lattice-pqc","lab:page":"teach","lab:anchor":"#main"},{"@id":"crime:expected-utility-crime","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"범죄의 기대효용","@language":"ko"},{"@value":"Expected utility of crime","@language":"en"}],"skos:definition":[{"@value":"베커 모형의 π·g − p·f − c로 범죄자의 기대이익을 계산하며, 개인은 확인 절차로 성공 확률 π를 낮출 수 있다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"crime","lab:page":"teach","lab:anchor":"#main"},{"@id":"lab:concept/amplification-loop","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"증폭 고리","@language":"ko"},{"@value":"Amplification loop","@language":"en"}],"skos:definition":[{"@value":"기술 사건이 공포 이야기로 번지고 사칭 사기의 미끼가 되는 고리로, 사실 확인·관문 강화·마감 공지가 계수를 1 아래로 낮춘다.","@language":"ko"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"series","lab:page":"teach","lab:anchor":"#main","lab:addressedBy":[{"@id":"crypt:rumor-verification"}],"lab:partOf":[{"@id":"lab:concept/risk-three-layers"}]}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Oʻqituvchi uchun qoʻllanma", "number": "teach", "series": "Qulf va kalit laboratoriyasi", "about": ["lab:method/fifty-minute-lesson", "crypt:password-hashing", "crypt:auth-factors", "crypt:pqc-standards", "crime:expected-utility-crime"], "basedOn": [], "educationalLevel": "입문~중급", "creator": [{"name": "Ahn Sangsun", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "date": "2026-12-05", "version": "1.1", "language": ["uz"], "license": "https://creativecommons.org/licenses/by-nc/4.0/deed.en", "url": "https://adminmrobo.github.io/lock_and_key_lab/teach.html", "registry": "KG_00_registry 0.2", "learningResourceType": "interactive explainer", "seeAlso": "", "suggestedCitation": "Ahn Sangsun (2026). Oʻqituvchi uchun qoʻllanma. Qulf va kalit laboratoriyasi teach, v1.1.", "title_ko": "강의자용 가이드", "series_ko": "자물쇠와 열쇠 연구실", "suggestedCitation_ko": "Ahn Sangsun (2026). 강의자용 가이드. 자물쇠와 열쇠 연구실 teach, v1.1.", "translationOf": "teach.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">Muallif · Ahn Sangsun (M-Robo kompaniyasi rahbari) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">Muallif haqida</a> · v0.3 (veb-turkumning birinchi nashri, 2026-12-04)<br>«Qulf va kalit» veb-turkumi. Asl nusxa — bitta kitob qoʻlyozmasi, veb-boblar esa unga suhbat, tajriba va Bilimlar indeksini qoʻshib tayyorlanadi. 'Namunaviy qiymat' va 'model' deb belgilangan raqamlar tushuntirish uchun xayoliy qiymatlar boʻlib, haqiqiy statistika emas. X1~X3 haqiqiy jinoyatchilar emas, balki rol ijro etayotgan dublyorlardir. Hujum faqat 'nega ishlaydi' darajasigacha yoritiladi, tartib-qoidasi yozilmaydi. Tajribaga kiritilgan qiymatlar serverga yuborilmaydi. · <a href="references.html">Adabiyotlar</a> · <a href="data.html">Namunaviy maʼlumotlar</a> · <a href="https://adminmrobo.github.io/ai_crime_lab/">Qardosh turkum: AI jinoyatlari laboratoriyasi</a><br>Matn © 2026 Ahn Sangsun, <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.en">CC BY-NC 4.0</a></footer></main></div><script src="assets/lk.uz.js"></script><!-- lab-kg:script -->
+<script>
+/* ai-lab-retrofit 휴대판 (색 변수가 없는 페이지에서도 동작) */
+/* ══ KG: 지식 색인(#kg) + 온톨로지·서지 꾸러미(#export) — 공용 모듈 ══
+   데이터 블록: #kg-raw(중립 JSON), #refs-csl(CSL-JSON), #page-meta, #kg-ld(빌드 때 생성)
+   외부 라이브러리 없음. 모든 내보내기는 kg-raw에서 만든다. */
+var KGX=(function(){
+'use strict';
+function $id(i){return document.getElementById(i);}
+function J(id){var e=$id(id); return e?JSON.parse(e.textContent):null;}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function el(tag,cls,html){var e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e;}
+
+var TYPE={Concept:['Tushuncha','#82b8ff'],Method:['Usul','#5ee39c'],BioAnalogue:['Biologik muqobil','#ef5b5b'],Claim:['Daʼvo','#f1b646'],
+  Question:['Ochiq savollar','#d672d6'],Limitation:['Chegara','#ff9a7a'],Task:['Vazifa','#7fe0c8'],Metric:['Koʻrsatkich','#b9a8ff'],
+  Dataset:['Maʼlumot','#c9c4a4'],Simulation:['Simulyatsiya','#8a88a8'],QuizItem:['Viktorina','#6f6d8c'],Work:['Adabiyot','#e0d7a8'],
+  Area:['Soha','#eceaf3'],Topic:['Mavzu','#9d9bb8'],Analogy:['Oʻxshatish','#ff86b8'],Term:['Atama','#82b8ff'],
+  Theory:['Nazariya·model','#9ab0d0'],Assumption:['Faraz','#c9b8ff'],Identity:['Ayniyat','#b8a27a'],Standard:['Standart·qonun hujjati','#d9a066'],
+  Account:['Hisob moddasi','#b8a27a'],Indicator:['Rasmiy koʻrsatkich','#7fd1a8'],Distribution:['Ehtimollik taqsimoti','#9ab0d0'],Framework:['Tahlil doirasi','#d98c6a']};
+var REL={prerequisiteOf:'Avval bilish kerak',hasLimitation:'Chegara',addressedBy:'Hal qilingan',partOf:'Qism',bioAnalogueOf:'Biologik muqobil',
+  contrastsWith:'Qarama-qarshi',supports:'Qoʻllab-quvvatlaydi',assertedIn:'Manba',evaluatedBy:'Koʻrsatkich bilan baholanadi',evaluatedOn:'Maʼlumot bilan baholanadi',
+  demonstratedBy:'Simulyatsiya',raises:'Savol tugʻdiradi',relatedTo:'Bogʻliq',solves:'Hal qilinadigan vazifa',analogyOf:'Oʻxshatish',assesses:'Viktorina bilan tekshirish',
+  broader:'Yuqori mavzu',explainedIn:'Izoh joyi',inspiredBy:'Gʻoya',assumes:'Faraz',derivedFrom:'Keltirib chiqarilgan',governedBy:'Asos',
+  supersededBy:'Tahrir bilan almashtirilgan',measuredBy:'Koʻrsatkich bilan oʻlchanadi',appliesIn:'Amal qilish yurisdiksiyasi'};
+function tl(t){return (TYPE[t]||[t])[0];} function tc(t){return (TYPE[t]||[0,'#9d9bb8'])[1];}
+function pn(p){return p.replace(/^lab:/,'');}
+function lab(n){return n.label?(n.label['uz']||n.label.en||n.label.ko):n.id;}
+
+/* ── 변환기 ─────────────────────────────────────────── */
+var NS='urn:lab:';
+var CTX={'@vocab':NS,lab:NS,skos:'http://www.w3.org/2004/02/skos/core#',schema:'https://schema.org/',
+  dct:'http://purl.org/dc/terms/',prov:'http://www.w3.org/ns/prov#',rdfs:'http://www.w3.org/2000/01/rdf-schema#'};
+var SKOS_T={Concept:1,Method:1,Task:1,Term:1,Limitation:1,BioAnalogue:1,Metric:1,Area:1,Topic:1,Theory:1,Assumption:1,Identity:1,Account:1,Distribution:1,Framework:1};
+var SCH_T={Work:'schema:ScholarlyArticle',Claim:'schema:Claim',Dataset:'schema:Dataset',QuizItem:'schema:Question',Question:'schema:Question',Simulation:'schema:SoftwareApplication',Standard:'schema:Legislation',Indicator:'schema:StatisticalVariable'};
+function lit(o){var a=[]; Object.keys(o||{}).forEach(function(k){ var v=o[k]; (Array.isArray(v)?v:[v]).forEach(function(x){a.push({'@value':x,'@language':k});});}); return a;}
+function toJsonLd(g,meta){
+  var graph=g.nodes.map(function(n){
+    var t=['lab:'+n.type]; if(SKOS_T[n.type])t.push('skos:Concept'); if(SCH_T[n.type])t.push(SCH_T[n.type]);
+    var o={'@id':n.id,'@type':t,'skos:prefLabel':lit(n.label)};
+    if(n.altLabel)o['skos:altLabel']=lit(n.altLabel);
+    if(n.definition)o['skos:definition']=lit(n.definition);
+    ['level','status','confidence','coverage','family','page','anchor'].forEach(function(k){ if(n[k]!=null)o['lab:'+k]=n[k];});
+    (n.match||[]).forEach(function(m){ var p=m.rel==='exact'?'skos:exactMatch':'skos:closeMatch'; (o[p]=o[p]||[]).push({'@id':m.iri});});
+    return o;});
+  var byS={}; graph.forEach(function(o){byS[o['@id']]=o;});
+  g.edges.forEach(function(e){ var s=byS[e.s]; if(!s)return; var k=e.p; (s[k]=s[k]||[]).push({'@id':e.o});
+    if(e.p==='lab:broader')(s['skos:broader']=s['skos:broader']||[]).push({'@id':e.o});
+    if(e.p==='lab:assertedIn')(s['prov:wasDerivedFrom']=s['prov:wasDerivedFrom']||[]).push({'@id':e.o});
+    if(e.p==='lab:relatedTo')(s['skos:related']=s['skos:related']||[]).push({'@id':e.o}); });
+  if(meta)graph.unshift({'@id':NS+'page/'+meta.number,'@type':['schema:LearningResource','schema:WebPage'],'schema:name':meta.title,
+    'schema:inLanguage':meta.language,'schema:dateCreated':meta.date,'schema:version':meta.version,'dct:isPartOf':meta.series,
+    'schema:about':(meta.about||[]).map(function(a){return {'@id':a};}),'schema:educationalLevel':meta.educationalLevel,
+    'schema:learningResourceType':meta.learningResourceType,'dct:source':(meta.basedOn||[]).map(function(b){return {'@id':'lab:work/'+b};})});
+  return {'@context':CTX,'@graph':graph};
+}
+function ttlS(s){return '"'+String(s).replace(/\\/g,'\\\\').replace(/"/g,'\\"').replace(/\n/g,'\\n')+'"';}
+function ttlI(id){return id.indexOf('lab:')===0?'lab:'+id.slice(4).replace(/[^A-Za-z0-9_\-]/g,function(c){return c==='/'?'_':encodeURIComponent(c).replace(/%/g,'_');}):'<'+id+'>';}
+function toTurtle(g){
+  var L=['@prefix lab: <'+NS+'> .','@prefix skos: <http://www.w3.org/2004/02/skos/core#> .','@prefix schema: <https://schema.org/> .',
+    '@prefix prov: <http://www.w3.org/ns/prov#> .',''];
+  var out={}; g.edges.forEach(function(e){(out[e.s]=out[e.s]||[]).push(e);});
+  g.nodes.forEach(function(n){
+    var P=['a lab:'+n.type+(SKOS_T[n.type]?', skos:Concept':'')];
+    Object.keys(n.label||{}).forEach(function(k){P.push('skos:prefLabel '+ttlS(n.label[k])+'@'+k);});
+    Object.keys(n.altLabel||{}).forEach(function(k){[].concat(n.altLabel[k]).forEach(function(v){P.push('skos:altLabel '+ttlS(v)+'@'+k);});});
+    Object.keys(n.definition||{}).forEach(function(k){P.push('skos:definition '+ttlS(n.definition[k])+'@'+k);});
+    if(n.status)P.push('lab:status '+ttlS(n.status)); if(n.level!=null)P.push('lab:level '+n.level);
+    if(n.anchor)P.push('lab:anchor '+ttlS(n.anchor));
+    (out[n.id]||[]).forEach(function(e){P.push(ttlI(e.p)+' '+ttlI(e.o)); if(e.p==='lab:broader')P.push('skos:broader '+ttlI(e.o));});
+    L.push(ttlI(n.id)+'\n  '+P.join(' ;\n  ')+' .\n');});
+  return L.join('\n');
+}
+function csvq(v){v=v==null?'':String(v); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
+function toNodesCsv(g){return ['id,type,label_ko,label_en,status,level,family,page,anchor,coverage,confidence'].concat(g.nodes.map(function(n){
+  return [n.id,n.type,n.label&&n.label.ko,n.label&&n.label.en,n.status,n.level,n.family,n.page,n.anchor,n.coverage,n.confidence].map(csvq).join(',');})).join('\r\n');}
+function toEdgesCsv(g){return ['source,predicate,target,anchor,confidence'].concat(g.edges.map(function(e){return [e.s,e.p,e.o,e.anchor,e.confidence].map(csvq).join(',');})).join('\r\n');}
+function toMermaid(g){
+  var keep=g.nodes.filter(function(n){return n.type!=='QuizItem'&&n.type!=='Simulation'&&n.type!=='Work';}).slice(0,40);
+  var ix={}; keep.forEach(function(n,i){ix[n.id]='n'+i;});
+  var L=['graph LR']; keep.forEach(function(n){L.push('  '+ix[n.id]+'["'+lab(n).replace(/"/g,"'")+'"]');});
+  g.edges.forEach(function(e){ if(ix[e.s]&&ix[e.o])L.push('  '+ix[e.s]+' -- '+(REL[pn(e.p)]||pn(e.p))+' --> '+ix[e.o]);});
+  return L.join('\n');
+}
+function toProvCsv(g,refs){
+  var R={}; refs.forEach(function(r){R[r.id]=r;});
+  var L=['item,kind,work,loc,confidence,verified,pageAnchor'];
+  g.nodes.forEach(function(n){(n.source||[]).forEach(function(s){ var r=R[s.ref]; var v=r&&r.lab&&r.lab.verified;
+    L.push([n.id,'node',s.ref,s.loc||'',n.confidence,v?(v.title&&v.year&&v.venue?'bib-checked':'partial'):'no',n.anchor].map(csvq).join(','));});});
+  g.edges.forEach(function(e){ if(e.p==='lab:assertedIn')L.push([e.s+' '+e.p+' '+e.o,'edge',e.o.replace('lab:work/',''),'',e.confidence,'',e.anchor].map(csvq).join(','));});
+  return L.join('\r\n');
+}
+/* CSL → BibTeX · RIS · 문장 */
+var BIBT={'article-journal':'article','paper-conference':'inproceedings','book':'book','chapter':'incollection','webpage':'misc','dataset':'misc','report':'techreport','thesis':'phdthesis','software':'misc'};
+var RIST={'article-journal':'JOUR','paper-conference':'CPAPER','book':'BOOK','chapter':'CHAP','webpage':'ELEC','dataset':'DATA','report':'RPRT','thesis':'THES','software':'COMP'};
+function names(a){return (a||[]).map(function(p){return p.literal||(p.family+(p.given?', '+p.given:''));});}
+function yr(r){return r.issued&&r.issued['date-parts']&&r.issued['date-parts'][0][0];}
+function toBib(r){var f=[],add=function(k,v){ if(v!==undefined&&v!==null&&v!=='')f.push('  '+k+' = {'+v+'}');};
+  add('title',r.title); add('author',names(r.author).map(function(n){return n==='et al.'?'others':n;}).join(' and ')); add('year',yr(r));
+  add(r.type==='article-journal'?'journal':'booktitle',r['container-title']); add('volume',r.volume); add('number',r.issue);
+  add('pages',(r.page||'').replace('-','--')); add('publisher',r.publisher); add('doi',r.DOI); add('url',r.URL);
+  if(r.lab&&r.lab.note)add('note',r.lab.note);
+  return '@'+(BIBT[r.type]||'misc')+'{'+r.id+',\n'+f.join(',\n')+'\n}';}
+function toRis(r){var L=['TY  - '+(RIST[r.type]||'GEN')],add=function(t,v){ if(v)L.push(t+'  - '+v);};
+  add('TI',r.title); names(r.author).forEach(function(n){add('AU',n);}); add('PY',yr(r)); add('T2',r['container-title']);
+  add('VL',r.volume); add('IS',r.issue); var pg=(r.page||'').split('-'); add('SP',pg[0]); add('EP',pg[1]); add('DO',r.DOI); add('UR',r.URL);
+  if(r.lab&&r.lab.note)add('N1',r.lab.note); L.push('ER  - '); return L.join('\r\n');}
+function toText(r){ var a=names(r.author), first=a[0]?a[0].split(',')[0]:''; var au=a.length>2||a.indexOf('et al.')>=0?first+' va boshq.':a.map(function(x){return x.split(',')[0];}).join(' & ');
+  return au+' ('+(yr(r)||'yili nomaʼlum')+'). '+r.title+'. '+(r['container-title']||'')+(r.volume?', '+r.volume:'')+(r.issue?'('+r.issue+')':'')+(r.page?', '+r.page:'')+'.'+(r.DOI?' https://doi.org/'+r.DOI:'');}
+function pageBib(m){var f=['  title = {'+m.title+'}','  year = {'+m.date.slice(0,4)+'}','  howpublished = {'+m.series+' '+m.number+', v'+m.version+'}'];
+  if(m.creator&&m.creator.length&&m.creator[0].name)f.unshift('  author = {'+m.creator.map(function(c){return c.name;}).join(' and ')+'}'); if(m.url)f.push('  url = {'+m.url+'}');
+  return '@misc{lab_page_'+m.number+',\n'+f.join(',\n')+'\n}';}
+function pageRis(m){var L=['TY  - ELEC','TI  - '+m.title]; (m.creator||[]).forEach(function(c){ if(c.name)L.push('AU  - '+c.name);}); L.push('PY  - '+m.date.slice(0,4),'T2  - '+m.series,'ET  - '+m.version); if(m.url)L.push('UR  - '+m.url); L.push('ER  - '); return L.join('\r\n');}
+function pageText(m){ var who=(m.creator||[]).filter(function(c){return c.name;}).map(function(c){return c.name;}).join(', ')||'{muallif}';
+  return who+' ('+m.date.slice(0,4)+'). '+m.title+'. '+m.series+' '+m.number+', v'+m.version+'.'+(m.url?' '+m.url:'');}
+
+/* ── ZIP (압축 없음) ─────────────────────────────────── */
+var CRC=(function(){var t=[],c;for(var n=0;n<256;n++){c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}
+  return function(u8){var x=0xFFFFFFFF;for(var i=0;i<u8.length;i++)x=t[(x^u8[i])&255]^(x>>>8);return (x^0xFFFFFFFF)>>>0;};})();
+function makeZip(files){
+  var enc=new TextEncoder(),parts=[],central=[],off=0;
+  function u16(v){return [v&255,(v>>8)&255];} function u32(v){return [v&255,(v>>8)&255,(v>>16)&255,(v>>>24)&255];}
+  files.forEach(function(f){var name=enc.encode(f.name),data=enc.encode(f.text),crc=CRC(data);
+    var head=[].concat(u32(0x04034b50),u16(20),u16(0x0800),u16(0),u16(0),u16(0),u32(crc),u32(data.length),u32(data.length),u16(name.length),u16(0));
+    parts.push(new Uint8Array(head),name,data);
+    central.push(new Uint8Array([].concat(u32(0x02014b50),u16(20),u16(20),u16(0x0800),u16(0),u16(0),u16(0),u32(crc),u32(data.length),u32(data.length),
+      u16(name.length),u16(0),u16(0),u16(0),u16(0),u32(0),u32(off))),name);
+    off+=head.length+name.length+data.length;});
+  var cdLen=0; central.forEach(function(c){parts.push(c); cdLen+=c.length;});
+  parts.push(new Uint8Array([].concat(u32(0x06054b50),u16(0),u16(0),u16(files.length),u16(files.length),u32(cdLen),u32(off),u16(0))));
+  return new Blob(parts,{type:'application/zip'});
+}
+/* 내려받기: claude.ai 아티팩트 안에서는 downloads 능력, 파일로 열면 일반 링크 */
+var DLP=(window.claude&&typeof window.claude.use==='function')?window.claude.use('downloads').catch(function(){return null;}):Promise.resolve(null);
+var OKX=/\.(json|txt|csv|md|zip|html|svg|pdf)$/i;
+function anchorSave(blob,name){var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name;
+  document.body.appendChild(a); a.click(); setTimeout(function(){URL.revokeObjectURL(a.href); a.remove();},800);}
+function download(blob,name){
+  return DLP.then(function(d){
+    if(!d){anchorSave(blob,name); return;}
+    var fn=OKX.test(name)?name:name+'.txt';   // .bib .ris .ttl .jsonld 은 .txt를 붙여 저장 (확장자만 지우면 원래 형식)
+    return d.save({filename:fn,data:blob}).catch(function(e){ if(e&&e.code==='declined')return;
+      if(e&&(e.code==='unavailable'||e.code==='not_granted'))anchorSave(blob,name);
+      else console.warn('Saqlab boʻlmadi',e&&e.code);});
+  });
+}
+function dlText(text,name,type){download(new Blob([text],{type:(type||'text/plain')+';charset=utf-8'}),name);}
+
+/* ── 범위 ───────────────────────────────────────────── */
+function filterScope(KG,scope){
+  if(scope==='all')return KG;
+  var keepT={terms:{Concept:1,Method:1,BioAnalogue:1,Limitation:1,Task:1,Metric:1,Dataset:1},
+             claims:{Claim:1,Work:1},prereq:null}[scope];
+  var nodes,edges;
+  if(scope==='prereq'){ edges=KG.edges.filter(function(e){return e.p==='lab:prerequisiteOf'||e.p==='lab:hasLimitation'||e.p==='lab:addressedBy';});
+    var ids={}; edges.forEach(function(e){ids[e.s]=1;ids[e.o]=1;}); nodes=KG.nodes.filter(function(n){return ids[n.id];}); }
+  else { nodes=KG.nodes.filter(function(n){return keepT[n.type];}); var ix={}; nodes.forEach(function(n){ix[n.id]=1;});
+    if(scope==='claims'){ KG.edges.forEach(function(e){ if(e.p==='lab:supports'&&ix[e.s])ix[e.o]=2;});
+      nodes=KG.nodes.filter(function(n){return ix[n.id];}); }
+    edges=KG.edges.filter(function(e){return ix[e.s]&&(ix[e.o]||/^lab:(topic|area)\//.test(e.o));}); }
+  return {version:KG.version,page:KG.page,scope:scope,nodes:nodes,edges:edges};
+}
+function readme(meta,g,refs){
+  var un=refs.filter(function(r){var v=r.lab&&r.lab.verified; return !v||Object.keys(v).some(function(k){return !v[k];});});
+  return ['Ontologiya va bibliografiya toʻplami — '+meta.title,'Turkum: '+meta.series+' '+meta.number+' · versiya '+meta.version+' · yaratilgan sana '+meta.date,'',
+   'Qamrov: '+(g.scope||'all')+' · tugunlar '+g.nodes.length+' · bogʻlanishlar '+g.edges.length+' · manbalar '+refs.length,'',
+   '[Fayllar]','manifest.json roʻyxat · page_meta.json sahifa bibliografiyasi · kg.json neytral graf (asl) · kg.jsonld JSON-LD · kg.ttl Turtle',
+   'nodes.csv / edges.csv jadvallar (UTF-8 BOM) · references.csl.json adabiyotlar asl nusxasi · references.bib BibTeX · references.ris RIS',
+   'provenance.csv daʼvo↔manba moslamasi · mermaid.md diagramma uchun','',
+   '[Bu sahifaga iqtibos]',pageText(meta),'',
+   '[tekshirish kerak]',(un.length?un.map(function(r){var v=r.lab.verified;return '- '+r.id+': '+Object.keys(v).filter(function(k){return !v[k];}).join(', ');}).join('\n'):'- Barcha manbalarning bibliografik maʼlumotlari tekshirilgan'),
+   '- Daʼvolar (Claim)ning asl matndagi joyi (sahifa·rasm raqami) hali boʻsh. Asl matnga qarab provenance.csv dagi loc ni toʻldiring.',
+   '- Sahifa muallifining ismi, litsenziya va ochiq manzil boʻsh qoldirilgan. Foydalanuvchi toʻldirishi kerak.','',
+   '[Qoida] lab: prefiksli IRI '+NS+' (vaqtincha). Tashqi ontologiya ID lari faqat tekshirilganlari skos:exactMatch/closeMatch bilan kiritiladi.',
+   '[Diqqat] Asosiy yoʻnalishlar (lab:topic/*, lab:area/*) muallif qoralamasi boʻlib, rasmiy tasniflash tizimi emas.'].join('\n');
+}
+function buildPackage(scope){
+  var KG=J('kg-raw'),REF=J('refs-csl'),META=J('page-meta'); var g=filterScope(KG,scope);
+  var used={}; g.nodes.forEach(function(n){(n.source||[]).forEach(function(s){used[s.ref]=1;}); if(n.type==='Work')used[n.id.replace('lab:work/','')]=1;});
+  var refs=scope==='all'?REF:REF.filter(function(r){return used[r.id];});
+  var files=[{name:'page_meta.json',text:JSON.stringify(META,null,2)},{name:'kg.json',text:JSON.stringify(g,null,2)},
+    {name:'kg.jsonld',text:JSON.stringify(toJsonLd(g,META),null,2)},{name:'kg.ttl',text:toTurtle(g)},
+    {name:'nodes.csv',text:'﻿'+toNodesCsv(g)},{name:'edges.csv',text:'﻿'+toEdgesCsv(g)},
+    {name:'references.csl.json',text:JSON.stringify(refs,null,2)},{name:'references.bib',text:[pageBib(META)].concat(refs.map(toBib)).join('\n\n')},
+    {name:'references.ris',text:[pageRis(META)].concat(refs.map(toRis)).join('\r\n')},{name:'provenance.csv',text:'﻿'+toProvCsv(g,refs)},
+    {name:'mermaid.md',text:'```mermaid\n'+toMermaid(g)+'\n```\n'},{name:'README.txt',text:readme(META,g,refs)}];
+  files.unshift({name:'manifest.json',text:JSON.stringify({package:'lab-kg',packageVersion:'1.0',page:META.number,pageId:KG.page,pageVersion:META.version,
+    registry:META.registry||'',created:META.date,scope:scope,counts:{nodes:g.nodes.length,edges:g.edges.length,refs:refs.length},
+    files:files.map(function(f){return f.name;})},null,2)});
+  return files;
+}
+
+/* ── 공통 화면 조각 ─────────────────────────────────── */
+var CSS='.kgx-sec{background:var(--bg,#13141f);color:var(--text,#eceaf3);padding:48px 0;font-family:inherit}.kgx-sec .kgx-wrap{max-width:1080px;margin:0 auto;padding:0 16px}.kgx-sec h2{margin:0 0 6px;font-size:24px}.kgx-sec .kgx-sub{color:var(--muted,#9d9bb8);margin:0 0 18px}\
+\
+.kgx .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}\
+.kgx input[type=search]{flex:1 1 220px;min-width:0;background:var(--panel2,#25283a);border:1px solid var(--rule,#363a52);color:var(--text,#eceaf3);border-radius:8px;padding:8px 12px;font:inherit;font-size:15px}\
+.kgx .tchip{font-size:12.5px;border-radius:999px;padding:3px 10px;border:1px solid var(--rule,#363a52);background:var(--panel2,#25283a);color:var(--muted,#9d9bb8);cursor:pointer}\
+.kgx .tchip[aria-pressed=true]{color:#13141f;font-weight:700}\
+.kgx .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px}\
+@media (max-width:860px){.kgx .grid2{grid-template-columns:1fr}}\
+.kgx .list{max-height:520px;overflow:auto;border:1px solid var(--rule,#363a52);border-radius:10px;background:var(--panel,#1c1e2d)}\
+.kgx .it{padding:10px 14px;border-bottom:1px solid var(--rule,#363a52);cursor:pointer}\
+.kgx .it:last-child{border-bottom:0}.kgx .it:hover{background:var(--panel2,#25283a)}\
+.kgx .it.sel{background:var(--panel2,#25283a);box-shadow:inset 3px 0 0 var(--gfp,#5ee39c)}\
+.kgx .it .h{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}\
+.kgx .it .nm{font-weight:700}.kgx .it .en{color:var(--muted,#9d9bb8);font-size:13px}\
+.kgx .ty{font-size:11.5px;border-radius:5px;padding:0 6px;color:#13141f;font-weight:700;white-space:nowrap}\
+.kgx .it .df{color:#d7d4e6;font-size:14px;margin:3px 0 0}\
+.kgx .it .more{display:none;margin-top:6px;font-size:13.5px;color:var(--muted,#9d9bb8)}.kgx .it.sel .more{display:block}\
+.kgx .it a{color:var(--gfp,#5ee39c)}\
+.kgx .rel{display:inline-block;margin:2px 6px 2px 0;padding:1px 8px;border-radius:6px;background:var(--bg,#13141f);border:1px solid var(--rule,#363a52);font-size:12.5px;cursor:pointer;color:var(--text,#eceaf3)}\
+.kgx .gbox{position:relative;border:1px solid var(--rule,#363a52);border-radius:10px;background:#101119;overflow:hidden}\
+.kgx .gbox canvas{display:block;width:100%;height:420px}\
+.kgx .legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--muted,#9d9bb8);margin-top:8px}\
+.kgx .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}\
+.kgx .path{display:flex;flex-wrap:wrap;gap:6px;align-items:center}\
+.kgx .path span.s{background:var(--panel2,#25283a);border:1px solid var(--rule,#363a52);border-radius:8px;padding:4px 10px;font-size:14px}\
+.kgx .path span.a{color:var(--muted,#9d9bb8)}.kgx .path span.lim{border-color:#ff9a7a;color:#ffbda8}\
+.kgx .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}\
+.kgx .stats div{background:var(--panel,#1c1e2d);border:1px solid var(--rule,#363a52);border-radius:10px;padding:10px 12px}\
+.kgx .stats b{display:block;font-size:24px;font-variant-numeric:tabular-nums}.kgx .stats span{color:var(--muted,#9d9bb8);font-size:13px}\
+.kgx .say{display:flex;gap:12px;align-items:flex-start;margin:6px 0 14px}\
+.kgx .say .who{flex:none;width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:13px;color:#13141f}\
+.kgx .say p{margin:0;background:var(--panel2,#25283a);border:1px solid var(--rule,#363a52);border-radius:12px;padding:10px 14px;font-size:15px}\
+.kgx .refs .r{padding:12px 14px;border-bottom:1px solid var(--rule,#363a52)}.kgx .refs .r:last-child{border-bottom:0}\
+.kgx .badge{display:inline-block;font-size:11.5px;border-radius:5px;padding:0 6px;margin-left:6px;font-weight:700}\
+.kgx .badge.ok{background:var(--gfp,#5ee39c);color:#0d2419}.kgx .badge.no{background:transparent;border:1px solid var(--amber,#f1b646);color:var(--amber,#f1b646)}\
+.kgx .badge.role{background:var(--panel2,#25283a);color:var(--muted,#9d9bb8);border:1px solid var(--rule,#363a52)}\
+.kgx pre.cite{white-space:pre-wrap;word-break:break-word;background:#101119;border:1px solid var(--rule,#363a52);border-radius:8px;padding:10px 12px;font-size:13px;margin:8px 0;max-height:220px;overflow:auto}\
+.kgx .files{display:flex;flex-wrap:wrap;gap:6px}\
+.kgx .todo li{margin:4px 0;color:#d7d4e6}\
+.kgx h3{font-size:17px;margin:20px 0 8px}\
+';
+function addCss(){ if($id('kgx-css'))return; var s=el('style'); s.id='kgx-css'; s.textContent=CSS; document.head.appendChild(s);}
+function copy(text,btn){ function ok(){var o=btn.textContent; btn.textContent='Nusxalandi'; setTimeout(function(){btn.textContent=o;},1200);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(ok,fallback);} else fallback();
+  function fallback(){var p=btn.parentNode.parentNode.querySelector('pre.cite'); if(p){var r=document.createRange(); r.selectNodeContents(p); var s=getSelection(); s.removeAllRanges(); s.addRange(r);} btn.textContent='Tanlandi — Ctrl+C';}}
+
+/* ── 지식 색인 ──────────────────────────────────────── */
+function mountIndex(root){
+  var KG=J('kg-raw'); var N={},OUT={},IN={};
+  KG.nodes.forEach(function(n){N[n.id]=n;OUT[n.id]=[];IN[n.id]=[];});
+  KG.edges.forEach(function(e){ if(OUT[e.s])OUT[e.s].push(e); if(IN[e.o])IN[e.o].push(e);});
+  var types=Object.keys(KG.nodes.reduce(function(a,n){a[n.type]=(a[n.type]||0)+1;return a;},{}));
+  var count={}; KG.nodes.forEach(function(n){count[n.type]=(count[n.type]||0)+1;});
+  var on={}; types.forEach(function(t){on[t]=t!=='QuizItem'&&t!=='Simulation'&&t!=='Work';});
+  var sel=null,q='';
+  root.classList.add('kgx');
+  var topics=0; KG.edges.forEach(function(e){if(e.p==='lab:broader')topics++;});
+  var claims=KG.nodes.filter(function(n){return n.type==='Claim';}), csrc=claims.filter(function(n){return (n.source||[]).length;}).length;
+  root.innerHTML='<div class="stats"><div><b>'+KG.nodes.length+'</b><span>Elementlar (tugunlar)</span></div><div><b>'+KG.edges.length+'</b><span>Bogʻlanishlar</span></div>'+
+    '<div><b>'+(count.Concept||0)+(count.Method||0)+'</b><span>Tushuncha·usul</span></div><div><b>'+(count.BioAnalogue||0)+'</b><span>Biologik muqobil</span></div>'+
+    '<div><b>'+csrc+'/'+claims.length+'</b><span>Manbali daʼvolar</span></div><div><b>'+topics+'</b><span>Asosiy mavzuga bogʻlanish</span></div></div>'+
+    '<div class="tools"><input type="search" placeholder="Qidirish — vazn, overfitting, Kenyon, hid xotirasi daftari …" aria-label="Bilimlar indeksi boʻyicha qidiruv"></div>'+
+    '<div class="tools chips" role="group" aria-label="Turi"></div>'+
+    '<div class="grid2"><div class="list" role="listbox" aria-label="Qidiruv natijalari"></div>'+
+    '<div><div class="gbox"><canvas aria-label="Tanlangan element va qoʻshni bogʻlanishlar grafi"></canvas></div><div class="legend"></div>'+
+    '<p class="note gnote">Elementni tanlasangiz, unga bevosita bogʻlangan qoʻshnilargina koʻrsatiladi. Grafdagi nuqtani bosish ham mumkin.</p></div></div>'+
+    '<h3>Bosqichli yoʻl — avval bilish kerak boʻlganlar va cheklovlar zanjiri</h3><div class="path ladder"></div>'+
+    '<h3>Ochiq savollar · tekshirish kerak</h3><ul class="todo qs"></ul>';
+  // 칸 수 계산 오류 방지: 개념+방법 합
+  root.querySelector('.stats div:nth-child(3) b').textContent=(count.Concept||0)+(count.Method||0);
+  var inp=root.querySelector('input'), chips=root.querySelector('.chips'), list=root.querySelector('.list'), cv=root.querySelector('canvas');
+  types.forEach(function(t){var b=el('button','tchip',tl(t)+' '+count[t]); b.type='button'; b.setAttribute('aria-pressed',on[t]);
+    if(on[t])b.style.background=tc(t),b.style.borderColor=tc(t);
+    b.onclick=function(){on[t]=!on[t]; b.setAttribute('aria-pressed',on[t]); b.style.background=on[t]?tc(t):''; b.style.borderColor=on[t]?tc(t):''; render();};
+    chips.appendChild(b);});
+  var lg=root.querySelector('.legend'); types.forEach(function(t){lg.insertAdjacentHTML('beforeend','<span><i style="background:'+tc(t)+'"></i>'+tl(t)+'</span>');});
+  lg.insertAdjacentHTML('beforeend','<span>── Strelka: bogʻlanish yoʻnalishi</span>');
+  inp.addEventListener('input',function(){q=inp.value.trim().toLowerCase(); render();});
+  function hay(n){return [n.id,n.label&&n.label.ko,n.label&&n.label.en,n.definition&&n.definition.ko,n.altLabel&&[].concat(n.altLabel.ko||[]).join(' ')].join(' ').toLowerCase();}
+  function relHtml(n){
+    var h=[]; OUT[n.id].forEach(function(e){ var o=N[e.o]; var nm=o?lab(o):((KG.topicLabels||{})[e.o]||e.o.replace(/^lab:(topic|area)\//,'').replace(/-/g,' '));
+      h.push('<span class="rel" data-go="'+esc(o?e.o:'')+'">'+esc(REL[pn(e.p)]||pn(e.p))+' → '+esc(nm)+'</span>');});
+    IN[n.id].forEach(function(e){ var s=N[e.s]; if(!s)return; h.push('<span class="rel" data-go="'+esc(e.s)+'">'+esc(lab(s))+' → '+esc(REL[pn(e.p)]||pn(e.p))+'</span>');});
+    return h.join('');}
+  function render(){
+    var arr=KG.nodes.filter(function(n){return on[n.type]&&(!q||hay(n).indexOf(q)>=0);});
+    list.innerHTML=arr.length?'':'<div class="it">Qidirilgan element topilmadi. Tur tugmachalari oʻchirilmaganini tekshirib koʻring.</div>';
+    arr.forEach(function(n){var d=el('div','it'+(sel===n.id?' sel':'')); d.setAttribute('role','option'); d.dataset.id=n.id;
+      var alt=n.altLabel&&n.altLabel['uz']?' · '+[].concat(n.altLabel['uz']).join(', '):'';
+      var src=(n.source||[]).length?' · manba '+n.source.length:'';
+      d.innerHTML='<div class="h"><span class="ty" style="background:'+tc(n.type)+'">'+tl(n.type)+'</span><span class="nm">'+esc(lab(n))+'</span><span class="en">'+esc((n.label&&n.label.en)||'')+esc(alt)+'</span></div>'+
+        (n.definition?'<p class="df">'+esc(n.definition['uz']||n.definition.ko)+'</p>':'')+
+        '<div class="more">'+(n.anchor?'<a href="'+n.anchor+'">Izohni koʻrish →</a>':'')+' <span>'+esc(src)+(n.confidence&&n.confidence!=='high'?' · ishonch darajasi '+n.confidence:'')+'</span><div style="margin-top:6px">'+relHtml(n)+'</div></div>';
+      d.onclick=function(ev){var g=ev.target.closest('.rel'); if(g){ if(g.dataset.go)pick(g.dataset.go,true); ev.stopPropagation(); return;}
+        if(ev.target.tagName==='A')return; pick(n.id);};
+      list.appendChild(d);});
+    draw();
+  }
+  function pick(id,scroll){ sel=id; var n=N[id]; if(n&&!on[n.type]){on[n.type]=true; var b=[].slice.call(chips.children)[types.indexOf(n.type)]; b.setAttribute('aria-pressed',true); b.style.background=tc(n.type); b.style.borderColor=tc(n.type);}
+    if(scroll&&q){q='';inp.value='';} render(); var it=list.querySelector('.it.sel'); if(it)it.scrollIntoView({block:'nearest'});}
+  // 그래프
+  var G={pts:[]};
+  function layout(){
+    var center=sel||KG.edges.reduce(function(best,e){return best;},null);
+    var ids={},pts=[];
+    if(!sel){ // 개요: 퀴즈·시뮬·문헌 빼고 연결 많은 순 최대 60
+      var deg={}; KG.edges.forEach(function(e){deg[e.s]=(deg[e.s]||0)+1;deg[e.o]=(deg[e.o]||0)+1;});
+      KG.nodes.filter(function(n){return on[n.type];}).sort(function(a,b){return (deg[b.id]||0)-(deg[a.id]||0);}).slice(0,60).forEach(function(n){ids[n.id]=1;});
+    } else { ids[sel]=1; OUT[sel].forEach(function(e){if(N[e.o])ids[e.o]=1;}); IN[sel].forEach(function(e){ids[e.s]=1;}); }
+    var r=mulberry(7); Object.keys(ids).forEach(function(id){pts.push({id:id,x:r()-.5,y:r()-.5,vx:0,vy:0});});
+    var ix={}; pts.forEach(function(p,i){ix[p.id]=i;});
+    var es=KG.edges.filter(function(e){return ix[e.s]!=null&&ix[e.o]!=null;});
+    for(var it=0;it<220;it++){
+      for(var i=0;i<pts.length;i++)for(var j=i+1;j<pts.length;j++){var a=pts[i],b=pts[j],dx=a.x-b.x,dy=a.y-b.y,d2=dx*dx+dy*dy+1e-4,f=0.0016/d2;
+        a.vx+=dx*f;a.vy+=dy*f;b.vx-=dx*f;b.vy-=dy*f;}
+      es.forEach(function(e){var a=pts[ix[e.s]],b=pts[ix[e.o]],dx=b.x-a.x,dy=b.y-a.y,d=Math.sqrt(dx*dx+dy*dy)+1e-6,f=(d-0.22)*0.04;
+        a.vx+=dx/d*f;a.vy+=dy/d*f;b.vx-=dx/d*f;b.vy-=dy/d*f;});
+      pts.forEach(function(p){ if(p.id===sel){p.x*=.9;p.y*=.9;} p.vx-=p.x*0.004;p.vy-=p.y*0.004; p.x+=p.vx;p.y+=p.vy;p.vx*=.6;p.vy*=.6;});
+    }
+    G={pts:pts,es:es,ix:ix};
+  }
+  function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  function draw(){
+    layout(); var dpr=Math.min(2,window.devicePixelRatio||1), W=cv.clientWidth||600, H=cv.clientHeight||420;
+    cv.width=W*dpr; cv.height=H*dpr; var c=cv.getContext('2d'); c.setTransform(dpr,0,0,dpr,0,0); c.clearRect(0,0,W,H);
+    var xs=G.pts.map(function(p){return p.x;}),ys=G.pts.map(function(p){return p.y;});
+    var mx=Math.min.apply(0,xs),Mx=Math.max.apply(0,xs),my=Math.min.apply(0,ys),My=Math.max.apply(0,ys);
+    var pad=54, sx=(W-2*pad)/Math.max(1e-3,Mx-mx), sy=(H-2*pad)/Math.max(1e-3,My-my);
+    G.pts.forEach(function(p){p.X=pad+(p.x-mx)*sx; p.Y=pad+(p.y-my)*sy; if(G.pts.length===1){p.X=W/2;p.Y=H/2;}});
+    c.lineWidth=1;
+    G.es.forEach(function(e){var a=G.pts[G.ix[e.s]],b=G.pts[G.ix[e.o]]; var hot=sel&&(e.s===sel||e.o===sel);
+      c.strokeStyle=hot?'rgba(236,234,243,.55)':'rgba(157,155,184,.22)'; c.beginPath(); c.moveTo(a.X,a.Y); c.lineTo(b.X,b.Y); c.stroke();
+      var ang=Math.atan2(b.Y-a.Y,b.X-a.X), ex=b.X-Math.cos(ang)*9, ey=b.Y-Math.sin(ang)*9;
+      c.fillStyle=c.strokeStyle; c.beginPath(); c.moveTo(ex,ey); c.lineTo(ex-Math.cos(ang-.4)*7,ey-Math.sin(ang-.4)*7); c.lineTo(ex-Math.cos(ang+.4)*7,ey-Math.sin(ang+.4)*7); c.fill();
+      if(sel&&hot&&G.pts.length<26){c.fillStyle='#9d9bb8'; c.font='11px '+getComputedStyle(document.body).fontFamily; c.textAlign='center';
+        c.fillText(REL[pn(e.p)]||pn(e.p),(a.X+b.X)/2,(a.Y+b.Y)/2-4);} });
+    c.textAlign='center'; c.font='12.5px '+getComputedStyle(document.body).fontFamily;
+    G.pts.forEach(function(p){var n=N[p.id]; var R=p.id===sel?9:6; c.fillStyle=tc(n.type); c.beginPath(); c.arc(p.X,p.Y,R,0,7); c.fill();
+      if(p.id===sel){c.strokeStyle='#eceaf3';c.lineWidth=2;c.stroke();c.lineWidth=1;}
+      var t=lab(n); if(t.length>14)t=t.slice(0,13)+'…'; c.fillStyle=p.id===sel?'#fff':'#d7d4e6'; c.fillText(t,p.X,p.Y-R-5);});
+    c.fillStyle='rgba(241,182,70,.9)'; c.font='11px '+getComputedStyle(document.body).fontFamily; c.textAlign='left';
+    c.fillText(sel?'Qoʻshnilar '+(G.pts.length-1)+'ta':'Umumiy koʻrinish — eng koʻp bogʻlangan elementlar '+G.pts.length+'ta',10,18);
+  }
+  cv.addEventListener('click',function(ev){var r=cv.getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top,best=null,bd=400;
+    G.pts.forEach(function(p){var d=(p.X-x)*(p.X-x)+(p.Y-y)*(p.Y-y); if(d<bd){bd=d;best=p;}}); if(best)pick(best.id,true);});
+  var rt; window.addEventListener('resize',function(){clearTimeout(rt); rt=setTimeout(draw,150);});
+  // 사다리 경로
+  var lad=root.querySelector('.ladder'), chainE=KG.edges.filter(function(e){return (e.p==='lab:prerequisiteOf'&&N[e.s].type==='Method'&&N[e.o]&&N[e.o].type==='Method');});
+  var nexts={},has={}; chainE.forEach(function(e){nexts[e.s]=e.o;has[e.o]=1;});
+  var start=Object.keys(nexts).filter(function(k){return !has[k];})[0], seen={};
+  var html=[]; for(var cur=start;cur&&!seen[cur];cur=nexts[cur]){ seen[cur]=1;
+    html.push('<span class="s" data-go="'+cur+'" style="border-color:'+tc('Method')+'">'+esc(lab(N[cur]))+'</span>');
+    var lim=OUT[cur].filter(function(e){return e.p==='lab:hasLimitation';})[0];
+    if(lim)html.push('<span class="a">→ cheklov</span><span class="s lim" data-go="'+lim.o+'">'+esc(lab(N[lim.o]))+'</span>');
+    if(nexts[cur])html.push('<span class="a">→ yechim</span>');}
+  lad.innerHTML=html.length?html.join(''):'<span class="note">Bu sahifada bosqichli zanjir yoʻq.</span>';
+  lad.addEventListener('click',function(ev){var s=ev.target.closest('[data-go]'); if(s)pick(s.dataset.go,true);});
+  var qs=root.querySelector('.qs'); KG.nodes.filter(function(n){return n.type==='Question';}).forEach(function(n){
+    var li=el('li',null,'<b>'+esc(lab(n))+'</b>'+(n.definition?' — '+esc(n.definition['uz']||n.definition.ko):'')+(n.confidence==='low'?' <span class="badge no">tekshirish kerak</span>':'')+(n.anchor?' <a href="'+n.anchor+'" style="color:var(--gfp,#5ee39c)">Matn</a>':''));
+    qs.appendChild(li);});
+  render();
+}
+
+/* ── 꾸러미 ─────────────────────────────────────────── */
+function mountExport(root){
+  var KG=J('kg-raw'),REF=J('refs-csl'),META=J('page-meta'); root.classList.add('kgx');
+  var verifiedAll=function(r){var v=r.lab&&r.lab.verified; return v&&Object.keys(v).every(function(k){return v[k];});};
+  var vb=REF.filter(verifiedAll).length;
+  var claims=KG.nodes.filter(function(n){return n.type==='Claim';});
+  var todo=[]; REF.forEach(function(r){var v=r.lab&&r.lab.verified||{}; Object.keys(v).forEach(function(k){if(!v[k])todo.push(r.id+' — '+k+' tasdiqlanmagan (boʻsh qoldirildi)');});});
+  todo.push('Daʼvolar: '+claims.length+'ta — asl matndagi joyi (sahifa·rasm raqami); provenance.csv dagi loc maydoni boʻsh');
+  todo.push('Sahifa muallifining ismi, litsenziya, ochiq manzil — page_meta.json da boʻsh qoldirilgan');
+  var sup={}; KG.edges.forEach(function(e){ if(e.p==='lab:assertedIn'){var k=e.o.replace('lab:work/',''); (sup[k]=sup[k]||[]).push(e.s);} });
+  KG.nodes.forEach(function(n){(n.source||[]).forEach(function(s){(sup[s.ref]=sup[s.ref]||[]); if(sup[s.ref].indexOf(n.id)<0)sup[s.ref].push(n.id);});});
+  var N={}; KG.nodes.forEach(function(n){N[n.id]=n;});
+  root.innerHTML='<div class="say"><div class="who" style="background:var(--c-asst,#ff86b8)">Yordamchi</div><p>Manbasi yoʻq daʼvolarni toʻplamga kiritmadim. Inson tekshirishi kerak boʻlgan elementlar: '+todo.length+'ta, ular quyida.</p></div>'+
+    '<div class="stats"><div><b>'+KG.nodes.length+'</b><span>Tugunlar</span></div><div><b>'+KG.edges.length+'</b><span>Bogʻlanishlar</span></div><div><b>'+REF.length+'</b><span>Manbalar</span></div>'+
+    '<div><b>'+Math.round(100*vb/Math.max(1,REF.length))+'%</b><span>Bibliografiyasi toʻliq tekshirilgan manbalar</span></div>'+
+    '<div><b>'+Math.round(100*claims.filter(function(n){return (n.source||[]).length;}).length/Math.max(1,claims.length))+'%</b><span>Manbali daʼvolar</span></div></div>'+
+    '<h3>Bu sahifaga iqtibos keltirish</h3><div class="tools"><button class="tchip cf" data-f="text" aria-pressed="true" style="background:var(--gfp,#5ee39c);border-color:var(--gfp,#5ee39c)">Oddiy matn</button><button class="tchip cf" data-f="bib" aria-pressed="false">BibTeX</button><button class="tchip cf" data-f="ris" aria-pressed="false">RIS</button><button class="bt cp" type="button">Nusxalash</button></div><pre class="cite pc"></pre>'+
+    '<h3>Adabiyotlar — tasdiq nishonlari va qoʻllab-quvvatlanadigan tushunchalar</h3><div class="refs list"></div>'+
+    '<h3>Qamrov va formatni tanlash</h3><div class="tools sc" role="group" aria-label="Qamrov"></div><div class="tools"><button class="bt primary zip" type="button">Toʻplamni ZIP qilib yuklab olish</button><span class="note zc"></span></div>'+
+    '<div class="files"></div><p class="note">claude.ai ekranida fayllarni alohida yuklab olsangiz, .bib·.ris·.ttl·.jsonld nomlari oxiriga .txt qoʻshiladi (oxiridagi .txt ni oʻchirsangiz, asl format tiklanadi). ZIP ichidagi fayllar asl nomida qoladi.</p>'+
+    (META.seeAlso?'<p class="note">Bir nechta sahifa toʻplamlarini birlashtirib, yoʻnalishlar xaritasi bilan solishtirish uchun → <a style="color:var(--gfp,#5ee39c)" href="'+esc(META.seeAlso)+'"'+(/^https?:/.test(META.seeAlso)?' target="_blank" rel="noopener"':'')+'>Yoʻnalishlar xaritasini birlashtirish (KG_00)</a></p>':'')+
+    '<h3>Inson tekshirishi kerak boʻlgan elementlar</h3><ul class="todo">'+todo.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul>'+
+    '<p class="note">Toʻplam versiyasi 1.0 · yaratilgan sana '+esc(META.date)+' · reyestr '+esc(META.registry||'KG_00_registry (prototip)')+' · lab: prefiksi '+NS+' (vaqtincha) · asosiy mavzular (lab:topic/*) muallif qoralamasi</p>';
+  var fmt='text', pc=root.querySelector('.pc');
+  function cite(){pc.textContent=fmt==='bib'?pageBib(META):fmt==='ris'?pageRis(META):pageText(META);}
+  [].forEach.call(root.querySelectorAll('.cf'),function(b){b.onclick=function(){fmt=b.dataset.f; [].forEach.call(root.querySelectorAll('.cf'),function(x){var o=x===b; x.setAttribute('aria-pressed',o); x.style.background=o?'var(--gfp,#5ee39c)':''; x.style.borderColor=o?'var(--gfp,#5ee39c)':'';}); cite();};});
+  root.querySelector('.cp').onclick=function(){copy(pc.textContent,this);}; cite();
+  var RL=root.querySelector('.refs');
+  REF.forEach(function(r){var v=r.lab&&r.lab.verified||{}; var bad=Object.keys(v).filter(function(k){return !v[k];});
+    var d=el('div','r','<div>'+esc(toText(r))+'<span class="badge role">'+esc({primary:'Asosiy manba',background:'Fon',data:'Raqam',figure:'Rasm'}[r.lab&&r.lab.role]||'Fon')+'</span>'+
+      (bad.length?'<span class="badge no">tekshirish kerak: '+esc(bad.join(', '))+'</span>':'<span class="badge ok">bibliografiya tekshirilgan</span>')+'</div>'+
+      '<div style="margin-top:6px">'+(sup[r.id]||[]).map(function(id){var n=N[id]; return n?'<a class="rel" href="'+(n.anchor||'#kg')+'">'+esc(lab(n))+'</a>':'';}).join('')+'</div>');
+    RL.appendChild(d);});
+  var scope='all', SC=root.querySelector('.sc'), zc=root.querySelector('.zc');
+  [['all','Hammasi'],['terms','Faqat tushuncha va usullar'],['claims','Faqat daʼvo + manba'],['prereq','Faqat old shart munosabatlari']].forEach(function(s,i){
+    var b=el('button','tchip',s[1]); b.type='button'; b.setAttribute('aria-pressed',i===0); if(i===0)b.style.background='var(--gfp,#5ee39c)',b.style.borderColor='var(--gfp,#5ee39c)';
+    b.onclick=function(){scope=s[0]; [].forEach.call(SC.children,function(x){var o=x===b; x.setAttribute('aria-pressed',o); x.style.background=o?'var(--gfp,#5ee39c)':''; x.style.borderColor=o?'var(--gfp,#5ee39c)':'';}); info();};
+    SC.appendChild(b);});
+  var FL=root.querySelector('.files');
+  function info(){var f=buildPackage(scope), m=JSON.parse(f[0].text); zc.textContent='Tugunlar '+m.counts.nodes+' · bogʻlanishlar '+m.counts.edges+' · manbalar '+m.counts.refs+' · fayllar '+f.length+'ta';
+    FL.innerHTML=''; f.forEach(function(x){var b=el('button','bt',esc(x.name)); b.type='button'; b.onclick=function(){dlText(x.text,x.name);}; FL.appendChild(b);});}
+  root.querySelector('.zip').onclick=function(){download(makeZip(buildPackage(scope)),'kg_'+META.number+'_'+scope+'.zip');};
+  info();
+}
+function init(){addCss(); var a=$id('kg-mount'),b=$id('export-mount'); if(a)mountIndex(a); if(b)mountExport(b);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init); else init();
+return {download:download,buildPackage:buildPackage,makeZip:makeZip,toJsonLd:toJsonLd,toTurtle:toTurtle,toBib:toBib,toRis:toRis};
+})();
+
+</script>
+<!-- /lab-kg:script -->
+</body></html>

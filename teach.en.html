@@ -1,0 +1,2030 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "teach.html", "en": "teach.en.html", "zh": "teach.zh.html", "ja": "teach.ja.html", "uz": "teach.uz.html", "ru": "teach.ru.html", "vi": "teach.vi.html"}, "cur": "en", "auto": true, "key": "lock_key_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher --><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Instructor guide · Lock and Key Lab</title><meta name="description" content="Instructor's guide">
+<meta property="og:title" content="Instructor guide · Lock and Key Lab"><meta property="og:description" content="Instructor's guide">
+<meta property="og:image" content="https://adminmrobo.github.io/lock_and_key_lab/assets/lineup.webp"><meta property="og:url" content="https://adminmrobo.github.io/lock_and_key_lab/teach.html"><meta property="og:type" content="article">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="assets/lab.css"><link rel="stylesheet" href="assets/lk.css"><!-- lab-kg:head -->
+<meta name="citation_title" content="Instructor's guide">
+<meta name="dc.title" content="Instructor's guide">
+<meta name="dc.date" content="2026-12-05">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Lock and Key Lab">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="teach.html"><link rel="alternate" hreflang="en" href="teach.en.html"><link rel="alternate" hreflang="zh-CN" href="teach.zh.html"><link rel="alternate" hreflang="ja" href="teach.ja.html"><link rel="alternate" hreflang="uz" href="teach.uz.html"><link rel="alternate" hreflang="ru" href="teach.ru.html"><link rel="alternate" hreflang="vi" href="teach.vi.html"><link rel="alternate" hreflang="x-default" href="teach.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif}</style>
+</head><body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="top"><a class="brand" href="index.html">🔐 Lock and Key Lab</a>
+<a href="index.html#chapters">Contents</a><a href="practice/index.html">Practice workbook</a><a href="signals.html">Risk indicator dashboard</a><a href="reports/index.html">Report checks</a><a href="ontology.html">Ontology map</a><a href="glossary.html">Glossary</a><a href="teach.html">Instructor guide</a><a href="workbook.html">Combined workbook</a><a href="references.html">References</a><a href="data.html">Mock data</a></header><div class="wrap"><main id="main"><h1>Instructor's guide</h1>
+<p>Each chapter is designed around a single <strong>50-minute class</strong>. Intro 5 min (why this topic · 3-line summary) → experiments 25 min (pick 2–3 step experiments and work them hands-on) → showdown debate 10 min → quiz and wrap-up 10 min. All experiments run in the browser and need no installation. Quiz options are shuffled on screen, so the answers below are written as the correct statements rather than option numbers.</p>
+<table>
+<thead>
+<tr>
+<th>Chapters</th>
+<th>Risk layer</th>
+<th>Key question</th>
+<th>Recommended experiments</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="ch00.html">Prologue</a></td>
+<td>Layer 3 (institutions and markets)</td>
+<td>The first week of December 2026: what was fact, and what was fear?</td>
+<td>One-week timeline — step through the dates · Experiment: compare 2 to the nth power with everyday numbers · 3D risk space: place events on three axes</td>
+</tr>
+<tr>
+<td><a href="ch01.html">Ch. 1</a></td>
+<td>Layer 2 (identity and gateways)</td>
+<td>Does the company know my password? If it leaks, what exactly leaks?</td>
+<td>Experiment: change one character and compare hashes (SHA-256) · Experiment: toggle the salt switch on and off (16 mock members) · Guesses per second by hashing method (one GPU, log axis)</td>
+</tr>
+<tr>
+<td><a href="ch02.html">Ch. 2</a></td>
+<td>Layer 2 (identity and gateways)</td>
+<td>What if the tech is perfect but people leak? Is pseudonymization safe?</td>
+<td>Experiment: become an employee and open records (mock data) · Experiment: time to reverse hashed phone numbers · 3D people boxes: age group (10) × region (17) × sex (2) = 340 boxes</td>
+</tr>
+<tr>
+<td><a href="ch03.html">Ch. 3</a></td>
+<td>Layer 2 (identity and gateways)</td>
+<td>What you know, what you have, or what you are: which is the most trustworthy?</td>
+<td>Experiment: toy 30-second OTP (not real HMAC) · 3D authentication method space: convenience × phishing resistance × ease of recovery · Experiment: change session length, re-authentication interval, and time of theft</td>
+</tr>
+<tr>
+<td><a href="ch04.html">Ch. 4</a></td>
+<td>Layer 2 (amplifier)</td>
+<td>How do the scattered pieces of my information fit back together into “me”? And how far have LLMs cut the cost of doing it?</td>
+<td>Experiment: how-many-bits calculator (inputs are not stored) · 3D attribute space: narrow the condition box in a mock population of 4,000 · Identity graph: scattered accounts merge into one cluster via clue lines (mock)</td>
+</tr>
+<tr>
+<td><a href="ch05.html">Ch. 5</a></td>
+<td>Foundations of layer-1 risk</td>
+<td>Are primes rare or abundant? If the Riemann hypothesis is proved, does RSA break?</td>
+<td>Experiment: change the key size and see the proportion and count of primes · Ulam spiral: write numbers in a spiral starting from 1 and color only the primes · 3D error curve (conceptual): the error shrinks as more zeros are used in the approximation</td>
+</tr>
+<tr>
+<td><a href="ch06.html">Chapter 6</a></td>
+<td>Foundations of layer-1 risk</td>
+<td>How can two people who never shared a key in advance exchange secrets?</td>
+<td>Experiment: Caesar cipher machine — how the ciphertext's letter frequencies line up with standard frequencies · Experiment: what happens when you use the same pad twice · Keys needed: symmetric n(n−1)/2 vs public-key n pairs (log axis)</td>
+</tr>
+<tr>
+<td><a href="ch07.html">Chapter 7</a></td>
+<td>Foundations of layer-1 risk</td>
+<td>Why can quantum computers open the first two locks but still can't practically open the third?</td>
+<td>Public factoring records (bits) and the distance to RSA-2048 · Experiment: add G k times on a curve over a small finite field (p=97) · Experiment: same lattice, different basis vectors — find the nearest point</td>
+</tr>
+<tr>
+<td><a href="ch08.html">Chapter 8</a></td>
+<td>1st, 2nd</td>
+<td>In Bitcoin, what is strong and what is weak?</td>
+<td>Experiment: change a character in one block (browser SHA-256) · 3D hash points: where inputs differing by one character scatter · The fate of brain wallets (summary statistics)</td>
+</tr>
+<tr>
+<td><a href="ch09.html">Ch. 9</a></td>
+<td>2nd, 3rd</td>
+<td>How do you upgrade a system no one can order to change? Why does risk grow at the entrances?</td>
+<td>Practice (intermediate): change the signature scheme, number of inputs, and block space · Experiment: change the consensus start, consensus period, migration period, and quantum arrival year · 3D migration space: migration cost × share of unmigrated coins × quantum arrival year (model)</td>
+</tr>
+<tr>
+<td><a href="ch10.html">Ch. 10</a></td>
+<td>1st</td>
+<td>When will quantum computers break what? Why prepare now?</td>
+<td>Estimated physical qubits needed to break RSA-2048 and ECC-256 (log axis) · Practice (intermediate): pick a data type, enter x, and vary y and z · 3D Mosca space: points above the plane x+y=z are at risk</td>
+</tr>
+<tr>
+<td><a href="ch11.html">Ch. 11</a></td>
+<td>Layer 1 (change in speed)</td>
+<td>Does AI break cryptography through “computation” or through “math”? And how do you check a rumor?</td>
+<td>Dashboard: 2026 discovery-pace timeline · Experiment: compare 2^n with everyday numbers · 3D attack map: announcement date × target size × log₂(work)</td>
+</tr>
+<tr>
+<td><a href="ch12.html">Ch. 12</a></td>
+<td>1st, 3rd</td>
+<td>Who says to switch, by when, and to what?</td>
+<td>Deadline timeline — 5 lanes, move the reference date to view · 3D migration priority: data lifetime × replacement difficulty × external exposure (mock inventory)</td>
+</tr>
+<tr>
+<td><a href="ch13.html">Ch. 13</a></td>
+<td>2nd, 3rd</td>
+<td>Why do criminals steal keys rather than break locks? And how does AI change that calculation?</td>
+<td>Practice (intermediate): turn five knobs to see expected profit and sensitivity (mock values) · FBI IC3 2025 — breakdown of reported losses (in $100 millions) · 3D attack path space: log(cost) × success probability × arrest probability (mock)</td>
+</tr>
+<tr>
+<td><a href="ch14.html">Ch. 14</a></td>
+<td>All of layers 1, 2, 3</td>
+<td>How does a technical event spread into a market and institutional event? What can you watch to see it coming?</td>
+<td>Practice (beginner): place 6 mock headlines on the three layers · Experiment: change the per-loop amplification factor and run three loops (mock) · Layer-by-layer indicator dashboard — press the scenario buttons</td>
+</tr>
+<tr>
+<td><a href="ch15.html">Epilogue</a></td>
+<td>All three layers</td>
+<td>In an era of changing cryptography, what should individuals, organizations, and society each keep hold of?</td>
+<td>3D book map: risk layer × tool × reader role — click a point · My key checklist — turn each one into a “yes” · Layer-by-layer indicator dashboard — press the scenario buttons</td>
+</tr>
+</tbody>
+</table>
+<h2>Prologue The three faces of the word “amho”</h2>
+<p class="mute">Hosts: the Doctor, Sia · Analysis tools: Bayesian (rumor verification) · information asymmetry</p>
+
+<p><strong>Learning objectives</strong></p>
+<ol>
+<li>Distinguish the three kinds of “amho”</li>
+<li>Read events by separating fact, interpretation, and fear</li>
+<li>Place events in the three tiers of risk</li>
+</ol>
+<p><strong>Class flow (50 min)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+<th>Materials</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–5 min</td>
+<td>Pose the key question: “In the first week of December 2026, what was fact and what was fear?”</td>
+<td>Hero · 3-line summary</td>
+</tr>
+<tr>
+<td>5–30 min</td>
+<td>Run the experiments, then discuss in pairs</td>
+<td>One-week timeline — step through the dates · Experiment: compare 2 to the nth power with everyday numbers · 3D risk space: place events on three axes · Practice (beginner): which layer of risk is this article?</td>
+</tr>
+<tr>
+<td>30–40 min</td>
+<td>Showdown: split into pro and con teams to argue → compare with the Doctor's verdict</td>
+<td>Showdown box</td>
+</tr>
+<tr>
+<td>40–50 min</td>
+<td>Quiz, and pick one “thing to do today”</td>
+<td>Step quizzes · red box</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Discussion questions</strong></p>
+<ol>
+<li>When a company publishes risk research versus hides it, which carries the bigger social cost?</li>
+<li>Does a market crash reflect information, or a narrative?</li>
+</ol>
+<details>
+<summary>Show quiz answers and explanations</summary>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Answer</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>In this series, which of these does “amho” (crypto) NOT refer to?</td>
+<td>The name of a text messaging app</td>
+<td>In Korean, “amho” refers to three things at once: passwords, cryptography, and cryptocurrency.</td>
+</tr>
+<tr>
+<td>What did the papers released on November 30 cover?</td>
+<td>Theoretical quantum algorithms against lattice cryptography</td>
+<td>All four papers were on lattice cryptography theory and had nothing to do with factoring or RSA.</td>
+</tr>
+<tr>
+<td>Roughly how many times larger is 2^1000 than 2^128?</td>
+<td>About 10 to the 262nd power times</td>
+<td>2^1000 ÷ 2^128 = 2^872 ≈ 10^262. Each time the exponent goes up by 1, the value doubles.</td>
+</tr>
+<tr>
+<td>Which layer of risk is a text saying “Move to a quantum-safe wallet”?</td>
+<td>Tier 2 Identity and gateways</td>
+<td>It's a layer-2 impersonation scam that exploits conditions created by layer-1 news and layer-3 fear.</td>
+</tr>
+<tr>
+<td>What's the first step of rumor verification?</td>
+<td>Check whether the paper or code has actually been published</td>
+<td>Without a published original, you can't move on to the next step. The RSA rumor stopped at this step.</td>
+</tr>
+</tbody>
+</table>
+</details>
+<h2>Chapter 1 Where and how is my password kept?</h2>
+<p class="mute">Hosts: Haru, AbaBot, X2 · Analysis tools: transaction costs · spatial coordinates</p>
+
+<p><strong>Learning objectives</strong></p>
+<ol>
+<li>Explain with a diagram the difference between plaintext, hash, and salt + slow hash storage</li>
+<li>Estimate attack time from length and hash speed</li>
+<li>Judge how a service handles passwords from the signals visible from the outside</li>
+</ol>
+<p><strong>Class flow (50 min)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+<th>Materials</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–5 min</td>
+<td>Pose the key question: “Does the company know my password? If it leaks, what exactly leaks?”</td>
+<td>Hero · 3-line summary</td>
+</tr>
+<tr>
+<td>5–30 min</td>
+<td>Run the experiments, then discuss in pairs</td>
+<td>Experiment: change one character and compare hashes (SHA-256) · Experiment: toggle the salt switch on and off (16 mock members) · Guesses per second by hashing method (one GPU, log axis) · AbaBot's calculator: time to try every possibility</td>
+</tr>
+<tr>
+<td>30–40 min</td>
+<td>Showdown: split into pro and con teams to argue → compare with the Doctor's verdict</td>
+<td>Showdown box</td>
+</tr>
+<tr>
+<td>40–50 min</td>
+<td>Quiz, and pick one “thing to do today”</td>
+<td>Step quizzes · red box</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Discussion questions</strong></p>
+<ol>
+<li>A slow hash also raises the service's own server costs. How does the cost ratio between defender and attacker change?</li>
+<li>Which is better: a law that names a specific hash scheme, or one that only requires the outcome of “cannot be decrypted”?</li>
+</ol>
+<details>
+<summary>Show quiz answers and explanations</summary>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Answer</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>You clicked “Forgot password” and your original password arrived by email. What does that mean?</td>
+<td>The service keeps passwords in a reversible form</td>
+<td>A well-built service doesn't know your original password, so it can't show it to you; it only lets you set a new one.</td>
+</tr>
+<tr>
+<td>What's the biggest difference between hashing and encryption?</td>
+<td>A hash has no key to reverse it</td>
+<td>Encryption must be reopenable with a key. A hash is a fingerprint with no way back from the start.</td>
+</tr>
+<tr>
+<td>What does a salt prevent?</td>
+<td>Reusing precomputed answer sheets (rainbow tables)</td>
+<td>A salt forces separate computation for each person, neutralizing precomputed tables. It doesn't stop targeted attacks or password reuse.</td>
+</tr>
+<tr>
+<td>A salt must be kept secret.</td>
+<td>No. It can be stored right next to the hash</td>
+<td>The purpose of a salt isn't hiding but forcing separate computation for each person.</td>
+</tr>
+<tr>
+<td>Why are password-storage hashes deliberately slow?</td>
+<td>So they become a big cost only for attackers making billions of guesses</td>
+<td>You won't notice it on a single login, but for attackers guessing in bulk, the cost piles up with every attempt.</td>
+</tr>
+<tr>
+<td>With the same effort, which makes a password stronger?</td>
+<td>Making it longer</td>
+<td>The number of possibilities grows exponentially with length. NIST prohibits composition rules and forced periodic changes.</td>
+</tr>
+<tr>
+<td>Against a reused password, the service's slow hash is…?</td>
+<td>Useless. The attacker already knows the original</td>
+<td>If you plug in an original leaked elsewhere, there's no need to crack the hash.</td>
+</tr>
+<tr>
+<td>Does Shor's algorithm break password hashes outright?</td>
+<td>No. Shor targets problems with periodic structure (factoring, discrete logarithms)</td>
+<td>Hashes are designed to lack that kind of structure. Grover's advantage is also much smaller once real costs are counted.</td>
+</tr>
+</tbody>
+</table>
+</details>
+<h2>Chapter 2 Locks beyond technology: organizations</h2>
+<p class="mute">Hosts: Moa, X3 · Analysis tools: game theory (inspection game) · sets and partitions</p>
+
+<p><strong>Learning objectives</strong></p>
+<ol>
+<li>Explain least privilege, separation of duties and the Chinese wall</li>
+<li>Distinguish pseudonymization, anonymization, masking and tokenization</li>
+<li>Calculate why hashed phone numbers can be reversed</li>
+</ol>
+<p><strong>Class flow (50 min)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+<th>Materials</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–5 min</td>
+<td>Pose the key question: “Even if the technology is perfect, what if people leak? Is pseudonymization safe?”</td>
+<td>Hero · 3-line summary</td>
+</tr>
+<tr>
+<td>5–30 min</td>
+<td>Run the experiments, then discuss in pairs</td>
+<td>Experiment: become an employee and open records (mock data) · Experiment: time to reverse hashed phone numbers · 3D people boxes: age group (10) × region (17) × sex (2) = 340 boxes</td>
+</tr>
+<tr>
+<td>30–40 min</td>
+<td>Showdown: split into pro and con teams to argue → compare with the Doctor's verdict</td>
+<td>Showdown box</td>
+</tr>
+<tr>
+<td>40–50 min</td>
+<td>Quiz, and pick one “thing to do today”</td>
+<td>Step quizzes · red box</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Discussion questions</strong></p>
+<ol>
+<li>Is a hashed phone number personal data?</li>
+<li>To prevent insider leaks, which is more cost-effective: technical controls or punishment?</li>
+</ol>
+<details>
+<summary>Show quiz answers and explanations</summary>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Answer</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What effect does separation of duties have on insider crime?</td>
+<td>It raises the cost of crime by making it impossible to finish alone</td>
+<td>If one person can't do it from start to finish, bribery or collusion becomes necessary, raising both the cost and the risk of detection.</td>
+</tr>
+<tr>
+<td>What's the core of the Chinese Wall model?</td>
+<td>What you can see depends on what you've already seen</td>
+<td>Viewing one company in a conflict set blocks the rest. Other conflict sets are unaffected.</td>
+</tr>
+<tr>
+<td>What's the difference between pseudonymized and anonymized information?</td>
+<td>Pseudonymized data can be re-identified with additional information; anonymized data can't be identified even with other information</td>
+<td>Pseudonymized information is still protected as personal data, while anonymized information must be in a state where individuals can't be identified.</td>
+</tr>
+<tr>
+<td>Is it safe to store phone numbers hashed with SHA-256?</td>
+<td>No. There are only 100,000,000 candidates, so they can all be tried in no time</td>
+<td>You can't compute it backward, but you can hash every candidate. When candidates are few, a fingerprint can't hide anything.</td>
+</tr>
+<tr>
+<td>In k-anonymity, an equivalence class with k=1…?</td>
+<td>Points to that one person</td>
+<td>If only one person is in a given group of attributes, the attributes alone single that person out.</td>
+</tr>
+<tr>
+<td>Why can the same pseudonymized data become “less anonymous” years later?</td>
+<td>Because the computing and information costs of linking go down</td>
+<td>The law judges by the cost, time, and technology needed for identification, and as technology gets cheaper, the same data becomes more identifiable.</td>
+</tr>
+</tbody>
+</table>
+</details>
+<h2>Chapter 3 How to prove I am me</h2>
+<p class="mute">Hosts: Sia, X1 · Analysis tools: Becker model · signaling theory</p>
+
+<p><strong>Learning objectives</strong></p>
+<ol>
+<li>Match the three factors with how each one is attacked</li>
+<li>Calculate by hand how a 30-second OTP is made</li>
+<li>Explain why cookie theft bypasses multi-factor authentication</li>
+</ol>
+<p><strong>Class flow (50 min)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+<th>Materials</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–5 min</td>
+<td>Pose the key question: “Something you know, something you have, something you are — which is most trustworthy?”</td>
+<td>Hero · 3-line summary</td>
+</tr>
+<tr>
+<td>5–30 min</td>
+<td>Run the experiments, then discuss in pairs</td>
+<td>Experiment: toy 30-second OTP (not real HMAC) · 3D authentication method space: convenience × phishing resistance × ease of recovery · Experiment: change session length, re-authentication interval, and time of theft</td>
+</tr>
+<tr>
+<td>30–40 min</td>
+<td>Showdown: split into pro and con teams to argue → compare with the Doctor's verdict</td>
+<td>Showdown box</td>
+</tr>
+<tr>
+<td>40–50 min</td>
+<td>Quiz, and pick one “thing to do today”</td>
+<td>Step quizzes · red box</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Discussion questions</strong></p>
+<ol>
+<li>Biometric data can't be changed once it leaks. Is it still worth using?</li>
+<li>How should we balance making account recovery easy against preventing impersonation?</li>
+</ol>
+<details>
+<summary>Show quiz answers and explanations</summary>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Answer</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Which factor can't be changed once it leaks?</td>
+<td>Something you are (biometrics)</td>
+<td>You can change passwords and replace devices, but you can't change your face or fingerprints.</td>
+</tr>
+<tr>
+<td>Why do your phone and the server produce the same OTP number?</td>
+<td>Because they use the same secret key and the same time window</td>
+<td>They run the same calculation with a 30-second time window and a shared secret key.</td>
+</tr>
+<tr>
+<td>In certificate login, what does an attacker need to become “me”?</td>
+<td>Both the certificate file (the key) and its password</td>
+<td>A certificate is a private key for digital signatures. If the file and the password leak together, signatures can be forged.</td>
+</tr>
+<tr>
+<td>Why are passkeys resistant to phishing?</td>
+<td>Because the device's signature doesn't match a fake site</td>
+<td>Passkey signatures are bound to the real site's address, and the server holds only the public key, so stealing it gives an attacker nothing to match against.</td>
+</tr>
+<tr>
+<td>Why is multi-factor authentication useless if a cookie is stolen?</td>
+<td>Because the cookie stands in for “me” after authentication is already complete</td>
+<td>After login, requests prove identity with the cookie alone. That's why sessions are kept short and identity is rechecked before important actions.</td>
+</tr>
+<tr>
+<td>What happens when you make biometric authentication stricter?</td>
+<td>The rate of accepting others as me goes down, and the rate of rejecting me goes up</td>
+<td>FAR and FRR trade off against each other.</td>
+</tr>
+</tbody>
+</table>
+</details>
+<h2>Ch. 4 The fragmented self — identity reassembled like a mosaic</h2>
+<p class="mute">Hosts: Fruit Fly Researcher, X3 · Analysis tools: Bayesian · graphs · information content (bits)</p>
+
+<p><strong>Learning objectives</strong></p>
+<ol>
+<li>Calculate “the information needed to single you out” in bits</li>
+<li>Explain with Bayes' theorem how fragments of information narrow down the candidates</li>
+<li>Explain why KYC is shaken by synthetic identities</li>
+</ol>
+<p><strong>Class flow (50 min)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+<th>Materials</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–5 min</td>
+<td>Pose the key question: “How do my scattered pieces of information get reassembled into ‘me’? How much did LLMs lower that cost?”</td>
+<td>Hero · 3-line summary</td>
+</tr>
+<tr>
+<td>5–30 min</td>
+<td>Run the experiments, then discuss in pairs</td>
+<td>Experiment: how-many-bits calculator (inputs are not stored) · 3D attribute space: narrow the condition box in a mock population of 4,000 · Identity graph: scattered accounts merge into one cluster via clue lines (mock) · Experiment: toggle login clues on and off to update the “probability it's the real user” (mock)</td>
+</tr>
+<tr>
+<td>30–40 min</td>
+<td>Showdown: split into pro and con teams to argue → compare with the Doctor's verdict</td>
+<td>Showdown box</td>
+</tr>
+<tr>
+<td>40–50 min</td>
+<td>Quiz, and pick one “thing to do today”</td>
+<td>Step quizzes · red box</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Discussion questions</strong></p>
+<ol>
+<li>In an age of lower information linking costs, how should the “pseudonymized data” system change?</li>
+<li>Who has more clues, the attacker or the defender?</li>
+</ol>
+<details>
+<summary>Show quiz answers and explanations</summary>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Answer</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>How much information do you gain each time the candidates are cut in half?</td>
+<td>1 bit</td>
+<td>With information content log₂(1/p), p=1/2 gives 1 bit. That's why each question in Twenty Questions is worth 1 bit.</td>
+</tr>
+<tr>
+<td>If you know correlated clues together, like occupation and income…?</td>
+<td>The information grows less than the simple sum</td>
+<td>Overlapping clues partly restate what you already know, so they add fewer bits.</td>
+</tr>
+<tr>
+<td>Why does having information scattered act as a shield?</td>
+<td>Because the cost of collecting and assembling it is high</td>
+<td>If the linking cost is high, leaked pieces don't get assembled into a single person.</td>
+</tr>
+<tr>
+<td>What did the LLM inference research show?</td>
+<td>Attributes can be inferred cheaply and quickly from the context of text alone</td>
+<td>It inferred place of residence, income, and more at about 1/100 the cost and about 1/240 the time.</td>
+</tr>
+<tr>
+<td>What do re-identification and synthetic identity have in common?</td>
+<td>Both use scattered pieces of information as raw material</td>
+<td>Re-identification uses the pieces to find a real person; synthetic identity uses them to create a person who doesn't exist.</td>
+</tr>
+<tr>
+<td>In fraud detection, where can defenders have an edge over attackers?</td>
+<td>They hold more clues, such as device, location, and behavior patterns</td>
+<td>Even with the same Bayesian principle, the side with more clues can update more accurately.</td>
+</tr>
+</tbody>
+</table>
+</details>
+<h2>Chapter 5 Are numbers that can be keys rare?</h2>
+<p class="mute">Hosts: AbaBot, the Doctor · Analysis tools: scarcity · number theory · birthday problem</p>
+
+<p><strong>Learning objectives</strong></p>
+<ol>
+<li>Distinguish scarcity from shortage</li>
+<li>Estimate the share of primes with the prime number theorem</li>
+<li>Explain with the greatest common divisor why shared primes are dangerous</li>
+</ol>
+<p><strong>Class flow (50 min)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+<th>Materials</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–5 min</td>
+<td>Pose the key question: “Are primes rare or plentiful? Would proving the Riemann hypothesis break RSA?”</td>
+<td>Hero · 3-line summary</td>
+</tr>
+<tr>
+<td>5–30 min</td>
+<td>Run the experiments, then discuss in pairs</td>
+<td>Experiment: change the key size and see the proportion and count of primes · Ulam spiral: write numbers in a spiral starting from 1 and color only the primes · 3D error curve (conceptual): the error shrinks as more zeros are used in the approximation · Experiment: how much easier collisions get when the pool of selectable primes shrinks · Practice (advanced): crack two toy keys sharing a prime in one go with the greatest common divisor</td>
+</tr>
+<tr>
+<td>30–40 min</td>
+<td>Showdown: split into pro and con teams to argue → compare with the Doctor's verdict</td>
+<td>Showdown box</td>
+</tr>
+<tr>
+<td>40–50 min</td>
+<td>Quiz, and pick one “thing to do today”</td>
+<td>Step quizzes · red box</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Discussion questions</strong></p>
+<ol>
+<li>What are other examples of “scarce but abundant” resources?</li>
+<li>What incentives do hardware makers have to cut randomness for speed, and who pays the cost?</li>
+</ol>
+<details>
+<summary>Show quiz answers and explanations</summary>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Answer</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What does it mean that primes are “scarce but not in short supply”?</td>
+<td>Their proportion is low, but there are far more of them than needed</td>
+<td>Near 1024 bits, only about 1 in 710 numbers is prime, but there are about 10^305 of them.</td>
+</tr>
+<tr>
+<td>Near 1024 bits, roughly what's the probability that a random odd number is prime?</td>
+<td>1 in 355</td>
+<td>ln N ≈ 710, and picking only odd numbers doubles the probability to about 1/355.</td>
+</tr>
+<tr>
+<td>If the Riemann hypothesis is proved…?</td>
+<td>RSA stays as it is, and defender-side computations such as primality testing might even benefit</td>
+<td>The Riemann hypothesis is about how evenly primes are distributed, not a method for finding factors.</td>
+</tr>
+<tr>
+<td>Which is NOT a requirement for RSA primes?</td>
+<td>Easy for people to memorize</td>
+<td>They must be large, random, and free of any special structure. Easy-to-remember numbers are actually dangerous.</td>
+</tr>
+<tr>
+<td>What caused the 2012 shared-prime incident?</td>
+<td>Devices short on randomness right after booting picked the same primes</td>
+<td>With good randomness, collisions practically never happen. With insufficient randomness, the candidates shrink sharply and collide.</td>
+</tr>
+<tr>
+<td>What caused ROCA?</td>
+<td>Primes were built with a specific structure for the sake of speed</td>
+<td>ROCA was a problem of prime structure, not a lack of randomness.</td>
+</tr>
+<tr>
+<td>What principle do the password issue in Chapter 1 and the prime incidents in Chapter 5 share?</td>
+<td>Even with many candidates, a biased way of choosing makes things weak</td>
+<td>Human-chosen passwords and primes chosen with bad randomness both cluster in a small part of the space.</td>
+</tr>
+</tbody>
+</table>
+</details>
+<h2>Chapter 6 A history of hiding secrets and the birth of public keys</h2>
+<p class="mute">Hosts: Haru, Sia · Analysis tools: information theory · modular arithmetic · transaction costs</p>
+
+<p><strong>Learning objectives</strong></p>
+<ol>
+<li>Explain why frequency analysis works</li>
+<li>Show why using a one-time pad twice breaks it</li>
+<li>Compute RSA by hand with small numbers</li>
+</ol>
+<p><strong>Class flow (50 min)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+<th>Materials</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–5 min</td>
+<td>Pose the key question: “How can two people who never shared a key in advance exchange secrets?”</td>
+<td>Hero · 3-line summary</td>
+</tr>
+<tr>
+<td>5–30 min</td>
+<td>Run the experiments, then discuss in pairs</td>
+<td>Experiment: Caesar cipher machine — how the ciphertext's letter frequencies line up with standard frequencies · Experiment: what happens when you use the same pad twice · Keys needed: symmetric n(n−1)/2 vs public-key n pairs (log axis) · Experiment: make the same secret color by mixing colors + do the same thing with small numbers · Practice (intermediate): lock and unlock with small-number RSA</td>
+</tr>
+<tr>
+<td>30–40 min</td>
+<td>Showdown: split into pro and con teams to argue → compare with the Doctor's verdict</td>
+<td>Showdown box</td>
+</tr>
+<tr>
+<td>40–50 min</td>
+<td>Quiz, and pick one “thing to do today”</td>
+<td>Step quizzes · red box</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Discussion questions</strong></p>
+<ol>
+<li>If perfect secrecy is possible, why doesn't everyone use it?</li>
+<li>What is the social cost of governments keeping cryptographic inventions classified?</li>
+</ol>
+<details>
+<summary>Show quiz answers and explanations</summary>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Answer</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Why can substitution ciphers be cracked even with a huge number of possible keys?</td>
+<td>Because every language leaves a pattern of letter frequencies</td>
+<td>Even when letters are swapped, the pattern of “frequently appearing letters” stays the same.</td>
+</tr>
+<tr>
+<td>What big clue was used to break Enigma?</td>
+<td>Usage habits, such as fixed phrases people used over and over</td>
+<td>However sophisticated the machine, human habits leave patterns.</td>
+</tr>
+<tr>
+<td>Which is NOT a condition for perfect secrecy?</td>
+<td>Reusing the key multiple times</td>
+<td>The key must be used only once. Venona shows how reuse leads to decryption.</td>
+</tr>
+<tr>
+<td>Roughly how many keys are needed for 1,000 people to each share a symmetric key with everyone else?</td>
+<td>About 500,000</td>
+<td>n(n−1)/2 = 1000×999/2 = 499,500.</td>
+</tr>
+<tr>
+<td>What problem did Diffie–Hellman solve?</td>
+<td>Creating the same secret over a public channel without sharing a key in advance</td>
+<td>Even though only public information is exchanged, just the two people end up with the same secret value.</td>
+</tr>
+<tr>
+<td>In RSA, what is the “trapdoor”?</td>
+<td>The two primes that make up the public product n</td>
+<td>Knowing the two primes lets you compute the private key d. That's why only the product is published.</td>
+</tr>
+<tr>
+<td>What role does the public key play in digital signatures?</td>
+<td>It lets anyone verify that a signature is genuine</td>
+<td>Signatures are made with the private key, and anyone can verify them with the public key.</td>
+</tr>
+</tbody>
+</table>
+</details>
+<h2>Chapter 7 Three mathematical locks</h2>
+<p class="mute">Hosts: Fruit Fly Researcher, the Doctor · Analysis tools: spatial coordinates · topology (torus) · production possibility frontier</p>
+
+<p><strong>Learning objectives</strong></p>
+<ol>
+<li>State the “hard problem” of each of the three locks in one line</li>
+<li>Tell good basis vectors from bad ones in a picture</li>
+<li>Read how far factoring records are from RSA-2048</li>
+</ol>
+<p><strong>Class flow (50 min)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+<th>Materials</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–5 min</td>
+<td>Pose the key question: “Why can quantum computers open the first two locks but not yet practically open the third?”</td>
+<td>Hero · 3-line summary</td>
+</tr>
+<tr>
+<td>5–30 min</td>
+<td>Run the experiments, then discuss in pairs</td>
+<td>Public factoring records (bits) and the distance to RSA-2048 · Experiment: add G k times on a curve over a small finite field (p=97) · Experiment: same lattice, different basis vectors — find the nearest point · 3D lattice: the points stay put, only the basis vectors change (conceptual) · The trade-off between security, size, and speed (conceptual) · 3D torus: a donut made by folding a parallelogram</td>
+</tr>
+<tr>
+<td>30–40 min</td>
+<td>Showdown: split into pro and con teams to argue → compare with the Doctor's verdict</td>
+<td>Showdown box</td>
+</tr>
+<tr>
+<td>40–50 min</td>
+<td>Quiz, and pick one “thing to do today”</td>
+<td>Step quizzes · red box</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Discussion questions</strong></p>
+<ol>
+<li>Is it reasonable to stake the internet on “hardness” that has no mathematical proof?</li>
+<li>What are the risks of standards concentrating on a single mathematical family (lattices), and what are the alternatives?</li>
+</ol>
+<details>
+<summary>Show quiz answers and explanations</summary>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Answer</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What was the nature of the 2026 factoring record?</td>
+<td>An engineering improvement that ported an existing algorithm to GPUs</td>
+<td>AI agents handled the coding, but the algorithm — the number field sieve — stayed the same.</td>
+</tr>
+<tr>
+<td>What's the hard problem in elliptic-curve cryptography?</td>
+<td>Finding k from Q, where Q is point P added k times</td>
+<td>This is called the elliptic curve discrete logarithm problem. Easy going forward, hard going backward.</td>
+</tr>
+<tr>
+<td>In lattice cryptography, what plays the role of the private key?</td>
+<td>A good basis of short, nearly orthogonal vectors</td>
+<td>With a good basis, finding a nearby point is easy; with the bad basis that gets published, it's hard.</td>
+</tr>
+<tr>
+<td>Which NIST post-quantum standard is NOT lattice-based?</td>
+<td>SLH-DSA(FIPS 205)</td>
+<td>SLH-DSA is a hash-based signature. It's designed so as not to rely on a single mathematical family.</td>
+</tr>
+<tr>
+<td>What's the most accurate statement about lattice cryptography?</td>
+<td>No practical way to open it is known</td>
+<td>The theoretical result of November 2026 was assessed as infeasible at standard parameters.</td>
+</tr>
+</tbody>
+</table>
+</details>
+<h2>Ch. 8 Hashes and signatures — fingerprints and seals</h2>
+<p class="mute">Hosts: Haru, X2 · Analysis tools: spatial coordinates · externalities · proof of work</p>
+
+<p><strong>Learning objectives</strong></p>
+<ol>
+<li>Explain how a hash chain exposes record tampering</li>
+<li>Distinguish public key exposure by address type</li>
+<li>Explain that brain wallets are the same as Chapter 1's password problem</li>
+</ol>
+<p><strong>Class flow (50 min)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+<th>Materials</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–5 min</td>
+<td>Pose the key question: “In Bitcoin, what's solid and what's soft?”</td>
+<td>Hero · 3-line summary</td>
+</tr>
+<tr>
+<td>5–30 min</td>
+<td>Run the experiments, then discuss in pairs</td>
+<td>Experiment: change a character in one block (browser SHA-256) · 3D hash points: where inputs differing by one character scatter · The fate of brain wallets (summary statistics) · Practice (beginner): enter just the first characters of your address to find its type</td>
+</tr>
+<tr>
+<td>30–40 min</td>
+<td>Showdown: split into pro and con teams to argue → compare with the Doctor's verdict</td>
+<td>Showdown box</td>
+</tr>
+<tr>
+<td>40–50 min</td>
+<td>Quiz, and pick one “thing to do today”</td>
+<td>Step quizzes · red box</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Discussion questions</strong></p>
+<ol>
+<li>Which is better: freezing ownerless coins or leaving them to be stolen?</li>
+<li>Is blockchain “immutability” a strength or a weakness?</li>
+</ol>
+<details>
+<summary>Show quiz answers and explanations</summary>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Answer</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What happens if you change a record in the middle of a block?</td>
+<td>The fingerprints of every block after it no longer match the ledger</td>
+<td>Each block contains the hash of the previous block, so a change propagates along the chain.</td>
+</tr>
+<tr>
+<td>In Bitcoin, what proves who owns a coin?</td>
+<td>Digital signatures</td>
+<td>Hashes handle the integrity of records; signatures handle ownership.</td>
+</tr>
+<tr>
+<td>Why were brain wallets drained so quickly?</td>
+<td>Because phrases chosen by people have few candidates and can be guessed with a dictionary</td>
+<td>It's the same as the password problem in Chapter 1. What was weak wasn't the math but the way the key was chosen.</td>
+</tr>
+<tr>
+<td>With legacy addresses, when does the public key appear on the record?</td>
+<td>The first time you send from that address</td>
+<td>When you send, the public key is recorded along with the signature. That's why wallets that use a new address every time you receive are recommended.</td>
+</tr>
+<tr>
+<td>What's the current status of BIP-361?</td>
+<td>It's a draft with no activation date</td>
+<td>It's in the state of a draft published in April 2026. Dates are recorded so as to distinguish number assignment from draft publication.</td>
+</tr>
+<tr>
+<td>What's wrong with the sentence “Quantum computers will break Bitcoin's hashes and steal coins”?</td>
+<td>Ownership is protected by signatures, not hashes, and the quantum risk lies on the signature side too</td>
+<td>Hashes are relatively solid; what Shor targets is elliptic-curve signatures.</td>
+</tr>
+</tbody>
+</table>
+</details>
+<h2>Chapter 9 The transaction costs and gateway risks of decentralization</h2>
+<p class="mute">Hosts: Moa, X3 · Analysis tools: transaction costs (Coase, Williamson) · coordination failure</p>
+
+<p><strong>Learning objectives</strong></p>
+<ol>
+<li>Distinguish verification costs from networking costs</li>
+<li>Calculate how signature size affects fees</li>
+<li>Place incidents on the gateway layer map</li>
+</ol>
+<p><strong>Class flow (50 min)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+<th>Materials</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–5 min</td>
+<td>Pose the key question: “How do you upgrade a system that no one can order to change? Why does risk grow at the entrances?”</td>
+<td>Hero · 3-line summary</td>
+</tr>
+<tr>
+<td>5–30 min</td>
+<td>Run the experiments, then discuss in pairs</td>
+<td>Practice (intermediate): change the signature scheme, number of inputs, and block space · Experiment: change the consensus start, consensus period, migration period, and quantum arrival year · 3D migration space: migration cost × share of unmigrated coins × quantum arrival year (model) · Practice (beginner): click incident cards to see which layer collapsed</td>
+</tr>
+<tr>
+<td>30–40 min</td>
+<td>Showdown: split into pro and con teams to argue → compare with the Doctor's verdict</td>
+<td>Showdown box</td>
+</tr>
+<tr>
+<td>40–50 min</td>
+<td>Quiz, and pick one “thing to do today”</td>
+<td>Step quizzes · red box</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Discussion questions</strong></p>
+<ol>
+<li>Does hardening centralized gateways reduce the meaning of decentralization?</li>
+<li>Who should bear the cost of the quantum transition (holders, miners, exchanges)?</li>
+</ol>
+<details>
+<summary>Show quiz answers and explanations</summary>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Answer</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Why can Chrome switch key exchange with a single update while Bitcoin struggles to?</td>
+<td>Because there's no one to give the order, and consensus among many participants is needed</td>
+<td>Companies change by command; markets change by consensus. Consensus comes with coordination costs.</td>
+</tr>
+<tr>
+<td>Switching to post-quantum signatures pushes which blockchain costs back up?</td>
+<td>Verification costs and networking costs</td>
+<td>Larger signatures raise verification and storage costs, and longer consensus raises coordination costs.</td>
+</tr>
+<tr>
+<td>Why does a Bitcoin private key have “extreme asset specificity”?</td>
+<td>Because without that key the coins can't move, and no one can make a replacement</td>
+<td>With no substitute, holders have to move their coins themselves even during migration.</td>
+</tr>
+<tr>
+<td>With the same block space, what happens when signatures get bigger?</td>
+<td>Fewer transactions fit in a block and fees go up</td>
+<td>When signatures take up a large share of transaction size, the number of transactions per block decreases.</td>
+</tr>
+<tr>
+<td>What's at the heart of the debate over BIP-361?</td>
+<td>Whether to freeze vulnerable coins or leave them exposed to theft</td>
+<td>Freezing could become the first upgrade to invalidate existing transactions, which draws criticism as “confiscation.”</td>
+</tr>
+<tr>
+<td>What broke in the Bybit incident?</td>
+<td>The screen the signers saw, and people (social engineering)</td>
+<td>The multisig math was intact; the code for the screen the signers saw was altered, and everyone was fooled.</td>
+</tr>
+</tbody>
+</table>
+</details>
+<h2>Chapter 10 Quantum computers and Shor</h2>
+<p class="mute">Hosts: AbaBot, Fruit Fly Researcher · Analysis tools: Mosca inequality · present value · scenarios</p>
+
+<p><strong>Learning objectives</strong></p>
+<ol>
+<li>Tell apart what Shor and Grover target</li>
+<li>Distinguish logical qubits from physical qubits</li>
+<li>Use Mosca's inequality to judge the risk to your data</li>
+</ol>
+<p><strong>Class flow (50 min)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+<th>Materials</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–5 min</td>
+<td>Pose the key question: “When will quantum computers break what? Why prepare now?”</td>
+<td>Hero · 3-line summary</td>
+</tr>
+<tr>
+<td>5–30 min</td>
+<td>Run the experiments, then discuss in pairs</td>
+<td>Estimated physical qubits needed to break RSA-2048 and ECC-256 (log axis) · Practice (intermediate): pick a data type, enter x, and vary y and z · 3D Mosca space: points above the plane x+y=z are at risk</td>
+</tr>
+<tr>
+<td>30–40 min</td>
+<td>Showdown: split into pro and con teams to argue → compare with the Doctor's verdict</td>
+<td>Showdown box</td>
+</tr>
+<tr>
+<td>40–50 min</td>
+<td>Quiz, and pick one “thing to do today”</td>
+<td>Step quizzes · red box</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Discussion questions</strong></p>
+<ol>
+<li>When z is unknown, what's the most rational basis for a decision?</li>
+<li>Does a company publishing quantum resource estimates help attackers or defenders?</li>
+</ol>
+<details>
+<summary>Show quiz answers and explanations</summary>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Answer</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What does Shor's algorithm threaten?</td>
+<td>Public-key cryptography such as RSA and elliptic curves</td>
+<td>Shor solves factoring and discrete logarithms, which have periodic structure. Symmetric keys and hashes get only Grover's square-root speedup.</td>
+</tr>
+<tr>
+<td>When you see “1,000,000 qubits” in the news, what should you check first?</td>
+<td>Whether they're physical or logical qubits, and what the assumptions are</td>
+<td>A single logical qubit can take hundreds of physical qubits, and estimates vary widely depending on the assumptions.</td>
+</tr>
+<tr>
+<td>Why switch key exchange before signatures when preparing for quantum?</td>
+<td>Because ciphertext intercepted today can be decrypted later (HNDL)</td>
+<td>Forging a signature in the future can't change past documents, but secrets overheard today will be opened later.</td>
+</tr>
+<tr>
+<td>When x=10, y=5, and z=12, what's the verdict?</td>
+<td>Already 3 years late</td>
+<td>x+y = 15 &gt; z = 12. The data can be cracked before its secrecy period ends.</td>
+</tr>
+<tr>
+<td>Which is closest to why the US executive order set different deadlines for key exchange and signatures?</td>
+<td>Key exchange, which protects against secrets overheard today, is more urgent, while signatures take longer because there's more to change</td>
+<td>Key exchange is urgent because of HNDL, while signatures require changing certificates, hardware, and even blockchains.</td>
+</tr>
+</tbody>
+</table>
+</details>
+<h2>Chapter 11 When AI becomes a mathematician</h2>
+<p class="mute">Hosts: the Doctor, Haru · Analysis tools: Bayesian (rumor verification) · asymptotic complexity · marginal cost</p>
+
+<p><strong>Learning objectives</strong></p>
+<ol>
+<li>Classify AI's contributions to cryptography into three types</li>
+<li>Read 2^128 and 2^1000 and explain what “practical” means</li>
+<li>Apply the rumor-check checklist</li>
+</ol>
+<p><strong>Class flow (50 min)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+<th>Materials</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–5 min</td>
+<td>Pose the key question: “Does AI break cryptography through ‘computation’ or through ‘mathematics’? How do you verify rumors?”</td>
+<td>Hero · 3-line summary</td>
+</tr>
+<tr>
+<td>5–30 min</td>
+<td>Run the experiments, then discuss in pairs</td>
+<td>Dashboard: 2026 discovery-pace timeline · Experiment: compare 2^n with everyday numbers · 3D attack map: announcement date × target size × log₂(work) · Practice (lecture): apply the four steps to a mock news story</td>
+</tr>
+<tr>
+<td>30–40 min</td>
+<td>Showdown: split into pro and con teams to argue → compare with the Doctor's verdict</td>
+<td>Showdown box</td>
+</tr>
+<tr>
+<td>40–50 min</td>
+<td>Quiz, and pick one “thing to do today”</td>
+<td>Step quizzes · red box</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Discussion questions</strong></p>
+<ol>
+<li>When an AI company finds a cryptographic weakness, what should decide whether it's disclosed or kept private?</li>
+<li>Can a machine-verified proof replace review by human experts?</li>
+</ol>
+<details>
+<summary>Show quiz answers and explanations</summary>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Answer</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What did AI do in the 2026 RSA factoring record?</td>
+<td>Coding work to port an existing algorithm to GPUs</td>
+<td>Outsourced computation lowers the cost, but the shape of how cost grows (subexponential) stays the same.</td>
+</tr>
+<tr>
+<td>What's an accurate description of the HAWK result?</td>
+<td>It halved the effective key size of a standards candidate, but HAWK-512 still requires 2^108</td>
+<td>HAWK was an additional signature candidate, and its larger parameters still exceed practical limits.</td>
+</tr>
+<tr>
+<td>What can't formal verification (Lean) confirm?</td>
+<td>Whether the statement of the proved theorem matches the question we actually want answered</td>
+<td>The machine checks that the proof follows from the statement, but people judge whether the statement is the right question.</td>
+</tr>
+<tr>
+<td>What's the most appropriate criterion for telling a “theoretical attack” from a “practical attack”?</td>
+<td>Is the work needed at real parameters feasible with real-world resources?</td>
+<td>Even if it is asymptotically faster, if it still needs 2^1000 at real sizes, it is not a practical threat.</td>
+</tr>
+<tr>
+<td>Which is the correct order of the four steps for checking a rumor?</td>
+<td>Publication → reproduction → independent review → standards body recommendation</td>
+<td>Without the original being published, none of the rest can be checked.</td>
+</tr>
+<tr>
+<td>In the published cases of AI cryptography research, which does NOT describe the human role?</td>
+<td>Humans played no role at all</td>
+<td>Humans handled direction, resources, and verification; AI handled generating and testing hypotheses.</td>
+</tr>
+</tbody>
+</table>
+</details>
+<h2>Chapter 12 Standards and deadlines</h2>
+<p class="mute">Hosts: Moa, Sia · Analysis tools: institutional design · coordination problems and focal points</p>
+
+<p><strong>Learning objectives</strong></p>
+<ol>
+<li>Distinguish deprecation from disallowance</li>
+<li>Place US and Korean deadlines on one timeline</li>
+<li>Check your browser's key-exchange method</li>
+</ol>
+<p><strong>Class flow (50 min)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+<th>Materials</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–5 min</td>
+<td>Key question: “Who is telling us to switch, by when, and to what?”</td>
+<td>Hero · 3-line summary</td>
+</tr>
+<tr>
+<td>5–30 min</td>
+<td>Run the experiments, then discuss in pairs</td>
+<td>Deadline timeline — 5 lanes, move the reference date to view · 3D migration priority: data lifetime × replacement difficulty × external exposure (mock inventory)</td>
+</tr>
+<tr>
+<td>30–40 min</td>
+<td>Showdown: split into pro and con teams to argue → compare with the Doctor's verdict</td>
+<td>Showdown box</td>
+</tr>
+<tr>
+<td>40–50 min</td>
+<td>Quiz, and pick one “thing to do today”</td>
+<td>Step quizzes · red box</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Discussion questions</strong></p>
+<ol>
+<li>What are the benefits and costs (compatibility) of Korea keeping its own algorithms (KpqC)?</li>
+<li>What incentives lead companies to set deadlines earlier than the government's?</li>
+</ol>
+<details>
+<summary>Show quiz answers and explanations</summary>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Answer</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>In NIST terms, what is the difference between “deprecated” and “disallowed”?</td>
+<td>Deprecated can still be used if you accept the risk; disallowed cannot be used</td>
+<td>IR 8547 splits it into stages: deprecated after 2030, disallowed after 2035.</td>
+</tr>
+<tr>
+<td>What is the key exchange transition deadline in Executive Order 14412?</td>
+<td>December 31, 2030</td>
+<td>For high-value, high-impact systems, key exchange is due by the end of 2030 and signatures by the end of 2031.</td>
+</tr>
+<tr>
+<td>What target year did the major Big Tech companies set for their own transition?</td>
+<td>2029</td>
+<td>2029, earlier than the government deadline.</td>
+</tr>
+<tr>
+<td>What is the advantage of hybrid key exchange?</td>
+<td>It stays secure even if either the classical or the quantum-resistant method is broken</td>
+<td>It combines secrets made by both methods, so both must be broken to get in.</td>
+</tr>
+<tr>
+<td>Of Korea's four post-quantum algorithms, which are for key exchange?</td>
+<td>SMAUG-T and NTRU+</td>
+<td>HAETAE and AIMer are signatures; SMAUG-T and NTRU+ are key exchange.</td>
+</tr>
+<tr>
+<td>In an organization's quantum transition basics, what comes first?</td>
+<td>Build an inventory of which cryptography is used where</td>
+<td>If you don't know what you use, you can't set priorities.</td>
+</tr>
+</tbody>
+</table>
+</details>
+<h2>Chapter 13 Criminals do the math</h2>
+<p class="mute">Hosts: AbaBot, X1–X3 · Analysis tools: Becker model · transaction costs · externalities</p>
+
+<p><strong>Learning objectives</strong></p>
+<ol>
+<li>Explain the five variables of the Becker model</li>
+<li>Read loss statistics together with how they're counted and their denominator</li>
+<li>Compare costs across attack routes</li>
+</ol>
+<p><strong>Class flow (50 min)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+<th>Materials</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–5 min</td>
+<td>Key question: “Why do criminals steal keys instead of breaking locks? And how does AI change that calculation?”</td>
+<td>Hero · 3-line summary</td>
+</tr>
+<tr>
+<td>5–30 min</td>
+<td>Run the experiments, then discuss in pairs</td>
+<td>Practice (intermediate): turn five knobs to see expected profit and sensitivity (mock values) · FBI IC3 2025 — breakdown of reported losses (100 million USD) · 3D attack path space: log(cost) × success probability × arrest probability (mock) · Practice (beginner): spot the impersonation text (mock messages)</td>
+</tr>
+<tr>
+<td>30–40 min</td>
+<td>Showdown: split into pro and con teams to argue → compare with the Doctor's verdict</td>
+<td>Showdown box</td>
+</tr>
+<tr>
+<td>40–50 min</td>
+<td>Quiz, and pick one “thing to do today”</td>
+<td>Step quizzes · red box</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Discussion questions</strong></p>
+<ol>
+<li>Which is more effective against cybercrime: harsher punishment or a higher capture rate?</li>
+<li>If AI lowers the cost of personalizing scams, what should defensive AI lower?</li>
+</ol>
+<details>
+<summary>Show quiz answers and explanations</summary>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Answer</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>When p=1%, why does doubling the punishment f barely reduce expected profit?</td>
+<td>The effect of punishment is p·f, and p is very small</td>
+<td>Expected punishment is p times f. When the chance of getting caught is low, the size of the punishment matters little.</td>
+</tr>
+<tr>
+<td>Which criminal cost does a slow hash (Chapter 1) raise?</td>
+<td>Technical (computing) cost</td>
+<td>It raises c by making each guess more expensive to compute.</td>
+</tr>
+<tr>
+<td>Why does generative AI weaken Herley's “selection effect”?</td>
+<td>Because personalized scam messages can be mass-produced almost for free</td>
+<td>When personalization gets cheap, there is less need to filter victims with clumsy emails.</td>
+</tr>
+<tr>
+<td>How does the crime-as-a-service market lower the barrier to entry?</td>
+<td>It turns technical cost into an outsourced product</td>
+<td>If tools, data, and laundering can be bought and sold, you can start a crime without any skills of your own.</td>
+</tr>
+<tr>
+<td>What should you watch out for when reading IC3 statistics?</td>
+<td>They count only reported losses, so they may be smaller than actual losses</td>
+<td>The denominator is people who reported in the US, and categories can overlap.</td>
+</tr>
+<tr>
+<td>Which variable in the Becker model can individuals move most directly?</td>
+<td>Success probability π (verification steps, passkeys)</td>
+<td>Punishment and arrest are up to institutions; individuals can lower π with procedures that keep them from being fooled.</td>
+</tr>
+</tbody>
+</table>
+</details>
+<h2>Chapter 14 Three layers of risk and the amplification loop</h2>
+<p class="mute">Hosts: Doctor, AbaBot · Analysis tools: event study · narrative economics · Bayesian</p>
+
+<p><strong>Learning objectives</strong></p>
+<ol>
+<li>Distinguish the three layers using real cases</li>
+<li>Explain the amplification loop with a diagram</li>
+<li>Match the three scenarios with layer-by-layer indicators</li>
+</ol>
+<p><strong>Class flow (50 min)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+<th>Materials</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–5 min</td>
+<td>Key question: “How does a technical event spread into a market and institutional event? What can we watch to see it coming?”</td>
+<td>Hero · 3-line summary</td>
+</tr>
+<tr>
+<td>5–30 min</td>
+<td>Run the experiments, then discuss in pairs</td>
+<td>Practice (beginner): sort 6 mock headlines into the three layers · Experiment: change the per-round amplification factor and run three rounds (mock) · Layer indicator dashboard — press the scenario buttons · 3D scenario space: pace of technical progress × pace of transition × market trust (mock coordinates)</td>
+</tr>
+<tr>
+<td>30–40 min</td>
+<td>Showdown: split into pro and con teams to argue → compare with the Doctor's verdict</td>
+<td>Showdown box</td>
+</tr>
+<tr>
+<td>40–50 min</td>
+<td>Quiz, and pick one “thing to do today”</td>
+<td>Step quizzes · red box</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Discussion questions</strong></p>
+<ol>
+<li>Do official deadlines reduce fear, or amplify it?</li>
+<li>If AI summaries and recommendations change how fast stories spread, where should fact-checking happen?</li>
+</ol>
+<details>
+<summary>Show quiz answers and explanations</summary>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Answer</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>In the chain “unsalted hash → login with leaked passwords → fine,” which step is the second layer?</td>
+<td>Logging in with leaked passwords</td>
+<td>The stage where the gateway (login) is breached is the second layer.</td>
+</tr>
+<tr>
+<td>Which is NOT a mechanism that breaks the amplification loop?</td>
+<td>Sharing scary headlines faster</td>
+<td>Fact-checking, stronger gateways, and published deadlines push the factor below 1.</td>
+</tr>
+<tr>
+<td>Why does this chapter say the story “Quantum will break Bitcoin” spreads so well?</td>
+<td>It's short and scary, and the rebuttal is long</td>
+<td>From Shiller's point of view, how far a story spreads can move independently of how big the facts are.</td>
+</tr>
+<tr>
+<td>In an event study, what is the first question to ask?</td>
+<td>Were there other events in the same period?</td>
+<td>If events overlap, you can't attribute the effect to a single cause.</td>
+</tr>
+<tr>
+<td>Signals like “exchanges haven't announced moves to quantum-resistant addresses, the BIP has stalled, and loss statistics are rising” point toward which scenario?</td>
+<td>(C) Late transition</td>
+<td>Gateways not moving while lagging loss indicators grow is a sign of the delay scenario.</td>
+</tr>
+<tr>
+<td>Which layer does this chapter leave to individuals?</td>
+<td>Layer 2 identity and gateways</td>
+<td>The most effective thing individuals can do is guard the gateway with passkeys and verification steps.</td>
+</tr>
+</tbody>
+</table>
+</details>
+<h2>Epilogue The locks may change, but people hold the keys</h2>
+<p class="mute">Hosts: everyone · Analysis tools: revisiting the four tools</p>
+
+<p><strong>Learning objectives</strong></p>
+<ol>
+<li>Summarize the book's four tools in a single table</li>
+<li>Pick three to-dos for your role (individual, organization, society)</li>
+</ol>
+<p><strong>Class flow (50 min)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+<th>Materials</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–5 min</td>
+<td>Key question: “In an era when cryptography is changing, what should individuals, organizations, and society each keep hold of?”</td>
+<td>Hero · 3-line summary</td>
+</tr>
+<tr>
+<td>5–30 min</td>
+<td>Run the experiments, then discuss in pairs</td>
+<td>3D book map: risk layer × tool × reader role — click a point · My key checklist — get each one to “Yes” · Layer indicator dashboard — press the scenario buttons · 3D field map: area × first chapter × number of chapters covering it · Sort headlines into three layers · Compare SHA-256 of two inputs · Pick the suspicious text · Length, character types, storage method, number of GPUs · x + y &gt; z ? · Becker worksheet · Crack two keys with the greatest common divisor</td>
+</tr>
+<tr>
+<td>30–40 min</td>
+<td>Showdown: split into pro and con teams to argue → compare with the Doctor's verdict</td>
+<td>Showdown box</td>
+</tr>
+<tr>
+<td>40–50 min</td>
+<td>Quiz, and pick one “thing to do today”</td>
+<td>Step quizzes · red box</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Discussion questions</strong></p>
+<ol>
+<li>Between locks and keys, which is currently weaker in our organization?</li>
+<li>Of this series' four tools, which is most useful for reading the next incident?</li>
+</ol>
+<details>
+<summary>Show quiz answers and explanations</summary>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Answer</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Why does this series say we need “agility”?</td>
+<td>Because new locks aren't forever either, and may need to be changed again</td>
+<td>As with the November lattice result, theoretical attacks can appear against new locks too.</td>
+</tr>
+<tr>
+<td>What does it mean that the IC3 2025 statistics have no loss category for “cryptanalysis”?</td>
+<td>Criminals choose the cheaper path of getting handed the keys rather than breaking the lock</td>
+<td>Through the Becker model, fraud and impersonation cost far less than codebreaking.</td>
+</tr>
+<tr>
+<td>“Don't flip your judgment on a single piece of news; adjust it bit by bit” is the one-line summary of which tool?</td>
+<td>Bayesian</td>
+<td>Bayesian updating adjusts beliefs a little with each piece of evidence.</td>
+</tr>
+<tr>
+<td>Which of these is NOT something this chapter lists as reducing your personal harm today, regardless of quantum computers?</td>
+<td>Waiting until 2035</td>
+<td>Managing your own keys and using verification steps work right now.</td>
+</tr>
+<tr>
+<td>Where are the checklist results stored?</td>
+<td>Only in this browser; they're never sent anywhere</td>
+<td>The experiments in this series don't send inputs to a server.</td>
+</tr>
+<tr>
+<td>What has this series not yet verified and so not written as a number?</td>
+<td>The December 3 Bitcoin drop rate</td>
+<td>Figures without a primary document or cross-check were not written as numbers in the text.</td>
+</tr>
+</tbody>
+</table>
+</details><!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Knowledge index — look things up on this page</h2>
+<p class="kgx-sub">All the concepts, methods, biological analogs, claims, and open questions from this page in one place. Search, click an item to see its neighbors, and use "See explanation" to jump back to the main text.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontology & bibliography package — take this page's knowledge with you</h2>
+<p class="kgx-sub">Download the Knowledge index with its sources as files. Use them in Zotero (BibTeX, RIS), Protégé (Turtle), Neo4j or Gephi (CSV), or for merging several pages (kg.json).</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "teach", "nodes": [{"id": "lab:method/fifty-minute-lesson", "type": "Method", "label": {"ko": "50분 수업 구성", "en": "50-minute lesson plan"}, "page": "teach", "anchor": "#main", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "도입 5분 → 실험 25분 → 대결 토론 10분 → 퀴즈·정리 10분으로 편마다 한 차시를 짜는 수업 흐름.", "en": "A class flow that builds one session per chapter: 5-minute intro → 25-minute experiment → 10-minute showdown debate → 10-minute quiz and wrap-up."}, "family": "series", "match": [], "domain": ["crime"]}, {"id": "lab:concept/risk-three-layers", "type": "Concept", "label": {"ko": "위험의 세 층", "en": "Three layers of risk"}, "page": "teach", "anchor": "#main", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "편마다 1차 기술·2차 신원과 관문·3차 제도와 시장 중 어느 층을 다루는지 표시하는 틀.", "en": "A framework marking which layer each chapter covers: 1st technology, 2nd identity and gateways, or 3rd institutions and markets."}, "family": "series", "match": [], "domain": ["crime", "econ"]}, {"id": "crypt:plaintext-storage", "type": "Limitation", "label": {"ko": "평문 저장", "en": "Plaintext storage"}, "page": "teach", "anchor": "#main", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "비밀번호를 되돌릴 수 있는 형태로 갖고 있어 “비밀번호 찾기”로 원래 비밀번호를 보여 줄 수 있는 저장 방식.", "en": "A storage method that keeps passwords in reversible form, so “Forgot password” can show you your original password."}, "family": "passwords", "match": [], "domain": ["crime", "data"]}, {"id": "crypt:password-hashing", "type": "Concept", "label": {"ko": "비밀번호 해싱", "en": "Password hashing"}, "page": "teach", "anchor": "#main", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "되돌리는 열쇠가 없는 지문(해시)으로 비밀번호를 저장하는 방식.", "en": "A method of storing passwords as fingerprints (hashes) that have no key to reverse them."}, "family": "passwords", "match": [], "domain": ["crime", "data"]}, {"id": "crypt:salt", "type": "Concept", "label": {"ko": "솔트", "en": "Salt"}, "page": "teach", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "사람마다 계산을 따로 하게 만들어 미리 만든 답안지를 무력화하는 값으로, 비밀로 숨길 필요는 없다.", "en": "A value that forces a separate calculation for each person and defeats precomputed answer sheets; it doesn't need to be kept secret."}, "family": "passwords", "match": [], "domain": ["crime", "data"]}, {"id": "lab:concept/rainbow-table", "type": "Limitation", "label": {"ko": "레인보우 테이블", "en": "Rainbow table"}, "page": "teach", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "미리 계산해 둔 답안지로 해시를 되돌려 맞춰 보는 방법.", "en": "A way to reverse hashes by matching them against a precomputed answer sheet."}, "family": "passwords", "match": [], "domain": ["crime"]}, {"id": "crypt:slow-hash", "type": "Concept", "label": {"ko": "느린 해시", "en": "Slow hash"}, "page": "teach", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "로그인 한 번에는 티가 안 나지만 수십억 번 맞춰 보는 공격자에게만 큰 비용이 되도록 일부러 느리게 만든 해시.", "en": "A hash made deliberately slow so that a single login doesn't notice, but an attacker making billions of guesses pays a heavy cost."}, "family": "passwords", "match": [], "domain": ["crime", "econ"]}, {"id": "crypt:credential-stuffing", "type": "Limitation", "label": {"ko": "크리덴셜 스터핑", "en": "Credential stuffing"}, "page": "teach", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "다른 곳에서 털린 원문 비밀번호를 그대로 넣는 공격으로, 서비스의 느린 해시가 소용없다.", "en": "An attack that plugs in plaintext passwords leaked elsewhere, against which a service's slow hash is useless."}, "family": "passwords", "match": [], "domain": ["crime"]}, {"id": "lab:concept/separation-of-duties", "type": "Concept", "label": {"ko": "직무 분리", "en": "Separation of duties"}, "page": "teach", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "한 사람이 처음부터 끝까지 할 수 없게 해 매수·공모가 필요하도록 범죄 비용을 올리는 통제.", "en": "A control that keeps one person from doing a task start to finish, raising the cost of crime by requiring bribery or collusion."}, "family": "crime", "match": [], "domain": ["crime", "econ"]}, {"id": "lab:concept/chinese-wall", "type": "Concept", "label": {"ko": "차이니스 월", "en": "Chinese wall model"}, "page": "teach", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "이미 본 자료에 따라 같은 충돌 집합의 다른 회사 자료가 막히는 접근 통제 모형.", "en": "An access control model where, depending on data you've already seen, data from other companies in the same conflict set is blocked."}, "family": "crime", "match": [], "domain": ["crime"]}, {"id": "lab:concept/pseudonymization", "type": "Concept", "label": {"ko": "가명정보", "en": "Pseudonymized data"}, "page": "teach", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "추가 정보가 있으면 다시 알아볼 수 있어 여전히 개인정보로 보호되는 정보(익명정보와 대비).", "en": "Information that can be re-identified with additional data and is therefore still protected as personal data (as opposed to anonymous data)."}, "family": "crime", "match": [], "domain": ["crime", "data"]}, {"id": "stats:k-anonymity", "type": "Concept", "label": {"ko": "k-익명성(신규 제안)", "en": "k-anonymity"}, "page": "teach", "anchor": "#main", "level": 3, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "같은 속성 묶음(동치류)에 몇 명이 있는지로 특정 위험을 재는 기준으로, k=1이면 그 한 사람을 가리킨다.", "en": "A measure of re-identification risk based on how many people share the same set of attributes (equivalence class); k=1 points to that one person."}, "family": "stats", "match": [], "domain": ["stats", "crime"]}, {"id": "crypt:auth-factors", "type": "Concept", "label": {"ko": "인증 세 요소", "en": "Three authentication factors"}, "page": "teach", "anchor": "#main", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "아는 것·가진 것·나 자체로 본인을 증명하며, 생체는 유출되면 바꿀 수 없다.", "en": "You prove who you are with something you know, something you have, or something you are; biometrics can't be changed once leaked."}, "family": "authentication", "match": [], "domain": ["crime"]}, {"id": "crypt:totp", "type": "Concept", "label": {"ko": "TOTP", "en": "Time-based one-time password"}, "page": "teach", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "같은 비밀 키와 30초 시각 구간으로 휴대폰과 서버가 같은 숫자를 만드는 일회용 비밀번호.", "en": "A one-time password where your phone and the server produce the same number from the same secret key and a 30-second time window."}, "family": "authentication", "match": [], "domain": ["crime", "math"]}, {"id": "crypt:passkey", "type": "Concept", "label": {"ko": "패스키(WebAuthn)", "en": "Passkey (WebAuthn)"}, "page": "teach", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "서명이 진짜 사이트 주소와 묶여 있고 서버에는 공개키만 있어 피싱에 강한 로그인.", "en": "A phishing-resistant login where the signature is bound to the real site address and the server holds only the public key."}, "family": "authentication", "match": [], "domain": ["crime"]}, {"id": "lab:concept/far-frr", "type": "Concept", "label": {"ko": "FAR과 FRR", "en": "False acceptance and false rejection rates"}, "page": "teach", "anchor": "#main", "level": 3, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "생체 인증 기준을 엄격하게 하면 남을 받아들이는 비율은 줄고 나를 거부하는 비율은 느는 맞교환 관계.", "en": "The trade-off in biometric authentication: stricter thresholds accept fewer impostors but reject you more often."}, "family": "authentication", "match": [], "domain": ["crime", "stats"]}, {"id": "lab:concept/information-bits", "type": "Concept", "label": {"ko": "정보량(비트)", "en": "Information in bits"}, "page": "teach", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "후보가 절반으로 줄 때마다 1비트를 얻으며, 정보량은 log₂(1/p)로 잰다.", "en": "You gain 1 bit each time the candidates are cut in half; information is measured as log₂(1/p)."}, "family": "crime", "match": [], "domain": ["stats", "math"]}, {"id": "stats:bayes-theorem", "type": "Concept", "label": {"ko": "베이즈 정리", "en": "Bayes theorem"}, "page": "teach", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "단서마다 “이 사람일 확률”을 고쳐 조각 정보가 후보를 줄이는 과정을 설명한다.", "en": "Explains how scraps of information narrow the candidates by updating “the probability it's this person” with each clue."}, "family": "stats", "match": [], "domain": ["stats"]}, {"id": "crime:reidentification", "type": "Concept", "label": {"ko": "재식별", "en": "Re-identification"}, "page": "teach", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "흩어진 정보 조각으로 실제 사람을 찾는 일.", "en": "Finding a real person from scattered scraps of information."}, "family": "crime", "match": [], "domain": ["crime", "stats"]}, {"id": "crime:synthetic-identity", "type": "Concept", "label": {"ko": "합성 신원", "en": "Synthetic identity"}, "page": "teach", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "흩어진 정보 조각으로 존재하지 않는 사람을 만드는 일.", "en": "Creating a person who doesn't exist from scattered scraps of information."}, "family": "crime", "match": [], "domain": ["crime"]}, {"id": "math:primes", "type": "Concept", "label": {"ko": "소수", "en": "Prime numbers"}, "page": "teach", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "1024비트 근처에서 비율은 약 710분의 1이지만 개수는 약 10^305개인, 희소하지만 부족하지 않은 수.", "en": "Numbers that are rare but not scarce: near 1024 bits, about 1 in 710, yet there are about 10^305 of them."}, "family": "math", "match": [], "domain": ["math"]}, {"id": "crypt:key-generation", "type": "Concept", "label": {"ko": "난수와 키 생성", "en": "Randomness and key generation"}, "page": "teach", "anchor": "#main", "level": 3, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "부팅 직후 난수가 부족하거나 소수를 특정 구조로 만들면 키가 겹치거나 약해진다(공유 소수 사건·ROCA).", "en": "If randomness is lacking right after boot or primes are built with a particular structure, keys can collide or weaken (shared-prime incident, ROCA)."}, "family": "public-key", "match": [], "domain": ["math", "crime"]}, {"id": "crypt:one-time-pad", "type": "Concept", "label": {"ko": "일회용 패드와 완전 비밀", "en": "One-time pad and perfect secrecy"}, "page": "teach", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "열쇠를 한 번만 쓰면 완전 비밀이 되지만 재사용하면 해독으로 이어진다.", "en": "Using a key only once gives perfect secrecy, but reusing it leads to decryption."}, "family": "symmetric", "match": [], "domain": ["math", "crime"]}, {"id": "crypt:key-distribution", "type": "Concept", "label": {"ko": "키 배달 문제", "en": "Key distribution problem"}, "page": "teach", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "1,000명이 서로 대칭키를 나누려면 n(n−1)/2 ≈ 50만 개의 열쇠가 필요하다.", "en": "For 1,000 people to share symmetric keys with one another, n(n−1)/2 ≈ 500,000 keys are needed."}, "family": "symmetric", "match": [], "domain": ["math", "econ"]}, {"id": "crypt:diffie-hellman", "type": "Concept", "label": {"ko": "디피·헬먼", "en": "Diffie-Hellman"}, "page": "teach", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "미리 열쇠를 나누지 않고 공개 통로로 같은 비밀을 만드는 방법.", "en": "A way to create the same secret over a public channel without sharing keys in advance."}, "family": "public-key", "match": [], "domain": ["math", "crime"]}, {"id": "crypt:rsa", "type": "Concept", "label": {"ko": "RSA", "en": "RSA"}, "page": "teach", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "공개된 곱 n을 이루는 두 소수가 뒷문(트랩도어)이 되는 공개키 암호.", "en": "Public-key cryptography in which the two primes making up the public product n serve as the trapdoor."}, "family": "public-key", "match": [], "domain": ["math", "crime"]}, {"id": "crypt:digital-signatures", "type": "Concept", "label": {"ko": "전자서명", "en": "Digital signatures"}, "page": "teach", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "비밀 키로 만들고 누구나 공개키로 확인하는 서명으로, 비트코인 소유를 증명한다.", "en": "A signature made with a private key that anyone can verify with the public key; it proves Bitcoin ownership."}, "family": "public-key", "match": [], "domain": ["math", "crime", "fin"]}, {"id": "crypt:elliptic-curve", "type": "Concept", "label": {"ko": "타원곡선 암호", "en": "Elliptic-curve cryptography"}, "page": "teach", "anchor": "#main", "level": 3, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "점 P를 k번 더한 Q에서 k를 찾기 어렵다는 타원곡선 이산로그 문제에 기댄 암호.", "en": "Cryptography relying on the elliptic curve discrete log problem: given Q, the point P added k times, it's hard to find k."}, "family": "public-key", "match": [], "domain": ["math", "crime"]}, {"id": "crypt:lattice-lwe", "type": "Concept", "label": {"ko": "격자·LWE", "en": "Lattices and LWE"}, "page": "teach", "anchor": "#main", "level": 3, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "짧고 반듯한 좋은 기준 벡터가 비밀 키가 되고, 공개되는 나쁜 기저로는 가까운 점 찾기가 어려운 암호.", "en": "Cryptography where a short, well-shaped good basis is the private key, and the published bad basis makes finding the closest point hard."}, "family": "lattice-pqc", "match": [], "domain": ["math", "crime"]}, {"id": "crypt:hash-chain", "type": "Concept", "label": {"ko": "해시 사슬", "en": "Hash chain"}, "page": "teach", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "각 블록이 앞 블록의 해시를 품어 중간 기록을 바꾸면 그 뒤 모든 지문이 어긋나는 장부.", "en": "A ledger where each block contains the hash of the previous one, so changing a record in the middle throws off every fingerprint after it."}, "family": "hash", "match": [], "domain": ["crime", "fin"]}, {"id": "lab:concept/brain-wallet", "type": "Limitation", "label": {"ko": "브레인 월렛", "en": "Brain wallet"}, "page": "teach", "anchor": "#main", "level": 3, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "사람이 고른 문장으로 만든 지갑 키로, 후보가 적어 사전으로 맞춰 볼 수 있어 빨리 털린다.", "en": "A wallet key made from a phrase a person chose; with few candidates, it can be guessed with a dictionary and gets drained fast."}, "family": "passwords", "match": [], "domain": ["crime", "fin"]}, {"id": "econ:transaction-costs", "type": "Concept", "label": {"ko": "거래비용(신규 제안)", "en": "Transaction costs"}, "page": "teach", "anchor": "#main", "level": 3, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "명령할 주체가 없는 시스템이 합의로 바꿀 때 드는 조정·검증·네트워킹 비용.", "en": "The coordination, verification, and networking costs a system with no one in command pays to change by consensus."}, "family": "econ", "match": [], "domain": ["econ", "fin"]}, {"id": "crypt:shor-grover", "type": "Concept", "label": {"ko": "쇼어·그로버", "en": "Shor and Grover algorithms"}, "page": "teach", "anchor": "#main", "level": 3, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "쇼어는 주기 구조가 있는 인수분해·이산로그를 풀고, 대칭키·해시는 그로버의 제곱근 가속만 받는다.", "en": "Shor solves factoring and discrete logs, which have periodic structure; symmetric keys and hashes get only Grover's square-root speedup."}, "family": "cryptanalysis-ai", "match": [], "domain": ["math", "crime"]}, {"id": "crypt:mosca-inequality", "type": "Concept", "label": {"ko": "모스카 부등식", "en": "Mosca inequality"}, "page": "teach", "anchor": "#main", "level": 3, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "x+y>z이면 비밀 유지 기간이 끝나기 전에 풀릴 수 있다는 판정식.", "en": "A test: if x+y>z, the secret may be broken before it no longer needs to be kept."}, "family": "lattice-pqc", "match": [], "domain": ["crime", "math"]}, {"id": "crypt:hndl", "type": "Concept", "label": {"ko": "지금 훔치고 나중에 푼다", "en": "Harvest now, decrypt later"}, "page": "teach", "anchor": "#main", "level": 3, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "오늘 가로챈 암호문을 나중에 풀 수 있어 키 교환을 서명보다 먼저 바꾸는 이유.", "en": "Ciphertext intercepted today can be decrypted later, which is why key exchange is switched before signatures."}, "family": "cryptanalysis-ai", "match": [], "domain": ["crime"]}, {"id": "crypt:rumor-verification", "type": "Method", "label": {"ko": "루머 검증", "en": "Rumor verification"}, "page": "teach", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "공개 → 재현 → 독립 검토 → 표준기관 권고 네 단계로 암호 소문을 확인하는 절차.", "en": "A four-step procedure for checking crypto rumors: publication → reproduction → independent review → standards body recommendation."}, "family": "cryptanalysis-ai", "match": [], "domain": ["crime", "stats"]}, {"id": "crypt:hybrid-kex", "type": "Concept", "label": {"ko": "하이브리드 키 교환", "en": "Hybrid key exchange"}, "page": "teach", "anchor": "#main", "level": 3, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "기존 방식과 양자내성 방식으로 만든 비밀을 함께 써 둘 다 깨져야 뚫리게 하는 키 교환.", "en": "Key exchange that combines secrets made by the classical and quantum-resistant methods, so both must be broken to get in."}, "family": "lattice-pqc", "match": [], "domain": ["crime", "math"]}, {"id": "crypt:pqc-standards", "type": "Concept", "label": {"ko": "양자내성 표준", "en": "Post-quantum standards"}, "page": "teach", "anchor": "#main", "level": 3, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "NIST 표준(SLH-DSA 등)과 한국형 4종(SMAUG-T·NTRU+·HAETAE·AIMer)처럼 양자 이후를 대비한 알고리즘 표준.", "en": "Algorithm standards for the post-quantum era, such as the NIST standards (SLH-DSA etc.) and Korea's four (SMAUG-T, NTRU+, HAETAE, AIMer)."}, "family": "lattice-pqc", "match": [], "domain": ["crime", "math"]}, {"id": "crime:expected-utility-crime", "type": "Concept", "label": {"ko": "범죄의 기대효용", "en": "Expected utility of crime"}, "page": "teach", "anchor": "#main", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "베커 모형의 π·g − p·f − c로 범죄자의 기대이익을 계산하며, 개인은 확인 절차로 성공 확률 π를 낮출 수 있다.", "en": "Calculates a criminal's expected profit with the Becker model's π·g − p·f − c; individuals can lower the success probability π with verification steps."}, "family": "crime", "match": [], "domain": ["crime", "econ"]}, {"id": "lab:concept/amplification-loop", "type": "Concept", "label": {"ko": "증폭 고리", "en": "Amplification loop"}, "page": "teach", "anchor": "#main", "level": 3, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "기술 사건이 공포 이야기로 번지고 사칭 사기의 미끼가 되는 고리로, 사실 확인·관문 강화·마감 공지가 계수를 1 아래로 낮춘다.", "en": "A loop in which a technical event grows into a scary story and becomes bait for impersonation scams; fact-checking, stronger gateways, and published deadlines push the factor below 1."}, "family": "series", "match": [], "domain": ["crime", "econ"]}], "edges": [{"s": "crypt:plaintext-storage", "p": "lab:addressedBy", "o": "crypt:password-hashing", "anchor": "#main", "confidence": "high"}, {"s": "crypt:password-hashing", "p": "lab:hasLimitation", "o": "lab:concept/rainbow-table", "anchor": "#main", "confidence": "high"}, {"s": "lab:concept/rainbow-table", "p": "lab:addressedBy", "o": "crypt:salt", "anchor": "#main", "confidence": "high"}, {"s": "crypt:slow-hash", "p": "lab:partOf", "o": "crypt:password-hashing", "anchor": "#main", "confidence": "high"}, {"s": "crypt:password-hashing", "p": "lab:hasLimitation", "o": "crypt:credential-stuffing", "anchor": "#main", "confidence": "high"}, {"s": "crypt:credential-stuffing", "p": "lab:addressedBy", "o": "crypt:passkey", "anchor": "#main", "confidence": "medium"}, {"s": "crypt:slow-hash", "p": "lab:relatedTo", "o": "crime:expected-utility-crime", "anchor": "#main", "confidence": "high"}, {"s": "lab:concept/separation-of-duties", "p": "lab:relatedTo", "o": "crime:expected-utility-crime", "anchor": "#main", "confidence": "high"}, {"s": "lab:concept/chinese-wall", "p": "lab:contrastsWith", "o": "lab:concept/separation-of-duties", "anchor": "#main", "confidence": "medium"}, {"s": "lab:concept/pseudonymization", "p": "lab:hasLimitation", "o": "crime:reidentification", "anchor": "#main", "confidence": "high"}, {"s": "crime:reidentification", "p": "lab:evaluatedBy", "o": "stats:k-anonymity", "anchor": "#main", "confidence": "medium"}, {"s": "crypt:totp", "p": "lab:partOf", "o": "crypt:auth-factors", "anchor": "#main", "confidence": "high"}, {"s": "crypt:passkey", "p": "lab:partOf", "o": "crypt:auth-factors", "anchor": "#main", "confidence": "high"}, {"s": "lab:concept/far-frr", "p": "lab:partOf", "o": "crypt:auth-factors", "anchor": "#main", "confidence": "high"}, {"s": "crypt:digital-signatures", "p": "lab:prerequisiteOf", "o": "crypt:passkey", "anchor": "#main", "confidence": "high"}, {"s": "lab:concept/information-bits", "p": "lab:prerequisiteOf", "o": "crime:reidentification", "anchor": "#main", "confidence": "high"}, {"s": "stats:bayes-theorem", "p": "lab:prerequisiteOf", "o": "crime:reidentification", "anchor": "#main", "confidence": "high"}, {"s": "crime:reidentification", "p": "lab:contrastsWith", "o": "crime:synthetic-identity", "anchor": "#main", "confidence": "high"}, {"s": "math:primes", "p": "lab:prerequisiteOf", "o": "crypt:rsa", "anchor": "#main", "confidence": "high"}, {"s": "crypt:rsa", "p": "lab:hasLimitation", "o": "crypt:key-generation", "anchor": "#main", "confidence": "high"}, {"s": "crypt:one-time-pad", "p": "lab:hasLimitation", "o": "crypt:key-distribution", "anchor": "#main", "confidence": "high"}, {"s": "crypt:key-distribution", "p": "lab:addressedBy", "o": "crypt:diffie-hellman", "anchor": "#main", "confidence": "high"}, {"s": "crypt:diffie-hellman", "p": "lab:prerequisiteOf", "o": "crypt:rsa", "anchor": "#main", "confidence": "medium"}, {"s": "crypt:rsa", "p": "lab:prerequisiteOf", "o": "crypt:digital-signatures", "anchor": "#main", "confidence": "high"}, {"s": "crypt:elliptic-curve", "p": "lab:contrastsWith", "o": "crypt:lattice-lwe", "anchor": "#main", "confidence": "high"}, {"s": "crypt:digital-signatures", "p": "lab:prerequisiteOf", "o": "crypt:hash-chain", "anchor": "#main", "confidence": "medium"}, {"s": "lab:concept/brain-wallet", "p": "lab:relatedTo", "o": "crypt:credential-stuffing", "anchor": "#main", "confidence": "medium"}, {"s": "crypt:password-hashing", "p": "lab:prerequisiteOf", "o": "lab:concept/brain-wallet", "anchor": "#main", "confidence": "high"}, {"s": "econ:transaction-costs", "p": "lab:prerequisiteOf", "o": "crypt:pqc-standards", "anchor": "#main", "confidence": "medium"}, {"s": "crypt:shor-grover", "p": "lab:prerequisiteOf", "o": "crypt:hndl", "anchor": "#main", "confidence": "high"}, {"s": "crypt:rsa", "p": "lab:hasLimitation", "o": "crypt:shor-grover", "anchor": "#main", "confidence": "high"}, {"s": "crypt:elliptic-curve", "p": "lab:hasLimitation", "o": "crypt:shor-grover", "anchor": "#main", "confidence": "high"}, {"s": "crypt:hndl", "p": "lab:addressedBy", "o": "crypt:hybrid-kex", "anchor": "#main", "confidence": "high"}, {"s": "crypt:mosca-inequality", "p": "lab:prerequisiteOf", "o": "crypt:hndl", "anchor": "#main", "confidence": "high"}, {"s": "crypt:lattice-lwe", "p": "lab:partOf", "o": "crypt:pqc-standards", "anchor": "#main", "confidence": "high"}, {"s": "crypt:hybrid-kex", "p": "lab:partOf", "o": "crypt:pqc-standards", "anchor": "#main", "confidence": "high"}, {"s": "crime:synthetic-identity", "p": "lab:relatedTo", "o": "lab:concept/amplification-loop", "anchor": "#main", "confidence": "medium"}, {"s": "lab:concept/amplification-loop", "p": "lab:addressedBy", "o": "crypt:rumor-verification", "anchor": "#main", "confidence": "medium"}, {"s": "lab:method/fifty-minute-lesson", "p": "lab:relatedTo", "o": "lab:concept/risk-three-layers", "anchor": "#main", "confidence": "medium"}, {"s": "lab:concept/amplification-loop", "p": "lab:partOf", "o": "lab:concept/risk-three-layers", "anchor": "#main", "confidence": "high"}, {"s": "lab:concept/pseudonymization", "p": "lab:broader", "o": "lab:topic/privacy", "anchor": "#main", "confidence": "high"}, {"s": "stats:k-anonymity", "p": "lab:broader", "o": "lab:topic/privacy", "anchor": "#main", "confidence": "high"}, {"s": "crime:reidentification", "p": "lab:broader", "o": "lab:topic/privacy", "anchor": "#main", "confidence": "high"}, {"s": "stats:bayes-theorem", "p": "lab:broader", "o": "lab:topic/probability-statistics", "anchor": "#main", "confidence": "high"}, {"s": "lab:concept/information-bits", "p": "lab:broader", "o": "lab:topic/information-theory", "anchor": "#main", "confidence": "high"}, {"s": "crypt:one-time-pad", "p": "lab:broader", "o": "lab:topic/information-theory", "anchor": "#main", "confidence": "high"}, {"s": "lab:concept/far-frr", "p": "lab:broader", "o": "lab:topic/precision-recall", "anchor": "#main", "confidence": "medium"}, {"s": "crypt:lattice-lwe", "p": "lab:broader", "o": "lab:topic/linear-algebra", "anchor": "#main", "confidence": "medium"}], "topicLabels": {"lab:area/math": "수학 기초", "lab:topic/linear-algebra": "선형대수", "lab:topic/probability-statistics": "확률·통계", "lab:topic/calculus-optimization-math": "미적분과 최적화 수학", "lab:topic/information-theory": "정보 이론", "lab:area/ml-basics": "머신러닝 기초", "lab:topic/supervised-learning": "지도 학습", "lab:topic/unsupervised-learning": "비지도 학습 개념", "lab:topic/generalization": "일반화·과적합", "lab:topic/bias-variance": "편향-분산 균형", "lab:topic/data-splitting": "훈련·검증·시험 분리", "lab:topic/feature-engineering": "특징 공학", "lab:topic/rule-vs-learning": "규칙 기반 vs 학습 기반", "lab:area/classical": "고전 모델", "lab:topic/linear-regression": "선형 회귀", "lab:topic/logistic-regression": "로지스틱 회귀", "lab:topic/svm": "서포트 벡터 머신", "lab:topic/knn": "k-최근접 이웃", "lab:topic/decision-tree": "결정 트리", "lab:topic/naive-bayes": "나이브 베이즈", "lab:area/ensemble": "앙상블", "lab:topic/bagging": "배깅", "lab:topic/random-forest": "랜덤 포레스트", "lab:topic/boosting": "부스팅", "lab:topic/stacking": "스태킹", "lab:area/nn-basics": "신경망 기초", "lab:topic/weights-and-biases": "가중치와 편향", "lab:topic/perceptron": "퍼셉트론", "lab:topic/mlp": "다층 퍼셉트론", "lab:topic/activation-function": "활성화 함수", "lab:topic/loss-function": "손실 함수", "lab:topic/backpropagation": "역전파", "lab:topic/universal-approximation": "보편 근사 정리", "lab:area/optimization": "최적화", "lab:topic/gradient-descent": "경사하강법", "lab:topic/sgd-minibatch": "확률적 경사하강·미니배치", "lab:topic/momentum-adam": "모멘텀·Adam", "lab:topic/learning-rate-schedule": "학습률 조정", "lab:area/regularization": "정규화·일반화 기법", "lab:topic/weight-decay": "가중치 감쇠(L2)", "lab:topic/dropout": "드롭아웃", "lab:topic/early-stopping": "조기 종료", "lab:topic/normalization-layers": "정규화 층", "lab:topic/data-augmentation": "데이터 증강", "lab:area/vision": "합성곱·시각", "lab:topic/convolution": "합성곱·가중치 공유", "lab:topic/pooling": "풀링", "lab:topic/receptive-field": "수용 영역", "lab:topic/residual-connections": "잔차 연결", "lab:topic/object-detection": "객체 탐지", "lab:topic/segmentation": "분할", "lab:area/sequence": "시퀀스 모델", "lab:topic/rnn": "순환 신경망", "lab:topic/lstm-gru": "LSTM·GRU", "lab:topic/seq2seq": "시퀀스-투-시퀀스", "lab:topic/time-series": "시계열 예측", "lab:area/attention": "어텐션·트랜스포머", "lab:topic/attention-mechanism": "어텐션 메커니즘", "lab:topic/self-attention": "셀프 어텐션", "lab:topic/multi-head-attention": "멀티헤드 어텐션", "lab:topic/positional-encoding": "위치 인코딩", "lab:topic/transformer": "트랜스포머", "lab:area/language": "언어 모델·자연어 처리", "lab:topic/tokenization": "토큰화", "lab:topic/word-embedding": "단어 임베딩", "lab:topic/pretrained-lm": "사전학습 언어 모델", "lab:topic/transfer-learning": "전이 학습·파인튜닝", "lab:topic/lora": "LoRA·어댑터", "lab:topic/prompting": "프롬프팅", "lab:topic/rag": "검색 증강 생성", "lab:area/generative": "생성 모델", "lab:topic/autoencoder": "오토인코더", "lab:topic/vae": "변분 오토인코더", "lab:topic/gan": "적대적 생성 신경망", "lab:topic/diffusion": "확산 모델", "lab:topic/autoregressive-generation": "자기회귀 생성", "lab:area/representation": "표현 학습", "lab:topic/embedding-space": "임베딩 공간", "lab:topic/self-supervised": "자기지도 학습", "lab:topic/contrastive": "대조 학습", "lab:topic/sparse-representation": "희소 표현", "lab:topic/random-features": "무작위 특징", "lab:topic/multi-task-learning": "멀티태스크 학습", "lab:area/rl": "강화 학습", "lab:topic/mdp": "마르코프 결정 과정", "lab:topic/reward": "보상", "lab:topic/value-function": "가치 함수", "lab:topic/q-learning": "Q-러닝", "lab:topic/policy-gradient": "정책 경사", "lab:topic/exploration": "탐험과 활용", "lab:topic/reward-prediction-error": "보상 예측 오차", "lab:area/unsupervised": "비지도 기법", "lab:topic/clustering": "군집화", "lab:topic/pca": "주성분 분석", "lab:topic/tsne-umap": "t-SNE·UMAP", "lab:topic/density-estimation": "밀도 추정", "lab:topic/anomaly-detection": "이상 탐지", "lab:area/evaluation": "평가", "lab:topic/accuracy-metrics": "정확도·손실 지표", "lab:topic/precision-recall": "정밀도·재현율", "lab:topic/roc-auc": "ROC·AUC", "lab:topic/confusion-matrix": "혼동 행렬", "lab:topic/data-leakage": "데이터 누수", "lab:topic/ablation": "절제 실험", "lab:area/graph": "그래프 학습", "lab:topic/gnn": "그래프 신경망", "lab:topic/message-passing": "메시지 전달", "lab:topic/knowledge-graph": "지식 그래프", "lab:area/systems": "시스템·MLOps", "lab:topic/deployment": "배포", "lab:topic/distribution-shift": "분포 이동", "lab:topic/monitoring": "모니터링", "lab:topic/reproducibility": "재현성", "lab:area/responsible": "책임 있는 AI", "lab:topic/fairness": "공정성", "lab:topic/interpretability": "설명 가능성·해석", "lab:topic/ai-safety": "안전성", "lab:topic/privacy": "프라이버시", "lab:area/neuro": "신경과학과 AI", "lab:topic/biological-neuron": "생물 뉴런과 스파이크", "lab:topic/synaptic-plasticity": "시냅스 가소성", "lab:topic/connectome": "커넥톰", "lab:topic/sensory-processing": "감각 처리", "lab:topic/learning-memory-circuits": "학습·기억 회로", "lab:topic/circuit-methods": "신경 회로 실험 기법"}}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/teach","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"강의자용 가이드","schema:inLanguage":["ko"],"schema:dateCreated":"2026-12-05","schema:version":"1.1","dct:isPartOf":"자물쇠와 열쇠 연구실","schema:about":[{"@id":"lab:method/fifty-minute-lesson"},{"@id":"crypt:password-hashing"},{"@id":"crypt:auth-factors"},{"@id":"crypt:pqc-standards"},{"@id":"crime:expected-utility-crime"}],"schema:educationalLevel":"입문~중급","schema:learningResourceType":"interactive explainer","dct:source":[]},{"@id":"lab:method/fifty-minute-lesson","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"50분 수업 구성","@language":"ko"},{"@value":"50-minute lesson plan","@language":"en"}],"skos:definition":[{"@value":"도입 5분 → 실험 25분 → 대결 토론 10분 → 퀴즈·정리 10분으로 편마다 한 차시를 짜는 수업 흐름.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"series","lab:page":"teach","lab:anchor":"#main","lab:relatedTo":[{"@id":"lab:concept/risk-three-layers"}],"skos:related":[{"@id":"lab:concept/risk-three-layers"}]},{"@id":"lab:concept/risk-three-layers","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"위험의 세 층","@language":"ko"},{"@value":"Three layers of risk","@language":"en"}],"skos:definition":[{"@value":"편마다 1차 기술·2차 신원과 관문·3차 제도와 시장 중 어느 층을 다루는지 표시하는 틀.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"series","lab:page":"teach","lab:anchor":"#main"},{"@id":"crypt:plaintext-storage","@type":["lab:Limitation","skos:Concept"],"skos:prefLabel":[{"@value":"평문 저장","@language":"ko"},{"@value":"Plaintext storage","@language":"en"}],"skos:definition":[{"@value":"비밀번호를 되돌릴 수 있는 형태로 갖고 있어 “비밀번호 찾기”로 원래 비밀번호를 보여 줄 수 있는 저장 방식.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"passwords","lab:page":"teach","lab:anchor":"#main","lab:addressedBy":[{"@id":"crypt:password-hashing"}]},{"@id":"crypt:password-hashing","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"비밀번호 해싱","@language":"ko"},{"@value":"Password hashing","@language":"en"}],"skos:definition":[{"@value":"되돌리는 열쇠가 없는 지문(해시)으로 비밀번호를 저장하는 방식.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"passwords","lab:page":"teach","lab:anchor":"#main","lab:hasLimitation":[{"@id":"lab:concept/rainbow-table"},{"@id":"crypt:credential-stuffing"}],"lab:prerequisiteOf":[{"@id":"lab:concept/brain-wallet"}]},{"@id":"crypt:salt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"솔트","@language":"ko"},{"@value":"Salt","@language":"en"}],"skos:definition":[{"@value":"사람마다 계산을 따로 하게 만들어 미리 만든 답안지를 무력화하는 값으로, 비밀로 숨길 필요는 없다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"passwords","lab:page":"teach","lab:anchor":"#main"},{"@id":"lab:concept/rainbow-table","@type":["lab:Limitation","skos:Concept"],"skos:prefLabel":[{"@value":"레인보우 테이블","@language":"ko"},{"@value":"Rainbow table","@language":"en"}],"skos:definition":[{"@value":"미리 계산해 둔 답안지로 해시를 되돌려 맞춰 보는 방법.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"passwords","lab:page":"teach","lab:anchor":"#main","lab:addressedBy":[{"@id":"crypt:salt"}]},{"@id":"crypt:slow-hash","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"느린 해시","@language":"ko"},{"@value":"Slow hash","@language":"en"}],"skos:definition":[{"@value":"로그인 한 번에는 티가 안 나지만 수십억 번 맞춰 보는 공격자에게만 큰 비용이 되도록 일부러 느리게 만든 해시.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"passwords","lab:page":"teach","lab:anchor":"#main","lab:partOf":[{"@id":"crypt:password-hashing"}],"lab:relatedTo":[{"@id":"crime:expected-utility-crime"}],"skos:related":[{"@id":"crime:expected-utility-crime"}]},{"@id":"crypt:credential-stuffing","@type":["lab:Limitation","skos:Concept"],"skos:prefLabel":[{"@value":"크리덴셜 스터핑","@language":"ko"},{"@value":"Credential stuffing","@language":"en"}],"skos:definition":[{"@value":"다른 곳에서 털린 원문 비밀번호를 그대로 넣는 공격으로, 서비스의 느린 해시가 소용없다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"passwords","lab:page":"teach","lab:anchor":"#main","lab:addressedBy":[{"@id":"crypt:passkey"}]},{"@id":"lab:concept/separation-of-duties","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"직무 분리","@language":"ko"},{"@value":"Separation of duties","@language":"en"}],"skos:definition":[{"@value":"한 사람이 처음부터 끝까지 할 수 없게 해 매수·공모가 필요하도록 범죄 비용을 올리는 통제.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"crime","lab:page":"teach","lab:anchor":"#main","lab:relatedTo":[{"@id":"crime:expected-utility-crime"}],"skos:related":[{"@id":"crime:expected-utility-crime"}]},{"@id":"lab:concept/chinese-wall","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"차이니스 월","@language":"ko"},{"@value":"Chinese wall model","@language":"en"}],"skos:definition":[{"@value":"이미 본 자료에 따라 같은 충돌 집합의 다른 회사 자료가 막히는 접근 통제 모형.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"crime","lab:page":"teach","lab:anchor":"#main","lab:contrastsWith":[{"@id":"lab:concept/separation-of-duties"}]},{"@id":"lab:concept/pseudonymization","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"가명정보","@language":"ko"},{"@value":"Pseudonymized data","@language":"en"}],"skos:definition":[{"@value":"추가 정보가 있으면 다시 알아볼 수 있어 여전히 개인정보로 보호되는 정보(익명정보와 대비).","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"crime","lab:page":"teach","lab:anchor":"#main","lab:hasLimitation":[{"@id":"crime:reidentification"}],"lab:broader":[{"@id":"lab:topic/privacy"}],"skos:broader":[{"@id":"lab:topic/privacy"}]},{"@id":"stats:k-anonymity","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"k-익명성(신규 제안)","@language":"ko"},{"@value":"k-anonymity","@language":"en"}],"skos:definition":[{"@value":"같은 속성 묶음(동치류)에 몇 명이 있는지로 특정 위험을 재는 기준으로, k=1이면 그 한 사람을 가리킨다.","@language":"ko"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"stats","lab:page":"teach","lab:anchor":"#main","lab:broader":[{"@id":"lab:topic/privacy"}],"skos:broader":[{"@id":"lab:topic/privacy"}]},{"@id":"crypt:auth-factors","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"인증 세 요소","@language":"ko"},{"@value":"Three authentication factors","@language":"en"}],"skos:definition":[{"@value":"아는 것·가진 것·나 자체로 본인을 증명하며, 생체는 유출되면 바꿀 수 없다.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"authentication","lab:page":"teach","lab:anchor":"#main"},{"@id":"crypt:totp","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"TOTP","@language":"ko"},{"@value":"Time-based one-time password","@language":"en"}],"skos:definition":[{"@value":"같은 비밀 키와 30초 시각 구간으로 휴대폰과 서버가 같은 숫자를 만드는 일회용 비밀번호.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"authentication","lab:page":"teach","lab:anchor":"#main","lab:partOf":[{"@id":"crypt:auth-factors"}]},{"@id":"crypt:passkey","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"패스키(WebAuthn)","@language":"ko"},{"@value":"Passkey (WebAuthn)","@language":"en"}],"skos:definition":[{"@value":"서명이 진짜 사이트 주소와 묶여 있고 서버에는 공개키만 있어 피싱에 강한 로그인.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"authentication","lab:page":"teach","lab:anchor":"#main","lab:partOf":[{"@id":"crypt:auth-factors"}]},{"@id":"lab:concept/far-frr","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"FAR과 FRR","@language":"ko"},{"@value":"False acceptance and false rejection rates","@language":"en"}],"skos:definition":[{"@value":"생체 인증 기준을 엄격하게 하면 남을 받아들이는 비율은 줄고 나를 거부하는 비율은 느는 맞교환 관계.","@language":"ko"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"authentication","lab:page":"teach","lab:anchor":"#main","lab:partOf":[{"@id":"crypt:auth-factors"}],"lab:broader":[{"@id":"lab:topic/precision-recall"}],"skos:broader":[{"@id":"lab:topic/precision-recall"}]},{"@id":"lab:concept/information-bits","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"정보량(비트)","@language":"ko"},{"@value":"Information in bits","@language":"en"}],"skos:definition":[{"@value":"후보가 절반으로 줄 때마다 1비트를 얻으며, 정보량은 log₂(1/p)로 잰다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"crime","lab:page":"teach","lab:anchor":"#main","lab:prerequisiteOf":[{"@id":"crime:reidentification"}],"lab:broader":[{"@id":"lab:topic/information-theory"}],"skos:broader":[{"@id":"lab:topic/information-theory"}]},{"@id":"stats:bayes-theorem","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"베이즈 정리","@language":"ko"},{"@value":"Bayes theorem","@language":"en"}],"skos:definition":[{"@value":"단서마다 “이 사람일 확률”을 고쳐 조각 정보가 후보를 줄이는 과정을 설명한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"stats","lab:page":"teach","lab:anchor":"#main","lab:prerequisiteOf":[{"@id":"crime:reidentification"}],"lab:broader":[{"@id":"lab:topic/probability-statistics"}],"skos:broader":[{"@id":"lab:topic/probability-statistics"}]},{"@id":"crime:reidentification","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"재식별","@language":"ko"},{"@value":"Re-identification","@language":"en"}],"skos:definition":[{"@value":"흩어진 정보 조각으로 실제 사람을 찾는 일.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"crime","lab:page":"teach","lab:anchor":"#main","lab:evaluatedBy":[{"@id":"stats:k-anonymity"}],"lab:contrastsWith":[{"@id":"crime:synthetic-identity"}],"lab:broader":[{"@id":"lab:topic/privacy"}],"skos:broader":[{"@id":"lab:topic/privacy"}]},{"@id":"crime:synthetic-identity","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"합성 신원","@language":"ko"},{"@value":"Synthetic identity","@language":"en"}],"skos:definition":[{"@value":"흩어진 정보 조각으로 존재하지 않는 사람을 만드는 일.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"crime","lab:page":"teach","lab:anchor":"#main","lab:relatedTo":[{"@id":"lab:concept/amplification-loop"}],"skos:related":[{"@id":"lab:concept/amplification-loop"}]},{"@id":"math:primes","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"소수","@language":"ko"},{"@value":"Prime numbers","@language":"en"}],"skos:definition":[{"@value":"1024비트 근처에서 비율은 약 710분의 1이지만 개수는 약 10^305개인, 희소하지만 부족하지 않은 수.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"math","lab:page":"teach","lab:anchor":"#main","lab:prerequisiteOf":[{"@id":"crypt:rsa"}]},{"@id":"crypt:key-generation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"난수와 키 생성","@language":"ko"},{"@value":"Randomness and key generation","@language":"en"}],"skos:definition":[{"@value":"부팅 직후 난수가 부족하거나 소수를 특정 구조로 만들면 키가 겹치거나 약해진다(공유 소수 사건·ROCA).","@language":"ko"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"public-key","lab:page":"teach","lab:anchor":"#main"},{"@id":"crypt:one-time-pad","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"일회용 패드와 완전 비밀","@language":"ko"},{"@value":"One-time pad and perfect secrecy","@language":"en"}],"skos:definition":[{"@value":"열쇠를 한 번만 쓰면 완전 비밀이 되지만 재사용하면 해독으로 이어진다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"symmetric","lab:page":"teach","lab:anchor":"#main","lab:hasLimitation":[{"@id":"crypt:key-distribution"}],"lab:broader":[{"@id":"lab:topic/information-theory"}],"skos:broader":[{"@id":"lab:topic/information-theory"}]},{"@id":"crypt:key-distribution","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"키 배달 문제","@language":"ko"},{"@value":"Key distribution problem","@language":"en"}],"skos:definition":[{"@value":"1,000명이 서로 대칭키를 나누려면 n(n−1)/2 ≈ 50만 개의 열쇠가 필요하다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"symmetric","lab:page":"teach","lab:anchor":"#main","lab:addressedBy":[{"@id":"crypt:diffie-hellman"}]},{"@id":"crypt:diffie-hellman","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"디피·헬먼","@language":"ko"},{"@value":"Diffie-Hellman","@language":"en"}],"skos:definition":[{"@value":"미리 열쇠를 나누지 않고 공개 통로로 같은 비밀을 만드는 방법.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"public-key","lab:page":"teach","lab:anchor":"#main","lab:prerequisiteOf":[{"@id":"crypt:rsa"}]},{"@id":"crypt:rsa","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"RSA","@language":"ko"},{"@value":"RSA","@language":"en"}],"skos:definition":[{"@value":"공개된 곱 n을 이루는 두 소수가 뒷문(트랩도어)이 되는 공개키 암호.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"public-key","lab:page":"teach","lab:anchor":"#main","lab:hasLimitation":[{"@id":"crypt:key-generation"},{"@id":"crypt:shor-grover"}],"lab:prerequisiteOf":[{"@id":"crypt:digital-signatures"}]},{"@id":"crypt:digital-signatures","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"전자서명","@language":"ko"},{"@value":"Digital signatures","@language":"en"}],"skos:definition":[{"@value":"비밀 키로 만들고 누구나 공개키로 확인하는 서명으로, 비트코인 소유를 증명한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"public-key","lab:page":"teach","lab:anchor":"#main","lab:prerequisiteOf":[{"@id":"crypt:passkey"},{"@id":"crypt:hash-chain"}]},{"@id":"crypt:elliptic-curve","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"타원곡선 암호","@language":"ko"},{"@value":"Elliptic-curve cryptography","@language":"en"}],"skos:definition":[{"@value":"점 P를 k번 더한 Q에서 k를 찾기 어렵다는 타원곡선 이산로그 문제에 기댄 암호.","@language":"ko"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"public-key","lab:page":"teach","lab:anchor":"#main","lab:contrastsWith":[{"@id":"crypt:lattice-lwe"}],"lab:hasLimitation":[{"@id":"crypt:shor-grover"}]},{"@id":"crypt:lattice-lwe","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"격자·LWE","@language":"ko"},{"@value":"Lattices and LWE","@language":"en"}],"skos:definition":[{"@value":"짧고 반듯한 좋은 기준 벡터가 비밀 키가 되고, 공개되는 나쁜 기저로는 가까운 점 찾기가 어려운 암호.","@language":"ko"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"lattice-pqc","lab:page":"teach","lab:anchor":"#main","lab:partOf":[{"@id":"crypt:pqc-standards"}],"lab:broader":[{"@id":"lab:topic/linear-algebra"}],"skos:broader":[{"@id":"lab:topic/linear-algebra"}]},{"@id":"crypt:hash-chain","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"해시 사슬","@language":"ko"},{"@value":"Hash chain","@language":"en"}],"skos:definition":[{"@value":"각 블록이 앞 블록의 해시를 품어 중간 기록을 바꾸면 그 뒤 모든 지문이 어긋나는 장부.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"hash","lab:page":"teach","lab:anchor":"#main"},{"@id":"lab:concept/brain-wallet","@type":["lab:Limitation","skos:Concept"],"skos:prefLabel":[{"@value":"브레인 월렛","@language":"ko"},{"@value":"Brain wallet","@language":"en"}],"skos:definition":[{"@value":"사람이 고른 문장으로 만든 지갑 키로, 후보가 적어 사전으로 맞춰 볼 수 있어 빨리 털린다.","@language":"ko"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"passwords","lab:page":"teach","lab:anchor":"#main","lab:relatedTo":[{"@id":"crypt:credential-stuffing"}],"skos:related":[{"@id":"crypt:credential-stuffing"}]},{"@id":"econ:transaction-costs","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"거래비용(신규 제안)","@language":"ko"},{"@value":"Transaction costs","@language":"en"}],"skos:definition":[{"@value":"명령할 주체가 없는 시스템이 합의로 바꿀 때 드는 조정·검증·네트워킹 비용.","@language":"ko"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"econ","lab:page":"teach","lab:anchor":"#main","lab:prerequisiteOf":[{"@id":"crypt:pqc-standards"}]},{"@id":"crypt:shor-grover","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"쇼어·그로버","@language":"ko"},{"@value":"Shor and Grover algorithms","@language":"en"}],"skos:definition":[{"@value":"쇼어는 주기 구조가 있는 인수분해·이산로그를 풀고, 대칭키·해시는 그로버의 제곱근 가속만 받는다.","@language":"ko"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"cryptanalysis-ai","lab:page":"teach","lab:anchor":"#main","lab:prerequisiteOf":[{"@id":"crypt:hndl"}]},{"@id":"crypt:mosca-inequality","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"모스카 부등식","@language":"ko"},{"@value":"Mosca inequality","@language":"en"}],"skos:definition":[{"@value":"x+y>z이면 비밀 유지 기간이 끝나기 전에 풀릴 수 있다는 판정식.","@language":"ko"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"lattice-pqc","lab:page":"teach","lab:anchor":"#main","lab:prerequisiteOf":[{"@id":"crypt:hndl"}]},{"@id":"crypt:hndl","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"지금 훔치고 나중에 푼다","@language":"ko"},{"@value":"Harvest now, decrypt later","@language":"en"}],"skos:definition":[{"@value":"오늘 가로챈 암호문을 나중에 풀 수 있어 키 교환을 서명보다 먼저 바꾸는 이유.","@language":"ko"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"cryptanalysis-ai","lab:page":"teach","lab:anchor":"#main","lab:addressedBy":[{"@id":"crypt:hybrid-kex"}]},{"@id":"crypt:rumor-verification","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"루머 검증","@language":"ko"},{"@value":"Rumor verification","@language":"en"}],"skos:definition":[{"@value":"공개 → 재현 → 독립 검토 → 표준기관 권고 네 단계로 암호 소문을 확인하는 절차.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"cryptanalysis-ai","lab:page":"teach","lab:anchor":"#main"},{"@id":"crypt:hybrid-kex","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"하이브리드 키 교환","@language":"ko"},{"@value":"Hybrid key exchange","@language":"en"}],"skos:definition":[{"@value":"기존 방식과 양자내성 방식으로 만든 비밀을 함께 써 둘 다 깨져야 뚫리게 하는 키 교환.","@language":"ko"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"lattice-pqc","lab:page":"teach","lab:anchor":"#main","lab:partOf":[{"@id":"crypt:pqc-standards"}]},{"@id":"crypt:pqc-standards","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"양자내성 표준","@language":"ko"},{"@value":"Post-quantum standards","@language":"en"}],"skos:definition":[{"@value":"NIST 표준(SLH-DSA 등)과 한국형 4종(SMAUG-T·NTRU+·HAETAE·AIMer)처럼 양자 이후를 대비한 알고리즘 표준.","@language":"ko"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"lattice-pqc","lab:page":"teach","lab:anchor":"#main"},{"@id":"crime:expected-utility-crime","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"범죄의 기대효용","@language":"ko"},{"@value":"Expected utility of crime","@language":"en"}],"skos:definition":[{"@value":"베커 모형의 π·g − p·f − c로 범죄자의 기대이익을 계산하며, 개인은 확인 절차로 성공 확률 π를 낮출 수 있다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"crime","lab:page":"teach","lab:anchor":"#main"},{"@id":"lab:concept/amplification-loop","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"증폭 고리","@language":"ko"},{"@value":"Amplification loop","@language":"en"}],"skos:definition":[{"@value":"기술 사건이 공포 이야기로 번지고 사칭 사기의 미끼가 되는 고리로, 사실 확인·관문 강화·마감 공지가 계수를 1 아래로 낮춘다.","@language":"ko"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"series","lab:page":"teach","lab:anchor":"#main","lab:addressedBy":[{"@id":"crypt:rumor-verification"}],"lab:partOf":[{"@id":"lab:concept/risk-three-layers"}]}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Instructor's guide", "number": "teach", "series": "Lock and Key Lab", "about": ["lab:method/fifty-minute-lesson", "crypt:password-hashing", "crypt:auth-factors", "crypt:pqc-standards", "crime:expected-utility-crime"], "basedOn": [], "educationalLevel": "입문~중급", "creator": [{"name": "Ahn Sangsun", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "date": "2026-12-05", "version": "1.1", "language": ["en"], "license": "https://creativecommons.org/licenses/by-nc/4.0/deed.en", "url": "https://adminmrobo.github.io/lock_and_key_lab/teach.html", "registry": "KG_00_registry 0.2", "learningResourceType": "interactive explainer", "seeAlso": "", "suggestedCitation": "Ahn Sangsun (2026). Instructor's guide. Lock and Key Lab teach, v1.1.", "title_ko": "강의자용 가이드", "series_ko": "자물쇠와 열쇠 연구실", "suggestedCitation_ko": "Ahn Sangsun (2026). 강의자용 가이드. 자물쇠와 열쇠 연구실 teach, v1.1.", "translationOf": "teach.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">By Ahn Sangsun (CEO, M-Robo Inc.) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">About the author</a> · v0.3 (web series first edition, 2026-12-04)<br>This is the web series edition of “Lock and Key.” The source is a single book manuscript, and each web chapter adds conversations, experiments, and a Knowledge index on top of it. Figures labeled 'mock value' or 'model' are hypothetical values for explanation, not real statistics. X1~X3 are not real criminals but stand-ins playing roles. Attacks are covered only up to 'why they work,' and no procedures are given. Experiment inputs are not sent to a server. · <a href="references.html">References</a> · <a href="data.html">Mock data</a> · <a href="https://adminmrobo.github.io/ai_crime_lab/">Sister series: AI Crime Lab</a><br>Text © 2026 Ahn Sangsun, <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.en">CC BY-NC 4.0</a></footer></main></div><script src="assets/lk.en.js"></script><!-- lab-kg:script -->
+<script>
+/* ai-lab-retrofit 휴대판 (색 변수가 없는 페이지에서도 동작) */
+/* ══ KG: 지식 색인(#kg) + 온톨로지·서지 꾸러미(#export) — 공용 모듈 ══
+   데이터 블록: #kg-raw(중립 JSON), #refs-csl(CSL-JSON), #page-meta, #kg-ld(빌드 때 생성)
+   외부 라이브러리 없음. 모든 내보내기는 kg-raw에서 만든다. */
+var KGX=(function(){
+'use strict';
+function $id(i){return document.getElementById(i);}
+function J(id){var e=$id(id); return e?JSON.parse(e.textContent):null;}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function el(tag,cls,html){var e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e;}
+
+var TYPE={Concept:['Concept','#82b8ff'],Method:['Method','#5ee39c'],BioAnalogue:['Biological analog','#ef5b5b'],Claim:['Claim','#f1b646'],
+  Question:['Open questions','#d672d6'],Limitation:['Limitation','#ff9a7a'],Task:['Challenge','#7fe0c8'],Metric:['Metric','#b9a8ff'],
+  Dataset:['Data','#c9c4a4'],Simulation:['Simulation','#8a88a8'],QuizItem:['Quiz','#6f6d8c'],Work:['Literature','#e0d7a8'],
+  Area:['Area','#eceaf3'],Topic:['Topic','#9d9bb8'],Analogy:['Analogy','#ff86b8'],Term:['Term','#82b8ff'],
+  Theory:['Theory/model','#9ab0d0'],Assumption:['Assumption','#c9b8ff'],Identity:['Identity','#b8a27a'],Standard:['Standard/law','#d9a066'],
+  Account:['Account item','#b8a27a'],Indicator:['Official indicator','#7fd1a8'],Distribution:['Probability distribution','#9ab0d0'],Framework:['Analytical framework','#d98c6a']};
+var REL={prerequisiteOf:'Prerequisite',hasLimitation:'Limitation',addressedBy:'Solved',partOf:'Part',bioAnalogueOf:'Biological analog',
+  contrastsWith:'Contrasts with',supports:'Supports',assertedIn:'Sources',evaluatedBy:'Evaluated by indicator',evaluatedOn:'Evaluated by data',
+  demonstratedBy:'Simulation',raises:'Raises question',relatedTo:'Related',solves:'Challenge to solve',analogyOf:'Analogy',assesses:'Checked by quiz',
+  broader:'Parent topic',explainedIn:'Explained at',inspiredBy:'Inspired by',assumes:'Assumption',derivedFrom:'Derived from',governedBy:'Benchmark',
+  supersededBy:'Superseded by amendment',measuredBy:'Measured by indicator',appliesIn:'Jurisdiction'};
+function tl(t){return (TYPE[t]||[t])[0];} function tc(t){return (TYPE[t]||[0,'#9d9bb8'])[1];}
+function pn(p){return p.replace(/^lab:/,'');}
+function lab(n){return n.label?(n.label['en']||n.label.en||n.label.ko):n.id;}
+
+/* ── 변환기 ─────────────────────────────────────────── */
+var NS='urn:lab:';
+var CTX={'@vocab':NS,lab:NS,skos:'http://www.w3.org/2004/02/skos/core#',schema:'https://schema.org/',
+  dct:'http://purl.org/dc/terms/',prov:'http://www.w3.org/ns/prov#',rdfs:'http://www.w3.org/2000/01/rdf-schema#'};
+var SKOS_T={Concept:1,Method:1,Task:1,Term:1,Limitation:1,BioAnalogue:1,Metric:1,Area:1,Topic:1,Theory:1,Assumption:1,Identity:1,Account:1,Distribution:1,Framework:1};
+var SCH_T={Work:'schema:ScholarlyArticle',Claim:'schema:Claim',Dataset:'schema:Dataset',QuizItem:'schema:Question',Question:'schema:Question',Simulation:'schema:SoftwareApplication',Standard:'schema:Legislation',Indicator:'schema:StatisticalVariable'};
+function lit(o){var a=[]; Object.keys(o||{}).forEach(function(k){ var v=o[k]; (Array.isArray(v)?v:[v]).forEach(function(x){a.push({'@value':x,'@language':k});});}); return a;}
+function toJsonLd(g,meta){
+  var graph=g.nodes.map(function(n){
+    var t=['lab:'+n.type]; if(SKOS_T[n.type])t.push('skos:Concept'); if(SCH_T[n.type])t.push(SCH_T[n.type]);
+    var o={'@id':n.id,'@type':t,'skos:prefLabel':lit(n.label)};
+    if(n.altLabel)o['skos:altLabel']=lit(n.altLabel);
+    if(n.definition)o['skos:definition']=lit(n.definition);
+    ['level','status','confidence','coverage','family','page','anchor'].forEach(function(k){ if(n[k]!=null)o['lab:'+k]=n[k];});
+    (n.match||[]).forEach(function(m){ var p=m.rel==='exact'?'skos:exactMatch':'skos:closeMatch'; (o[p]=o[p]||[]).push({'@id':m.iri});});
+    return o;});
+  var byS={}; graph.forEach(function(o){byS[o['@id']]=o;});
+  g.edges.forEach(function(e){ var s=byS[e.s]; if(!s)return; var k=e.p; (s[k]=s[k]||[]).push({'@id':e.o});
+    if(e.p==='lab:broader')(s['skos:broader']=s['skos:broader']||[]).push({'@id':e.o});
+    if(e.p==='lab:assertedIn')(s['prov:wasDerivedFrom']=s['prov:wasDerivedFrom']||[]).push({'@id':e.o});
+    if(e.p==='lab:relatedTo')(s['skos:related']=s['skos:related']||[]).push({'@id':e.o}); });
+  if(meta)graph.unshift({'@id':NS+'page/'+meta.number,'@type':['schema:LearningResource','schema:WebPage'],'schema:name':meta.title,
+    'schema:inLanguage':meta.language,'schema:dateCreated':meta.date,'schema:version':meta.version,'dct:isPartOf':meta.series,
+    'schema:about':(meta.about||[]).map(function(a){return {'@id':a};}),'schema:educationalLevel':meta.educationalLevel,
+    'schema:learningResourceType':meta.learningResourceType,'dct:source':(meta.basedOn||[]).map(function(b){return {'@id':'lab:work/'+b};})});
+  return {'@context':CTX,'@graph':graph};
+}
+function ttlS(s){return '"'+String(s).replace(/\\/g,'\\\\').replace(/"/g,'\\"').replace(/\n/g,'\\n')+'"';}
+function ttlI(id){return id.indexOf('lab:')===0?'lab:'+id.slice(4).replace(/[^A-Za-z0-9_\-]/g,function(c){return c==='/'?'_':encodeURIComponent(c).replace(/%/g,'_');}):'<'+id+'>';}
+function toTurtle(g){
+  var L=['@prefix lab: <'+NS+'> .','@prefix skos: <http://www.w3.org/2004/02/skos/core#> .','@prefix schema: <https://schema.org/> .',
+    '@prefix prov: <http://www.w3.org/ns/prov#> .',''];
+  var out={}; g.edges.forEach(function(e){(out[e.s]=out[e.s]||[]).push(e);});
+  g.nodes.forEach(function(n){
+    var P=['a lab:'+n.type+(SKOS_T[n.type]?', skos:Concept':'')];
+    Object.keys(n.label||{}).forEach(function(k){P.push('skos:prefLabel '+ttlS(n.label[k])+'@'+k);});
+    Object.keys(n.altLabel||{}).forEach(function(k){[].concat(n.altLabel[k]).forEach(function(v){P.push('skos:altLabel '+ttlS(v)+'@'+k);});});
+    Object.keys(n.definition||{}).forEach(function(k){P.push('skos:definition '+ttlS(n.definition[k])+'@'+k);});
+    if(n.status)P.push('lab:status '+ttlS(n.status)); if(n.level!=null)P.push('lab:level '+n.level);
+    if(n.anchor)P.push('lab:anchor '+ttlS(n.anchor));
+    (out[n.id]||[]).forEach(function(e){P.push(ttlI(e.p)+' '+ttlI(e.o)); if(e.p==='lab:broader')P.push('skos:broader '+ttlI(e.o));});
+    L.push(ttlI(n.id)+'\n  '+P.join(' ;\n  ')+' .\n');});
+  return L.join('\n');
+}
+function csvq(v){v=v==null?'':String(v); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
+function toNodesCsv(g){return ['id,type,label_ko,label_en,status,level,family,page,anchor,coverage,confidence'].concat(g.nodes.map(function(n){
+  return [n.id,n.type,n.label&&n.label.ko,n.label&&n.label.en,n.status,n.level,n.family,n.page,n.anchor,n.coverage,n.confidence].map(csvq).join(',');})).join('\r\n');}
+function toEdgesCsv(g){return ['source,predicate,target,anchor,confidence'].concat(g.edges.map(function(e){return [e.s,e.p,e.o,e.anchor,e.confidence].map(csvq).join(',');})).join('\r\n');}
+function toMermaid(g){
+  var keep=g.nodes.filter(function(n){return n.type!=='QuizItem'&&n.type!=='Simulation'&&n.type!=='Work';}).slice(0,40);
+  var ix={}; keep.forEach(function(n,i){ix[n.id]='n'+i;});
+  var L=['graph LR']; keep.forEach(function(n){L.push('  '+ix[n.id]+'["'+lab(n).replace(/"/g,"'")+'"]');});
+  g.edges.forEach(function(e){ if(ix[e.s]&&ix[e.o])L.push('  '+ix[e.s]+' -- '+(REL[pn(e.p)]||pn(e.p))+' --> '+ix[e.o]);});
+  return L.join('\n');
+}
+function toProvCsv(g,refs){
+  var R={}; refs.forEach(function(r){R[r.id]=r;});
+  var L=['item,kind,work,loc,confidence,verified,pageAnchor'];
+  g.nodes.forEach(function(n){(n.source||[]).forEach(function(s){ var r=R[s.ref]; var v=r&&r.lab&&r.lab.verified;
+    L.push([n.id,'node',s.ref,s.loc||'',n.confidence,v?(v.title&&v.year&&v.venue?'bib-checked':'partial'):'no',n.anchor].map(csvq).join(','));});});
+  g.edges.forEach(function(e){ if(e.p==='lab:assertedIn')L.push([e.s+' '+e.p+' '+e.o,'edge',e.o.replace('lab:work/',''),'',e.confidence,'',e.anchor].map(csvq).join(','));});
+  return L.join('\r\n');
+}
+/* CSL → BibTeX · RIS · 문장 */
+var BIBT={'article-journal':'article','paper-conference':'inproceedings','book':'book','chapter':'incollection','webpage':'misc','dataset':'misc','report':'techreport','thesis':'phdthesis','software':'misc'};
+var RIST={'article-journal':'JOUR','paper-conference':'CPAPER','book':'BOOK','chapter':'CHAP','webpage':'ELEC','dataset':'DATA','report':'RPRT','thesis':'THES','software':'COMP'};
+function names(a){return (a||[]).map(function(p){return p.literal||(p.family+(p.given?', '+p.given:''));});}
+function yr(r){return r.issued&&r.issued['date-parts']&&r.issued['date-parts'][0][0];}
+function toBib(r){var f=[],add=function(k,v){ if(v!==undefined&&v!==null&&v!=='')f.push('  '+k+' = {'+v+'}');};
+  add('title',r.title); add('author',names(r.author).map(function(n){return n==='et al.'?'others':n;}).join(' and ')); add('year',yr(r));
+  add(r.type==='article-journal'?'journal':'booktitle',r['container-title']); add('volume',r.volume); add('number',r.issue);
+  add('pages',(r.page||'').replace('-','--')); add('publisher',r.publisher); add('doi',r.DOI); add('url',r.URL);
+  if(r.lab&&r.lab.note)add('note',r.lab.note);
+  return '@'+(BIBT[r.type]||'misc')+'{'+r.id+',\n'+f.join(',\n')+'\n}';}
+function toRis(r){var L=['TY  - '+(RIST[r.type]||'GEN')],add=function(t,v){ if(v)L.push(t+'  - '+v);};
+  add('TI',r.title); names(r.author).forEach(function(n){add('AU',n);}); add('PY',yr(r)); add('T2',r['container-title']);
+  add('VL',r.volume); add('IS',r.issue); var pg=(r.page||'').split('-'); add('SP',pg[0]); add('EP',pg[1]); add('DO',r.DOI); add('UR',r.URL);
+  if(r.lab&&r.lab.note)add('N1',r.lab.note); L.push('ER  - '); return L.join('\r\n');}
+function toText(r){ var a=names(r.author), first=a[0]?a[0].split(',')[0]:''; var au=a.length>2||a.indexOf('et al.')>=0?first+' et al.':a.map(function(x){return x.split(',')[0];}).join(' & ');
+  return au+' ('+(yr(r)||'n.d.')+'). '+r.title+'. '+(r['container-title']||'')+(r.volume?', '+r.volume:'')+(r.issue?'('+r.issue+')':'')+(r.page?', '+r.page:'')+'.'+(r.DOI?' https://doi.org/'+r.DOI:'');}
+function pageBib(m){var f=['  title = {'+m.title+'}','  year = {'+m.date.slice(0,4)+'}','  howpublished = {'+m.series+' '+m.number+', v'+m.version+'}'];
+  if(m.creator&&m.creator.length&&m.creator[0].name)f.unshift('  author = {'+m.creator.map(function(c){return c.name;}).join(' and ')+'}'); if(m.url)f.push('  url = {'+m.url+'}');
+  return '@misc{lab_page_'+m.number+',\n'+f.join(',\n')+'\n}';}
+function pageRis(m){var L=['TY  - ELEC','TI  - '+m.title]; (m.creator||[]).forEach(function(c){ if(c.name)L.push('AU  - '+c.name);}); L.push('PY  - '+m.date.slice(0,4),'T2  - '+m.series,'ET  - '+m.version); if(m.url)L.push('UR  - '+m.url); L.push('ER  - '); return L.join('\r\n');}
+function pageText(m){ var who=(m.creator||[]).filter(function(c){return c.name;}).map(function(c){return c.name;}).join(', ')||'{author}';
+  return who+' ('+m.date.slice(0,4)+'). '+m.title+'. '+m.series+' '+m.number+', v'+m.version+'.'+(m.url?' '+m.url:'');}
+
+/* ── ZIP (압축 없음) ─────────────────────────────────── */
+var CRC=(function(){var t=[],c;for(var n=0;n<256;n++){c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}
+  return function(u8){var x=0xFFFFFFFF;for(var i=0;i<u8.length;i++)x=t[(x^u8[i])&255]^(x>>>8);return (x^0xFFFFFFFF)>>>0;};})();
+function makeZip(files){
+  var enc=new TextEncoder(),parts=[],central=[],off=0;
+  function u16(v){return [v&255,(v>>8)&255];} function u32(v){return [v&255,(v>>8)&255,(v>>16)&255,(v>>>24)&255];}
+  files.forEach(function(f){var name=enc.encode(f.name),data=enc.encode(f.text),crc=CRC(data);
+    var head=[].concat(u32(0x04034b50),u16(20),u16(0x0800),u16(0),u16(0),u16(0),u32(crc),u32(data.length),u32(data.length),u16(name.length),u16(0));
+    parts.push(new Uint8Array(head),name,data);
+    central.push(new Uint8Array([].concat(u32(0x02014b50),u16(20),u16(20),u16(0x0800),u16(0),u16(0),u16(0),u32(crc),u32(data.length),u32(data.length),
+      u16(name.length),u16(0),u16(0),u16(0),u16(0),u32(0),u32(off))),name);
+    off+=head.length+name.length+data.length;});
+  var cdLen=0; central.forEach(function(c){parts.push(c); cdLen+=c.length;});
+  parts.push(new Uint8Array([].concat(u32(0x06054b50),u16(0),u16(0),u16(files.length),u16(files.length),u32(cdLen),u32(off),u16(0))));
+  return new Blob(parts,{type:'application/zip'});
+}
+/* 내려받기: claude.ai 아티팩트 안에서는 downloads 능력, 파일로 열면 일반 링크 */
+var DLP=(window.claude&&typeof window.claude.use==='function')?window.claude.use('downloads').catch(function(){return null;}):Promise.resolve(null);
+var OKX=/\.(json|txt|csv|md|zip|html|svg|pdf)$/i;
+function anchorSave(blob,name){var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name;
+  document.body.appendChild(a); a.click(); setTimeout(function(){URL.revokeObjectURL(a.href); a.remove();},800);}
+function download(blob,name){
+  return DLP.then(function(d){
+    if(!d){anchorSave(blob,name); return;}
+    var fn=OKX.test(name)?name:name+'.txt';   // .bib .ris .ttl .jsonld 은 .txt를 붙여 저장 (확장자만 지우면 원래 형식)
+    return d.save({filename:fn,data:blob}).catch(function(e){ if(e&&e.code==='declined')return;
+      if(e&&(e.code==='unavailable'||e.code==='not_granted'))anchorSave(blob,name);
+      else console.warn('Save failed',e&&e.code);});
+  });
+}
+function dlText(text,name,type){download(new Blob([text],{type:(type||'text/plain')+';charset=utf-8'}),name);}
+
+/* ── 범위 ───────────────────────────────────────────── */
+function filterScope(KG,scope){
+  if(scope==='all')return KG;
+  var keepT={terms:{Concept:1,Method:1,BioAnalogue:1,Limitation:1,Task:1,Metric:1,Dataset:1},
+             claims:{Claim:1,Work:1},prereq:null}[scope];
+  var nodes,edges;
+  if(scope==='prereq'){ edges=KG.edges.filter(function(e){return e.p==='lab:prerequisiteOf'||e.p==='lab:hasLimitation'||e.p==='lab:addressedBy';});
+    var ids={}; edges.forEach(function(e){ids[e.s]=1;ids[e.o]=1;}); nodes=KG.nodes.filter(function(n){return ids[n.id];}); }
+  else { nodes=KG.nodes.filter(function(n){return keepT[n.type];}); var ix={}; nodes.forEach(function(n){ix[n.id]=1;});
+    if(scope==='claims'){ KG.edges.forEach(function(e){ if(e.p==='lab:supports'&&ix[e.s])ix[e.o]=2;});
+      nodes=KG.nodes.filter(function(n){return ix[n.id];}); }
+    edges=KG.edges.filter(function(e){return ix[e.s]&&(ix[e.o]||/^lab:(topic|area)\//.test(e.o));}); }
+  return {version:KG.version,page:KG.page,scope:scope,nodes:nodes,edges:edges};
+}
+function readme(meta,g,refs){
+  var un=refs.filter(function(r){var v=r.lab&&r.lab.verified; return !v||Object.keys(v).some(function(k){return !v[k];});});
+  return ['Ontology & bibliography package — '+meta.title,'Series: '+meta.series+' '+meta.number+' · Version '+meta.version+' · Created '+meta.date,'',
+   'Scope: '+(g.scope||'all')+' · Nodes '+g.nodes.length+' · Relations '+g.edges.length+' · References '+refs.length,'',
+   '[Files]','manifest.json list · page_meta.json page bibliography · kg.json neutral graph (source) · kg.jsonld JSON-LD · kg.ttl Turtle',
+   'nodes.csv / edges.csv tables (UTF-8 BOM) · references.csl.json reference source · references.bib BibTeX · references.ris RIS',
+   'provenance.csv claim↔reference mapping · mermaid.md for diagrams','',
+   '[Cite this page]',pageText(meta),'',
+   '[needs checking]',(un.length?un.map(function(r){var v=r.lab.verified;return '- '+r.id+': '+Object.keys(v).filter(function(k){return !v[k];}).join(', ');}).join('\n'):'- All bibliography entries verified'),
+   '- The source locations (page/figure numbers) for claims are still empty. Check the originals and fill in loc in provenance.csv.',
+   '- The page author\'s name, license, and public URL have been left blank. The user should fill them in.','',
+   '[Rule] The lab: prefix IRI is '+NS+' (provisional). External ontology IDs are added via skos:exactMatch/closeMatch only once verified.',
+   '[Note] The skeleton areas (lab:topic/*, lab:area/*) are the author\'s draft, not an official taxonomy.'].join('\n');
+}
+function buildPackage(scope){
+  var KG=J('kg-raw'),REF=J('refs-csl'),META=J('page-meta'); var g=filterScope(KG,scope);
+  var used={}; g.nodes.forEach(function(n){(n.source||[]).forEach(function(s){used[s.ref]=1;}); if(n.type==='Work')used[n.id.replace('lab:work/','')]=1;});
+  var refs=scope==='all'?REF:REF.filter(function(r){return used[r.id];});
+  var files=[{name:'page_meta.json',text:JSON.stringify(META,null,2)},{name:'kg.json',text:JSON.stringify(g,null,2)},
+    {name:'kg.jsonld',text:JSON.stringify(toJsonLd(g,META),null,2)},{name:'kg.ttl',text:toTurtle(g)},
+    {name:'nodes.csv',text:'﻿'+toNodesCsv(g)},{name:'edges.csv',text:'﻿'+toEdgesCsv(g)},
+    {name:'references.csl.json',text:JSON.stringify(refs,null,2)},{name:'references.bib',text:[pageBib(META)].concat(refs.map(toBib)).join('\n\n')},
+    {name:'references.ris',text:[pageRis(META)].concat(refs.map(toRis)).join('\r\n')},{name:'provenance.csv',text:'﻿'+toProvCsv(g,refs)},
+    {name:'mermaid.md',text:'```mermaid\n'+toMermaid(g)+'\n```\n'},{name:'README.txt',text:readme(META,g,refs)}];
+  files.unshift({name:'manifest.json',text:JSON.stringify({package:'lab-kg',packageVersion:'1.0',page:META.number,pageId:KG.page,pageVersion:META.version,
+    registry:META.registry||'',created:META.date,scope:scope,counts:{nodes:g.nodes.length,edges:g.edges.length,refs:refs.length},
+    files:files.map(function(f){return f.name;})},null,2)});
+  return files;
+}
+
+/* ── 공통 화면 조각 ─────────────────────────────────── */
+var CSS='.kgx-sec{background:var(--bg,#13141f);color:var(--text,#eceaf3);padding:48px 0;font-family:inherit}.kgx-sec .kgx-wrap{max-width:1080px;margin:0 auto;padding:0 16px}.kgx-sec h2{margin:0 0 6px;font-size:24px}.kgx-sec .kgx-sub{color:var(--muted,#9d9bb8);margin:0 0 18px}\
+\
+.kgx .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}\
+.kgx input[type=search]{flex:1 1 220px;min-width:0;background:var(--panel2,#25283a);border:1px solid var(--rule,#363a52);color:var(--text,#eceaf3);border-radius:8px;padding:8px 12px;font:inherit;font-size:15px}\
+.kgx .tchip{font-size:12.5px;border-radius:999px;padding:3px 10px;border:1px solid var(--rule,#363a52);background:var(--panel2,#25283a);color:var(--muted,#9d9bb8);cursor:pointer}\
+.kgx .tchip[aria-pressed=true]{color:#13141f;font-weight:700}\
+.kgx .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px}\
+@media (max-width:860px){.kgx .grid2{grid-template-columns:1fr}}\
+.kgx .list{max-height:520px;overflow:auto;border:1px solid var(--rule,#363a52);border-radius:10px;background:var(--panel,#1c1e2d)}\
+.kgx .it{padding:10px 14px;border-bottom:1px solid var(--rule,#363a52);cursor:pointer}\
+.kgx .it:last-child{border-bottom:0}.kgx .it:hover{background:var(--panel2,#25283a)}\
+.kgx .it.sel{background:var(--panel2,#25283a);box-shadow:inset 3px 0 0 var(--gfp,#5ee39c)}\
+.kgx .it .h{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}\
+.kgx .it .nm{font-weight:700}.kgx .it .en{color:var(--muted,#9d9bb8);font-size:13px}\
+.kgx .ty{font-size:11.5px;border-radius:5px;padding:0 6px;color:#13141f;font-weight:700;white-space:nowrap}\
+.kgx .it .df{color:#d7d4e6;font-size:14px;margin:3px 0 0}\
+.kgx .it .more{display:none;margin-top:6px;font-size:13.5px;color:var(--muted,#9d9bb8)}.kgx .it.sel .more{display:block}\
+.kgx .it a{color:var(--gfp,#5ee39c)}\
+.kgx .rel{display:inline-block;margin:2px 6px 2px 0;padding:1px 8px;border-radius:6px;background:var(--bg,#13141f);border:1px solid var(--rule,#363a52);font-size:12.5px;cursor:pointer;color:var(--text,#eceaf3)}\
+.kgx .gbox{position:relative;border:1px solid var(--rule,#363a52);border-radius:10px;background:#101119;overflow:hidden}\
+.kgx .gbox canvas{display:block;width:100%;height:420px}\
+.kgx .legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--muted,#9d9bb8);margin-top:8px}\
+.kgx .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}\
+.kgx .path{display:flex;flex-wrap:wrap;gap:6px;align-items:center}\
+.kgx .path span.s{background:var(--panel2,#25283a);border:1px solid var(--rule,#363a52);border-radius:8px;padding:4px 10px;font-size:14px}\
+.kgx .path span.a{color:var(--muted,#9d9bb8)}.kgx .path span.lim{border-color:#ff9a7a;color:#ffbda8}\
+.kgx .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}\
+.kgx .stats div{background:var(--panel,#1c1e2d);border:1px solid var(--rule,#363a52);border-radius:10px;padding:10px 12px}\
+.kgx .stats b{display:block;font-size:24px;font-variant-numeric:tabular-nums}.kgx .stats span{color:var(--muted,#9d9bb8);font-size:13px}\
+.kgx .say{display:flex;gap:12px;align-items:flex-start;margin:6px 0 14px}\
+.kgx .say .who{flex:none;width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:13px;color:#13141f}\
+.kgx .say p{margin:0;background:var(--panel2,#25283a);border:1px solid var(--rule,#363a52);border-radius:12px;padding:10px 14px;font-size:15px}\
+.kgx .refs .r{padding:12px 14px;border-bottom:1px solid var(--rule,#363a52)}.kgx .refs .r:last-child{border-bottom:0}\
+.kgx .badge{display:inline-block;font-size:11.5px;border-radius:5px;padding:0 6px;margin-left:6px;font-weight:700}\
+.kgx .badge.ok{background:var(--gfp,#5ee39c);color:#0d2419}.kgx .badge.no{background:transparent;border:1px solid var(--amber,#f1b646);color:var(--amber,#f1b646)}\
+.kgx .badge.role{background:var(--panel2,#25283a);color:var(--muted,#9d9bb8);border:1px solid var(--rule,#363a52)}\
+.kgx pre.cite{white-space:pre-wrap;word-break:break-word;background:#101119;border:1px solid var(--rule,#363a52);border-radius:8px;padding:10px 12px;font-size:13px;margin:8px 0;max-height:220px;overflow:auto}\
+.kgx .files{display:flex;flex-wrap:wrap;gap:6px}\
+.kgx .todo li{margin:4px 0;color:#d7d4e6}\
+.kgx h3{font-size:17px;margin:20px 0 8px}\
+';
+function addCss(){ if($id('kgx-css'))return; var s=el('style'); s.id='kgx-css'; s.textContent=CSS; document.head.appendChild(s);}
+function copy(text,btn){ function ok(){var o=btn.textContent; btn.textContent='Copied'; setTimeout(function(){btn.textContent=o;},1200);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(ok,fallback);} else fallback();
+  function fallback(){var p=btn.parentNode.parentNode.querySelector('pre.cite'); if(p){var r=document.createRange(); r.selectNodeContents(p); var s=getSelection(); s.removeAllRanges(); s.addRange(r);} btn.textContent='Selected — Ctrl+C';}}
+
+/* ── 지식 색인 ──────────────────────────────────────── */
+function mountIndex(root){
+  var KG=J('kg-raw'); var N={},OUT={},IN={};
+  KG.nodes.forEach(function(n){N[n.id]=n;OUT[n.id]=[];IN[n.id]=[];});
+  KG.edges.forEach(function(e){ if(OUT[e.s])OUT[e.s].push(e); if(IN[e.o])IN[e.o].push(e);});
+  var types=Object.keys(KG.nodes.reduce(function(a,n){a[n.type]=(a[n.type]||0)+1;return a;},{}));
+  var count={}; KG.nodes.forEach(function(n){count[n.type]=(count[n.type]||0)+1;});
+  var on={}; types.forEach(function(t){on[t]=t!=='QuizItem'&&t!=='Simulation'&&t!=='Work';});
+  var sel=null,q='';
+  root.classList.add('kgx');
+  var topics=0; KG.edges.forEach(function(e){if(e.p==='lab:broader')topics++;});
+  var claims=KG.nodes.filter(function(n){return n.type==='Claim';}), csrc=claims.filter(function(n){return (n.source||[]).length;}).length;
+  root.innerHTML='<div class="stats"><div><b>'+KG.nodes.length+'</b><span>Items (nodes)</span></div><div><b>'+KG.edges.length+'</b><span>Relations</span></div>'+
+    '<div><b>'+(count.Concept||0)+(count.Method||0)+'</b><span>Concepts and methods</span></div><div><b>'+(count.BioAnalogue||0)+'</b><span>Biological analogs</span></div>'+
+    '<div><b>'+csrc+'/'+claims.length+'</b><span>Sourced claims</span></div><div><b>'+topics+'</b><span>Links to skeleton topics</span></div></div>'+
+    '<div class="tools"><input type="search" placeholder="Search — weight, overfitting, Kenyon, odor memory notes …" aria-label="Search the Knowledge index"></div>'+
+    '<div class="tools chips" role="group" aria-label="Types"></div>'+
+    '<div class="grid2"><div class="list" role="listbox" aria-label="Search results"></div>'+
+    '<div><div class="gbox"><canvas aria-label="Graph of the selected item and its neighbors"></canvas></div><div class="legend"></div>'+
+    '<p class="note gnote">Pick an item to see only its direct neighbors. You can also click a point in the graph.</p></div></div>'+
+    '<h3>Prerequisite path — the chain of what to learn first and its limits</h3><div class="path ladder"></div>'+
+    '<h3>Open questions · needs checking</h3><ul class="todo qs"></ul>';
+  // 칸 수 계산 오류 방지: 개념+방법 합
+  root.querySelector('.stats div:nth-child(3) b').textContent=(count.Concept||0)+(count.Method||0);
+  var inp=root.querySelector('input'), chips=root.querySelector('.chips'), list=root.querySelector('.list'), cv=root.querySelector('canvas');
+  types.forEach(function(t){var b=el('button','tchip',tl(t)+' '+count[t]); b.type='button'; b.setAttribute('aria-pressed',on[t]);
+    if(on[t])b.style.background=tc(t),b.style.borderColor=tc(t);
+    b.onclick=function(){on[t]=!on[t]; b.setAttribute('aria-pressed',on[t]); b.style.background=on[t]?tc(t):''; b.style.borderColor=on[t]?tc(t):''; render();};
+    chips.appendChild(b);});
+  var lg=root.querySelector('.legend'); types.forEach(function(t){lg.insertAdjacentHTML('beforeend','<span><i style="background:'+tc(t)+'"></i>'+tl(t)+'</span>');});
+  lg.insertAdjacentHTML('beforeend','<span>── Arrow: direction of relation</span>');
+  inp.addEventListener('input',function(){q=inp.value.trim().toLowerCase(); render();});
+  function hay(n){return [n.id,n.label&&n.label.ko,n.label&&n.label.en,n.definition&&n.definition.ko,n.altLabel&&[].concat(n.altLabel.ko||[]).join(' ')].join(' ').toLowerCase();}
+  function relHtml(n){
+    var h=[]; OUT[n.id].forEach(function(e){ var o=N[e.o]; var nm=o?lab(o):((KG.topicLabels||{})[e.o]||e.o.replace(/^lab:(topic|area)\//,'').replace(/-/g,' '));
+      h.push('<span class="rel" data-go="'+esc(o?e.o:'')+'">'+esc(REL[pn(e.p)]||pn(e.p))+' → '+esc(nm)+'</span>');});
+    IN[n.id].forEach(function(e){ var s=N[e.s]; if(!s)return; h.push('<span class="rel" data-go="'+esc(e.s)+'">'+esc(lab(s))+' → '+esc(REL[pn(e.p)]||pn(e.p))+'</span>');});
+    return h.join('');}
+  function render(){
+    var arr=KG.nodes.filter(function(n){return on[n.type]&&(!q||hay(n).indexOf(q)>=0);});
+    list.innerHTML=arr.length?'':'<div class="it">No matching items. Check that none of the type chips are switched off.</div>';
+    arr.forEach(function(n){var d=el('div','it'+(sel===n.id?' sel':'')); d.setAttribute('role','option'); d.dataset.id=n.id;
+      var alt=n.altLabel&&n.altLabel['en']?' · '+[].concat(n.altLabel['en']).join(', '):'';
+      var src=(n.source||[]).length?' · Source '+n.source.length:'';
+      d.innerHTML='<div class="h"><span class="ty" style="background:'+tc(n.type)+'">'+tl(n.type)+'</span><span class="nm">'+esc(lab(n))+'</span><span class="en">'+esc((n.label&&n.label.en)||'')+esc(alt)+'</span></div>'+
+        (n.definition?'<p class="df">'+esc(n.definition['en']||n.definition.ko)+'</p>':'')+
+        '<div class="more">'+(n.anchor?'<a href="'+n.anchor+'">See explanation →</a>':'')+' <span>'+esc(src)+(n.confidence&&n.confidence!=='high'?' · Confidence '+n.confidence:'')+'</span><div style="margin-top:6px">'+relHtml(n)+'</div></div>';
+      d.onclick=function(ev){var g=ev.target.closest('.rel'); if(g){ if(g.dataset.go)pick(g.dataset.go,true); ev.stopPropagation(); return;}
+        if(ev.target.tagName==='A')return; pick(n.id);};
+      list.appendChild(d);});
+    draw();
+  }
+  function pick(id,scroll){ sel=id; var n=N[id]; if(n&&!on[n.type]){on[n.type]=true; var b=[].slice.call(chips.children)[types.indexOf(n.type)]; b.setAttribute('aria-pressed',true); b.style.background=tc(n.type); b.style.borderColor=tc(n.type);}
+    if(scroll&&q){q='';inp.value='';} render(); var it=list.querySelector('.it.sel'); if(it)it.scrollIntoView({block:'nearest'});}
+  // 그래프
+  var G={pts:[]};
+  function layout(){
+    var center=sel||KG.edges.reduce(function(best,e){return best;},null);
+    var ids={},pts=[];
+    if(!sel){ // 개요: 퀴즈·시뮬·문헌 빼고 연결 많은 순 최대 60
+      var deg={}; KG.edges.forEach(function(e){deg[e.s]=(deg[e.s]||0)+1;deg[e.o]=(deg[e.o]||0)+1;});
+      KG.nodes.filter(function(n){return on[n.type];}).sort(function(a,b){return (deg[b.id]||0)-(deg[a.id]||0);}).slice(0,60).forEach(function(n){ids[n.id]=1;});
+    } else { ids[sel]=1; OUT[sel].forEach(function(e){if(N[e.o])ids[e.o]=1;}); IN[sel].forEach(function(e){ids[e.s]=1;}); }
+    var r=mulberry(7); Object.keys(ids).forEach(function(id){pts.push({id:id,x:r()-.5,y:r()-.5,vx:0,vy:0});});
+    var ix={}; pts.forEach(function(p,i){ix[p.id]=i;});
+    var es=KG.edges.filter(function(e){return ix[e.s]!=null&&ix[e.o]!=null;});
+    for(var it=0;it<220;it++){
+      for(var i=0;i<pts.length;i++)for(var j=i+1;j<pts.length;j++){var a=pts[i],b=pts[j],dx=a.x-b.x,dy=a.y-b.y,d2=dx*dx+dy*dy+1e-4,f=0.0016/d2;
+        a.vx+=dx*f;a.vy+=dy*f;b.vx-=dx*f;b.vy-=dy*f;}
+      es.forEach(function(e){var a=pts[ix[e.s]],b=pts[ix[e.o]],dx=b.x-a.x,dy=b.y-a.y,d=Math.sqrt(dx*dx+dy*dy)+1e-6,f=(d-0.22)*0.04;
+        a.vx+=dx/d*f;a.vy+=dy/d*f;b.vx-=dx/d*f;b.vy-=dy/d*f;});
+      pts.forEach(function(p){ if(p.id===sel){p.x*=.9;p.y*=.9;} p.vx-=p.x*0.004;p.vy-=p.y*0.004; p.x+=p.vx;p.y+=p.vy;p.vx*=.6;p.vy*=.6;});
+    }
+    G={pts:pts,es:es,ix:ix};
+  }
+  function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  function draw(){
+    layout(); var dpr=Math.min(2,window.devicePixelRatio||1), W=cv.clientWidth||600, H=cv.clientHeight||420;
+    cv.width=W*dpr; cv.height=H*dpr; var c=cv.getContext('2d'); c.setTransform(dpr,0,0,dpr,0,0); c.clearRect(0,0,W,H);
+    var xs=G.pts.map(function(p){return p.x;}),ys=G.pts.map(function(p){return p.y;});
+    var mx=Math.min.apply(0,xs),Mx=Math.max.apply(0,xs),my=Math.min.apply(0,ys),My=Math.max.apply(0,ys);
+    var pad=54, sx=(W-2*pad)/Math.max(1e-3,Mx-mx), sy=(H-2*pad)/Math.max(1e-3,My-my);
+    G.pts.forEach(function(p){p.X=pad+(p.x-mx)*sx; p.Y=pad+(p.y-my)*sy; if(G.pts.length===1){p.X=W/2;p.Y=H/2;}});
+    c.lineWidth=1;
+    G.es.forEach(function(e){var a=G.pts[G.ix[e.s]],b=G.pts[G.ix[e.o]]; var hot=sel&&(e.s===sel||e.o===sel);
+      c.strokeStyle=hot?'rgba(236,234,243,.55)':'rgba(157,155,184,.22)'; c.beginPath(); c.moveTo(a.X,a.Y); c.lineTo(b.X,b.Y); c.stroke();
+      var ang=Math.atan2(b.Y-a.Y,b.X-a.X), ex=b.X-Math.cos(ang)*9, ey=b.Y-Math.sin(ang)*9;
+      c.fillStyle=c.strokeStyle; c.beginPath(); c.moveTo(ex,ey); c.lineTo(ex-Math.cos(ang-.4)*7,ey-Math.sin(ang-.4)*7); c.lineTo(ex-Math.cos(ang+.4)*7,ey-Math.sin(ang+.4)*7); c.fill();
+      if(sel&&hot&&G.pts.length<26){c.fillStyle='#9d9bb8'; c.font='11px '+getComputedStyle(document.body).fontFamily; c.textAlign='center';
+        c.fillText(REL[pn(e.p)]||pn(e.p),(a.X+b.X)/2,(a.Y+b.Y)/2-4);} });
+    c.textAlign='center'; c.font='12.5px '+getComputedStyle(document.body).fontFamily;
+    G.pts.forEach(function(p){var n=N[p.id]; var R=p.id===sel?9:6; c.fillStyle=tc(n.type); c.beginPath(); c.arc(p.X,p.Y,R,0,7); c.fill();
+      if(p.id===sel){c.strokeStyle='#eceaf3';c.lineWidth=2;c.stroke();c.lineWidth=1;}
+      var t=lab(n); if(t.length>14)t=t.slice(0,13)+'…'; c.fillStyle=p.id===sel?'#fff':'#d7d4e6'; c.fillText(t,p.X,p.Y-R-5);});
+    c.fillStyle='rgba(241,182,70,.9)'; c.font='11px '+getComputedStyle(document.body).fontFamily; c.textAlign='left';
+    c.fillText(sel?'Neighbors '+(G.pts.length-1)+' items':'Overview — most connected: '+G.pts.length+' items',10,18);
+  }
+  cv.addEventListener('click',function(ev){var r=cv.getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top,best=null,bd=400;
+    G.pts.forEach(function(p){var d=(p.X-x)*(p.X-x)+(p.Y-y)*(p.Y-y); if(d<bd){bd=d;best=p;}}); if(best)pick(best.id,true);});
+  var rt; window.addEventListener('resize',function(){clearTimeout(rt); rt=setTimeout(draw,150);});
+  // 사다리 경로
+  var lad=root.querySelector('.ladder'), chainE=KG.edges.filter(function(e){return (e.p==='lab:prerequisiteOf'&&N[e.s].type==='Method'&&N[e.o]&&N[e.o].type==='Method');});
+  var nexts={},has={}; chainE.forEach(function(e){nexts[e.s]=e.o;has[e.o]=1;});
+  var start=Object.keys(nexts).filter(function(k){return !has[k];})[0], seen={};
+  var html=[]; for(var cur=start;cur&&!seen[cur];cur=nexts[cur]){ seen[cur]=1;
+    html.push('<span class="s" data-go="'+cur+'" style="border-color:'+tc('Method')+'">'+esc(lab(N[cur]))+'</span>');
+    var lim=OUT[cur].filter(function(e){return e.p==='lab:hasLimitation';})[0];
+    if(lim)html.push('<span class="a">→ limit</span><span class="s lim" data-go="'+lim.o+'">'+esc(lab(N[lim.o]))+'</span>');
+    if(nexts[cur])html.push('<span class="a">→ solved</span>');}
+  lad.innerHTML=html.length?html.join(''):'<span class="note">This page has no prerequisite chain.</span>';
+  lad.addEventListener('click',function(ev){var s=ev.target.closest('[data-go]'); if(s)pick(s.dataset.go,true);});
+  var qs=root.querySelector('.qs'); KG.nodes.filter(function(n){return n.type==='Question';}).forEach(function(n){
+    var li=el('li',null,'<b>'+esc(lab(n))+'</b>'+(n.definition?' — '+esc(n.definition['en']||n.definition.ko):'')+(n.confidence==='low'?' <span class="badge no">needs checking</span>':'')+(n.anchor?' <a href="'+n.anchor+'" style="color:var(--gfp,#5ee39c)">Main text</a>':''));
+    qs.appendChild(li);});
+  render();
+}
+
+/* ── 꾸러미 ─────────────────────────────────────────── */
+function mountExport(root){
+  var KG=J('kg-raw'),REF=J('refs-csl'),META=J('page-meta'); root.classList.add('kgx');
+  var verifiedAll=function(r){var v=r.lab&&r.lab.verified; return v&&Object.keys(v).every(function(k){return v[k];});};
+  var vb=REF.filter(verifiedAll).length;
+  var claims=KG.nodes.filter(function(n){return n.type==='Claim';});
+  var todo=[]; REF.forEach(function(r){var v=r.lab&&r.lab.verified||{}; Object.keys(v).forEach(function(k){if(!v[k])todo.push(r.id+' — '+k+' unverified (left blank)');});});
+  todo.push('Source locations (page/figure numbers) for '+claims.length+' claims — the loc column in provenance.csv is empty');
+  todo.push('Page author name, license, public URL — left blank in page_meta.json');
+  var sup={}; KG.edges.forEach(function(e){ if(e.p==='lab:assertedIn'){var k=e.o.replace('lab:work/',''); (sup[k]=sup[k]||[]).push(e.s);} });
+  KG.nodes.forEach(function(n){(n.source||[]).forEach(function(s){(sup[s.ref]=sup[s.ref]||[]); if(sup[s.ref].indexOf(n.id)<0)sup[s.ref].push(n.id);});});
+  var N={}; KG.nodes.forEach(function(n){N[n.id]=n;});
+  root.innerHTML='<div class="say"><div class="who" style="background:var(--c-asst,#ff86b8)">Assistant</div><p>I didn\'t put any unsourced claims in the package. The '+todo.length+' items that need a person to check them are listed below.</p></div>'+
+    '<div class="stats"><div><b>'+KG.nodes.length+'</b><span>Nodes</span></div><div><b>'+KG.edges.length+'</b><span>Relations</span></div><div><b>'+REF.length+'</b><span>References</span></div>'+
+    '<div><b>'+Math.round(100*vb/Math.max(1,REF.length))+'%</b><span>References with fully verified bibliography</span></div>'+
+    '<div><b>'+Math.round(100*claims.filter(function(n){return (n.source||[]).length;}).length/Math.max(1,claims.length))+'%</b><span>Sourced claims</span></div></div>'+
+    '<h3>Cite this page</h3><div class="tools"><button class="tchip cf" data-f="text" aria-pressed="true" style="background:var(--gfp,#5ee39c);border-color:var(--gfp,#5ee39c)">Plain text</button><button class="tchip cf" data-f="bib" aria-pressed="false">BibTeX</button><button class="tchip cf" data-f="ris" aria-pressed="false">RIS</button><button class="bt cp" type="button">Copy</button></div><pre class="cite pc"></pre>'+
+    '<h3>References — verification badges and the concepts they support</h3><div class="refs list"></div>'+
+    '<h3>Choose scope and format</h3><div class="tools sc" role="group" aria-label="Scope"></div><div class="tools"><button class="bt primary zip" type="button">Download package ZIP</button><span class="note zc"></span></div>'+
+    '<div class="files"></div><p class="note">If you download individual files in claude.ai, .txt gets appended to .bib, .ris, .ttl, and .jsonld file names (just delete the trailing .txt to restore the original format). Files inside the ZIP keep their original names.</p>'+
+    (META.seeAlso?'<p class="note">To merge packages from several pages and compare them against the area map → <a style="color:var(--gfp,#5ee39c)" href="'+esc(META.seeAlso)+'"'+(/^https?:/.test(META.seeAlso)?' target="_blank" rel="noopener"':'')+'>Merge area maps (KG_00)</a></p>':'')+
+    '<h3>Items for a person to check</h3><ul class="todo">'+todo.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul>'+
+    '<p class="note">Package version 1.0 · Created '+esc(META.date)+' · Registry '+esc(META.registry||'KG_00_registry (prototype)')+' · lab: prefix '+NS+' (provisional) · skeleton topics (lab:topic/*) are the author\'s draft</p>';
+  var fmt='text', pc=root.querySelector('.pc');
+  function cite(){pc.textContent=fmt==='bib'?pageBib(META):fmt==='ris'?pageRis(META):pageText(META);}
+  [].forEach.call(root.querySelectorAll('.cf'),function(b){b.onclick=function(){fmt=b.dataset.f; [].forEach.call(root.querySelectorAll('.cf'),function(x){var o=x===b; x.setAttribute('aria-pressed',o); x.style.background=o?'var(--gfp,#5ee39c)':''; x.style.borderColor=o?'var(--gfp,#5ee39c)':'';}); cite();};});
+  root.querySelector('.cp').onclick=function(){copy(pc.textContent,this);}; cite();
+  var RL=root.querySelector('.refs');
+  REF.forEach(function(r){var v=r.lab&&r.lab.verified||{}; var bad=Object.keys(v).filter(function(k){return !v[k];});
+    var d=el('div','r','<div>'+esc(toText(r))+'<span class="badge role">'+esc({primary:'Primary source',background:'Background',data:'Data',figure:'Figure'}[r.lab&&r.lab.role]||'Background')+'</span>'+
+      (bad.length?'<span class="badge no">needs checking: '+esc(bad.join(', '))+'</span>':'<span class="badge ok">Bibliography verified</span>')+'</div>'+
+      '<div style="margin-top:6px">'+(sup[r.id]||[]).map(function(id){var n=N[id]; return n?'<a class="rel" href="'+(n.anchor||'#kg')+'">'+esc(lab(n))+'</a>':'';}).join('')+'</div>');
+    RL.appendChild(d);});
+  var scope='all', SC=root.querySelector('.sc'), zc=root.querySelector('.zc');
+  [['all','All'],['terms','Concepts and methods only'],['claims','Claims + sources only'],['prereq','Prerequisites only']].forEach(function(s,i){
+    var b=el('button','tchip',s[1]); b.type='button'; b.setAttribute('aria-pressed',i===0); if(i===0)b.style.background='var(--gfp,#5ee39c)',b.style.borderColor='var(--gfp,#5ee39c)';
+    b.onclick=function(){scope=s[0]; [].forEach.call(SC.children,function(x){var o=x===b; x.setAttribute('aria-pressed',o); x.style.background=o?'var(--gfp,#5ee39c)':''; x.style.borderColor=o?'var(--gfp,#5ee39c)':'';}); info();};
+    SC.appendChild(b);});
+  var FL=root.querySelector('.files');
+  function info(){var f=buildPackage(scope), m=JSON.parse(f[0].text); zc.textContent='Nodes '+m.counts.nodes+' · Relations '+m.counts.edges+' · References '+m.counts.refs+' · Files '+f.length+' items';
+    FL.innerHTML=''; f.forEach(function(x){var b=el('button','bt',esc(x.name)); b.type='button'; b.onclick=function(){dlText(x.text,x.name);}; FL.appendChild(b);});}
+  root.querySelector('.zip').onclick=function(){download(makeZip(buildPackage(scope)),'kg_'+META.number+'_'+scope+'.zip');};
+  info();
+}
+function init(){addCss(); var a=$id('kg-mount'),b=$id('export-mount'); if(a)mountIndex(a); if(b)mountExport(b);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init); else init();
+return {download:download,buildPackage:buildPackage,makeZip:makeZip,toJsonLd:toJsonLd,toTurtle:toTurtle,toBib:toBib,toRis:toRis};
+})();
+
+</script>
+<!-- /lab-kg:script -->
+</body></html>

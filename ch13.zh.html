@@ -1,0 +1,203 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch13.html", "en": "ch13.en.html", "zh": "ch13.zh.html", "ja": "ch13.ja.html", "uz": "ch13.uz.html", "ru": "ch13.ru.html", "vi": "ch13.vi.html"}, "cur": "zh", "auto": true, "key": "lock_key_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher --><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第13章 罪犯会算账 · 锁与钥匙研究室</title><meta name="description" content="罪犯为什么偷钥匙而不是破锁？AI 又如何改变这笔账？">
+<meta property="og:title" content="第13章 罪犯会算账 · 锁与钥匙研究室"><meta property="og:description" content="罪犯为什么偷钥匙而不是破锁？AI 又如何改变这笔账？">
+<meta property="og:image" content="https://adminmrobo.github.io/lock_and_key_lab/assets/lineup.webp"><meta property="og:url" content="https://adminmrobo.github.io/lock_and_key_lab/ch13.html"><meta property="og:type" content="article">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="assets/lab.css"><link rel="stylesheet" href="assets/lk.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "13장 범죄자는 계산한다", "description": "베커 모형으로 보면 범죄자는 **기대 이익이 기대 비용보다 큰 경로**를 고른다.", "inLanguage": "ko", "isPartOf": {"@type": "CreativeWorkSeries", "name": "자물쇠와 열쇠 연구실", "url": "https://adminmrobo.github.io/lock_and_key_lab/"}, "author": {"@type": "Person", "name": "Ahn Sangsun", "url": "https://adminmrobo.github.io/who_am_i/who_am_i.html"}, "dateModified": "2026-12-04", "teaches": ["베커 모형", "π 성공 확률", "g 이득", "p 검거 확률", "f 처벌", "c 준비 비용", "기댓값", "민감도", "보안의 외부효과", "선별 효과", "서비스형 범죄", "복구 사기"], "educationalLevel": "입문", "url": "https://adminmrobo.github.io/lock_and_key_lab/ch13.html", "about": ["crime:expected-utility-crime", "crime:crime-as-a-service", "econ:area/econ-games", "econ:transaction-costs", "crime:crypto-theft"], "license": "https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hans"}</script><link rel="alternate" hreflang="ko" href="ch13.html"><link rel="alternate" hreflang="en" href="ch13.en.html"><link rel="alternate" hreflang="zh-CN" href="ch13.zh.html"><link rel="alternate" hreflang="ja" href="ch13.ja.html"><link rel="alternate" hreflang="uz" href="ch13.uz.html"><link rel="alternate" hreflang="ru" href="ch13.ru.html"><link rel="alternate" hreflang="vi" href="ch13.vi.html"><link rel="alternate" hreflang="x-default" href="ch13.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+</head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="top"><a class="brand" href="index.html">🔐 锁与钥匙实验室</a>
+<a href="index.html#chapters">目录</a><a href="practice/index.html">实战练习场</a><a href="signals.html">风险指标看板</a><a href="reports/index.html">报告核查</a><a href="ontology.html">本体地图</a><a href="glossary.html">术语词典</a><a href="teach.html">讲师指南</a><a href="workbook.html">综合工作本</a><a href="references.html">参考文献</a><a href="data.html">模拟数据</a></header><div class="wrap"><nav class="toc" aria-label="本页目录"><b>第13章</b><a href='#three'>致初次来访者</a><a href='#cast'>登场人物</a><a href='#why'>为什么是这个主题</a><a href="#s1">步骤 1 · Becker 模型</a><a href="#s2">步骤 2 · 犯罪的四种交易成本</a><a href="#s3">步骤 3 · AI 降低的成本</a><a href="#s4">步骤 4 · 犯罪即服务市场</a><a href="#s5">步骤 5 · 从损失统计看实际路径</a><a href="#s6">步骤 6 · 防御经济学与攻击路径比较</a><a href="#duel">对决 · 加重处罚就能减少诈骗</a><a href="#outro">尾声 · 三个层级放进一张图</a><a href='#wrap'>总结</a><a href='#kg'>知识索引</a><a href='#src'>出处</a><a href='#export'>资料包</a></nav><main id="main"><section class="hero"><div><div class="no">第13章 <span class="lb" style="background:#d6453d">第2层</span><span class="lb" style="background:#c98318">第3层</span></div><h1>犯罪者会算账</h1><p class="sub">罪犯为什么偷钥匙而不是破锁？AI 又如何改变这笔账？</p><div class="meta">风险层：二·三级 · 分析工具：Becker 模型 · 交易成本 · 外部性<br>主持：算盘宝、X1~X3 · 锚点：研究室：X1~X3 的账单 · 基准日 2026-12-04</div></div><figure class="cvf"><img class="cover" src="assets/img/cover_ch13.webp" alt="算盘宝用算盘重新核算 X1·X2·X3 剪影递来的三张账单，把红色数字改成绿色的像素画场景" width="1600" height="900"></figure></section><div class="nums" aria-label="数字摘要"><div class="num"><b>约 208.8 亿美元</b><span>FBI IC3 2025 年报案总损失（同比增长 26%）</span><small>IC3 报道 B · 交叉一致</small></div><div class="num"><b>1,008,597 件</b><span>2025 年报案件数</span><small>IC3 报道 B</small></div><div class="num"><b>约 113.7 亿美元</b><span>其中与加密货币相关的损失（增长 22%）</span><small>IC3 报道 B · 交叉一致</small></div><div class="num"><b>约 72 亿美元</b><span>加密货币损失最大项目：投资诈骗</span><small>报道 B</small></div><div class="num"><b>约 44 亿美元</b><span>60 岁以上人群的加密货币损失</span><small>报道 B · 交叉一致</small></div></div><section class="three" id="three"><h2>初次来访 — 用3句话了解本篇</h2><ol><li>用 Becker 模型来看，罪犯会选择<strong>预期收益大于预期成本的路径</strong>。</li><li>破解密码的成本是天文数字，而窃取 Cookie·社会工程则很便宜。所以<strong>损失大多来自诈骗</strong>。</li><li>AI 降低了<strong>搜寻·信息·技术·协作成本</strong>，防御的目标是把成本 c 和抓获概率 p 重新抬高。</li></ol><p class="note">不懂公式和代码也没关系。不认识的词可以展开下面的“新词”，或在<a href="glossary.html">术语词典</a>里查找。</p><details><summary>本章新词12个</summary><ul><li><b>Becker 模型</b> — 用单次犯罪的预期收益 = π·g − p·f − c 来解释犯罪选择的模型（1968）</li><li><b>π 成功概率</b> — 攻击成功的概率</li><li><b>g 收益</b> — 成功时得到的东西</li><li><b>p 抓获概率</b> — 被抓到的概率</li><li><b>f 处罚</b> — 把处罚换算成金钱后的大小</li><li><b>c 准备成本</b> — 搜寻·信息·技术·协作所需的成本</li><li><b>期望值</b> — 用概率对可能结果加权平均得到的值</li><li><b>敏感度</b> — 稍微改变一个变量时，结果变化多少</li><li><b>安全的外部性</b> — 承担安全成本的主体与受害者不同，从而导致投资不足的现象（Anderson 2001）</li><li><b>筛选效应</b> — 拙劣的诈骗邮件过滤掉不会上当的人、从而降低成本的机制（Herley 2012）</li><li><b>犯罪即服务</b> — 像商品一样买卖攻击工具·泄露信息·洗钱服务的市场</li><li><b>追回诈骗</b> — 以“帮你把钱找回来”为名，再次瞄准已受害者的诈骗</li></ul></details></section><h2 id="cast" style="margin-top:30px">登场人物</h2><div class="cast"><figure><img src="assets/chars/doctor/E07.webp" alt="博士" loading="lazy" width="72" height="72"><b>博士</b><span>讲解·判定</span></figure><figure><img src="assets/chars/haru/E10.webp" alt="助手Haru" loading="lazy" width="72" height="72"><b>助手Haru</b><span>防御设计</span></figure><figure><img src="assets/chars/sia/E09.webp" alt="实习生西娅" loading="lazy" width="72" height="72"><b>实习生西娅</b><span>现场案例</span></figure><figure><img src="assets/chars/moa/E07.webp" alt="实习生茉雅" loading="lazy" width="72" height="72"><b>实习生茉雅</b><span>制度·法律·截止期限</span></figure><figure><img src="assets/chars/jupanbot/E16.webp" alt="算盘宝" loading="lazy" width="72" height="72"><b>算盘宝</b><span>防守方计算</span></figure><figure><img src="assets/chars/fruitfly/E09.webp" alt="果蝇研究员" loading="lazy" width="72" height="72"><b>果蝇研究员</b><span>攻击方分析（仅限原理）</span></figure><figure><img src="assets/chars/x1/E13.webp" alt="X1" loading="lazy" width="72" height="72"><b>X1</b><span>替身 · 诈骗·冒充</span></figure><figure><img src="assets/chars/x2/E13.webp" alt="X2" loading="lazy" width="72" height="72"><b>X2</b><span>替身 · 自动化攻击</span></figure><figure><img src="assets/chars/x3/E13.webp" alt="X3" loading="lazy" width="72" height="72"><b>X3</b><span>替身 · 信息掮客·洗钱</span></figure></div><p class="mute">X1~X3不是真正的犯罪者，而是扮演角色的替身。替身只讲攻击的“算计”和“动机”，不讲具体步骤。</p><section class="why" id="why"><h2>为什么是这个主题</h2>
+<div class="say left"><img src="assets/chars/jupanbot/E16.webp" alt="算盘宝" loading="lazy" width="58" height="58"><div class="bub"><div class="who">算盘宝<span>防守方计算</span></div><div class="txt">X1、X2、X3！把账单交上来。我来重新算一遍。</div></div></div>
+<div class="say right x"><img src="assets/chars/x1/E16.webp" alt="X1" loading="lazy" width="58" height="58"><div class="bub"><div class="who">X1<span>替身 · 诈骗·冒充</span></div><div class="txt">我的算法很简单。破锁要花无穷无尽的钱，骗到钥匙只要一条短信。</div></div></div>
+<div class="say left"><img src="assets/chars/doctor/E07.webp" alt="博士" loading="lazy" width="58" height="58"><div class="bub"><div class="who">博士<span>讲解·判定</span></div><div class="txt">第13章是把第1~12章的所有机制重新摆到<strong>罪犯的账单</strong>上的一篇。承接前作《AI 犯罪与自我防御》第2章和<a href="https://adminmrobo.github.io/ai_crime_lab/">AI 犯罪研究室</a>的犯罪经济学。</div></div></div>
+<aside class="box analogy" style="background:#fffaf0;border-color:#c98318"><div class="bt" style="color:#c98318">事实与比喻<span class="stamp">示意</span></div><p>Becker 模型并不是说罪犯真的在算账，而是<strong>“把他们看作好像在算账，就能很好地解释其行为”</strong>的模型。它不太适用于冲动型犯罪或国家行为者。</p></aside>
+</section><section class="big"><h3>全局图 — 现在走到哪里了</h3><div class="bigrow"><div><small>前一篇</small>第12章：标准与截止期限的日历</div><div class="now"><small>本篇</small>罪犯的账单——为什么偷钥匙而不是破锁</div><div><small>下一篇</small>第14章：风险的三个层级与放大回路</div></div><p class="mute">在这里停一下也没关系。风险的三层（第1层 技术 · 第2层 身份与关口 · 第3层 制度与市场）见<a href="index.html#layers">主页的表格</a>。</p></section><section class="step" id="s1"><div class="lab">步骤 1</div><h2>① Becker 模型</h2><span class="tag">仪表板：罪犯损益计算器</span><figure class="fig scene"><img src="assets/img/ch13_s1.webp" alt="巨大的账单天平——金袋×成功刻度盘，与手铐×抓获刻度盘+工具箱，X1 盯着指针" width="1200" height="675" loading="lazy"><figcaption>巨大的账单天平——金袋×成功刻度盘，与手铐×抓获刻度盘+工具箱，X1 盯着指针</figcaption></figure><div class="say left"><img src="assets/chars/doctor/E07.webp" alt="博士" loading="lazy" width="58" height="58"><div class="bub"><div class="who">博士<span>讲解·判定</span></div><div class="txt">Becker（1968）把犯罪视为理性选择，认为处罚的大小和概率会改变犯罪量。Ehrlich（1973）以实证研究延续了这一思路。用本系列的记号表示就是<strong>预期收益 = π·g − p·f − c</strong>。</div></div></div>
+<div class="panel"><h4>实践（中级）：转动五个旋钮，看预期收益和敏感度（模拟值）</h4><div data-w="becker" data-c="{}"></div></div>
+<div class="say left"><img src="assets/chars/jupanbot/E15.webp" alt="算盘宝" loading="lazy" width="58" height="58"><div class="bub"><div class="who">算盘宝<span>防守方计算</span></div><div class="txt">比如 π·g = 1 万美元，p·f = 1,000 美元（p=1%，f=10 万美元），c=0，那么预期收益约 9,000 美元！就算把处罚加倍，只要 p 是 1%，几乎没变化。</div></div></div>
+<div class="say left"><img src="assets/chars/moa/E07.webp" alt="实习生茉雅" loading="lazy" width="58" height="58"><div class="bub"><div class="who">实习生茉雅<span>制度·法律·截止期限</span></div><div class="txt">比起加重处罚，提高<strong>被抓概率</strong>更能改变这笔账。</div></div></div>
+<div class="say left"><img src="assets/chars/haru/E04.webp" alt="助手Haru" loading="lazy" width="58" height="58"><div class="bub"><div class="who">助手Haru<span>防御设计</span></div><div class="txt">∂（圆 d）我第一次见。是什么意思？</div></div></div>
+<div class="say left"><img src="assets/chars/doctor/E10.webp" alt="博士" loading="lazy" width="58" height="58"><div class="bub"><div class="who">博士<span>讲解·判定</span></div><div class="txt">是记录“其他旋钮不动，只把这一个轻轻转一下，结果会变多少”的符号。</div></div></div>
+<details class="fold math"><summary>用公式来看（不懂也没关系）· 敏感度（偏导数）</summary><p>∂E/∂p = −f，∂E/∂f = −p。p 小到 1% 时，即使加大 f，效果（−p）也很小。反过来，f 很大时，只要稍微提高 p，效果（−f）就很大。</p></details>
+<div class="quiz" data-a="0"><div class="q">确认测验 · p=1% 时，把处罚 f 加倍，预期收益几乎不减少的原因是？</div><button type="button">① 处罚的效果是 p·f，而 p 非常小</button><button type="button">② 罪犯不知道处罚</button><button type="button">③ 收益 g 也一起增加了</button><div class="ex" hidden><b></b>预期处罚是 p 与 f 的乘积。被抓概率低时，处罚大小的影响就小。</div></div></section><section class="step" id="s2"><div class="lab">步骤 2</div><h2>② 犯罪的四种交易成本</h2><span class="tag">把第1~9章汇成一张表</span><figure class="fig scene"><img src="assets/img/ch13_s2.webp" alt="背着口袋的 X2 剪影走过的路上，望远镜（搜寻）·文件（信息）·工具箱（技术）·握手（协作）每个收费站，博士和茉雅都在提高收费的场景" width="1200" height="675" loading="lazy"><figcaption>背着口袋的 X2 剪影走过的路上，望远镜（搜寻）·文件（信息）·工具箱（技术）·握手（协作）每个收费站，博士和茉雅都在提高收费的场景</figcaption></figure><div class="say left"><img src="assets/chars/doctor/E07.webp" alt="博士" loading="lazy" width="58" height="58"><div class="bub"><div class="who">博士<span>讲解·判定</span></div><div class="txt">犯罪成本 c 分为<strong>搜寻·信息·技术·协作</strong>四种。本系列的第1~9章，分别是提高这些成本的机制。</div></div></div>
+<table>
+<thead>
+<tr>
+<th>成本</th>
+<th>含义</th>
+<th>提高成本的机制（章）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>搜寻</td>
+<td>找到目标</td>
+<td>最小权限·中国墙（第2章）</td>
+</tr>
+<tr>
+<td>信息</td>
+<td>了解目标</td>
+<td>去标识化·减少信息公开（第2·4章）</td>
+</tr>
+<tr>
+<td>技术</td>
+<td>工具·计算</td>
+<td>盐·慢哈希·胡椒（第1章），通行密钥（第3章）</td>
+</tr>
+<tr>
+<td>协作</td>
+<td>同伙·洗钱</td>
+<td>职责分离（第2章），关口 KYC·旅行规则（第4·9章）</td>
+</tr>
+</tbody>
+</table>
+<div class="quiz" data-a="0"><div class="q">确认测验 · 慢哈希（第1章）提高的是哪种犯罪成本？</div><button type="button">① 技术（计算）成本</button><button type="button">② 协作成本</button><button type="button">③ 处罚 f</button><div class="ex" hidden><b></b>加大每次比对的计算成本，从而提高 c。</div></div></section><section class="step" id="s3"><div class="lab">步骤 3</div><h2>③ AI 降低的成本</h2><span class="tag">AI：生成式 AI 的个性化 · LLM 推断</span><figure class="fig scene"><img src="assets/img/ch13_s3.webp" alt="X1 批量印出数千封贴着不同面孔贴纸的定制信件，旁边一堆拙劣的旧信被丢弃的场景" width="1200" height="675" loading="lazy"><figcaption>X1 批量印出数千封贴着不同面孔贴纸的定制信件，旁边一堆拙劣的旧信被丢弃的场景</figcaption></figure><div class="say right x"><img src="assets/chars/x1/E16.webp" alt="X1" loading="lazy" width="58" height="58"><div class="bub"><div class="who">X1<span>替身 · 诈骗·冒充</span></div><div class="txt">以前的诈骗邮件是故意写得很拙劣的。好让只有会上当的人回信。</div></div></div>
+<div class="say left"><img src="assets/chars/doctor/E10.webp" alt="博士" loading="lazy" width="58" height="58"><div class="bub"><div class="who">博士<span>讲解·判定</span></div><div class="txt">Herley（2012）把这称为<strong>筛选效应</strong>。是过滤掉不太可能上当的人、从而降低成本的机制。可是生成式 AI 能几乎免费地为<strong>每个受害者生成不同的文字·声音·面孔</strong>。</div></div></div>
+<div class="say left"><img src="assets/chars/fruitfly/E09.webp" alt="果蝇研究员" loading="lazy" width="58" height="58"><div class="bub"><div class="who">果蝇研究员<span>攻击方分析（仅限原理）</span></div><div class="txt">第4章的 LLM 推断（成本约 1/100）降低了摸清目标的成本，编程智能体也降低了工具成本。不用再筛选，可以直接<strong>个性化</strong>了。</div></div></div>
+<aside class="box crime" style="background:#f4f4f6;border-color:#2b2b33"><div class="bt" style="color:#2b2b33">用犯罪者的账单来看</div><p>AI 之前：大量群发（c 低）+ 低 π + 筛选。AI 之后：大量<strong>个性化</strong>（c 依然低）+ 高 π。账单的分子变大了。</p></aside>
+<div class="quiz" data-a="1"><div class="q">确认测验 · 生成式 AI 削弱 Herley“筛选效应”的原因是？</div><button type="button">① 因为抓获概率提高了</button><button type="button">② 因为能几乎免费地大量生成个性化诈骗文字</button><button type="button">③ 因为诈骗邮件变得更拙劣了</button><div class="ex" hidden><b></b>个性化成本下降后，就不太需要用拙劣邮件来筛选了。</div></div></section><section class="step" id="s4"><div class="lab">步骤 4</div><h2>④ 犯罪即服务市场</h2><span class="tag">犯罪：分工</span><figure class="fig scene"><img src="assets/img/ch13_s4.webp" alt="猫耳剪影的商人们在贩卖工具箱·拼图碎片袋·洗衣机的影子市场里，研究室成员们提着购物篮四处察看的场景" width="1200" height="675" loading="lazy"><figcaption>猫耳剪影的商人们在贩卖工具箱·拼图碎片袋·洗衣机的影子市场里，研究室成员们提着购物篮四处察看的场景</figcaption></figure><div class="say right x"><img src="assets/chars/x3/E16.webp" alt="X3" loading="lazy" width="58" height="58"><div class="bub"><div class="who">X3<span>替身 · 信息掮客·洗钱</span></div><div class="txt">我不会什么都亲自做。工具买来，泄露信息买来，洗钱交给别人。</div></div></div>
+<div class="say left"><img src="assets/chars/doctor/E07.webp" alt="博士" loading="lazy" width="58" height="58"><div class="bub"><div class="who">博士<span>讲解·判定</span></div><div class="txt">分工在犯罪中同样提高生产率。<strong>犯罪即服务</strong>把技术成本变成外包，降低了进入门槛。这部分与 AI 犯罪研究室的“犯罪的产业化·服务化”使用同一个节点。</div></div></div>
+<div class="quiz" data-a="0"><div class="q">确认测验 · 犯罪即服务市场降低进入门槛的方式是？</div><button type="button">① 把技术成本变成外包商品</button><button type="button">② 取消处罚</button><button type="button">③ 破解密码</button><div class="ex" hidden><b></b>如果工具·信息·洗钱都能买卖，即使自己没有技术也能开始犯罪。</div></div></section><section class="step" id="s5"><div class="lab">步骤 5</div><h2>⑤ 从损失统计看实际路径</h2><span class="tag">仪表板：IC3 2025 损失柱状图 · 统计：确认分母</span><figure class="fig scene"><img src="assets/img/ch13_s5.webp" alt="硬币堆被分进投资图表·拐杖·救生圈图标的桶里，“破锁”桶空空如也，西娅写下“只统计报案数据”的场景" width="1200" height="675" loading="lazy"><figcaption>硬币堆被分进投资图表·拐杖·救生圈图标的桶里，“破锁”桶空空如也，西娅写下“只统计报案数据”的场景</figcaption></figure><div class="panel"><h4>FBI IC3 2025——报案损失构成（亿美元）</h4><div data-w="bars" data-c="{&quot;items&quot;: [[&quot;报案总损失&quot;, 208.8, &quot;#9aa3ad&quot;, &quot;约 208.8亿美元&quot;], [&quot;加密货币相关&quot;, 113.7, &quot;#d6453d&quot;, &quot;约 113.7亿美元&quot;], [&quot;加密货币 · 投资诈骗&quot;, 72, &quot;#d6453d&quot;, &quot;约 72亿美元&quot;], [&quot;加密货币 · 60岁以上&quot;, 44, &quot;#c98318&quot;, &quot;约 44亿美元&quot;], [&quot;加密货币 · 追回诈骗&quot;, 14, &quot;#c98318&quot;, &quot;约 14亿美元&quot;], [&quot;归为密码破解的项目&quot;, 0, &quot;#3d63c9&quot;, &quot;无单独项目&quot;]], &quot;note&quot;: &quot;来源：引用 FBI 互联网犯罪投诉中心（IC3）2025 年度报告的报道（B，多方一致）。分母为美国报案者，未报案的损失不计入。各项可能重叠，不可相加。&quot;}"></div></div>
+<div class="say left"><img src="assets/chars/sia/E09.webp" alt="实习生西娅" loading="lazy" width="58" height="58"><div class="bub"><div class="who">实习生西娅<span>现场案例</span></div><div class="txt">2025 年报案<strong>1,008,597 件</strong>，总损失约<strong>208.8 亿美元</strong>。其中与加密货币相关的约 113.7 亿美元，超过一半。</div></div></div>
+<div class="say left"><img src="assets/chars/doctor/E10.webp" alt="博士" loading="lazy" width="58" height="58"><div class="bub"><div class="who">博士<span>讲解·判定</span></div><div class="txt">而且<strong>因破解密码造成的损失并没有作为单独项目出现。</strong>最大项目是投资诈骗，60 岁以上人群损失约 44 亿美元，再次瞄准已受害者的<strong>追回诈骗</strong>也约有 14 亿美元。</div></div></div>
+<div class="say left"><img src="assets/chars/moa/E07.webp" alt="实习生茉雅" loading="lazy" width="58" height="58"><div class="bub"><div class="who">实习生茉雅<span>制度·法律·截止期限</span></div><div class="txt">统计<strong>只计入报了案的</strong>。分母是美国的报案人，未报案的损失不在其中。这是 AI 犯罪学的“确认分母”规则。</div></div></div>
+<aside class="box news" style="background:#f2f6ff;border-color:#3d63c9"><div class="bt" style="color:#3d63c9">用新闻·报告的眼光来读</div><p>看到“网络犯罪损失创历史新高”这类标题时，请先确认<strong>由谁统计（IC3）、分母是什么（报案件数）、项目是否重叠</strong>。也有报道把同一投资诈骗数字写成约 73 亿美元，因此这里写作“约 72 亿美元”。</p></aside>
+<div class="quiz" data-a="0"><div class="q">确认测验 · 阅读 IC3 统计时需要注意什么？</div><button type="button">① 只统计报案的损失，因此可能小于实际损失</button><button type="button">② 统计了全世界所有损失</button><button type="button">③ 把所有项目加起来就是总额</button><div class="ex" hidden><b></b>分母是美国的报案人，各项目之间可能重叠。</div></div></section><section class="step" id="s6"><div class="lab">步骤 6</div><h2>⑥ 防御经济学与攻击路径比较</h2><span class="tag">3D：攻击路径空间</span><figure class="fig scene"><img src="assets/img/ch13_s6.webp" alt="通往宝藏的三条路——成本之墙高耸的山路、中间的路、有假电话的近路，Haru 在路边立起“挂断再回拨”路牌的场景" width="1200" height="675" loading="lazy"><figcaption>通往宝藏的三条路——成本之墙高耸的山路、中间的路、有假电话的近路，Haru 在路边立起“挂断再回拨”路牌的场景</figcaption></figure><div class="say left"><img src="assets/chars/jupanbot/E16.webp" alt="算盘宝" loading="lazy" width="58" height="58"><div class="bub"><div class="who">算盘宝<span>防守方计算</span></div><div class="txt">那我们来比较三条攻击路径：破解密码、窃取 Cookie、社会工程。</div></div></div>
+<table>
+<thead>
+<tr>
+<th>路径</th>
+<th>成本 c</th>
+<th>成功概率 π</th>
+<th>抓获概率 p</th>
+<th>预期收益（序数）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>破解密码</td>
+<td>非常高</td>
+<td>低</td>
+<td>低</td>
+<td>负</td>
+</tr>
+<tr>
+<td>窃取 Cookie</td>
+<td>中</td>
+<td>中</td>
+<td>低</td>
+<td>正</td>
+</tr>
+<tr>
+<td>社会工程</td>
+<td>低</td>
+<td>中（因 AI 上升）</td>
+<td>低</td>
+<td>最大</td>
+</tr>
+</tbody>
+</table>
+<div class="panel"><h4>3D 攻击路径空间：log（成本）× 成功概率 × 抓获概率（模拟）</h4><div data-w="scatter3d" data-c="{&quot;axes&quot;: [&quot;log 成本&quot;, &quot;成功概率 π&quot;, &quot;落网概率 p&quot;], &quot;range&quot;: [[0, 5], [0, 5], [0, 5]], &quot;mesh&quot;: &quot;Math.max(0,Math.min(5,0.9*y-0.7*x+1.5))&quot;, &quot;meshLabel&quot;: &quot;橙色面：期望收益为 0 的等值面（模型）。面下方的点对犯罪者有利可图&quot;, &quot;pts&quot;: [{&quot;x&quot;: 4.8, &quot;y&quot;: 0.3, &quot;z&quot;: 0.5, &quot;l&quot;: &quot;密码破解&quot;, &quot;c&quot;: &quot;#3d63c9&quot;, &quot;n&quot;: &quot;成本是天文数字&quot;}, {&quot;x&quot;: 2.2, &quot;y&quot;: 2.2, &quot;z&quot;: 0.8, &quot;l&quot;: &quot;Cookie 窃取&quot;, &quot;c&quot;: &quot;#c98318&quot;}, {&quot;x&quot;: 0.8, &quot;y&quot;: 2.8, &quot;z&quot;: 0.7, &quot;l&quot;: &quot;社会工程（AI 个性化）&quot;, &quot;c&quot;: &quot;#d6453d&quot;, &quot;n&quot;: &quot;原点附近——最便宜&quot;}, {&quot;x&quot;: 0.8, &quot;y&quot;: 1.2, &quot;z&quot;: 2.5, &quot;l&quot;: &quot;社会工程（确认程序+加强追踪）&quot;, &quot;c&quot;: &quot;#1f8a5b&quot;, &quot;n&quot;: &quot;π↓ p↑ 使点升到面上方&quot;}]}"></div></div>
+<div class="say left"><img src="assets/chars/doctor/E07.webp" alt="博士" loading="lazy" width="58" height="58"><div class="bub"><div class="who">博士<span>讲解·判定</span></div><div class="txt">防御有三条路：<strong>降低 π</strong>（通行密钥·确认流程）、<strong>提高 c</strong>（慢哈希·最小权限）、<strong>提高 p</strong>（链上追踪·国际合作）。个人能动的主要是<strong>π</strong>。</div></div></div>
+<div class="say left"><img src="assets/chars/moa/E09.webp" alt="实习生茉雅" loading="lazy" width="58" height="58"><div class="bub"><div class="who">实习生茉雅<span>制度·法律·截止期限</span></div><div class="txt">安全投资不足的原因是<strong>外部性</strong>。承担安全成本的一方和受害者不同，投入就会偏少。采购要求·责任规定（第12章）填补了这一差距。</div></div></div>
+<div class="panel"><h4>实践（入门）：辨别冒充短信（模拟短信）</h4><div data-w="classify" data-c="{&quot;opts&quot;: [&quot;可疑——挂断并经官方确认&quot;, &quot;一般通知&quot;], &quot;items&quot;: [{&quot;t&quot;: &quot;“量子计算机威胁使您的钱包面临风险。请通过下方链接转移到量子安全钱包。”&quot;, &quot;a&quot;: 0, &quot;why&quot;: &quot;恐惧 + 链接 + 要求转移资产。序章所见二次诈骗的典型。&quot;}, {&quot;t&quot;: &quot;“[○○银行] 需要更新安全证书。请于今日内安装应用。”&quot;, &quot;a&quot;: 0, &quot;why&quot;: &quot;利用迁移期混乱的冒充。银行应用请直接从官方商店打开。&quot;}, {&quot;t&quot;: &quot;“妈，手机坏了，用这个号码联系我。急需转账。”&quot;, &quot;a&quot;: 0, &quot;why&quot;: &quot;冒充家人。挂断后拨打原号码确认。&quot;}, {&quot;t&quot;: &quot;“帮您找回丢失的币。请先支付手续费。”&quot;, &quot;a&quot;: 0, &quot;why&quot;: &quot;追回诈骗。再次瞄准受害者。&quot;}, {&quot;t&quot;: &quot;“本月信用卡账单已上传至应用。”（无链接）&quot;, &quot;a&quot;: 1, &quot;why&quot;: &quot;没有链接或转账要求。但仍应直接在应用中确认。&quot;}, {&quot;t&quot;: &quot;“投资带单群保证 300% 收益，立即加入。”&quot;, &quot;a&quot;: 0, &quot;why&quot;: &quot;投资诈骗——IC3 加密货币损失最大项。&quot;}, {&quot;t&quot;: &quot;“这里是客服中心。请念出刚发送的验证码。”&quot;, &quot;a&quot;: 0, &quot;why&quot;: &quot;从人手中骗取 OTP 的手法（第3章）。&quot;}, {&quot;t&quot;: &quot;“因定期维护，今晚 2点~4点暂停服务。”（无链接）&quot;, &quot;a&quot;: 1, &quot;why&quot;: &quot;没有行动要求的公告。&quot;}]}"></div></div>
+<aside class="box daily" style="background:#fff4f2;border-color:#d6453d"><div class="bt" style="color:#d6453d">落到我的日常 — 今日待办</div><p>和家人（尤其是 60 岁以上的）约定<strong>“凡是要求转钱的联系，先挂断再回拨”</strong>的确认流程和确认问题。</p></aside>
+<div class="quiz" data-a="0"><div class="q">确认测验 · 在 Becker 模型中，个人最能直接影响的变量是？</div><button type="button">① 成功概率 π（确认流程·通行密钥）</button><button type="button">② 处罚 f</button><button type="button">③ 抓获概率 p</button><div class="ex" hidden><b></b>处罚和抓获是制度的职责，个人可以通过不上当的流程降低 π。</div></div></section><section class="step" id="duel"><div class="lab">对决</div><h2>对决——加重处罚就能减少诈骗</h2><figure class="fig scene"><img src="assets/img/ch13_duel.webp" alt="对决舞台——大手铐牌子（处罚）和探照灯·电话牌子（抓获·确认）" width="1200" height="675" loading="lazy"><figcaption>对决舞台——大手铐牌子（处罚）和探照灯·电话牌子（抓获·确认）</figcaption></figure><div class="duel"><div class="dt">对决主题 · “加重处罚就能减少诈骗”</div><div class="vs"><div class="side xs"><div class="sl">正方</div><div class="sd"><img src="assets/chars/jupanbot/E04.webp" alt="算盘宝" loading="lazy" width="48" height="48"><div><b>算盘宝</b> 把 f 提高十倍，预期收益不就一下子跌下来了嘛！</div></div><div class="sd"><img src="assets/chars/x2/E09.webp" alt="X2" loading="lazy" width="48" height="48"><div><b>X2</b> 只有严厉的处罚条款，我反倒轻松。反正抓不到。</div></div></div><div class="v">VS</div><div class="side ts"><div class="sl">反方</div><div class="sd"><img src="assets/chars/moa/E07.webp" alt="实习生茉雅" loading="lazy" width="48" height="48"><div><b>实习生茉雅</b> 预期处罚是 p·f。p 是 1% 的话，加大 f 效果也很小。先要做的是提高抓获概率的追踪·合作。</div></div><div class="sd"><img src="assets/chars/sia/E09.webp" alt="实习生西娅" loading="lazy" width="48" height="48"><div><b>实习生西娅</b> 还有，降低 π 的确认流程，今天家人之间就能做起来。</div></div></div></div><div class="verdict"><img src="assets/chars/doctor/E10.webp" alt="博士" loading="lazy" width="52" height="52"><div>判定 · 博士<br><span style="font-weight:400">反方胜。光靠处罚很难改变这笔账。必须同时调动被抓概率（p）、成功概率（π）和准备成本（c）。</span></div></div></div></section><section class="step" id="outro"><div class="lab">尾声</div><h2>尾声——三个层级放进一张图</h2><div class="say left"><img src="assets/chars/jupanbot/E15.webp" alt="算盘宝" loading="lazy" width="58" height="58"><div class="bub"><div class="who">算盘宝<span>防守方计算</span></div><div class="txt">重新算过账单，就看清 X1~X3 选的路了。全是最便宜的路。</div></div></div>
+<div class="say right x"><img src="assets/chars/x3/E13.webp" alt="X3" loading="lazy" width="58" height="58"><div class="bub"><div class="who">X3<span>替身 · 信息掮客·洗钱</span></div><div class="txt">而恐惧蔓延的时候，那条路会更便宜。</div></div></div>
+<div class="say left"><img src="assets/chars/haru/E04.webp" alt="助手Haru" loading="lazy" width="58" height="58"><div class="bub"><div class="who">助手Haru<span>防御设计</span></div><div class="txt">序章说过，一级新闻会引发三级反应，再变成二级诈骗。我想把这个回路看到底。</div></div></div>
+<div class="say left"><img src="assets/chars/doctor/E10.webp" alt="博士" loading="lazy" width="58" height="58"><div class="bub"><div class="who">博士<span>讲解·判定</span></div><div class="txt">在第14章“风险的三个层级与放大回路”里，用情景和指标来整理。</div></div></div></section><section class="step" id="wrap"><div class="lab">总结</div><h2>本篇要带走的内容</h2><table><tr><th>词语</th><th>一句话含义</th></tr><tr><td><b>Becker 模型</b></td><td>用单次犯罪的预期收益 = π·g − p·f − c 来解释犯罪选择的模型（1968）</td></tr><tr><td><b>π 成功概率</b></td><td>攻击成功的概率</td></tr><tr><td><b>g 收益</b></td><td>成功时得到的东西</td></tr><tr><td><b>p 抓获概率</b></td><td>被抓到的概率</td></tr><tr><td><b>f 处罚</b></td><td>把处罚换算成金钱后的大小</td></tr><tr><td><b>c 准备成本</b></td><td>搜寻·信息·技术·协作所需的成本</td></tr><tr><td><b>期望值</b></td><td>用概率对可能结果加权平均得到的值</td></tr><tr><td><b>敏感度</b></td><td>稍微改变一个变量时，结果变化多少</td></tr><tr><td><b>安全的外部性</b></td><td>承担安全成本的主体与受害者不同，从而导致投资不足的现象（Anderson 2001）</td></tr><tr><td><b>筛选效应</b></td><td>拙劣的诈骗邮件过滤掉不会上当的人、从而降低成本的机制（Herley 2012）</td></tr><tr><td><b>犯罪即服务</b></td><td>像商品一样买卖攻击工具·泄露信息·洗钱服务的市场</td></tr><tr><td><b>追回诈骗</b></td><td>以“帮你把钱找回来”为名，再次瞄准已受害者的诈骗</td></tr></table><details class="fold lecture"><summary>教学用 · 学习目标与讨论问题</summary><h4>学习目标</h4><ol><li>说明 Becker 模型的五个变量</li><li>结合统计口径·分母来解读损失统计</li><li>比较各攻击路径的成本</li></ol><h4>讨论问题</h4><ol><li>加重处罚与提高抓获率，哪一种对网络犯罪更有效？</li><li>如果 AI 降低了诈骗的个性化成本，防御方的 AI 应该降低什么？</li></ol></details></section><section class="step kg" id="kg"><div class="lab">知识索引</div><h2>本篇的概念节点</h2><p class="mute">领域:ID 是 ahnboat 本体节点。<code>crypt:</code> 是本系列新提议的密码学领域包，<code>crime:</code> 节点与<a href="https://adminmrobo.github.io/ai_crime_lab/ontology.html">AI犯罪实验室</a>共用。完整地图见<a href="ontology.html">本体地图</a>。</p><table><tr><th>节点</th><th>名称</th><th>含义</th><th>相关篇章</th></tr><tr><td><code>crime:expected-utility-crime</code></td><td>犯罪的期望效用</td><td>π·g − p·f − c</td><td><a href="ch01.html">第1章</a> <a href="ch13.html">第13章</a></td></tr><tr><td><code>crime:crime-as-a-service</code></td><td>犯罪即服务</td><td>技术成本的外包化</td><td><a href="ch13.html">第13章</a></td></tr><tr><td><code>econ:area/econ-games</code></td><td>经济博弈</td><td>防御的三条路</td><td><a href="ch09.html">第9章</a> <a href="ch12.html">第12章</a> <a href="ch13.html">第13章</a></td></tr><tr><td><code>econ:transaction-costs</code></td><td>交易成本（新提议）</td><td>犯罪成本 c 的四种</td><td><a href="ch04.html">第4章</a> <a href="ch09.html">第9章</a> <a href="ch13.html">第13章</a></td></tr><tr><td><code>crime:crypto-theft</code></td><td>加密资产盗窃</td><td>大多是诈骗</td><td><a href="ch08.html">第8章</a> <a href="ch09.html">第9章</a> <a href="ch13.html">第13章</a></td></tr></table></section><section class="step" id="src"><div class="lab">出处</div><h2>本篇的出处与核实等级</h2><p class="mute">A 已核对原文·官方页面 · B 经引用报道确认 · C 标准书目 · D 未核实。未核实的事实没有以数字写入正文。</p><table><tr><th>事实</th><th>出处</th><th>等级</th></tr><tr><td>IC3 2025 报案 1,008,597 件，总计约 208.8 亿美元（+26%）</td><td><a href="https://www.theblock.co/post/397134/fbi-says-crypto-related-fraud-losses-hit-record-11-4-billion-in-2025-with-seniors-bearing-the-brunt" target="_blank" rel="noopener">The Block</a></td><td><span class="badge gB">B</span></td></tr><tr><td>同一事实交叉核实</td><td><a href="https://www.fox32chicago.com/news/crypto-fraud-tops-fbis-annual-crime-report-americans-lose-billions-scams" target="_blank" rel="noopener">Fox 32 Chicago</a></td><td><span class="badge gB">B</span></td></tr><tr><td>加密货币相关约 113.7 亿美元（+22%），181,565 件</td><td><a href="https://decrypt.co/363486/11-4b-lost-to-crypto-scams-in-2025-fbi-internet-crime-report?amp=1" target="_blank" rel="noopener">Decrypt</a></td><td><span class="badge gB">B</span></td></tr><tr><td>同一事实交叉核实</td><td><a href="https://www.asisonline.org/security-management-magazine/latest-news/today-in-security/2026/april/cryptocurrency-scams/" target="_blank" rel="noopener">ASIS</a></td><td><span class="badge gB">B</span></td></tr><tr><td>投资诈骗约 72 亿美元（也有报道写作约 73 亿）</td><td><a href="https://decrypt.co/363486/11-4b-lost-to-crypto-scams-in-2025-fbi-internet-crime-report?amp=1" target="_blank" rel="noopener">Decrypt</a></td><td><span class="badge gB">B</span></td></tr><tr><td>60 岁以上约 44 亿美元·追回诈骗约 14 亿美元</td><td><a href="https://www.theblock.co/amp/post/397134/fbi-says-crypto-related-fraud-losses-hit-record-11-4-billion-in-2025-with-seniors-bearing-the-brunt" target="_blank" rel="noopener">The Block</a></td><td><span class="badge gB">B</span></td></tr><tr><td>同一事实交叉核实</td><td><a href="https://finance.yahoo.com/markets/crypto/articles/crypto-fraud-led-11-4b-173107843.html" target="_blank" rel="noopener">Yahoo/Benzinga</a></td><td><span class="badge gB">B</span></td></tr><tr><td>LLM 推断成本降低 100 倍·时间缩短 240 倍</td><td><a href="https://arxiv.org/abs/2310.07298" target="_blank" rel="noopener">arXiv:2310.07298</a></td><td><span class="badge gA">A</span></td></tr><tr><td>选择效应</td><td>Herley 2012</td><td><span class="badge gA">A</span></td></tr><tr><td>Becker 1968，Ehrlich 1973</td><td>标准文献</td><td><span class="badge gC">C</span></td></tr><tr><td>安全经济学</td><td>Anderson 2001</td><td><span class="badge gC">C</span></td></tr></table></section><section class="step export" id="export"><div class="lab">资料包</div><h2>本体·文献包</h2><p class="mute">迁移到教学资料或知识图谱时使用。</p><details><summary>JSON-LD (schema.org)</summary><button class="copy" data-t="jl-ch13">复制</button><pre id="jl-ch13">{
+ &quot;@context&quot;: &quot;https://schema.org&quot;,
+ &quot;@type&quot;: &quot;LearningResource&quot;,
+ &quot;name&quot;: &quot;第13章 罪犯会算账&quot;,
+ &quot;description&quot;: &quot;用 Becker 模型来看，罪犯会选择**预期收益大于预期成本的路径**。&quot;,
+ &quot;inLanguage&quot;: &quot;ko&quot;,
+ &quot;isPartOf&quot;: {
+  &quot;@type&quot;: &quot;CreativeWorkSeries&quot;,
+  &quot;name&quot;: &quot;锁与钥匙研究室&quot;,
+  &quot;url&quot;: &quot;https://adminmrobo.github.io/lock_and_key_lab/&quot;
+ },
+ &quot;author&quot;: {
+  &quot;@type&quot;: &quot;Person&quot;,
+  &quot;name&quot;: &quot;Ahn Sangsun&quot;,
+  &quot;url&quot;: &quot;https://adminmrobo.github.io/who_am_i/who_am_i.html&quot;
+ },
+ &quot;dateModified&quot;: &quot;2026-12-04&quot;,
+ &quot;teaches&quot;: [
+  &quot;Becker 模型&quot;,
+  &quot;π 成功概率&quot;,
+  &quot;g 收益&quot;,
+  &quot;p 抓获概率&quot;,
+  &quot;f 处罚&quot;,
+  &quot;c 准备成本&quot;,
+  &quot;期望值&quot;,
+  &quot;敏感度&quot;,
+  &quot;安全的外部性&quot;,
+  &quot;筛选效应&quot;,
+  &quot;犯罪即服务&quot;,
+  &quot;追回诈骗&quot;
+ ],
+ &quot;educationalLevel&quot;: &quot;入门&quot;,
+ &quot;url&quot;: &quot;https://adminmrobo.github.io/lock_and_key_lab/ch13.html&quot;,
+ &quot;about&quot;: [
+  &quot;crime:expected-utility-crime&quot;,
+  &quot;crime:crime-as-a-service&quot;,
+  &quot;econ:area/econ-games&quot;,
+  &quot;econ:transaction-costs&quot;,
+  &quot;crime:crypto-theft&quot;
+ ],
+ &quot;license&quot;: &quot;https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hans&quot;
+}</pre></details><details><summary>BibTeX</summary><button class="copy" data-t="bib-ch13">复制</button><pre id="bib-ch13">@misc{ahn2026lock_ch13,
+  author = {Ahn Sangsun},
+  title = {锁与钥匙研究室 — 第13章 罪犯会算账},
+  howpublished = {网络连载},
+  year = {2026},
+  note = {v0.3 (网络连载初版, 2026-12-04)},
+  url = {https://adminmrobo.github.io/lock_and_key_lab/ch13.html}
+}</pre></details><details><summary>RIS</summary><button class="copy" data-t="ris-ch13">复制</button><pre id="ris-ch13">TY  - ELEC
+AU  - Ahn Sangsun
+TI  - 锁与钥匙研究室 — 第13章 罪犯会算账
+PY  - 2026
+UR  - https://adminmrobo.github.io/lock_and_key_lab/ch13.html
+LA  - ko
+ER  - </pre></details><details><summary>知识索引 CSV</summary><button class="copy" data-t="csv-ch13">复制</button><pre id="csv-ch13">node,name,meaning,chapters
+&quot;crime:expected-utility-crime&quot;,&quot;犯罪的预期效用&quot;,&quot;π·g − p·f − c&quot;,&quot;ch01 ch13&quot;
+&quot;crime:crime-as-a-service&quot;,&quot;犯罪即服务&quot;,&quot;技术成本的外包化&quot;,&quot;ch13&quot;
+&quot;econ:area/econ-games&quot;,&quot;经济博弈&quot;,&quot;防御的三条路&quot;,&quot;ch09 ch12 ch13&quot;
+&quot;econ:transaction-costs&quot;,&quot;交易成本（新提议）&quot;,&quot;犯罪成本 c 的四种&quot;,&quot;ch04 ch09 ch13&quot;
+&quot;crime:crypto-theft&quot;,&quot;加密资产窃取&quot;,&quot;大多是诈骗&quot;,&quot;ch08 ch09 ch13&quot;</pre></details></section><div class="pn"><a href="ch12.html">← 第12章 标准与截止期限</a><a href="ch14.html">第14章 风险的三个层级与放大回路 →</a></div><footer class="foot">文 · Ahn Sangsun（M-Robo 公司 CEO） · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">作者介绍</a> · v0.3（网络连载初版，2026-12-04）<br>这是《锁与钥匙》的网络连载版。原本是一份书稿，网络版是在书稿基础上加入对话·实验·知识索引制作而成。标为“模拟值”·“模型”的数值是用于说明的假想值，并非真实统计。X1~X3不是真正的犯罪者，而是扮演角色的替身。攻击只讲到“为什么能得逞”，不写具体步骤。实验输入值不会发送到服务器。 · <a href="references.html">参考文献</a> · <a href="data.html">模拟数据</a> · <a href="https://adminmrobo.github.io/ai_crime_lab/">姊妹系列：AI犯罪实验室</a><br>正文 © 2026 Ahn Sangsun，<a href="https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hans">CC BY-NC 4.0</a></footer></main></div><script src="assets/lk.zh.js"></script></body></html>
