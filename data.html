@@ -1,0 +1,140 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>모의 데이터와 재현 코드 · 자물쇠와 열쇠 연구실</title><meta name="description" content="모의 데이터와 재현 코드">
+<meta property="og:title" content="모의 데이터와 재현 코드 · 자물쇠와 열쇠 연구실"><meta property="og:description" content="모의 데이터와 재현 코드">
+<meta property="og:image" content="https://adminmrobo.github.io/lock_and_key_lab/assets/lineup.webp"><meta property="og:url" content="https://adminmrobo.github.io/lock_and_key_lab/data.html"><meta property="og:type" content="article">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="assets/lab.css"><link rel="stylesheet" href="assets/lk.css"></head><body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top"><a class="brand" href="index.html">🔐 자물쇠와 열쇠 연구실</a>
+<a href="index.html#chapters">목차</a><a href="practice/index.html">실전 연습장</a><a href="signals.html">위험 지표 현황판</a><a href="reports/index.html">리포트 검증</a><a href="ontology.html">온톨로지 지도</a><a href="glossary.html">용어 사전</a><a href="workbook.html">통합 작업본</a><a href="references.html">참고문헌</a><a href="data.html">모의 데이터</a></header><div class="wrap"><main id="main"><h1>모의 데이터와 재현 코드</h1>
+<p>이 시리즈의 실험은 모두 <strong>브라우저 안에서</strong> 돌아가고, 입력값은 서버로 보내지 않습니다. 코드는 <code>assets/lk.js</code> 한 파일에 있고 외부 라이브러리를 쓰지 않습니다. 아래는 실험마다 쓴 가정과 “실제 값인지, 모의값인지”의 구분입니다.</p>
+<h2>실제 출처가 있는 값</h2>
+<table>
+<thead>
+<tr>
+<th>실험</th>
+<th>값</th>
+<th>출처(등급)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1장 해시 속도·계산기</td>
+<td>RTX 5090 MD5 219.5 GH/s, SHA-256 약 27.7 GH/s, bcrypt 비용 5 304.8 kH/s</td>
+<td>hashcat 측정 보도(B)</td>
+</tr>
+<tr>
+<td>1장 계산기</td>
+<td>bcrypt 비용 12 = 비용 5의 1/128</td>
+<td>계산(비용 1 증가 = 계산 2배)</td>
+</tr>
+<tr>
+<td>2장 전화번호</td>
+<td>010 뒤 8자리 = 1억 개</td>
+<td>계산</td>
+</tr>
+<tr>
+<td>4장 몇 비트</td>
+<td>한국 인구 약 5,170만 명</td>
+<td>공개 통계 근사</td>
+</tr>
+<tr>
+<td>7장 기록 막대</td>
+<td>RSA-250 829비트, RSA-260 862비트, RSA-896 896비트</td>
+<td>보도(B, 교차 일치)</td>
+</tr>
+<tr>
+<td>9장 서명 수수료</td>
+<td>슨노르 64바이트, ML-DSA-44 2,420바이트, SLH-DSA-128s 7,856바이트</td>
+<td>표준 문서(BIP-340, FIPS 204·205)</td>
+</tr>
+<tr>
+<td>10장 큐비트 막대</td>
+<td>2,000만(2019), 100만 미만(2025), 50만 미만(2026.3), 1만(하한 주장)</td>
+<td>논문 A · 보도 B</td>
+</tr>
+<tr>
+<td>12장 마감 타임라인</td>
+<td>FIPS 2024.8, EO 14412, M-26-15, IR 8547, CNSA 2.0, KpqC</td>
+<td>원문 A · 보도 B</td>
+</tr>
+<tr>
+<td>13장 IC3 막대</td>
+<td>208.8억, 113.7억, 72억, 44억, 14억 달러</td>
+<td>IC3 인용 보도(B, 교차 일치)</td>
+</tr>
+</tbody>
+</table>
+<h2>모의값(설명용 가상 수치)</h2>
+<table>
+<thead>
+<tr>
+<th>실험</th>
+<th>무엇이 모의값인가</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>서장·3·4·9·11·12·13·14장·종장 3D 그림</td>
+<td>점의 좌표(저자 판단). 실제 측정값이 아님</td>
+</tr>
+<tr>
+<td>1장 솔트 산점도</td>
+<td>회원 16명과 비밀번호, 간이 해시 함수(FNV)로 만든 좌표</td>
+</tr>
+<tr>
+<td>1장 계산기 Argon2id</td>
+<td>초당 15회는 메모리 설정에 따라 크게 달라지는 모형값</td>
+</tr>
+<tr>
+<td>2장 사람 상자</td>
+<td>모의 인구(나이대·시도 분포는 임의), 고정 시드 난수</td>
+</tr>
+<tr>
+<td>2장 차이니스 월</td>
+<td>가상의 회사 6곳</td>
+</tr>
+<tr>
+<td>3장 OTP</td>
+<td>곱셈으로 만든 장난감 코드(실제 HMAC 아님)</td>
+</tr>
+<tr>
+<td>4장 위험 점수</td>
+<td>단서별 가능도비</td>
+</tr>
+<tr>
+<td>4장 속성 공간</td>
+<td>모의 인구 4,000명</td>
+</tr>
+<tr>
+<td>5장 겹침 확률</td>
+<td>생일 문제 근사식 1−e^(−M²/2P)</td>
+</tr>
+<tr>
+<td>9장 수수료</td>
+<td>거래 기본 크기와 수수료 비례 관계</td>
+</tr>
+<tr>
+<td>9장 합의 vs 양자</td>
+<td>모든 연도 기본값</td>
+</tr>
+<tr>
+<td>11장 실용 한계면</td>
+<td>약 2^80~2^100 사이 저자 설정</td>
+</tr>
+<tr>
+<td>13장 베커 계산서</td>
+<td>π·g·p·f·c 기본값</td>
+</tr>
+<tr>
+<td>14장 증폭 고리</td>
+<td>증폭 계수</td>
+</tr>
+</tbody>
+</table>
+<h2>재현 방법</h2>
+<ol>
+<li>저장소를 내려받습니다.</li>
+<li><code>python3 scripts/build.py</code>로 <code>content/*.md</code>에서 모든 HTML을 다시 만듭니다(필요 패키지: <code>markdown</code>).</li>
+<li>실험 코드는 <code>assets/lk.js</code>, 편별 데이터는 각 편 원고(<code>content/chNN.md</code>)의 <code>!w</code> 줄에 JSON으로 들어 있습니다.</li>
+<li>편별 지식 색인은 <code>data/kg.json</code>, 암호학 분야 팩 초안은 <code>data/backbone_crypt.json</code>에 있습니다.</li>
+</ol><footer class="foot">글 · 안상선 ((주)M-Robo 대표) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a> · v0.3 (웹 연재 초판, 2026-12-04)<br>『자물쇠와 열쇠』 웹 연재본입니다. 원본은 책 원고 하나이고, 웹 편은 그 원고에 대화·실험·지식 색인을 덧입혀 만듭니다. '모의값'·'모형'으로 표시한 수치는 설명용 가상의 값이며 실제 통계가 아닙니다. X1~X3는 실제 범죄자가 아니라 역할을 맡은 대역입니다. 공격은 '왜 통하는가'까지만 다루고 절차는 쓰지 않습니다. 실험 입력값은 서버로 보내지 않습니다. · <a href="references.html">참고문헌</a> · <a href="data.html">모의 데이터</a> · <a href="https://adminmrobo.github.io/ai_crime_lab/">자매 시리즈: AI 범죄 연구실</a><br>본문 © 2026 안상선, <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.ko">CC BY-NC 4.0</a></footer></main></div><script src="assets/lk.js"></script></body></html>

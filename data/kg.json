@@ -1,0 +1,888 @@
+{
+ "ch00": [
+  {
+   "id": "crime:post-quantum-risk",
+   "name": "양자 이후 위험",
+   "def": "양자컴퓨터가 공개키 암호를 위협하는 위험",
+   "chapters": [
+    "ch00",
+    "ch10",
+    "ch11",
+    "ch12"
+   ]
+  },
+  {
+   "id": "econ:information-asymmetry",
+   "name": "정보 비대칭",
+   "def": "전문가와 투자자 사이 정보 차이가 공포 매도를 키운다",
+   "chapters": [
+    "ch00",
+    "ch02",
+    "ch09"
+   ]
+  },
+  {
+   "id": "fin:bitcoin",
+   "name": "비트코인",
+   "def": "서명으로 소유를 증명하는 암호자산",
+   "chapters": [
+    "ch00",
+    "ch08",
+    "ch09",
+    "ch14"
+   ]
+  },
+  {
+   "id": "stats:bayes-theorem",
+   "name": "베이즈 정리",
+   "def": "루머의 믿음 정도를 증거로 고친다",
+   "chapters": [
+    "ch00",
+    "ch04",
+    "ch11",
+    "ch14"
+   ]
+  },
+  {
+   "id": "econ:narrative-economics",
+   "name": "서사 경제학(신규 제안)",
+   "def": "공포 서사의 전파",
+   "chapters": [
+    "ch00",
+    "ch14"
+   ]
+  }
+ ],
+ "ch01": [
+  {
+   "id": "crypt:password-hashing",
+   "name": "비밀번호 해싱",
+   "def": "느린 해시로 비밀번호를 저장하는 방식",
+   "chapters": [
+    "ch01",
+    "ch02",
+    "ch08"
+   ]
+  },
+  {
+   "id": "crypt:salt",
+   "name": "솔트",
+   "def": "사람마다 다른 무작위 값",
+   "chapters": [
+    "ch01",
+    "ch02"
+   ]
+  },
+  {
+   "id": "crypt:pepper",
+   "name": "페퍼(비밀 키)",
+   "def": "DB 밖에 두는 비밀값",
+   "chapters": [
+    "ch01",
+    "ch02"
+   ]
+  },
+  {
+   "id": "crypt:avalanche-effect",
+   "name": "눈사태 효과",
+   "def": "일부러 연속이 아닌 함수",
+   "chapters": [
+    "ch01",
+    "ch08"
+   ]
+  },
+  {
+   "id": "crime:expected-utility-crime",
+   "name": "범죄의 기대효용",
+   "def": "느린 해시가 공격 비용 c를 올린다",
+   "chapters": [
+    "ch01",
+    "ch13"
+   ]
+  },
+  {
+   "id": "geom:continuity-topology",
+   "name": "연속과 위상",
+   "def": "해시는 가까운 입력을 먼 출력으로 보낸다(비유)",
+   "chapters": [
+    "ch01",
+    "ch08"
+   ]
+  },
+  {
+   "id": "geom:coordinates",
+   "name": "좌표",
+   "def": "해시값을 좌표로 찍는 솔트 그림",
+   "chapters": [
+    "ch01",
+    "ch04"
+   ]
+  }
+ ],
+ "ch02": [
+  {
+   "id": "crime:reidentification",
+   "name": "재식별",
+   "def": "익명 데이터를 실제 사람에 다시 연결",
+   "chapters": [
+    "ch02",
+    "ch04"
+   ]
+  },
+  {
+   "id": "econ:information-asymmetry",
+   "name": "정보 비대칭",
+   "def": "주인-대리인 문제의 뿌리",
+   "chapters": [
+    "ch00",
+    "ch02",
+    "ch09"
+   ]
+  },
+  {
+   "id": "crime:area/crime-games",
+   "name": "범죄 게임(검사 게임)",
+   "def": "감시 비용과 위반 유인의 균형",
+   "chapters": [
+    "ch02",
+    "ch13"
+   ]
+  },
+  {
+   "id": "crypt:pepper",
+   "name": "페퍼(비밀 키)",
+   "def": "후보가 적은 값은 비밀 키나 토큰화로 지킨다",
+   "chapters": [
+    "ch01",
+    "ch02"
+   ]
+  },
+  {
+   "id": "stats:k-anonymity",
+   "name": "k-익명성(신규 제안)",
+   "def": "동치류 크기 기준",
+   "chapters": [
+    "ch02",
+    "ch04"
+   ]
+  }
+ ],
+ "ch03": [
+  {
+   "id": "crime:identity-verification",
+   "name": "본인 확인",
+   "def": "세 요소로 나를 증명하는 관문",
+   "chapters": [
+    "ch03",
+    "ch04",
+    "ch09"
+   ]
+  },
+  {
+   "id": "crime:synthetic-identity",
+   "name": "합성 신원",
+   "def": "딥페이크·정보 조각으로 만든 가짜 사람",
+   "chapters": [
+    "ch03",
+    "ch04"
+   ]
+  },
+  {
+   "id": "crypt:totp",
+   "name": "TOTP",
+   "def": "시각 기반 일회용 비밀번호",
+   "chapters": [
+    "ch03"
+   ]
+  },
+  {
+   "id": "crypt:passkey",
+   "name": "패스키(WebAuthn)",
+   "def": "서버에 비밀을 두지 않는 로그인",
+   "chapters": [
+    "ch03",
+    "ch14",
+    "ch15"
+   ]
+  },
+  {
+   "id": "crime:area/crime-games",
+   "name": "신호 게임",
+   "def": "진짜에게 싸고 가짜에게 비싼 신호",
+   "chapters": [
+    "ch02",
+    "ch03",
+    "ch13"
+   ]
+  }
+ ],
+ "ch04": [
+  {
+   "id": "crime:reidentification",
+   "name": "재식별",
+   "def": "익명 데이터를 실제 사람에 다시 연결",
+   "chapters": [
+    "ch02",
+    "ch04"
+   ]
+  },
+  {
+   "id": "crime:synthetic-identity",
+   "name": "합성 신원",
+   "def": "조각으로 만든 존재하지 않는 사람",
+   "chapters": [
+    "ch03",
+    "ch04"
+   ]
+  },
+  {
+   "id": "stats:bayes-theorem",
+   "name": "베이즈 정리",
+   "def": "단서마다 “이 사람일 확률”을 고친다",
+   "chapters": [
+    "ch00",
+    "ch04",
+    "ch11",
+    "ch14"
+   ]
+  },
+  {
+   "id": "math:graph-theory",
+   "name": "그래프 이론",
+   "def": "신원 그래프의 연결 덩어리",
+   "chapters": [
+    "ch04",
+    "ch09"
+   ]
+  },
+  {
+   "id": "econ:transaction-costs",
+   "name": "거래비용(신규 제안)",
+   "def": "정보 결합 비용이 무너지면 파편화의 보호도 무너진다",
+   "chapters": [
+    "ch04",
+    "ch09",
+    "ch13"
+   ]
+  }
+ ],
+ "ch05": [
+  {
+   "id": "math:primes",
+   "name": "소수",
+   "def": "RSA의 재료",
+   "chapters": [
+    "ch05",
+    "ch06",
+    "ch07"
+   ]
+  },
+  {
+   "id": "math:riemann-hypothesis",
+   "name": "리만 가설",
+   "def": "소수 분포의 고르기",
+   "chapters": [
+    "ch05",
+    "ch11"
+   ]
+  },
+  {
+   "id": "econ:scarcity",
+   "name": "희소성",
+   "def": "희소하지만 풍부한 자원 = 키 공간",
+   "chapters": [
+    "ch05",
+    "ch15"
+   ]
+  },
+  {
+   "id": "crypt:key-generation",
+   "name": "난수와 키 생성",
+   "def": "키 생성 실패가 실제 사고의 원인",
+   "chapters": [
+    "ch05",
+    "ch08"
+   ]
+  },
+  {
+   "id": "math:area/math-number-theory",
+   "name": "수론",
+   "def": "최대공약수·소수 판정",
+   "chapters": [
+    "ch05",
+    "ch06"
+   ]
+  }
+ ],
+ "ch06": [
+  {
+   "id": "math:groups",
+   "name": "군",
+   "def": "모듈러 거듭제곱이 도는 구조",
+   "chapters": [
+    "ch06",
+    "ch07"
+   ]
+  },
+  {
+   "id": "math:area/math-number-theory",
+   "name": "수론",
+   "def": "모듈러 산술·이산로그·오일러 정리",
+   "chapters": [
+    "ch05",
+    "ch06"
+   ]
+  },
+  {
+   "id": "crypt:one-time-pad",
+   "name": "일회용 패드와 완전 비밀",
+   "def": "섀넌의 조건",
+   "chapters": [
+    "ch06"
+   ]
+  },
+  {
+   "id": "crypt:key-distribution",
+   "name": "키 배달 문제",
+   "def": "대칭키의 거래비용",
+   "chapters": [
+    "ch06",
+    "ch09"
+   ]
+  },
+  {
+   "id": "crypt:diffie-hellman",
+   "name": "디피·헬먼",
+   "def": "공개 통로로 같은 비밀 만들기",
+   "chapters": [
+    "ch06",
+    "ch12"
+   ]
+  },
+  {
+   "id": "crypt:rsa",
+   "name": "RSA",
+   "def": "두 소수의 곱을 공개하는 트랩도어",
+   "chapters": [
+    "ch05",
+    "ch06",
+    "ch07",
+    "ch10"
+   ]
+  },
+  {
+   "id": "crypt:digital-signatures",
+   "name": "전자서명",
+   "def": "비밀 키로 서명, 공개키로 확인",
+   "chapters": [
+    "ch03",
+    "ch06",
+    "ch08"
+   ]
+  }
+ ],
+ "ch07": [
+  {
+   "id": "math:groups",
+   "name": "군",
+   "def": "타원곡선 점 덧셈이 이루는 구조",
+   "chapters": [
+    "ch06",
+    "ch07"
+   ]
+  },
+  {
+   "id": "math:complex-numbers",
+   "name": "복소수",
+   "def": "복소수 위 타원곡선 = 토러스",
+   "chapters": [
+    "ch07",
+    "ch10"
+   ]
+  },
+  {
+   "id": "math:vector-spaces",
+   "name": "벡터 공간과 기저",
+   "def": "좋은 기저와 나쁜 기저",
+   "chapters": [
+    "ch07"
+   ]
+  },
+  {
+   "id": "geom:vectors-geometry",
+   "name": "벡터 기하",
+   "def": "2·3차원 격자 그림",
+   "chapters": [
+    "ch07"
+   ]
+  },
+  {
+   "id": "geom:topological-space",
+   "name": "위상 공간",
+   "def": "토러스(도넛)",
+   "chapters": [
+    "ch07",
+    "ch15"
+   ]
+  },
+  {
+   "id": "crypt:elliptic-curve",
+   "name": "타원곡선 암호",
+   "def": "점 덧셈을 되돌리기 어렵다",
+   "chapters": [
+    "ch07",
+    "ch08",
+    "ch10"
+   ]
+  },
+  {
+   "id": "crypt:lattice-lwe",
+   "name": "격자·LWE",
+   "def": "양자내성 표준의 바탕",
+   "chapters": [
+    "ch07",
+    "ch11",
+    "ch12"
+   ]
+  }
+ ],
+ "ch08": [
+  {
+   "id": "fin:bitcoin",
+   "name": "비트코인",
+   "def": "서명으로 소유를 증명",
+   "chapters": [
+    "ch00",
+    "ch08",
+    "ch09",
+    "ch14"
+   ]
+  },
+  {
+   "id": "fin:blockchain-consensus",
+   "name": "블록체인 합의",
+   "def": "작업증명은 비용으로 신뢰를 산다",
+   "chapters": [
+    "ch08",
+    "ch09"
+   ]
+  },
+  {
+   "id": "crime:crypto-theft",
+   "name": "암호자산 탈취",
+   "def": "브레인 월렛·관문 공격",
+   "chapters": [
+    "ch08",
+    "ch09",
+    "ch13"
+   ]
+  },
+  {
+   "id": "crypt:hash-chain",
+   "name": "해시 사슬",
+   "def": "조작을 드러내는 장부",
+   "chapters": [
+    "ch08"
+   ]
+  },
+  {
+   "id": "crypt:digital-signatures",
+   "name": "전자서명",
+   "def": "비트코인 소유의 근거",
+   "chapters": [
+    "ch03",
+    "ch06",
+    "ch08"
+   ]
+  },
+  {
+   "id": "geom:continuity-topology",
+   "name": "연속과 위상",
+   "def": "해시의 의도된 불연속",
+   "chapters": [
+    "ch01",
+    "ch08"
+   ]
+  },
+  {
+   "id": "ai:gnn",
+   "name": "그래프 학습",
+   "def": "주소 군집화로 거래 추적",
+   "chapters": [
+    "ch08",
+    "ch09"
+   ]
+  }
+ ],
+ "ch09": [
+  {
+   "id": "econ:institutions",
+   "name": "제도",
+   "def": "기업(명령)과 시장(합의)",
+   "chapters": [
+    "ch09",
+    "ch12"
+   ]
+  },
+  {
+   "id": "econ:transaction-costs",
+   "name": "거래비용(신규 제안)",
+   "def": "탈중앙화 업그레이드 비용",
+   "chapters": [
+    "ch04",
+    "ch06",
+    "ch09",
+    "ch13"
+   ]
+  },
+  {
+   "id": "fin:blockchain-consensus",
+   "name": "블록체인 합의",
+   "def": "소프트포크와 조정 문제",
+   "chapters": [
+    "ch08",
+    "ch09"
+   ]
+  },
+  {
+   "id": "crime:crypto-theft",
+   "name": "암호자산 탈취",
+   "def": "관문에서 일어나는 도난",
+   "chapters": [
+    "ch08",
+    "ch09",
+    "ch13"
+   ]
+  },
+  {
+   "id": "econ:information-asymmetry",
+   "name": "정보 비대칭",
+   "def": "서명자가 보는 화면과 실제 거래의 차이",
+   "chapters": [
+    "ch00",
+    "ch02",
+    "ch09"
+   ]
+  },
+  {
+   "id": "econ:area/econ-games",
+   "name": "경제 게임",
+   "def": "조정 실패",
+   "chapters": [
+    "ch09",
+    "ch12"
+   ]
+  }
+ ],
+ "ch10": [
+  {
+   "id": "crime:post-quantum-risk",
+   "name": "양자 이후 위험",
+   "def": "쇼어가 공개키를 위협",
+   "chapters": [
+    "ch00",
+    "ch10",
+    "ch11",
+    "ch12"
+   ]
+  },
+  {
+   "id": "math:complex-numbers",
+   "name": "복소수",
+   "def": "양자 상태와 간섭",
+   "chapters": [
+    "ch07",
+    "ch10"
+   ]
+  },
+  {
+   "id": "crypt:shor-grover",
+   "name": "쇼어·그로버",
+   "def": "주기 찾기와 제곱근 가속",
+   "chapters": [
+    "ch01",
+    "ch10"
+   ]
+  },
+  {
+   "id": "crypt:mosca-inequality",
+   "name": "모스카 부등식",
+   "def": "x+y>z",
+   "chapters": [
+    "ch09",
+    "ch10",
+    "ch12"
+   ]
+  },
+  {
+   "id": "crypt:hndl",
+   "name": "지금 훔치고 나중에 푼다",
+   "def": "키 교환을 먼저 바꾸는 이유",
+   "chapters": [
+    "ch10",
+    "ch12",
+    "ch14"
+   ]
+  }
+ ],
+ "ch11": [
+  {
+   "id": "crime:post-quantum-risk",
+   "name": "양자 이후 위험",
+   "def": "발견 속도의 변화",
+   "chapters": [
+    "ch00",
+    "ch10",
+    "ch11",
+    "ch12"
+   ]
+  },
+  {
+   "id": "stats:bayes-theorem",
+   "name": "베이즈 정리",
+   "def": "루머의 믿음을 증거로 고친다",
+   "chapters": [
+    "ch00",
+    "ch04",
+    "ch11",
+    "ch14"
+   ]
+  },
+  {
+   "id": "crypt:formal-verification",
+   "name": "형식 검증",
+   "def": "기계로 확인한 증명",
+   "chapters": [
+    "ch11"
+   ]
+  },
+  {
+   "id": "crypt:ai-cryptanalysis",
+   "name": "AI 암호 분석",
+   "def": "계산 대행·수학 탐색·검증",
+   "chapters": [
+    "ch07",
+    "ch11",
+    "ch14"
+   ]
+  },
+  {
+   "id": "ai:agents",
+   "name": "AI 에이전트",
+   "def": "가설·시험을 반복하는 AI",
+   "chapters": [
+    "ch07",
+    "ch11",
+    "ch12"
+   ]
+  }
+ ],
+ "ch12": [
+  {
+   "id": "crime:area/제도와 정책",
+   "name": "제도와 정책",
+   "def": "마감이 공포 대신 일정을 준다",
+   "chapters": [
+    "ch12",
+    "ch14"
+   ]
+  },
+  {
+   "id": "crime:post-quantum-risk",
+   "name": "양자 이후 위험",
+   "def": "전환 마감",
+   "chapters": [
+    "ch00",
+    "ch10",
+    "ch11",
+    "ch12"
+   ]
+  },
+  {
+   "id": "crypt:pqc-standards",
+   "name": "양자내성 표준",
+   "def": "FIPS 203·204·205, KpqC",
+   "chapters": [
+    "ch07",
+    "ch12"
+   ]
+  },
+  {
+   "id": "crypt:crypto-agility",
+   "name": "암호 민첩성",
+   "def": "바꿀 수 있게 설계",
+   "chapters": [
+    "ch07",
+    "ch12",
+    "ch15"
+   ]
+  },
+  {
+   "id": "crypt:hybrid-kex",
+   "name": "하이브리드 키 교환",
+   "def": "X25519MLKEM768",
+   "chapters": [
+    "ch06",
+    "ch12"
+   ]
+  },
+  {
+   "id": "econ:area/econ-games",
+   "name": "조정 게임",
+   "def": "마감은 초점이다",
+   "chapters": [
+    "ch09",
+    "ch12"
+   ]
+  }
+ ],
+ "ch13": [
+  {
+   "id": "crime:expected-utility-crime",
+   "name": "범죄의 기대효용",
+   "def": "π·g − p·f − c",
+   "chapters": [
+    "ch01",
+    "ch13"
+   ]
+  },
+  {
+   "id": "crime:crime-as-a-service",
+   "name": "서비스형 범죄",
+   "def": "기술 비용의 외주화",
+   "chapters": [
+    "ch13"
+   ]
+  },
+  {
+   "id": "econ:area/econ-games",
+   "name": "경제 게임",
+   "def": "방어의 세 길",
+   "chapters": [
+    "ch09",
+    "ch12",
+    "ch13"
+   ]
+  },
+  {
+   "id": "econ:transaction-costs",
+   "name": "거래비용(신규 제안)",
+   "def": "범죄 비용 c의 네 가지",
+   "chapters": [
+    "ch04",
+    "ch09",
+    "ch13"
+   ]
+  },
+  {
+   "id": "crime:crypto-theft",
+   "name": "암호자산 탈취",
+   "def": "사기가 대부분",
+   "chapters": [
+    "ch08",
+    "ch09",
+    "ch13"
+   ]
+  }
+ ],
+ "ch14": [
+  {
+   "id": "crime:post-quantum-risk",
+   "name": "양자 이후 위험",
+   "def": "세 층으로 번지는 위험",
+   "chapters": [
+    "ch00",
+    "ch10",
+    "ch11",
+    "ch12",
+    "ch14"
+   ]
+  },
+  {
+   "id": "econ:narrative-economics",
+   "name": "서사 경제학(신규 제안)",
+   "def": "공포 이야기의 확산",
+   "chapters": [
+    "ch00",
+    "ch14"
+   ]
+  },
+  {
+   "id": "fin:crypto-market-efficiency",
+   "name": "암호자산 시장 효율성",
+   "def": "사건 연구의 함정",
+   "chapters": [
+    "ch14"
+   ]
+  },
+  {
+   "id": "stats:bayes-theorem",
+   "name": "베이즈 정리",
+   "def": "신호마다 시나리오 확률을 조금씩 고친다",
+   "chapters": [
+    "ch00",
+    "ch04",
+    "ch11",
+    "ch14"
+   ]
+  },
+  {
+   "id": "crime:area/위험 전망",
+   "name": "위험 전망",
+   "def": "시나리오와 층별 지표",
+   "chapters": [
+    "ch14",
+    "ch15"
+   ]
+  }
+ ],
+ "ch15": [
+  {
+   "id": "crypt:crypto-agility",
+   "name": "암호 민첩성",
+   "def": "바뀌는 자물쇠를 따라가기",
+   "chapters": [
+    "ch07",
+    "ch12",
+    "ch15"
+   ]
+  },
+  {
+   "id": "crypt:passkey",
+   "name": "패스키",
+   "def": "개인이 쥐는 관문의 열쇠",
+   "chapters": [
+    "ch03",
+    "ch15"
+   ]
+  },
+  {
+   "id": "crime:expected-utility-crime",
+   "name": "범죄의 기대효용",
+   "def": "자물쇠보다 열쇠가 싸다",
+   "chapters": [
+    "ch01",
+    "ch13",
+    "ch15"
+   ]
+  },
+  {
+   "id": "crime:area/위험 전망",
+   "name": "위험 전망",
+   "def": "남은 질문을 지표로 갱신",
+   "chapters": [
+    "ch14",
+    "ch15"
+   ]
+  },
+  {
+   "id": "econ:scarcity",
+   "name": "희소성",
+   "def": "희소하지만 풍부한 열쇠 공간",
+   "chapters": [
+    "ch05",
+    "ch15"
+   ]
+  }
+ ]
+}

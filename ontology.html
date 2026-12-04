@@ -1,0 +1,367 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>온톨로지 지도 · 자물쇠와 열쇠 연구실</title><meta name="description" content="온톨로지 지도">
+<meta property="og:title" content="온톨로지 지도 · 자물쇠와 열쇠 연구실"><meta property="og:description" content="온톨로지 지도">
+<meta property="og:image" content="https://adminmrobo.github.io/lock_and_key_lab/assets/lineup.webp"><meta property="og:url" content="https://adminmrobo.github.io/lock_and_key_lab/ontology.html"><meta property="og:type" content="article">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="assets/lab.css"><link rel="stylesheet" href="assets/lk.css"></head><body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top"><a class="brand" href="index.html">🔐 자물쇠와 열쇠 연구실</a>
+<a href="index.html#chapters">목차</a><a href="practice/index.html">실전 연습장</a><a href="signals.html">위험 지표 현황판</a><a href="reports/index.html">리포트 검증</a><a href="ontology.html">온톨로지 지도</a><a href="glossary.html">용어 사전</a><a href="workbook.html">통합 작업본</a><a href="references.html">참고문헌</a><a href="data.html">모의 데이터</a></header><div class="wrap"><main id="main"><h1>온톨로지 지도 — 암호학 분야 팩(crypt) 초안</h1>
+<p>ahnboat 온톨로지에는 이 시리즈가 기대는 수학·경제·통계·범죄 노드가 이미 있지만 <strong>암호학 분야 자체가 없습니다.</strong> AI 범죄 연구실 온톨로지 지도도 비밀번호를 다루는 주제가 비어 있다고 적고 있어요. 그래서 기존 노드는 그대로 다시 쓰고, 빈 곳은 새 분야 팩 <code>crypt</code>로 메웁니다. 데이터는 <a href="data/backbone_crypt.json">data/backbone_crypt.json</a>, 편별 색인은 <a href="data/kg.json">data/kg.json</a>.</p>
+<p>영역 7개 · 주제 36개 · 다리 간선 8개 · 상태: 모두 known(책 원고 기준)</p>
+<div class="panel"><h4>3D 분야 지도: 영역 × 처음 나오는 편 × 다루는 편 수</h4><div data-w="scatter3d" data-c="{&quot;axes&quot;: [&quot;영역(1~7)&quot;, &quot;처음 나오는 편(0~15)&quot;, &quot;다루는 편 수&quot;], &quot;range&quot;: [[0.5, 7.5], [0, 15], [0, 4]], &quot;mock&quot;: false, &quot;pts&quot;: [{&quot;x&quot;: 1, &quot;y&quot;: 1, &quot;z&quot;: 1, &quot;l&quot;: &quot;평문 저장&quot;, &quot;c&quot;: &quot;#d6453d&quot;, &quot;n&quot;: &quot;비밀번호와 저장 · ch01&quot;}, {&quot;x&quot;: 1, &quot;y&quot;: 1, &quot;z&quot;: 1, &quot;l&quot;: &quot;비밀번호 해싱&quot;, &quot;c&quot;: &quot;#d6453d&quot;, &quot;n&quot;: &quot;비밀번호와 저장 · ch01&quot;}, {&quot;x&quot;: 1, &quot;y&quot;: 1, &quot;z&quot;: 1, &quot;l&quot;: &quot;솔트&quot;, &quot;c&quot;: &quot;#d6453d&quot;, &quot;n&quot;: &quot;비밀번호와 저장 · ch01&quot;}, {&quot;x&quot;: 1, &quot;y&quot;: 1, &quot;z&quot;: 2, &quot;l&quot;: &quot;페퍼(비밀 키)&quot;, &quot;c&quot;: &quot;#d6453d&quot;, &quot;n&quot;: &quot;비밀번호와 저장 · ch01 ch02&quot;}, {&quot;x&quot;: 1, &quot;y&quot;: 1, &quot;z&quot;: 1, &quot;l&quot;: &quot;느린 해시·메모리 하드 함수&quot;, &quot;c&quot;: &quot;#d6453d&quot;, &quot;n&quot;: &quot;비밀번호와 저장 · ch01&quot;}, {&quot;x&quot;: 1, &quot;y&quot;: 1, &quot;z&quot;: 2, &quot;l&quot;: &quot;추측 공격과 사전&quot;, &quot;c&quot;: &quot;#d6453d&quot;, &quot;n&quot;: &quot;비밀번호와 저장 · ch01 ch08&quot;}, {&quot;x&quot;: 1, &quot;y&quot;: 1, &quot;z&quot;: 2, &quot;l&quot;: &quot;크리덴셜 스터핑&quot;, &quot;c&quot;: &quot;#d6453d&quot;, &quot;n&quot;: &quot;비밀번호와 저장 · ch01 ch03&quot;}, {&quot;x&quot;: 2, &quot;y&quot;: 1, &quot;z&quot;: 1, &quot;l&quot;: &quot;일방향성&quot;, &quot;c&quot;: &quot;#c98318&quot;, &quot;n&quot;: &quot;해시 함수 · ch01&quot;}, {&quot;x&quot;: 2, &quot;y&quot;: 1, &quot;z&quot;: 2, &quot;l&quot;: &quot;눈사태 효과&quot;, &quot;c&quot;: &quot;#c98318&quot;, &quot;n&quot;: &quot;해시 함수 · ch01 ch08&quot;}, {&quot;x&quot;: 2, &quot;y&quot;: 8, &quot;z&quot;: 1, &quot;l&quot;: &quot;충돌 저항성&quot;, &quot;c&quot;: &quot;#c98318&quot;, &quot;n&quot;: &quot;해시 함수 · ch08&quot;}, {&quot;x&quot;: 2, &quot;y&quot;: 8, &quot;z&quot;: 1, &quot;l&quot;: &quot;해시 사슬&quot;, &quot;c&quot;: &quot;#c98318&quot;, &quot;n&quot;: &quot;해시 함수 · ch08&quot;}, {&quot;x&quot;: 3, &quot;y&quot;: 3, &quot;z&quot;: 1, &quot;l&quot;: &quot;인증 세 요소&quot;, &quot;c&quot;: &quot;#3d63c9&quot;, &quot;n&quot;: &quot;인증과 신원 · ch03&quot;}, {&quot;x&quot;: 3, &quot;y&quot;: 3, &quot;z&quot;: 1, &quot;l&quot;: &quot;OTP(TOTP·HOTP)&quot;, &quot;c&quot;: &quot;#3d63c9&quot;, &quot;n&quot;: &quot;인증과 신원 · ch03&quot;}, {&quot;x&quot;: 3, &quot;y&quot;: 3, &quot;z&quot;: 2, &quot;l&quot;: &quot;패스키·WebAuthn&quot;, &quot;c&quot;: &quot;#3d63c9&quot;, &quot;n&quot;: &quot;인증과 신원 · ch03 ch15&quot;}, {&quot;x&quot;: 3, &quot;y&quot;: 3, &quot;z&quot;: 1, &quot;l&quot;: &quot;세션과 쿠키&quot;, &quot;c&quot;: &quot;#3d63c9&quot;, &quot;n&quot;: &quot;인증과 신원 · ch03&quot;}, {&quot;x&quot;: 3, &quot;y&quot;: 3, &quot;z&quot;: 1, &quot;l&quot;: &quot;공동인증서&quot;, &quot;c&quot;: &quot;#3d63c9&quot;, &quot;n&quot;: &quot;인증과 신원 · ch03&quot;}, {&quot;x&quot;: 4, &quot;y&quot;: 6, &quot;z&quot;: 1, &quot;l&quot;: &quot;치환 암호와 빈도 분석&quot;, &quot;c&quot;: &quot;#1f8a5b&quot;, &quot;n&quot;: &quot;고전·대칭 암호 · ch06&quot;}, {&quot;x&quot;: 4, &quot;y&quot;: 6, &quot;z&quot;: 1, &quot;l&quot;: &quot;일회용 패드와 완전 비밀&quot;, &quot;c&quot;: &quot;#1f8a5b&quot;, &quot;n&quot;: &quot;고전·대칭 암호 · ch06&quot;}, {&quot;x&quot;: 4, &quot;y&quot;: 6, &quot;z&quot;: 2, &quot;l&quot;: &quot;AES&quot;, &quot;c&quot;: &quot;#1f8a5b&quot;, &quot;n&quot;: &quot;고전·대칭 암호 · ch06 ch10&quot;}, {&quot;x&quot;: 4, &quot;y&quot;: 6, &quot;z&quot;: 2, &quot;l&quot;: &quot;키 배달 문제&quot;, &quot;c&quot;: &quot;#1f8a5b&quot;, &quot;n&quot;: &quot;고전·대칭 암호 · ch06 ch09&quot;}, {&quot;x&quot;: 5, &quot;y&quot;: 6, &quot;z&quot;: 1, &quot;l&quot;: &quot;디피·헬먼&quot;, &quot;c&quot;: &quot;#7a5bd1&quot;, &quot;n&quot;: &quot;공개키와 서명 · ch06&quot;}, {&quot;x&quot;: 5, &quot;y&quot;: 5, &quot;z&quot;: 3, &quot;l&quot;: &quot;RSA&quot;, &quot;c&quot;: &quot;#7a5bd1&quot;, &quot;n&quot;: &quot;공개키와 서명 · ch05 ch06 ch07&quot;}, {&quot;x&quot;: 5, &quot;y&quot;: 7, &quot;z&quot;: 2, &quot;l&quot;: &quot;타원곡선 암호&quot;, &quot;c&quot;: &quot;#7a5bd1&quot;, &quot;n&quot;: &quot;공개키와 서명 · ch07 ch08&quot;}, {&quot;x&quot;: 5, &quot;y&quot;: 6, &quot;z&quot;: 2, &quot;l&quot;: &quot;전자서명&quot;, &quot;c&quot;: &quot;#7a5bd1&quot;, &quot;n&quot;: &quot;공개키와 서명 · ch06 ch08&quot;}, {&quot;x&quot;: 5, &quot;y&quot;: 5, &quot;z&quot;: 1, &quot;l&quot;: &quot;난수와 키 생성 실패&quot;, &quot;c&quot;: &quot;#7a5bd1&quot;, &quot;n&quot;: &quot;공개키와 서명 · ch05&quot;}, {&quot;x&quot;: 6, &quot;y&quot;: 7, &quot;z&quot;: 1, &quot;l&quot;: &quot;격자 문제·LWE&quot;, &quot;c&quot;: &quot;#20a39e&quot;, &quot;n&quot;: &quot;격자와 양자내성 · ch07&quot;}, {&quot;x&quot;: 6, &quot;y&quot;: 7, &quot;z&quot;: 2, &quot;l&quot;: &quot;ML-KEM·ML-DSA·SLH-DSA·KpqC&quot;, &quot;c&quot;: &quot;#20a39e&quot;, &quot;n&quot;: &quot;격자와 양자내성 · ch07 ch12&quot;}, {&quot;x&quot;: 6, &quot;y&quot;: 12, &quot;z&quot;: 2, &quot;l&quot;: &quot;암호 민첩성&quot;, &quot;c&quot;: &quot;#20a39e&quot;, &quot;n&quot;: &quot;격자와 양자내성 · ch12 ch15&quot;}, {&quot;x&quot;: 6, &quot;y&quot;: 12, &quot;z&quot;: 1, &quot;l&quot;: &quot;하이브리드 키 교환&quot;, &quot;c&quot;: &quot;#20a39e&quot;, &quot;n&quot;: &quot;격자와 양자내성 · ch12&quot;}, {&quot;x&quot;: 6, &quot;y&quot;: 10, &quot;z&quot;: 1, &quot;l&quot;: &quot;모스카 부등식&quot;, &quot;c&quot;: &quot;#20a39e&quot;, &quot;n&quot;: &quot;격자와 양자내성 · ch10&quot;}, {&quot;x&quot;: 7, &quot;y&quot;: 10, &quot;z&quot;: 1, &quot;l&quot;: &quot;쇼어·그로버&quot;, &quot;c&quot;: &quot;#1d2430&quot;, &quot;n&quot;: &quot;암호 분석과 AI · ch10&quot;}, {&quot;x&quot;: 7, &quot;y&quot;: 7, &quot;z&quot;: 2, &quot;l&quot;: &quot;인수분해 기록&quot;, &quot;c&quot;: &quot;#1d2430&quot;, &quot;n&quot;: &quot;암호 분석과 AI · ch07 ch11&quot;}, {&quot;x&quot;: 7, &quot;y&quot;: 11, &quot;z&quot;: 1, &quot;l&quot;: &quot;AI 수학 탐색&quot;, &quot;c&quot;: &quot;#1d2430&quot;, &quot;n&quot;: &quot;암호 분석과 AI · ch11&quot;}, {&quot;x&quot;: 7, &quot;y&quot;: 11, &quot;z&quot;: 1, &quot;l&quot;: &quot;형식 검증&quot;, &quot;c&quot;: &quot;#1d2430&quot;, &quot;n&quot;: &quot;암호 분석과 AI · ch11&quot;}, {&quot;x&quot;: 7, &quot;y&quot;: 0, &quot;z&quot;: 2, &quot;l&quot;: &quot;루머 검증&quot;, &quot;c&quot;: &quot;#1d2430&quot;, &quot;n&quot;: &quot;암호 분석과 AI · ch00 ch11&quot;}, {&quot;x&quot;: 7, &quot;y&quot;: 10, &quot;z&quot;: 2, &quot;l&quot;: &quot;지금 훔치고 나중에 푼다&quot;, &quot;c&quot;: &quot;#1d2430&quot;, &quot;n&quot;: &quot;암호 분석과 AI · ch10 ch12&quot;}]}"></div></div>
+<h2>영역과 주제(편별 커버리지)</h2>
+<table>
+<thead>
+<tr>
+<th>영역</th>
+<th>주제</th>
+<th>노드</th>
+<th>다루는 편</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>비밀번호와 저장</td>
+<td>평문 저장</td>
+<td><code>crypt:plaintext-storage</code></td>
+<td><a href="ch01.html">1장</a></td>
+</tr>
+<tr>
+<td>비밀번호와 저장</td>
+<td>비밀번호 해싱</td>
+<td><code>crypt:password-hashing</code></td>
+<td><a href="ch01.html">1장</a></td>
+</tr>
+<tr>
+<td>비밀번호와 저장</td>
+<td>솔트</td>
+<td><code>crypt:salt</code></td>
+<td><a href="ch01.html">1장</a></td>
+</tr>
+<tr>
+<td>비밀번호와 저장</td>
+<td>페퍼(비밀 키)</td>
+<td><code>crypt:pepper</code></td>
+<td><a href="ch01.html">1장</a> <a href="ch02.html">2장</a></td>
+</tr>
+<tr>
+<td>비밀번호와 저장</td>
+<td>느린 해시·메모리 하드 함수</td>
+<td><code>crypt:slow-hash</code></td>
+<td><a href="ch01.html">1장</a></td>
+</tr>
+<tr>
+<td>비밀번호와 저장</td>
+<td>추측 공격과 사전</td>
+<td><code>crypt:guessing-dictionary</code></td>
+<td><a href="ch01.html">1장</a> <a href="ch08.html">8장</a></td>
+</tr>
+<tr>
+<td>비밀번호와 저장</td>
+<td>크리덴셜 스터핑</td>
+<td><code>crypt:credential-stuffing</code></td>
+<td><a href="ch01.html">1장</a> <a href="ch03.html">3장</a></td>
+</tr>
+<tr>
+<td>해시 함수</td>
+<td>일방향성</td>
+<td><code>crypt:one-wayness</code></td>
+<td><a href="ch01.html">1장</a></td>
+</tr>
+<tr>
+<td>해시 함수</td>
+<td>눈사태 효과</td>
+<td><code>crypt:avalanche-effect</code></td>
+<td><a href="ch01.html">1장</a> <a href="ch08.html">8장</a></td>
+</tr>
+<tr>
+<td>해시 함수</td>
+<td>충돌 저항성</td>
+<td><code>crypt:collision-resistance</code></td>
+<td><a href="ch08.html">8장</a></td>
+</tr>
+<tr>
+<td>해시 함수</td>
+<td>해시 사슬</td>
+<td><code>crypt:hash-chain</code></td>
+<td><a href="ch08.html">8장</a></td>
+</tr>
+<tr>
+<td>인증과 신원</td>
+<td>인증 세 요소</td>
+<td><code>crypt:auth-factors</code></td>
+<td><a href="ch03.html">3장</a></td>
+</tr>
+<tr>
+<td>인증과 신원</td>
+<td>OTP(TOTP·HOTP)</td>
+<td><code>crypt:totp</code></td>
+<td><a href="ch03.html">3장</a></td>
+</tr>
+<tr>
+<td>인증과 신원</td>
+<td>패스키·WebAuthn</td>
+<td><code>crypt:passkey</code></td>
+<td><a href="ch03.html">3장</a> <a href="ch15.html">종장</a></td>
+</tr>
+<tr>
+<td>인증과 신원</td>
+<td>세션과 쿠키</td>
+<td><code>crypt:session-cookie</code></td>
+<td><a href="ch03.html">3장</a></td>
+</tr>
+<tr>
+<td>인증과 신원</td>
+<td>공동인증서</td>
+<td><code>crypt:joint-certificate</code></td>
+<td><a href="ch03.html">3장</a></td>
+</tr>
+<tr>
+<td>고전·대칭 암호</td>
+<td>치환 암호와 빈도 분석</td>
+<td><code>crypt:substitution-frequency</code></td>
+<td><a href="ch06.html">6장</a></td>
+</tr>
+<tr>
+<td>고전·대칭 암호</td>
+<td>일회용 패드와 완전 비밀</td>
+<td><code>crypt:one-time-pad</code></td>
+<td><a href="ch06.html">6장</a></td>
+</tr>
+<tr>
+<td>고전·대칭 암호</td>
+<td>AES</td>
+<td><code>crypt:aes</code></td>
+<td><a href="ch06.html">6장</a> <a href="ch10.html">10장</a></td>
+</tr>
+<tr>
+<td>고전·대칭 암호</td>
+<td>키 배달 문제</td>
+<td><code>crypt:key-distribution</code></td>
+<td><a href="ch06.html">6장</a> <a href="ch09.html">9장</a></td>
+</tr>
+<tr>
+<td>공개키와 서명</td>
+<td>디피·헬먼</td>
+<td><code>crypt:diffie-hellman</code></td>
+<td><a href="ch06.html">6장</a></td>
+</tr>
+<tr>
+<td>공개키와 서명</td>
+<td>RSA</td>
+<td><code>crypt:rsa</code></td>
+<td><a href="ch05.html">5장</a> <a href="ch06.html">6장</a> <a href="ch07.html">7장</a></td>
+</tr>
+<tr>
+<td>공개키와 서명</td>
+<td>타원곡선 암호</td>
+<td><code>crypt:elliptic-curve</code></td>
+<td><a href="ch07.html">7장</a> <a href="ch08.html">8장</a></td>
+</tr>
+<tr>
+<td>공개키와 서명</td>
+<td>전자서명</td>
+<td><code>crypt:digital-signatures</code></td>
+<td><a href="ch06.html">6장</a> <a href="ch08.html">8장</a></td>
+</tr>
+<tr>
+<td>공개키와 서명</td>
+<td>난수와 키 생성 실패</td>
+<td><code>crypt:key-generation</code></td>
+<td><a href="ch05.html">5장</a></td>
+</tr>
+<tr>
+<td>격자와 양자내성</td>
+<td>격자 문제·LWE</td>
+<td><code>crypt:lattice-lwe</code></td>
+<td><a href="ch07.html">7장</a></td>
+</tr>
+<tr>
+<td>격자와 양자내성</td>
+<td>ML-KEM·ML-DSA·SLH-DSA·KpqC</td>
+<td><code>crypt:pqc-standards</code></td>
+<td><a href="ch07.html">7장</a> <a href="ch12.html">12장</a></td>
+</tr>
+<tr>
+<td>격자와 양자내성</td>
+<td>암호 민첩성</td>
+<td><code>crypt:crypto-agility</code></td>
+<td><a href="ch12.html">12장</a> <a href="ch15.html">종장</a></td>
+</tr>
+<tr>
+<td>격자와 양자내성</td>
+<td>하이브리드 키 교환</td>
+<td><code>crypt:hybrid-kex</code></td>
+<td><a href="ch12.html">12장</a></td>
+</tr>
+<tr>
+<td>격자와 양자내성</td>
+<td>모스카 부등식</td>
+<td><code>crypt:mosca-inequality</code></td>
+<td><a href="ch10.html">10장</a></td>
+</tr>
+<tr>
+<td>암호 분석과 AI</td>
+<td>쇼어·그로버</td>
+<td><code>crypt:shor-grover</code></td>
+<td><a href="ch10.html">10장</a></td>
+</tr>
+<tr>
+<td>암호 분석과 AI</td>
+<td>인수분해 기록</td>
+<td><code>crypt:factoring-records</code></td>
+<td><a href="ch07.html">7장</a> <a href="ch11.html">11장</a></td>
+</tr>
+<tr>
+<td>암호 분석과 AI</td>
+<td>AI 수학 탐색</td>
+<td><code>crypt:ai-cryptanalysis</code></td>
+<td><a href="ch11.html">11장</a></td>
+</tr>
+<tr>
+<td>암호 분석과 AI</td>
+<td>형식 검증</td>
+<td><code>crypt:formal-verification</code></td>
+<td><a href="ch11.html">11장</a></td>
+</tr>
+<tr>
+<td>암호 분석과 AI</td>
+<td>루머 검증</td>
+<td><code>crypt:rumor-verification</code></td>
+<td><a href="ch00.html">서장</a> <a href="ch11.html">11장</a></td>
+</tr>
+<tr>
+<td>암호 분석과 AI</td>
+<td>지금 훔치고 나중에 푼다</td>
+<td><code>crypt:hndl</code></td>
+<td><a href="ch10.html">10장</a> <a href="ch12.html">12장</a></td>
+</tr>
+</tbody>
+</table>
+<h2>다리 간선(다른 분야와 잇기)</h2>
+<table>
+<thead>
+<tr>
+<th>출발</th>
+<th>관계</th>
+<th>도착</th>
+<th>이유</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>math:primes</code></td>
+<td>prerequisiteOf</td>
+<td><code>crypt:rsa</code></td>
+<td>소수 → RSA</td>
+</tr>
+<tr>
+<td><code>econ:scarcity</code></td>
+<td>analogyOf</td>
+<td><code>crypt:key-space</code></td>
+<td>희소재의 풍부한 공급 = 키 공간</td>
+</tr>
+<tr>
+<td><code>stats:bayes-theorem</code></td>
+<td>prerequisiteOf</td>
+<td><code>crime:reidentification</code></td>
+<td>조각 정보로 특정</td>
+</tr>
+<tr>
+<td><code>crypt:pqc-standards</code></td>
+<td>equivalentTo</td>
+<td><code>crime:post-quantum-risk</code></td>
+<td>같은 지식, 다른 분야</td>
+</tr>
+<tr>
+<td><code>crypt:digital-signatures</code></td>
+<td>prerequisiteOf</td>
+<td><code>fin:bitcoin</code></td>
+<td>서명 → 비트코인 소유</td>
+</tr>
+<tr>
+<td><code>crypt:password-hashing</code></td>
+<td>relatedTo</td>
+<td><code>crime:expected-utility-crime</code></td>
+<td>느린 해시가 공격 비용 c를 올림</td>
+</tr>
+<tr>
+<td><code>geom:continuity-topology</code></td>
+<td>analogyOf</td>
+<td><code>crypt:avalanche-effect</code></td>
+<td>일부러 연속이 아닌 함수</td>
+</tr>
+<tr>
+<td><code>econ:transaction-costs</code></td>
+<td>relatedTo</td>
+<td><code>fin:blockchain-consensus</code></td>
+<td>탈중앙화 업그레이드 비용(거래비용 노드 신규)</td>
+</tr>
+</tbody>
+</table>
+<h2>편별로 다시 쓰는 기존 노드</h2>
+<table>
+<thead>
+<tr>
+<th>편</th>
+<th>다시 쓰는 노드</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1장</td>
+<td><code>crime:expected-utility-crime</code> · <code>geom:coordinates</code> · <code>geom:continuity-topology</code></td>
+</tr>
+<tr>
+<td>2장</td>
+<td><code>crime:reidentification</code> · <code>econ:information-asymmetry</code> · <code>crime:area/crime-games</code></td>
+</tr>
+<tr>
+<td>3장</td>
+<td><code>crime:identity-verification</code> · <code>crime:synthetic-identity</code></td>
+</tr>
+<tr>
+<td>4장</td>
+<td><code>crime:reidentification</code> · <code>crime:synthetic-identity</code> · <code>stats:bayes-theorem</code> · <code>math:graph-theory</code></td>
+</tr>
+<tr>
+<td>5장</td>
+<td><code>math:primes</code> · <code>math:riemann-hypothesis</code> · <code>math:area/math-number-theory</code> · <code>econ:scarcity</code></td>
+</tr>
+<tr>
+<td>6장</td>
+<td><code>math:groups</code> · <code>math:area/math-number-theory</code></td>
+</tr>
+<tr>
+<td>7장</td>
+<td><code>math:complex-numbers</code> · <code>math:vector-spaces</code> · <code>geom:vectors-geometry</code> · <code>geom:topological-space</code></td>
+</tr>
+<tr>
+<td>8장</td>
+<td><code>fin:bitcoin</code> · <code>fin:blockchain-consensus</code></td>
+</tr>
+<tr>
+<td>9장</td>
+<td><code>fin:blockchain-consensus</code> · <code>crime:crypto-theft</code> · <code>econ:institutions</code> · <code>econ:information-asymmetry</code></td>
+</tr>
+<tr>
+<td>10~11장</td>
+<td><code>crime:post-quantum-risk</code> · <code>stats:bayes-theorem</code></td>
+</tr>
+<tr>
+<td>13장</td>
+<td><code>crime:expected-utility-crime</code> · <code>crime:crime-as-a-service</code></td>
+</tr>
+<tr>
+<td>14장</td>
+<td><code>fin:crypto-market-efficiency</code> · <code>crime:post-quantum-risk</code></td>
+</tr>
+</tbody>
+</table>
+<h2>새로 제안하는 다른 분야 노드</h2>
+<ul>
+<li><code>econ:transaction-costs</code> — 경제 뼈대에 제도 노드만 있고 거래비용 노드가 없다. 4·6·9·13장이 쓴다.</li>
+<li><code>econ:narrative-economics</code> — 서장·14장.</li>
+<li><code>stats:k-anonymity</code> — 2장.</li>
+</ul>
+<p class="mute">반영 방법: 분야 팩과 뼈대 파일을 확정한 뒤 연구실 스킬 저장소(ahnboat_lab_explainer)에 따로 반영합니다. 이 저장소의 파일은 초안입니다.</p><footer class="foot">글 · 안상선 ((주)M-Robo 대표) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a> · v0.3 (웹 연재 초판, 2026-12-04)<br>『자물쇠와 열쇠』 웹 연재본입니다. 원본은 책 원고 하나이고, 웹 편은 그 원고에 대화·실험·지식 색인을 덧입혀 만듭니다. '모의값'·'모형'으로 표시한 수치는 설명용 가상의 값이며 실제 통계가 아닙니다. X1~X3는 실제 범죄자가 아니라 역할을 맡은 대역입니다. 공격은 '왜 통하는가'까지만 다루고 절차는 쓰지 않습니다. 실험 입력값은 서버로 보내지 않습니다. · <a href="references.html">참고문헌</a> · <a href="data.html">모의 데이터</a> · <a href="https://adminmrobo.github.io/ai_crime_lab/">자매 시리즈: AI 범죄 연구실</a><br>본문 © 2026 안상선, <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.ko">CC BY-NC 4.0</a></footer></main></div><script src="assets/lk.js"></script></body></html>

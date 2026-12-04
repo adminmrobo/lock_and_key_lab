@@ -1,0 +1,418 @@
+{
+ "domain": "crypt",
+ "name": "암호학",
+ "status_rule": "처음에는 known(책 원고 기준), 리포트로 확인되면 verified 표시",
+ "version": "0.1 (2026-12-04 초안)",
+ "areas": [
+  {
+   "id": "crypt:area/passwords",
+   "name": "비밀번호와 저장",
+   "topics": [
+    {
+     "id": "crypt:plaintext-storage",
+     "name": "평문 저장",
+     "chapters": [
+      "ch01"
+     ],
+     "status": "known"
+    },
+    {
+     "id": "crypt:password-hashing",
+     "name": "비밀번호 해싱",
+     "chapters": [
+      "ch01"
+     ],
+     "status": "known"
+    },
+    {
+     "id": "crypt:salt",
+     "name": "솔트",
+     "chapters": [
+      "ch01"
+     ],
+     "status": "known"
+    },
+    {
+     "id": "crypt:pepper",
+     "name": "페퍼(비밀 키)",
+     "chapters": [
+      "ch01",
+      "ch02"
+     ],
+     "status": "known"
+    },
+    {
+     "id": "crypt:slow-hash",
+     "name": "느린 해시·메모리 하드 함수",
+     "chapters": [
+      "ch01"
+     ],
+     "status": "known"
+    },
+    {
+     "id": "crypt:guessing-dictionary",
+     "name": "추측 공격과 사전",
+     "chapters": [
+      "ch01",
+      "ch08"
+     ],
+     "status": "known"
+    },
+    {
+     "id": "crypt:credential-stuffing",
+     "name": "크리덴셜 스터핑",
+     "chapters": [
+      "ch01",
+      "ch03"
+     ],
+     "status": "known"
+    }
+   ]
+  },
+  {
+   "id": "crypt:area/hash",
+   "name": "해시 함수",
+   "topics": [
+    {
+     "id": "crypt:one-wayness",
+     "name": "일방향성",
+     "chapters": [
+      "ch01"
+     ],
+     "status": "known"
+    },
+    {
+     "id": "crypt:avalanche-effect",
+     "name": "눈사태 효과",
+     "chapters": [
+      "ch01",
+      "ch08"
+     ],
+     "status": "known"
+    },
+    {
+     "id": "crypt:collision-resistance",
+     "name": "충돌 저항성",
+     "chapters": [
+      "ch08"
+     ],
+     "status": "known"
+    },
+    {
+     "id": "crypt:hash-chain",
+     "name": "해시 사슬",
+     "chapters": [
+      "ch08"
+     ],
+     "status": "known"
+    }
+   ]
+  },
+  {
+   "id": "crypt:area/authentication",
+   "name": "인증과 신원",
+   "topics": [
+    {
+     "id": "crypt:auth-factors",
+     "name": "인증 세 요소",
+     "chapters": [
+      "ch03"
+     ],
+     "status": "known"
+    },
+    {
+     "id": "crypt:totp",
+     "name": "OTP(TOTP·HOTP)",
+     "chapters": [
+      "ch03"
+     ],
+     "status": "known"
+    },
+    {
+     "id": "crypt:passkey",
+     "name": "패스키·WebAuthn",
+     "chapters": [
+      "ch03",
+      "ch15"
+     ],
+     "status": "known"
+    },
+    {
+     "id": "crypt:session-cookie",
+     "name": "세션과 쿠키",
+     "chapters": [
+      "ch03"
+     ],
+     "status": "known"
+    },
+    {
+     "id": "crypt:joint-certificate",
+     "name": "공동인증서",
+     "chapters": [
+      "ch03"
+     ],
+     "status": "known"
+    }
+   ]
+  },
+  {
+   "id": "crypt:area/symmetric",
+   "name": "고전·대칭 암호",
+   "topics": [
+    {
+     "id": "crypt:substitution-frequency",
+     "name": "치환 암호와 빈도 분석",
+     "chapters": [
+      "ch06"
+     ],
+     "status": "known"
+    },
+    {
+     "id": "crypt:one-time-pad",
+     "name": "일회용 패드와 완전 비밀",
+     "chapters": [
+      "ch06"
+     ],
+     "status": "known"
+    },
+    {
+     "id": "crypt:aes",
+     "name": "AES",
+     "chapters": [
+      "ch06",
+      "ch10"
+     ],
+     "status": "known"
+    },
+    {
+     "id": "crypt:key-distribution",
+     "name": "키 배달 문제",
+     "chapters": [
+      "ch06",
+      "ch09"
+     ],
+     "status": "known"
+    }
+   ]
+  },
+  {
+   "id": "crypt:area/public-key",
+   "name": "공개키와 서명",
+   "topics": [
+    {
+     "id": "crypt:diffie-hellman",
+     "name": "디피·헬먼",
+     "chapters": [
+      "ch06"
+     ],
+     "status": "known"
+    },
+    {
+     "id": "crypt:rsa",
+     "name": "RSA",
+     "chapters": [
+      "ch05",
+      "ch06",
+      "ch07"
+     ],
+     "status": "known"
+    },
+    {
+     "id": "crypt:elliptic-curve",
+     "name": "타원곡선 암호",
+     "chapters": [
+      "ch07",
+      "ch08"
+     ],
+     "status": "known"
+    },
+    {
+     "id": "crypt:digital-signatures",
+     "name": "전자서명",
+     "chapters": [
+      "ch06",
+      "ch08"
+     ],
+     "status": "known"
+    },
+    {
+     "id": "crypt:key-generation",
+     "name": "난수와 키 생성 실패",
+     "chapters": [
+      "ch05"
+     ],
+     "status": "known"
+    }
+   ]
+  },
+  {
+   "id": "crypt:area/lattice-pqc",
+   "name": "격자와 양자내성",
+   "topics": [
+    {
+     "id": "crypt:lattice-lwe",
+     "name": "격자 문제·LWE",
+     "chapters": [
+      "ch07"
+     ],
+     "status": "known"
+    },
+    {
+     "id": "crypt:pqc-standards",
+     "name": "ML-KEM·ML-DSA·SLH-DSA·KpqC",
+     "chapters": [
+      "ch07",
+      "ch12"
+     ],
+     "status": "known"
+    },
+    {
+     "id": "crypt:crypto-agility",
+     "name": "암호 민첩성",
+     "chapters": [
+      "ch12",
+      "ch15"
+     ],
+     "status": "known"
+    },
+    {
+     "id": "crypt:hybrid-kex",
+     "name": "하이브리드 키 교환",
+     "chapters": [
+      "ch12"
+     ],
+     "status": "known"
+    },
+    {
+     "id": "crypt:mosca-inequality",
+     "name": "모스카 부등식",
+     "chapters": [
+      "ch10"
+     ],
+     "status": "known"
+    }
+   ]
+  },
+  {
+   "id": "crypt:area/cryptanalysis-ai",
+   "name": "암호 분석과 AI",
+   "topics": [
+    {
+     "id": "crypt:shor-grover",
+     "name": "쇼어·그로버",
+     "chapters": [
+      "ch10"
+     ],
+     "status": "known"
+    },
+    {
+     "id": "crypt:factoring-records",
+     "name": "인수분해 기록",
+     "chapters": [
+      "ch07",
+      "ch11"
+     ],
+     "status": "known"
+    },
+    {
+     "id": "crypt:ai-cryptanalysis",
+     "name": "AI 수학 탐색",
+     "chapters": [
+      "ch11"
+     ],
+     "status": "known"
+    },
+    {
+     "id": "crypt:formal-verification",
+     "name": "형식 검증",
+     "chapters": [
+      "ch11"
+     ],
+     "status": "known"
+    },
+    {
+     "id": "crypt:rumor-verification",
+     "name": "루머 검증",
+     "chapters": [
+      "ch00",
+      "ch11"
+     ],
+     "status": "known"
+    },
+    {
+     "id": "crypt:hndl",
+     "name": "지금 훔치고 나중에 푼다",
+     "chapters": [
+      "ch10",
+      "ch12"
+     ],
+     "status": "known"
+    }
+   ]
+  }
+ ],
+ "bridges": [
+  {
+   "from": "math:primes",
+   "rel": "prerequisiteOf",
+   "to": "crypt:rsa",
+   "why": "소수 → RSA"
+  },
+  {
+   "from": "econ:scarcity",
+   "rel": "analogyOf",
+   "to": "crypt:key-space",
+   "why": "희소재의 풍부한 공급 = 키 공간"
+  },
+  {
+   "from": "stats:bayes-theorem",
+   "rel": "prerequisiteOf",
+   "to": "crime:reidentification",
+   "why": "조각 정보로 특정"
+  },
+  {
+   "from": "crypt:pqc-standards",
+   "rel": "equivalentTo",
+   "to": "crime:post-quantum-risk",
+   "why": "같은 지식, 다른 분야"
+  },
+  {
+   "from": "crypt:digital-signatures",
+   "rel": "prerequisiteOf",
+   "to": "fin:bitcoin",
+   "why": "서명 → 비트코인 소유"
+  },
+  {
+   "from": "crypt:password-hashing",
+   "rel": "relatedTo",
+   "to": "crime:expected-utility-crime",
+   "why": "느린 해시가 공격 비용 c를 올림"
+  },
+  {
+   "from": "geom:continuity-topology",
+   "rel": "analogyOf",
+   "to": "crypt:avalanche-effect",
+   "why": "일부러 연속이 아닌 함수"
+  },
+  {
+   "from": "econ:transaction-costs",
+   "rel": "relatedTo",
+   "to": "fin:blockchain-consensus",
+   "why": "탈중앙화 업그레이드 비용(거래비용 노드 신규)"
+  }
+ ],
+ "new_nodes_elsewhere": [
+  {
+   "id": "econ:transaction-costs",
+   "why": "코스·윌리엄슨을 쓰는 4·6·9·13장"
+  },
+  {
+   "id": "econ:narrative-economics",
+   "why": "서장·14장"
+  },
+  {
+   "id": "stats:k-anonymity",
+   "why": "2장"
+  }
+ ]
+}

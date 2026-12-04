@@ -1,0 +1,193 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>종장 자물쇠는 바뀌어도 열쇠는 사람이 쥔다 · 자물쇠와 열쇠 연구실</title><meta name="description" content="암호가 바뀌는 시대에 개인·조직·사회는 각각 무엇을 쥐고 있어야 하는가?">
+<meta property="og:title" content="종장 자물쇠는 바뀌어도 열쇠는 사람이 쥔다 · 자물쇠와 열쇠 연구실"><meta property="og:description" content="암호가 바뀌는 시대에 개인·조직·사회는 각각 무엇을 쥐고 있어야 하는가?">
+<meta property="og:image" content="https://adminmrobo.github.io/lock_and_key_lab/assets/lineup.webp"><meta property="og:url" content="https://adminmrobo.github.io/lock_and_key_lab/ch15.html"><meta property="og:type" content="article">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="assets/lab.css"><link rel="stylesheet" href="assets/lk.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "종장 자물쇠는 바뀌어도 열쇠는 사람이 쥔다", "description": "**자물쇠(알고리즘)는 계속 바뀐다.** 해시 → 공개키 → 양자내성암호, 그리고 그다음도 있다.", "inLanguage": "ko", "isPartOf": {"@type": "CreativeWorkSeries", "name": "자물쇠와 열쇠 연구실", "url": "https://adminmrobo.github.io/lock_and_key_lab/"}, "author": {"@type": "Person", "name": "안상선", "url": "https://adminmrobo.github.io/who_am_i/who_am_i.html"}, "dateModified": "2026-12-04", "teaches": ["자물쇠", "열쇠", "민첩성", "확인 절차", "네 가지 도구"], "educationalLevel": "입문", "url": "https://adminmrobo.github.io/lock_and_key_lab/ch15.html", "about": ["crypt:crypto-agility", "crypt:passkey", "crime:expected-utility-crime", "crime:area/위험 전망", "econ:scarcity"], "license": "https://creativecommons.org/licenses/by-nc/4.0/"}</script></head><body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top"><a class="brand" href="index.html">🔐 자물쇠와 열쇠 연구실</a>
+<a href="index.html#chapters">목차</a><a href="practice/index.html">실전 연습장</a><a href="signals.html">위험 지표 현황판</a><a href="reports/index.html">리포트 검증</a><a href="ontology.html">온톨로지 지도</a><a href="glossary.html">용어 사전</a><a href="workbook.html">통합 작업본</a><a href="references.html">참고문헌</a><a href="data.html">모의 데이터</a></header><div class="wrap"><nav class="toc" aria-label="이 페이지 목차"><b>종장</b><a href='#three'>처음 오신 분께</a><a href='#cast'>등장인물</a><a href='#why'>왜 이 주제인가</a><a href="#s1">단계 1 · 자물쇠는 바뀐다</a><a href="#s2">단계 2 · 열쇠는 사람이 쥔다</a><a href="#s3">단계 3 · 네 가지 도구 다시 보기</a><a href="#s4">단계 4 · 역할별 할 일</a><a href="#s5">단계 5 · 나의 열쇠 점검표</a><a href="#s6">단계 6 · 남은 질문</a><a href="#duel">대결 · 양자내성암호로 바꾸면 끝이다</a><a href="#outro">아웃트로 · 연구실 불을 끄며</a><a href='#wrap'>정리</a><a href='#kg'>지식 색인</a><a href='#src'>출처</a><a href='#export'>꾸러미</a></nav><main id="main"><section class="hero"><div><div class="no">종장 <span class="lb" style="background:#1d2430">종합</span></div><h1>자물쇠는 바뀌어도 열쇠는 사람이 쥔다</h1><p class="sub">암호가 바뀌는 시대에 개인·조직·사회는 각각 무엇을 쥐고 있어야 하는가?</p><div class="meta">위험 층: 세 층 전체 · 분석 도구: 네 가지 도구 다시 보기<br>진행: 전원 · 앵커: 연구실: 마무리 회의 · 기준일 2026-12-04</div></div><figure class="cvf"><img class="cover" src="assets/lineup.webp" alt="박사·하루·시아·모아가 열쇠 꾸러미를 나눠 들고, 주판봇과 초파리 연구원이 지켜보며, 뒤편 창밖으로 X1~X3 실루엣이 돌아서는 픽셀아트 장면" width="1600" height="900"><figcaption class="mute">임시 표지(단체 그림). 이 편 장면 그림은 <a href="images/PROMPTS.md">그림 지시문</a>으로 제작 중입니다.</figcaption></figure></section><div class="nums" aria-label="숫자 요약"><div class="num"><b>16편</b><span>서장부터 종장까지</span><small>이 시리즈</small></div><div class="num"><b>4가지</b><span>공간좌표 · 거래비용·희소성 · 베이지안 · 위상</span><small>이 시리즈의 도구</small></div><div class="num"><b>0건</b><span>IC3 2025에서 “암호 해독”으로 분류된 피해 항목</span><small>13장</small></div><div class="num"><b>2029·2030·2031·2035</b><span>기업·미국 키 교환·서명·NIST 금지</span><small>12장</small></div><div class="num"><b>10문항</b><span>나의 열쇠 점검표</span><small>이 편의 실습</small></div></div><section class="three" id="three"><h2>처음 오신 분께 — 이 편을 3줄로</h2><ol><li><strong>자물쇠(알고리즘)는 계속 바뀐다.</strong> 해시 → 공개키 → 양자내성암호, 그리고 그다음도 있다.</li><li>피해의 대부분은 자물쇠가 아니라 <strong>열쇠(비밀번호·키·확인 절차·사람의 판단)</strong>에서 나왔다.</li><li>그래서 바뀌는 것을 따라가는 습관(<strong>민첩성</strong>)과 바뀌지 않는 것을 지키는 습관(<strong>확인 절차</strong>)을 함께 가져야 한다.</li></ol><p class="note">수식과 코드는 몰라도 됩니다. 모르는 낱말은 아래 “새 낱말”을 펼치거나 <a href="glossary.html">용어 사전</a>에서 찾아보세요.</p><details><summary>이 편의 새 낱말 5개</summary><ul><li><b>자물쇠</b> — 알고리즘(해시·공개키·양자내성암호) — 전문가가 바꾼다</li><li><b>열쇠</b> — 비밀번호·개인키·확인 절차·사람의 판단 — 사람이 쥔다</li><li><b>민첩성</b> — 바뀌는 자물쇠를 따라갈 수 있게 설계하는 습관</li><li><b>확인 절차</b> — 돈과 열쇠를 옮기기 전 끊고 다시 확인하는 습관</li><li><b>네 가지 도구</b> — 공간좌표 · 거래비용·희소성 · 베이지안 · 위상</li></ul></details></section><h2 id="cast" style="margin-top:30px">등장인물</h2><div class="cast"><figure><img src="assets/chars/doctor/E07.webp" alt="박사" loading="lazy" width="72" height="72"><b>박사</b><span>해설·판정</span></figure><figure><img src="assets/chars/haru/E10.webp" alt="조수 하루" loading="lazy" width="72" height="72"><b>조수 하루</b><span>방어 설계</span></figure><figure><img src="assets/chars/sia/E09.webp" alt="인턴 시아" loading="lazy" width="72" height="72"><b>인턴 시아</b><span>현장 사례</span></figure><figure><img src="assets/chars/moa/E07.webp" alt="인턴 모아" loading="lazy" width="72" height="72"><b>인턴 모아</b><span>제도·법·마감</span></figure><figure><img src="assets/chars/jupanbot/E16.webp" alt="주판봇" loading="lazy" width="72" height="72"><b>주판봇</b><span>방어 쪽 계산</span></figure><figure><img src="assets/chars/fruitfly/E09.webp" alt="초파리 연구원" loading="lazy" width="72" height="72"><b>초파리 연구원</b><span>공격 쪽 분석(원리까지만)</span></figure><figure><img src="assets/chars/x1/E13.webp" alt="X1" loading="lazy" width="72" height="72"><b>X1</b><span>대역 · 사기·사칭</span></figure><figure><img src="assets/chars/x2/E13.webp" alt="X2" loading="lazy" width="72" height="72"><b>X2</b><span>대역 · 자동화 공격</span></figure><figure><img src="assets/chars/x3/E13.webp" alt="X3" loading="lazy" width="72" height="72"><b>X3</b><span>대역 · 정보 브로커·세탁</span></figure></div><p class="mute">X1~X3는 실제 범죄자가 아니라 역할을 맡은 대역입니다. 대역은 공격의 “계산”과 “동기”만 말하고 절차는 말하지 않습니다.</p><section class="why" id="why"><h2>왜 이 주제인가</h2>
+<div class="say left"><img src="assets/chars/doctor/E07.webp" alt="박사" loading="lazy" width="58" height="58"><div class="bub"><div class="who">박사<span>해설·판정</span></div><div class="txt">오늘은 마무리 회의예요. 새 사실은 넣지 않고, 열여섯 편에서 확인한 숫자만 다시 써요.</div></div></div>
+<div class="say left"><img src="assets/chars/haru/E01.webp" alt="조수 하루" loading="lazy" width="58" height="58"><div class="bub"><div class="who">조수 하루<span>방어 설계</span></div><div class="txt">비밀번호 저장에서 시작해서 양자내성암호 마감까지 왔어요.</div></div></div>
+<div class="say right x"><img src="assets/chars/x1/E13.webp" alt="X1" loading="lazy" width="58" height="58"><div class="bub"><div class="who">X1<span>대역 · 사기·사칭</span></div><div class="txt">그사이 나는 한 번도 자물쇠를 깨지 않았다.</div></div></div>
+<div class="say left"><img src="assets/chars/doctor/E10.webp" alt="박사" loading="lazy" width="58" height="58"><div class="bub"><div class="who">박사<span>해설·판정</span></div><div class="txt">그게 이 시리즈의 결론이에요. 순서는 자물쇠의 변천 → 피해는 어디서 → 역할별 할 일 → 나의 열쇠 점검표 → 책 지도 → 남은 질문.</div></div></div>
+</section><section class="big"><h3>큰 그림 — 지금 어디쯤인가</h3><div class="bigrow"><div><small>앞에서</small>14장: 세 층과 증폭 고리, 시나리오와 지표</div><div class="now"><small>이 편</small>열여섯 편을 한 장에 — 개인·조직·사회가 쥘 열쇠</div><div><small>다음에</small>실전 연습장과 위험 지표 현황판으로 계속</div></div><p class="mute">여기서 한 번 멈춰도 괜찮아요. 위험의 세 층(1차 기술 · 2차 신원과 관문 · 3차 제도와 시장)은 <a href="index.html#layers">허브의 표</a>에 있습니다.</p></section><section class="step" id="s1"><div class="lab">단계 1</div><h2>① 자물쇠는 바뀐다</h2><span class="tag">연표</span><table>
+<thead>
+<tr>
+<th>시기</th>
+<th>자물쇠</th>
+<th>무엇이 바꿨나</th>
+<th>편</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1979</td>
+<td>평문 → 해시 + 12비트 솔트</td>
+<td>유닉스의 사전 공격</td>
+<td>1장</td>
+</tr>
+<tr>
+<td>1976~1978</td>
+<td>대칭키 → 공개키(디피·헬먼, RSA)</td>
+<td>키 배달의 거래비용</td>
+<td>6장</td>
+</tr>
+<tr>
+<td>1985~</td>
+<td>RSA → 타원곡선(작은 키)</td>
+<td>크기·속도</td>
+<td>7장</td>
+</tr>
+<tr>
+<td>1999~2021</td>
+<td>빠른 해시 → 느린 해시(bcrypt·Argon2)</td>
+<td>GPU의 속도</td>
+<td>1장</td>
+</tr>
+<tr>
+<td>2024~2035</td>
+<td>공개키 → 양자내성암호(ML-KEM·ML-DSA·SLH-DSA, KpqC)</td>
+<td>쇼어와 큐비트 추정</td>
+<td>10·12장</td>
+</tr>
+<tr>
+<td>그다음</td>
+<td>?</td>
+<td>11월 격자 결과가 보여 주듯 새 자물쇠도 영원하지 않다</td>
+<td>11장</td>
+</tr>
+</tbody>
+</table>
+<div class="say left"><img src="assets/chars/moa/E07.webp" alt="인턴 모아" loading="lazy" width="58" height="58"><div class="bub"><div class="who">인턴 모아<span>제도·법·마감</span></div><div class="txt">자물쇠는 전문가와 표준기관이 바꿔요. 그래서 바꿀 수 있게 설계하는 <strong>민첩성</strong>이 필요해요(12장).</div></div></div>
+<div class="quiz" data-a="2"><div class="q">확인 퀴즈 · 이 시리즈가 말하는 “민첩성”이 필요한 이유는?</div><button type="button">① 자물쇠가 더 이상 바뀌지 않아서</button><button type="button">② 사람이 열쇠를 쥐지 않아서</button><button type="button">③ 새 자물쇠도 영원하지 않아 또 바꿔야 할 수 있어서</button><div class="ex" hidden><b></b>11월 격자 결과처럼 새 자물쇠에도 이론적 공격이 나온다.</div></div></section><section class="step" id="s2"><div class="lab">단계 2</div><h2>② 열쇠는 사람이 쥔다</h2><span class="tag">13장 다시 보기</span><div class="say left"><img src="assets/chars/jupanbot/E16.webp" alt="주판봇" loading="lazy" width="58" height="58"><div class="bub"><div class="who">주판봇<span>방어 쪽 계산</span></div><div class="txt">2025년 미국 신고 피해 약 208.8억 달러 가운데 <strong>암호 해독으로 분류된 항목은 없었어요.</strong> 큰 몫은 투자 사기와 사칭이었어요(13장).</div></div></div>
+<div class="say left"><img src="assets/chars/doctor/E10.webp" alt="박사" loading="lazy" width="58" height="58"><div class="bub"><div class="who">박사<span>해설·판정</span></div><div class="txt">자물쇠를 깨는 일보다 <strong>열쇠를 넘겨받는 일이 훨씬 싸기</strong> 때문이에요. 1장의 재사용, 3장의 쿠키와 계정 복구, 4장의 조각난 나, 8장의 브레인 월렛, 9장의 바이비트 화면, 13장의 사칭 문자. 모두 열쇠 쪽이었어요.</div></div></div>
+<aside class="box analogy" style="background:#fffaf0;border-color:#c98318"><div class="bt" style="color:#c98318">사실과 비유<span class="stamp">도식</span></div><p>“열쇠는 사람이 쥔다”는 비유입니다. 실제로 키는 기계가 생성·보관하는 경우가 많지만, <strong>키를 쓸 권한을 누구에게 언제 넘길지는 사람이 정한 절차가 정합니다.</strong></p></aside>
+<div class="quiz" data-a="0"><div class="q">확인 퀴즈 · IC3 2025 통계에서 “암호 해독” 피해 항목이 없다는 사실이 뜻하는 것은?</div><button type="button">① 범죄자는 자물쇠를 깨기보다 열쇠를 넘겨받는 싼 길을 고른다</button><button type="button">② 암호화폐 피해가 없었다</button><button type="button">③ 통계가 틀렸다</button><div class="ex" hidden><b></b>베커 모형으로 보면 사기·사칭의 비용이 해독보다 훨씬 싸다.</div></div></section><section class="step" id="s3"><div class="lab">단계 3</div><h2>③ 네 가지 도구 다시 보기</h2><span class="tag">개념 정리</span><table>
+<thead>
+<tr>
+<th>도구</th>
+<th>이 시리즈에서 쓴 곳</th>
+<th>한 줄 정리</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>공간좌표</td>
+<td>1장 솔트 산점도, 4장 속성 공간, 7장 격자</td>
+<td>열쇠는 거대한 공간 속 한 점이고, 공격은 그 공간을 좁히는 일이다</td>
+</tr>
+<tr>
+<td>거래비용·희소성</td>
+<td>1장 느린 해시, 5장 소수, 6장 키 배달, 9장 수수료, 13장 베커 모형</td>
+<td>방어는 공격 비용을 올리는 일이고, 범죄자는 가장 싼 길을 고른다</td>
+</tr>
+<tr>
+<td>베이지안</td>
+<td>서장 루머, 4장 신원 추론, 11장 검증 네 단계, 14장 시나리오</td>
+<td>새 소식 하나로 판단을 뒤집지 말고 조금씩 고친다</td>
+</tr>
+<tr>
+<td>위상수학</td>
+<td>1·8장 해시의 불연속, 7장 토러스, 14장 고리(비유)</td>
+<td>무엇이 무엇과 이어져 있는지가 약한 곳을 정한다</td>
+</tr>
+</tbody>
+</table>
+<div class="say left"><img src="assets/chars/fruitfly/E09.webp" alt="초파리 연구원" loading="lazy" width="58" height="58"><div class="bub"><div class="who">초파리 연구원<span>공격 쪽 분석(원리까지만)</span></div><div class="txt">원고 개요에선 도구별 편 번호가 조금 달랐는데, 웹 연재 편 구성에 맞춰 고쳤어.</div></div></div>
+<div class="panel"><h4>3D 책 지도: 위험 층 × 도구 × 독자 역할 — 점을 눌러 보기</h4><div data-w="scatter3d" data-c="{&quot;axes&quot;: [&quot;위험 층(1~3)&quot;, &quot;도구(1좌표 2비용 3베이즈 4위상)&quot;, &quot;독자 역할(1개인 2조직 3사회)&quot;], &quot;range&quot;: [[0.5, 3.5], [0.5, 4.5], [0.5, 3.5]], &quot;pts&quot;: [{&quot;x&quot;: 3, &quot;y&quot;: 3, &quot;z&quot;: 3, &quot;l&quot;: &quot;서장&quot;, &quot;c&quot;: &quot;#c98318&quot;, &quot;n&quot;: &quot;“암호”의 세 얼굴&quot;}, {&quot;x&quot;: 2, &quot;y&quot;: 2, &quot;z&quot;: 1, &quot;l&quot;: &quot;1장&quot;, &quot;c&quot;: &quot;#d6453d&quot;, &quot;n&quot;: &quot;비밀번호 저장&quot;}, {&quot;x&quot;: 2, &quot;y&quot;: 2, &quot;z&quot;: 2, &quot;l&quot;: &quot;2장&quot;, &quot;c&quot;: &quot;#d6453d&quot;, &quot;n&quot;: &quot;조직&quot;}, {&quot;x&quot;: 2, &quot;y&quot;: 2, &quot;z&quot;: 1.2, &quot;l&quot;: &quot;3장&quot;, &quot;c&quot;: &quot;#d6453d&quot;, &quot;n&quot;: &quot;본인 확인&quot;}, {&quot;x&quot;: 2.2, &quot;y&quot;: 3, &quot;z&quot;: 1, &quot;l&quot;: &quot;4장&quot;, &quot;c&quot;: &quot;#d6453d&quot;, &quot;n&quot;: &quot;조각난 나&quot;}, {&quot;x&quot;: 1, &quot;y&quot;: 2, &quot;z&quot;: 2, &quot;l&quot;: &quot;5장&quot;, &quot;c&quot;: &quot;#7a5bd1&quot;, &quot;n&quot;: &quot;소수&quot;}, {&quot;x&quot;: 1, &quot;y&quot;: 2, &quot;z&quot;: 3, &quot;l&quot;: &quot;6장&quot;, &quot;c&quot;: &quot;#7a5bd1&quot;, &quot;n&quot;: &quot;공개키&quot;}, {&quot;x&quot;: 1, &quot;y&quot;: 1, &quot;z&quot;: 2.2, &quot;l&quot;: &quot;7장&quot;, &quot;c&quot;: &quot;#7a5bd1&quot;, &quot;n&quot;: &quot;수학 자물쇠&quot;}, {&quot;x&quot;: 1.5, &quot;y&quot;: 4, &quot;z&quot;: 1, &quot;l&quot;: &quot;8장&quot;, &quot;c&quot;: &quot;#7a5bd1&quot;, &quot;n&quot;: &quot;해시와 서명&quot;}, {&quot;x&quot;: 2.5, &quot;y&quot;: 2, &quot;z&quot;: 2, &quot;l&quot;: &quot;9장&quot;, &quot;c&quot;: &quot;#d6453d&quot;, &quot;n&quot;: &quot;관문&quot;}, {&quot;x&quot;: 1, &quot;y&quot;: 3, &quot;z&quot;: 2, &quot;l&quot;: &quot;10장&quot;, &quot;c&quot;: &quot;#7a5bd1&quot;, &quot;n&quot;: &quot;모스카&quot;}, {&quot;x&quot;: 1, &quot;y&quot;: 3, &quot;z&quot;: 3, &quot;l&quot;: &quot;11장&quot;, &quot;c&quot;: &quot;#7a5bd1&quot;, &quot;n&quot;: &quot;AI와 수학&quot;}, {&quot;x&quot;: 2.8, &quot;y&quot;: 2, &quot;z&quot;: 2.4, &quot;l&quot;: &quot;12장&quot;, &quot;c&quot;: &quot;#c98318&quot;, &quot;n&quot;: &quot;표준과 마감&quot;}, {&quot;x&quot;: 2.5, &quot;y&quot;: 2, &quot;z&quot;: 1.5, &quot;l&quot;: &quot;13장&quot;, &quot;c&quot;: &quot;#d6453d&quot;, &quot;n&quot;: &quot;범죄자의 계산&quot;}, {&quot;x&quot;: 3, &quot;y&quot;: 3, &quot;z&quot;: 2.6, &quot;l&quot;: &quot;14장&quot;, &quot;c&quot;: &quot;#c98318&quot;, &quot;n&quot;: &quot;세 층과 고리&quot;}, {&quot;x&quot;: 2, &quot;y&quot;: 2.5, &quot;z&quot;: 2, &quot;l&quot;: &quot;종장&quot;, &quot;c&quot;: &quot;#1d2430&quot;, &quot;n&quot;: &quot;열쇠는 사람이&quot;}], &quot;aria&quot;: &quot;16편을 위험 층·도구·독자 역할 세 축에 놓은 지도&quot;}"></div></div>
+<div class="quiz" data-a="0"><div class="q">확인 퀴즈 · “새 소식 하나로 판단을 뒤집지 말고 조금씩 고친다”는 어떤 도구의 한 줄 정리인가?</div><button type="button">① 베이지안</button><button type="button">② 공간좌표</button><button type="button">③ 위상수학</button><div class="ex" hidden><b></b>베이즈 갱신은 증거마다 믿음을 조금씩 고친다.</div></div></section><section class="step" id="s4"><div class="lab">단계 4</div><h2>④ 역할별 할 일</h2><span class="tag">개인 · 조직 · 사회</span><table>
+<thead>
+<tr>
+<th>역할</th>
+<th>할 일</th>
+<th>근거 편</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>개인</td>
+<td>비밀번호 관리자와 패스키 · 돈을 옮기라는 연락은 끊고 다시 걸기 · 가족과 정한 확인 질문</td>
+<td>1·3·4·13장</td>
+</tr>
+<tr>
+<td>조직</td>
+<td>암호 인벤토리 · 데이터 수명에 따른 우선순위 · 하이브리드 도입 · 민첩성 설계 · 공급망 요구</td>
+<td>10·12장</td>
+</tr>
+<tr>
+<td>사회</td>
+<td>공식 일정과 사실 확인 · 피해 통계 공개 · 신고를 쉽게 · 고령층 맞춤 예방</td>
+<td>13·14장</td>
+</tr>
+</tbody>
+</table>
+<div class="say left"><img src="assets/chars/moa/E07.webp" alt="인턴 모아" loading="lazy" width="58" height="58"><div class="bub"><div class="who">인턴 모아<span>제도·법·마감</span></div><div class="txt">마감은 미국 연방 기준 <strong>키 교환 2030년 말·서명 2031년 말</strong>, NIST 기준 <strong>2035년 금지</strong>이고, 큰 기업은 <strong>2029년</strong>을 잡았어요(12장).</div></div></div>
+<div class="say left"><img src="assets/chars/sia/E01.webp" alt="인턴 시아" loading="lazy" width="58" height="58"><div class="bub"><div class="who">인턴 시아<span>현장 사례</span></div><div class="txt">개인 할 일 세 가지는 양자컴퓨터가 오든 말든 <strong>오늘 피해를 줄여요.</strong></div></div></div>
+<div class="quiz" data-a="1"><div class="q">확인 퀴즈 · 양자컴퓨터와 상관없이 오늘 개인의 피해를 줄이는 일로 이 편이 든 것이 아닌 것은?</div><button type="button">① 돈을 옮기라는 연락은 끊고 다시 걸기</button><button type="button">② 2035년까지 기다리기</button><button type="button">③ 패스키 켜기</button><div class="ex" hidden><b></b>개인의 열쇠 관리와 확인 절차는 지금 바로 효과가 있다.</div></div></section><section class="step" id="s5"><div class="lab">단계 5</div><h2>⑤ 나의 열쇠 점검표</h2><span class="tag">실습(입문): 10문항</span><div class="panel"><h4>나의 열쇠 점검표 — “예”가 되도록 하나씩</h4><div data-w="checklist" data-c="{&quot;items&quot;: [&quot;메일·금융 계정의 비밀번호가 15자 이상 구절형이다(1장)&quot;, &quot;같은 비밀번호를 두 곳 이상 쓰지 않는다(1장)&quot;, &quot;비밀번호 관리자를 쓴다(1·3장)&quot;, &quot;지원하는 서비스에서는 패스키를 켰다(3장)&quot;, &quot;계정 복구 메일·번호가 지금도 내 것이다(3장)&quot;, &quot;SNS에 생년월일·학교·동네를 함께 드러내지 않는다(4장)&quot;, &quot;공유기·NAS 펌웨어를 최신으로 유지한다(5장)&quot;, &quot;돈·코인을 옮기라는 연락은 끊고 공식 경로로 다시 확인한다(13장)&quot;, &quot;가족과 확인 질문을 정해 두었다(13장)&quot;, &quot;“암호가 깨졌다”는 뉴스는 네 단계로 확인한 뒤 공유한다(11장)&quot;]}"></div></div>
+<aside class="box daily" style="background:#fff4f2;border-color:#d6453d"><div class="bt" style="color:#d6453d">내 일상에 옮기면 — 오늘 할 일</div><p>나의 열쇠 점검표 10문항 중 <strong>“아니요” 하나를 오늘 “예”로</strong> 바꾼다. 조직 담당자라면 <a href="practice/index.html">실전 연습장</a>의 90일 계획 양식(30일 인벤토리 · 60일 우선순위 · 90일 하이브리드 시범)을 내려받는다.</p></aside>
+<div class="quiz" data-a="2"><div class="q">확인 퀴즈 · 점검표의 결과는 어디에 저장되나?</div><button type="button">① 서버에 저장된다</button><button type="button">② 저자에게 전송된다</button><button type="button">③ 이 브라우저에만 남고 어디로도 보내지 않는다</button><div class="ex" hidden><b></b>이 시리즈의 실험은 입력값을 서버로 보내지 않는다.</div></div></section><section class="step" id="s6"><div class="lab">단계 6</div><h2>⑥ 남은 질문</h2><span class="tag">웹 연재로 계속</span><div class="say left"><img src="assets/chars/doctor/E07.webp" alt="박사" loading="lazy" width="58" height="58"><div class="bub"><div class="who">박사<span>해설·판정</span></div><div class="txt">이 시리즈가 답하지 못한 것도 적어 둘게요.</div></div></div>
+<ul>
+<li>큐비트 추정은 얼마나 더 내려갈까?(10장)</li>
+<li>격자 암호는 버틸까?(7·11장)</li>
+<li>AI 연구 에이전트가 암호 연구 속도를 얼마나 바꿀까?(11장)</li>
+<li>12월 2일 정부·기업 성명과 12월 3일 시장 수치는 1차 문서로 무엇을 말할까?(서장·14장)</li>
+</ul>
+<div class="say left"><img src="assets/chars/doctor/E10.webp" alt="박사" loading="lazy" width="58" height="58"><div class="bub"><div class="who">박사<span>해설·판정</span></div><div class="txt">웹 연재에서는 이 질문들을 <a href="signals.html">위험 지표 현황판</a>으로 계속 갱신하고, 새 사건은 <a href="reports/index.html">리포트 검증</a>에 먼저 올려요.</div></div></div>
+<div class="quiz" data-a="1"><div class="q">확인 퀴즈 · 이 시리즈가 아직 확인하지 못해 숫자로 쓰지 않은 것은?</div><button type="button">① IC3 2025 총 피해</button><button type="button">② 12월 3일 비트코인 하락률</button><button type="button">③ 행정명령 14412의 마감</button><div class="ex" hidden><b></b>1차 문서나 교차 확인이 없는 수치는 본문에 숫자로 쓰지 않았다.</div></div></section><section class="step" id="duel"><div class="lab">대결</div><h2>대결 — 양자내성암호로 바꾸면 끝이다</h2><div class="duel"><div class="dt">대결 주제 · “양자내성암호로 바꾸면 끝이다”</div><div class="vs"><div class="side xs"><div class="sl">찬성 팀</div><div class="sd"><img src="assets/chars/jupanbot/E04.webp" alt="주판봇" loading="lazy" width="48" height="48"><div><b>주판봇</b> 새 자물쇠로 다 바꾸면 이제 걱정 끝이죠!</div></div><div class="sd"><img src="assets/chars/x1/E16.webp" alt="X1" loading="lazy" width="48" height="48"><div><b>X1</b> 그렇게 믿어 다오. 사람들이 안심하면 나는 문자 한 통을 더 보낸다.</div></div></div><div class="v">VS</div><div class="side ts"><div class="sl">반대 팀</div><div class="sd"><img src="assets/chars/fruitfly/E09.webp" alt="초파리 연구원" loading="lazy" width="48" height="48"><div><b>초파리 연구원</b> 새 자물쇠에도 이론적 공격이 나왔어. 그리고 피해는 원래 자물쇠에서 안 나왔어.</div></div><div class="sd"><img src="assets/chars/haru/E10.webp" alt="조수 하루" loading="lazy" width="48" height="48"><div><b>조수 하루</b> 자물쇠는 바꾸되 바꿀 수 있게 두고, 열쇠는 매일 지켜야 해요.</div></div></div></div><div class="verdict"><img src="assets/chars/doctor/E10.webp" alt="박사" loading="lazy" width="52" height="52"><div>판정 · 박사<br><span style="font-weight:400">반대 팀 승. 자물쇠는 바뀌어도 열쇠는 사람이 쥡니다. 자물쇠는 전문가가 바꾸지만, 열쇠를 누구에게 건넬지는 매번 사람이 정합니다. 그 판단을 돕는 것이 이 시리즈의 네 가지 도구입니다.</span></div></div></div></section><section class="step" id="outro"><div class="lab">아웃트로</div><h2>아웃트로 — 연구실 불을 끄며</h2><div class="say left"><img src="assets/chars/sia/E01.webp" alt="인턴 시아" loading="lazy" width="58" height="58"><div class="bub"><div class="who">인턴 시아<span>현장 사례</span></div><div class="txt">세 가지 암호를 구분하는 데서 시작했는데, 결국 사람 이야기였어요.</div></div></div>
+<div class="say left"><img src="assets/chars/moa/E07.webp" alt="인턴 모아" loading="lazy" width="58" height="58"><div class="bub"><div class="who">인턴 모아<span>제도·법·마감</span></div><div class="txt">마감은 달력에, 인벤토리는 첫 줄부터.</div></div></div>
+<div class="say left"><img src="assets/chars/jupanbot/E15.webp" alt="주판봇" loading="lazy" width="58" height="58"><div class="bub"><div class="who">주판봇<span>방어 쪽 계산</span></div><div class="txt">계산서를 뒤집는 손잡이는 π, c, p!</div></div></div>
+<div class="say left"><img src="assets/chars/fruitfly/E09.webp" alt="초파리 연구원" loading="lazy" width="58" height="58"><div class="bub"><div class="who">초파리 연구원<span>공격 쪽 분석(원리까지만)</span></div><div class="txt">소식이 오면 네 단계로 걸러야지.</div></div></div>
+<div class="say left"><img src="assets/chars/haru/E10.webp" alt="조수 하루" loading="lazy" width="58" height="58"><div class="bub"><div class="who">조수 하루<span>방어 설계</span></div><div class="txt">그리고 오늘은 점검표 하나를 “예”로.</div></div></div>
+<div class="say left"><img src="assets/chars/doctor/E10.webp" alt="박사" loading="lazy" width="58" height="58"><div class="bub"><div class="who">박사<span>해설·판정</span></div><div class="txt">여기까지 함께해 줘서 고마워요. 실전 연습장에서 다시 만나요.</div></div></div></section><section class="step" id="wrap"><div class="lab">정리</div><h2>이 편에서 가져갈 것</h2><table><tr><th>낱말</th><th>한 줄 뜻</th></tr><tr><td><b>자물쇠</b></td><td>알고리즘(해시·공개키·양자내성암호) — 전문가가 바꾼다</td></tr><tr><td><b>열쇠</b></td><td>비밀번호·개인키·확인 절차·사람의 판단 — 사람이 쥔다</td></tr><tr><td><b>민첩성</b></td><td>바뀌는 자물쇠를 따라갈 수 있게 설계하는 습관</td></tr><tr><td><b>확인 절차</b></td><td>돈과 열쇠를 옮기기 전 끊고 다시 확인하는 습관</td></tr><tr><td><b>네 가지 도구</b></td><td>공간좌표 · 거래비용·희소성 · 베이지안 · 위상</td></tr></table><details class="fold lecture"><summary>강의용 · 학습목표와 토론 질문</summary><h4>학습목표</h4><ol><li>책 전체의 네 가지 도구를 한 표로 정리한다</li><li>내 역할(개인·조직·사회)에서 할 일 세 가지를 고른다</li></ol><h4>토론 질문</h4><ol><li>자물쇠와 열쇠 중 지금 우리 조직이 더 약한 쪽은?</li><li>이 시리즈의 네 가지 도구 중 다음 사건을 읽는 데 가장 쓸모 있는 것은?</li></ol></details></section><section class="step kg" id="kg"><div class="lab">지식 색인</div><h2>이 편의 개념 노드</h2><p class="mute">분야:ID는 ahnboat 온톨로지 노드입니다. <code>crypt:</code>는 이 시리즈가 새로 제안하는 암호학 분야 팩이고, <code>crime:</code> 노드는 <a href="https://adminmrobo.github.io/ai_crime_lab/ontology.html">AI 범죄 연구실</a>과 함께 씁니다. 전체 지도는 <a href="ontology.html">온톨로지 지도</a>.</p><table><tr><th>노드</th><th>이름</th><th>뜻</th><th>함께 보는 편</th></tr><tr><td><code>crypt:crypto-agility</code></td><td>암호 민첩성</td><td>바뀌는 자물쇠를 따라가기</td><td><a href="ch07.html">7장</a> <a href="ch12.html">12장</a> <a href="ch15.html">종장</a></td></tr><tr><td><code>crypt:passkey</code></td><td>패스키</td><td>개인이 쥐는 관문의 열쇠</td><td><a href="ch03.html">3장</a> <a href="ch15.html">종장</a></td></tr><tr><td><code>crime:expected-utility-crime</code></td><td>범죄의 기대효용</td><td>자물쇠보다 열쇠가 싸다</td><td><a href="ch01.html">1장</a> <a href="ch13.html">13장</a> <a href="ch15.html">종장</a></td></tr><tr><td><code>crime:area/위험 전망</code></td><td>위험 전망</td><td>남은 질문을 지표로 갱신</td><td><a href="ch14.html">14장</a> <a href="ch15.html">종장</a></td></tr><tr><td><code>econ:scarcity</code></td><td>희소성</td><td>희소하지만 풍부한 열쇠 공간</td><td><a href="ch05.html">5장</a> <a href="ch15.html">종장</a></td></tr></table></section><section class="step" id="src"><div class="lab">출처</div><h2>이 편의 출처와 확인 등급</h2><p class="mute">A 원문·공식 페이지 확인 · B 인용 보도로 확인 · C 표준 서지 · D 미확인. 미확인 사실은 본문에 숫자로 쓰지 않았습니다.</p><table><tr><th>사실</th><th>출처</th><th>등급</th></tr><tr><td>이 편은 새 사실을 넣지 않음</td><td>숫자는 12장(마감)·13장(IC3 2025) 교차 확인표를 따른다</td><td><span class="badge gC">C</span></td></tr></table></section><section class="step export" id="export"><div class="lab">꾸러미</div><h2>온톨로지·서지 꾸러미</h2><p class="mute">강의 자료나 지식 그래프에 옮길 때 쓰세요.</p><details><summary>JSON-LD (schema.org)</summary><button class="copy" data-t="jl-ch15">복사</button><pre id="jl-ch15">{
+ &quot;@context&quot;: &quot;https://schema.org&quot;,
+ &quot;@type&quot;: &quot;LearningResource&quot;,
+ &quot;name&quot;: &quot;종장 자물쇠는 바뀌어도 열쇠는 사람이 쥔다&quot;,
+ &quot;description&quot;: &quot;**자물쇠(알고리즘)는 계속 바뀐다.** 해시 → 공개키 → 양자내성암호, 그리고 그다음도 있다.&quot;,
+ &quot;inLanguage&quot;: &quot;ko&quot;,
+ &quot;isPartOf&quot;: {
+  &quot;@type&quot;: &quot;CreativeWorkSeries&quot;,
+  &quot;name&quot;: &quot;자물쇠와 열쇠 연구실&quot;,
+  &quot;url&quot;: &quot;https://adminmrobo.github.io/lock_and_key_lab/&quot;
+ },
+ &quot;author&quot;: {
+  &quot;@type&quot;: &quot;Person&quot;,
+  &quot;name&quot;: &quot;안상선&quot;,
+  &quot;url&quot;: &quot;https://adminmrobo.github.io/who_am_i/who_am_i.html&quot;
+ },
+ &quot;dateModified&quot;: &quot;2026-12-04&quot;,
+ &quot;teaches&quot;: [
+  &quot;자물쇠&quot;,
+  &quot;열쇠&quot;,
+  &quot;민첩성&quot;,
+  &quot;확인 절차&quot;,
+  &quot;네 가지 도구&quot;
+ ],
+ &quot;educationalLevel&quot;: &quot;입문&quot;,
+ &quot;url&quot;: &quot;https://adminmrobo.github.io/lock_and_key_lab/ch15.html&quot;,
+ &quot;about&quot;: [
+  &quot;crypt:crypto-agility&quot;,
+  &quot;crypt:passkey&quot;,
+  &quot;crime:expected-utility-crime&quot;,
+  &quot;crime:area/위험 전망&quot;,
+  &quot;econ:scarcity&quot;
+ ],
+ &quot;license&quot;: &quot;https://creativecommons.org/licenses/by-nc/4.0/&quot;
+}</pre></details><details><summary>BibTeX</summary><button class="copy" data-t="bib-ch15">복사</button><pre id="bib-ch15">@misc{ahn2026lock_ch15,
+  author = {안상선},
+  title = {자물쇠와 열쇠 연구실 — 종장 자물쇠는 바뀌어도 열쇠는 사람이 쥔다},
+  howpublished = {웹 연재},
+  year = {2026},
+  note = {v0.3 (웹 연재 초판, 2026-12-04)},
+  url = {https://adminmrobo.github.io/lock_and_key_lab/ch15.html}
+}</pre></details><details><summary>RIS</summary><button class="copy" data-t="ris-ch15">복사</button><pre id="ris-ch15">TY  - ELEC
+AU  - 안상선
+TI  - 자물쇠와 열쇠 연구실 — 종장 자물쇠는 바뀌어도 열쇠는 사람이 쥔다
+PY  - 2026
+UR  - https://adminmrobo.github.io/lock_and_key_lab/ch15.html
+LA  - ko
+ER  - </pre></details><details><summary>지식 색인 CSV</summary><button class="copy" data-t="csv-ch15">복사</button><pre id="csv-ch15">node,name,meaning,chapters
+&quot;crypt:crypto-agility&quot;,&quot;암호 민첩성&quot;,&quot;바뀌는 자물쇠를 따라가기&quot;,&quot;ch07 ch12 ch15&quot;
+&quot;crypt:passkey&quot;,&quot;패스키&quot;,&quot;개인이 쥐는 관문의 열쇠&quot;,&quot;ch03 ch15&quot;
+&quot;crime:expected-utility-crime&quot;,&quot;범죄의 기대효용&quot;,&quot;자물쇠보다 열쇠가 싸다&quot;,&quot;ch01 ch13 ch15&quot;
+&quot;crime:area/위험 전망&quot;,&quot;위험 전망&quot;,&quot;남은 질문을 지표로 갱신&quot;,&quot;ch14 ch15&quot;
+&quot;econ:scarcity&quot;,&quot;희소성&quot;,&quot;희소하지만 풍부한 열쇠 공간&quot;,&quot;ch05 ch15&quot;</pre></details></section><div class="pn"><a href="ch14.html">← 14장 위험의 세 층과 증폭 고리</a><a href="practice/index.html">실전 연습장 →</a></div><footer class="foot">글 · 안상선 ((주)M-Robo 대표) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a> · v0.3 (웹 연재 초판, 2026-12-04)<br>『자물쇠와 열쇠』 웹 연재본입니다. 원본은 책 원고 하나이고, 웹 편은 그 원고에 대화·실험·지식 색인을 덧입혀 만듭니다. '모의값'·'모형'으로 표시한 수치는 설명용 가상의 값이며 실제 통계가 아닙니다. X1~X3는 실제 범죄자가 아니라 역할을 맡은 대역입니다. 공격은 '왜 통하는가'까지만 다루고 절차는 쓰지 않습니다. 실험 입력값은 서버로 보내지 않습니다. · <a href="references.html">참고문헌</a> · <a href="data.html">모의 데이터</a> · <a href="https://adminmrobo.github.io/ai_crime_lab/">자매 시리즈: AI 범죄 연구실</a><br>본문 © 2026 안상선, <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.ko">CC BY-NC 4.0</a></footer></main></div><script src="assets/lk.js"></script></body></html>
