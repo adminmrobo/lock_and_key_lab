@@ -1,0 +1,37 @@
+{
+ "title": "참고문헌과 출처",
+ "number": "references",
+ "series": "자물쇠와 열쇠 연구실",
+ "about": [
+  "lab:work/morris1979password",
+  "lab:work/nistir8547",
+  "crypt:pqc-standards",
+  "crime:reidentification",
+  "crypt:salt"
+ ],
+ "basedOn": [],
+ "educationalLevel": "입문~중급",
+ "creator": [
+  {
+   "name": "안상선",
+   "role": "author"
+  }
+ ],
+ "contributor": [
+  {
+   "name": "AI 보조 제작",
+   "role": "assistant"
+  }
+ ],
+ "date": "2026-12-05",
+ "version": "1.1",
+ "language": [
+  "ko"
+ ],
+ "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+ "url": "https://adminmrobo.github.io/lock_and_key_lab/references.html",
+ "registry": "KG_00_registry 0.2",
+ "learningResourceType": "interactive explainer",
+ "seeAlso": "",
+ "suggestedCitation": "안상선 (2026). 참고문헌과 출처. 자물쇠와 열쇠 연구실 references, v1.1."
+}

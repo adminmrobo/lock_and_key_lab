@@ -1,0 +1,755 @@
+{
+ "version": "1.0",
+ "page": "workbook",
+ "nodes": [
+  {
+   "id": "lab:concept/single-manuscript-source",
+   "type": "Concept",
+   "label": {
+    "ko": "원본은 책 원고 하나",
+    "en": "Single manuscript as source"
+   },
+   "page": "workbook",
+   "anchor": "#main",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "웹 편은 책 원고에서 만들고, 웹에서 고친 사실은 같은 날 원고에도 반영하는 운영 원칙."
+   },
+   "family": "series",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "lab:method/chapter-workflow",
+   "type": "Method",
+   "label": {
+    "ko": "한 장의 흐름",
+    "en": "Chapter production workflow"
+   },
+   "page": "workbook",
+   "anchor": "#main",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "문단 개요 → 핵심 문장 → 본문(책 원고) → 웹 편 → 독자 반응 → 원고 수정으로 이어지는 작업 순서."
+   },
+   "family": "series",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "lab:concept/version-numbering",
+   "type": "Concept",
+   "label": {
+    "ko": "버전 번호 규칙",
+    "en": "Version numbering"
+   },
+   "page": "workbook",
+   "anchor": "#main",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "원고와 웹 편이 같은 번호를 쓰며, 원고는 v0.2이고 웹 편은 그 원고로 만든 v0.3(웹 연재 초판)이다."
+   },
+   "family": "series",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "lab:concept/news-update-rule",
+   "type": "Concept",
+   "label": {
+    "ko": "시사 갱신 규칙",
+    "en": "Current-events update rule"
+   },
+   "page": "workbook",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "2026년 사건은 리포트 페이지에 먼저 싣고, 1차 문서로 확인된 것만 원고에 옮긴다."
+   },
+   "family": "series",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "lab:concept/safety-rule",
+   "type": "Concept",
+   "label": {
+    "ko": "안전 규칙",
+    "en": "Safety rule"
+   },
+   "page": "workbook",
+   "anchor": "#main",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "공격은 “왜 통하는가”까지, 실습은 모의 데이터로만 하고 계산기 입력값은 저장하지 않는다."
+   },
+   "family": "series",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "lab:concept/fact-check-grade",
+   "type": "Concept",
+   "label": {
+    "ko": "확인 등급(B: 보도 교차 확인)",
+    "en": "Fact-check grade"
+   },
+   "page": "workbook",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "사실마다 원문 확인·보도 교차 확인 같은 등급을 붙이고, 확인하지 못한 수치는 본문에 숫자로 쓰지 않는다."
+   },
+   "family": "series",
+   "match": [],
+   "domain": [
+    "crime",
+    "stats"
+   ]
+  },
+  {
+   "id": "crypt:password-hashing",
+   "type": "Concept",
+   "label": {
+    "ko": "비밀번호 해싱",
+    "en": "Password hashing"
+   },
+   "page": "workbook",
+   "anchor": "#main",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "1장에서 비밀번호 암호화의 법적 근거와 함께 다루는 저장 방식."
+   },
+   "family": "passwords",
+   "match": [],
+   "domain": [
+    "crime",
+    "data"
+   ]
+  },
+  {
+   "id": "crypt:lattice-lwe",
+   "type": "Concept",
+   "label": {
+    "ko": "격자·LWE",
+    "en": "Lattices and LWE"
+   },
+   "page": "workbook",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "7장의 세 번째 자물쇠로, 11월 30일 이론적 결과를 반영해 “아직 실용적으로 못 여나”로 핵심 질문을 고쳤다."
+   },
+   "family": "lattice-pqc",
+   "match": [],
+   "domain": [
+    "math",
+    "crime"
+   ]
+  },
+  {
+   "id": "crypt:pqc-standards",
+   "type": "Concept",
+   "label": {
+    "ko": "양자내성 표준",
+    "en": "Post-quantum standards"
+   },
+   "page": "workbook",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "12장에서 행정명령 14412와 IR 8547 최종판의 마감·중단 권고로 다루는 전환 일정."
+   },
+   "family": "lattice-pqc",
+   "match": [],
+   "domain": [
+    "crime",
+    "math"
+   ]
+  },
+  {
+   "id": "fin:bitcoin",
+   "type": "Concept",
+   "label": {
+    "ko": "비트코인",
+    "en": "Bitcoin"
+   },
+   "page": "workbook",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "8·14장에서 공개키 노출과 가격 수치를 다루는 암호자산."
+   },
+   "family": "fin",
+   "match": [],
+   "domain": [
+    "fin"
+   ]
+  },
+  {
+   "id": "lab:concept/bip-361",
+   "type": "Concept",
+   "label": {
+    "ko": "BIP-361",
+    "en": "BIP-361"
+   },
+   "page": "workbook",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "비트코인 양자 대비 제안으로, 번호 배정(2026-02-11)과 초안 공개(2026-04-15)를 구분해 적는다."
+   },
+   "family": "fin",
+   "match": [],
+   "domain": [
+    "fin",
+    "crime"
+   ]
+  },
+  {
+   "id": "lab:standard/eo-14412",
+   "type": "Standard",
+   "label": {
+    "ko": "행정명령 14412",
+    "en": "Executive Order 14412"
+   },
+   "page": "workbook",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "미국 행정명령으로, 백악관 원문 파일명 eo-14412로 번호를 확정했다."
+   },
+   "family": "lattice-pqc",
+   "match": [],
+   "domain": [
+    "crime"
+   ],
+   "asOf": "2026-12-04",
+   "jurisdiction": "미국"
+  },
+  {
+   "id": "lab:standard/nist-ir-8547",
+   "type": "Standard",
+   "label": {
+    "ko": "IR 8547 최종판",
+    "en": "NIST IR 8547 (final)"
+   },
+   "page": "workbook",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "양자내성 전환 일정을 담은 NIST 문서."
+   },
+   "family": "lattice-pqc",
+   "match": [],
+   "domain": [
+    "crime"
+   ],
+   "asOf": "2026-12-04",
+   "jurisdiction": "미국 NIST"
+  },
+  {
+   "id": "lab:standard/pipc-notice-art7",
+   "type": "Standard",
+   "label": {
+    "ko": "고시 제7조 제1항",
+    "en": "Notice Article 7(1)"
+   },
+   "page": "workbook",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "비밀번호 암호화 근거로 적은 「개인정보의 안전성 확보조치 기준」 조항."
+   },
+   "family": "passwords",
+   "match": [],
+   "domain": [
+    "crime"
+   ],
+   "asOf": "2026-12-04",
+   "jurisdiction": "대한민국"
+  },
+  {
+   "id": "lab:standard/nsa-pp-26-4956",
+   "type": "Standard",
+   "label": {
+    "ko": "NSA 권고 PP-26-4956",
+    "en": "NSA advisory PP-26-4956"
+   },
+   "page": "workbook",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "medium",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "12월 2일 NSA 권고로, 보도 교차 확인(B)으로 넣었다."
+   },
+   "family": "lattice-pqc",
+   "match": [],
+   "domain": [
+    "crime"
+   ],
+   "asOf": "2026-12-02",
+   "jurisdiction": "미국"
+  },
+  {
+   "id": "lab:claim/ir8547-deprecates-rsa3072",
+   "type": "Claim",
+   "label": {
+    "ko": "IR 8547 최종판은 RSA-3072·P-256·Ed25519도 2030년 이후 중단 권고에 넣었다",
+    "en": "IR 8547 final also deprecates RSA-3072, P-256 and Ed25519 after 2030"
+   },
+   "page": "workbook",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "lattice-pqc",
+   "match": [],
+   "domain": [
+    "crime"
+   ],
+   "source": [
+    {
+     "ref": "nistir8547",
+     "loc": ""
+    }
+   ]
+  },
+  {
+   "id": "lab:claim/bip361-dates",
+   "type": "Claim",
+   "label": {
+    "ko": "BIP-361은 번호 배정 2026-02-11, 초안 공개 2026-04-15",
+    "en": "BIP-361 number assigned 2026-02-11, draft published 2026-04-15"
+   },
+   "page": "workbook",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "fin",
+   "match": [],
+   "domain": [
+    "fin"
+   ],
+   "source": [
+    {
+     "ref": "bip361",
+     "loc": ""
+    }
+   ]
+  },
+  {
+   "id": "lab:claim/password-encryption-basis",
+   "type": "Claim",
+   "label": {
+    "ko": "비밀번호 암호화 근거는 고시 제7조 제1항",
+    "en": "Password encryption is grounded in Notice Article 7(1)"
+   },
+   "page": "workbook",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "medium",
+   "coverage": "explained",
+   "family": "passwords",
+   "match": [],
+   "domain": [
+    "crime"
+   ],
+   "source": [
+    {
+     "ref": "pipcqa",
+     "loc": ""
+    }
+   ]
+  },
+  {
+   "id": "lab:claim/eo-number-14412",
+   "type": "Claim",
+   "label": {
+    "ko": "행정명령 번호는 14412(백악관 원문 파일명 eo-14412)",
+    "en": "Executive order number is 14412"
+   },
+   "page": "workbook",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "lattice-pqc",
+   "match": [],
+   "domain": [
+    "crime"
+   ],
+   "source": [
+    {
+     "ref": "whitehouseeo14412",
+     "loc": ""
+    }
+   ]
+  },
+  {
+   "id": "lab:question/nsa-advisory-original",
+   "type": "Question",
+   "label": {
+    "ko": "NSA 권고 PP-26-4956 원문 PDF 대조와 촉발 요인",
+    "en": "NSA advisory original and trigger"
+   },
+   "page": "workbook",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "low",
+   "coverage": "mentioned",
+   "family": "series",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "lab:question/dec3-btc-price",
+   "type": "Question",
+   "label": {
+    "ko": "12월 3일 비트코인 가격·하락률 교차 확인",
+    "en": "Dec 3 bitcoin price cross-check"
+   },
+   "page": "workbook",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "low",
+   "coverage": "mentioned",
+   "family": "series",
+   "match": [],
+   "domain": [
+    "fin"
+   ]
+  },
+  {
+   "id": "lab:question/btc-pubkey-exposure",
+   "type": "Question",
+   "label": {
+    "ko": "비트코인 34% 이상 공개키 노출(단일 출처)",
+    "en": "Bitcoin 34%+ public-key exposure (single source)"
+   },
+   "page": "workbook",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "low",
+   "coverage": "mentioned",
+   "family": "series",
+   "match": [],
+   "domain": [
+    "fin",
+    "crime"
+   ]
+  },
+  {
+   "id": "lab:question/notice-article-number",
+   "type": "Question",
+   "label": {
+    "ko": "2025년 개정 뒤 고시 항 번호 원문 대조",
+    "en": "Notice article number after 2025 revision"
+   },
+   "page": "workbook",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "low",
+   "coverage": "mentioned",
+   "family": "series",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "lab:question/passgan-citation",
+   "type": "Question",
+   "label": {
+    "ko": "PassGAN 계열 원 논문 서지 확인",
+    "en": "PassGAN citation check"
+   },
+   "page": "workbook",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "low",
+   "coverage": "mentioned",
+   "family": "series",
+   "match": [],
+   "domain": [
+    "ai",
+    "crime"
+   ]
+  },
+  {
+   "id": "lab:question/consensus-seven-years",
+   "type": "Question",
+   "label": {
+    "ko": "합의 후 전환 약 7년(단일 출처 추정)",
+    "en": "About 7 years to migrate after consensus"
+   },
+   "page": "workbook",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "low",
+   "coverage": "mentioned",
+   "family": "series",
+   "match": [],
+   "domain": [
+    "fin",
+    "econ"
+   ]
+  },
+  {
+   "id": "lab:question/crypt-pack-placement",
+   "type": "Question",
+   "label": {
+    "ko": "암호학을 독립 분야 팩(crypt)으로 둘지, 범죄 분야(crime) 안의 영역으로 둘지",
+    "en": "Crypt as separate pack or crime area"
+   },
+   "page": "workbook",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "low",
+   "coverage": "mentioned",
+   "family": "series",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "s": "lab:method/chapter-workflow",
+   "p": "lab:partOf",
+   "o": "lab:concept/single-manuscript-source",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/version-numbering",
+   "p": "lab:partOf",
+   "o": "lab:concept/single-manuscript-source",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/news-update-rule",
+   "p": "lab:partOf",
+   "o": "lab:concept/single-manuscript-source",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/safety-rule",
+   "p": "lab:partOf",
+   "o": "lab:concept/single-manuscript-source",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/fact-check-grade",
+   "p": "lab:partOf",
+   "o": "lab:concept/news-update-rule",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/ir8547-deprecates-rsa3072",
+   "p": "lab:supports",
+   "o": "lab:standard/nist-ir-8547",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/bip361-dates",
+   "p": "lab:supports",
+   "o": "lab:concept/bip-361",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/password-encryption-basis",
+   "p": "lab:supports",
+   "o": "lab:standard/pipc-notice-art7",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/eo-number-14412",
+   "p": "lab:supports",
+   "o": "lab:standard/eo-14412",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:password-hashing",
+   "p": "lab:governedBy",
+   "o": "lab:standard/pipc-notice-art7",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:pqc-standards",
+   "p": "lab:governedBy",
+   "o": "lab:standard/eo-14412",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:pqc-standards",
+   "p": "lab:governedBy",
+   "o": "lab:standard/nist-ir-8547",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:pqc-standards",
+   "p": "lab:governedBy",
+   "o": "lab:standard/nsa-pp-26-4956",
+   "anchor": "#main",
+   "confidence": "medium"
+  },
+  {
+   "s": "crypt:lattice-lwe",
+   "p": "lab:partOf",
+   "o": "crypt:pqc-standards",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/bip-361",
+   "p": "lab:partOf",
+   "o": "fin:bitcoin",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:standard/nsa-pp-26-4956",
+   "p": "lab:raises",
+   "o": "lab:question/nsa-advisory-original",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "fin:bitcoin",
+   "p": "lab:raises",
+   "o": "lab:question/dec3-btc-price",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "fin:bitcoin",
+   "p": "lab:raises",
+   "o": "lab:question/btc-pubkey-exposure",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "fin:bitcoin",
+   "p": "lab:raises",
+   "o": "lab:question/consensus-seven-years",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:standard/pipc-notice-art7",
+   "p": "lab:raises",
+   "o": "lab:question/notice-article-number",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:password-hashing",
+   "p": "lab:raises",
+   "o": "lab:question/passgan-citation",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/single-manuscript-source",
+   "p": "lab:raises",
+   "o": "lab:question/crypt-pack-placement",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/fact-check-grade",
+   "p": "lab:relatedTo",
+   "o": "lab:question/dec3-btc-price",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/safety-rule",
+   "p": "lab:relatedTo",
+   "o": "crypt:password-hashing",
+   "anchor": "#main",
+   "confidence": "medium"
+  }
+ ]
+}

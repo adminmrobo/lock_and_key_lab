@@ -1,0 +1,1142 @@
+{
+ "version": "1.0",
+ "page": "signals",
+ "nodes": [
+  {
+   "id": "lab:sim/layer-gauges",
+   "type": "Simulation",
+   "label": {
+    "ko": "층별 지표 계기판",
+    "en": "Layered indicator gauges"
+   },
+   "page": "signals",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime",
+    "econ"
+   ]
+  },
+  {
+   "id": "lab:concept/three-layers",
+   "type": "Framework",
+   "label": {
+    "ko": "세 층",
+    "en": "Three layers"
+   },
+   "page": "signals",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "위험을 1차 기술, 2차 신원·관문, 3차 제도·시장으로 나눠 보는 틀."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime",
+    "econ"
+   ]
+  },
+  {
+   "id": "lab:concept/layer-tech",
+   "type": "Concept",
+   "label": {
+    "ko": "1차 기술(선행)",
+    "en": "Layer 1: technology (leading)"
+   },
+   "page": "signals",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "공개 인수분해 기록·큐비트 필요량·격자 공격 결과처럼 기술 쪽에서 먼저 움직이는 층."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime",
+    "econ"
+   ]
+  },
+  {
+   "id": "lab:concept/layer-gateway",
+   "type": "Concept",
+   "label": {
+    "ko": "2차 신원·관문",
+    "en": "Layer 2: identity and gateways"
+   },
+   "page": "signals",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "브라우저 기본값·거래소 공지·BIP 상태처럼 관문이 움직였는지 보는 층."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime",
+    "econ"
+   ]
+  },
+  {
+   "id": "lab:concept/layer-institution",
+   "type": "Concept",
+   "label": {
+    "ko": "3차 제도·시장(후행)",
+    "en": "Layer 3: institutions and markets (lagging)"
+   },
+   "page": "signals",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "마감·피해 통계·국내 시범처럼 제도와 시장이 나중에 움직이는 층."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime",
+    "econ"
+   ]
+  },
+  {
+   "id": "lab:concept/leading-indicator",
+   "type": "Concept",
+   "label": {
+    "ko": "선행 지표",
+    "en": "Leading indicator"
+   },
+   "page": "signals",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "먼저 드물게 크게 움직이는 지표(주로 1차)."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "econ",
+    "crime"
+   ]
+  },
+  {
+   "id": "lab:concept/lagging-indicator",
+   "type": "Concept",
+   "label": {
+    "ko": "후행 지표",
+    "en": "Lagging indicator"
+   },
+   "page": "signals",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "나중에 자주 작게 움직이는 지표(주로 3차)."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "econ",
+    "crime"
+   ]
+  },
+  {
+   "id": "lab:concept/verification-grade",
+   "type": "Concept",
+   "label": {
+    "ko": "확인 등급",
+    "en": "Verification grade"
+   },
+   "page": "signals",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "A 원문 · B 보도 · C 서지 · 미확보로 지표 값의 근거를 표시하는 등급."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime",
+    "stats"
+   ]
+  },
+  {
+   "id": "lab:indicator/public-factoring-record",
+   "type": "Indicator",
+   "label": {
+    "ko": "공개 인수분해 기록",
+    "en": "Public factoring record"
+   },
+   "page": "signals",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "계산 대행이 비용 곡선을 얼마나 옮겼나를 보는 지표(7장·11장)."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime",
+    "math"
+   ]
+  },
+  {
+   "id": "lab:indicator/qubit-estimate",
+   "type": "Indicator",
+   "label": {
+    "ko": "큐비트 필요량 추정",
+    "en": "Qubit requirement estimate"
+   },
+   "page": "signals",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "z(양자 도래)를 가늠하는 가장 큰 신호(10장)."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "lab:indicator/lattice-attack-result",
+   "type": "Indicator",
+   "label": {
+    "ko": "격자 공격 결과",
+    "en": "Lattice attack results"
+   },
+   "page": "signals",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "새 자물쇠의 여유를 보는 지표(7장·11장)."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime",
+    "math"
+   ]
+  },
+  {
+   "id": "lab:indicator/browser-hybrid-default",
+   "type": "Indicator",
+   "label": {
+    "ko": "브라우저 하이브리드 기본값",
+    "en": "Browser hybrid default"
+   },
+   "page": "signals",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "관문이 이미 움직였는가를 보는 지표(12장)."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "lab:indicator/exchange-wallet-migration",
+   "type": "Indicator",
+   "label": {
+    "ko": "거래소·지갑 이전 공지",
+    "en": "Exchange and wallet migration notices"
+   },
+   "page": "signals",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "보유자가 움직일 수 있는가를 보는 지표(9장)."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "fin",
+    "crime"
+   ]
+  },
+  {
+   "id": "lab:indicator/bitcoin-bip-status",
+   "type": "Indicator",
+   "label": {
+    "ko": "비트코인 BIP 상태",
+    "en": "Bitcoin BIP status"
+   },
+   "page": "signals",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "합의가 진행되는가를 보는 지표(8장·9장)."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "fin",
+    "crime"
+   ]
+  },
+  {
+   "id": "lab:indicator/nist-federal-deadline",
+   "type": "Indicator",
+   "label": {
+    "ko": "NIST·미국 연방 마감",
+    "en": "NIST and US federal deadlines"
+   },
+   "page": "signals",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "공포 대신 일정을 보는 지표(12장)."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "lab:indicator/damage-statistics",
+   "type": "Indicator",
+   "label": {
+    "ko": "피해 통계",
+    "en": "Damage statistics"
+   },
+   "page": "signals",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "열쇠 쪽 피해의 크기를 분모와 함께 확인하는 지표(13장)."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime",
+    "stats"
+   ]
+  },
+  {
+   "id": "lab:indicator/korea-kpqc-pilot",
+   "type": "Indicator",
+   "label": {
+    "ko": "한국 KpqC 시범",
+    "en": "Korea KpqC pilot"
+   },
+   "page": "signals",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "국내 전환 속도를 보는 지표(12장)."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "lab:method/scenario-planning",
+   "type": "Method",
+   "label": {
+    "ko": "시나리오 계획",
+    "en": "Scenario planning"
+   },
+   "page": "signals",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "예측 대신 \"무엇을 보면 어느 쪽으로 가는지\"를 정리하는 방법."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "econ",
+    "biz"
+   ]
+  },
+  {
+   "id": "lab:concept/scenario-orderly-transition",
+   "type": "Concept",
+   "label": {
+    "ko": "(가) 질서 있는 전환",
+    "en": "(A) Orderly transition"
+   },
+   "page": "signals",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "마감이 그대로 지켜지고 관문(브라우저·표준)의 기본값이 바뀌는지 본다."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime",
+    "econ"
+   ]
+  },
+  {
+   "id": "lab:concept/scenario-surprise-acceleration",
+   "type": "Concept",
+   "label": {
+    "ko": "(나) 놀람 후 가속",
+    "en": "(B) Surprise then acceleration"
+   },
+   "page": "signals",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "1차 선행 지표(큐비트 추정·공격 시연)가 크게 움직이고 마감 변경이 뒤따르는지 본다."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime",
+    "econ"
+   ]
+  },
+  {
+   "id": "lab:concept/scenario-late-transition",
+   "type": "Concept",
+   "label": {
+    "ko": "(다) 늦은 전환",
+    "en": "(C) Late transition"
+   },
+   "page": "signals",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "관문의 이전 공지가 없고 BIP가 멈춰 있으며 피해 통계가 커지는지 본다."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime",
+    "econ"
+   ]
+  },
+  {
+   "id": "crypt:area/lattice-pqc",
+   "type": "Area",
+   "label": {
+    "ko": "격자와 양자내성",
+    "en": "Lattices and post-quantum cryptography"
+   },
+   "page": "signals",
+   "anchor": "#main",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "family": "crypt",
+   "match": []
+  },
+  {
+   "id": "crypt:area/cryptanalysis-ai",
+   "type": "Area",
+   "label": {
+    "ko": "암호 분석과 AI",
+    "en": "Cryptanalysis and AI"
+   },
+   "page": "signals",
+   "anchor": "#main",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "family": "crypt",
+   "match": []
+  },
+  {
+   "id": "crypt:factoring-records",
+   "type": "Concept",
+   "label": {
+    "ko": "인수분해 기록",
+    "en": "Factoring records"
+   },
+   "page": "signals",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "공개적으로 인수분해에 성공한 가장 큰 수의 기록."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime",
+    "math"
+   ]
+  },
+  {
+   "id": "crypt:mosca-inequality",
+   "type": "Concept",
+   "label": {
+    "ko": "모스카 부등식",
+    "en": "Mosca inequality"
+   },
+   "page": "signals",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "x + y > z이면 위험하다는 부등식으로, z는 양자 도래까지 남은 기간이다."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime",
+    "math"
+   ]
+  },
+  {
+   "id": "crypt:lattice-lwe",
+   "type": "Concept",
+   "label": {
+    "ko": "격자 문제·LWE",
+    "en": "Lattice problems and LWE"
+   },
+   "page": "signals",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "양자내성암호가 기대는 격자 위의 어려운 문제."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime",
+    "math"
+   ]
+  },
+  {
+   "id": "crypt:hybrid-kex",
+   "type": "Concept",
+   "label": {
+    "ko": "하이브리드 키 교환",
+    "en": "Hybrid key exchange"
+   },
+   "page": "signals",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "기존 방식과 양자내성 방식을 함께 써서 하나가 뚫려도 안전하게 하는 방식."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "crypt:pqc-standards",
+   "type": "Concept",
+   "label": {
+    "ko": "양자내성 표준",
+    "en": "Post-quantum standards"
+   },
+   "page": "signals",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "NIST와 한국 KpqC가 정하는 양자내성암호 표준과 전환 일정."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "fin:bitcoin",
+   "type": "Concept",
+   "label": {
+    "ko": "비트코인",
+    "en": "Bitcoin"
+   },
+   "page": "signals",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "서명으로 소유를 증명하는 암호자산."
+   },
+   "family": "fin",
+   "match": [],
+   "domain": [
+    "fin",
+    "crime"
+   ]
+  },
+  {
+   "id": "crime:post-quantum-risk",
+   "type": "Concept",
+   "label": {
+    "ko": "양자 이후 위험",
+    "en": "Post-quantum risk"
+   },
+   "page": "signals",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "양자컴퓨터가 공개키 암호를 위협하는 위험."
+   },
+   "family": "crime",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "lab:claim/nsa-pp-26-4956-accelerate",
+   "type": "Claim",
+   "label": {
+    "ko": "12월 2일 NSA 권고(PP-26-4956)는 양자내성 전환의 \"즉시 가속\"을 권고했다(확인 등급 B).",
+    "en": "NSA advisory PP-26-4956 (2 Dec) urged immediate acceleration of the post-quantum transition (grade B)."
+   },
+   "page": "signals",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "medium",
+   "coverage": "explained",
+   "family": "crypt",
+   "source": [
+    {
+     "ref": "nsa2026pp264956",
+     "loc": ""
+    }
+   ],
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "lab:claim/ic3-2025-losses",
+   "type": "Claim",
+   "label": {
+    "ko": "IC3 피해 통계: 2025년 약 208.8억 달러, 그중 암호화폐 약 113.7억 달러(확인 등급 B).",
+    "en": "IC3 losses: about USD 20.88 billion in 2025, of which crypto about USD 11.37 billion (grade B)."
+   },
+   "page": "signals",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "medium",
+   "coverage": "explained",
+   "family": "crypt",
+   "source": [
+    {
+     "ref": "ic3report",
+     "loc": ""
+    }
+   ],
+   "match": [],
+   "domain": [
+    "crime",
+    "stats"
+   ]
+  },
+  {
+   "id": "lab:work/nsa2026pp264956",
+   "type": "Work",
+   "label": {
+    "ko": "NSA 권고 PP-26-4956 (2026-12-02)",
+    "en": "NSA advisory PP-26-4956"
+   },
+   "page": "signals",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "family": "ref",
+   "match": []
+  },
+  {
+   "id": "lab:work/ic3report",
+   "type": "Work",
+   "label": {
+    "ko": "피해 통계(IC3), 2026 발표",
+    "en": "IC3 damage statistics"
+   },
+   "page": "signals",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "family": "ref",
+   "match": []
+  }
+ ],
+ "edges": [
+  {
+   "s": "lab:concept/layer-tech",
+   "p": "lab:partOf",
+   "o": "lab:concept/three-layers",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/layer-gateway",
+   "p": "lab:partOf",
+   "o": "lab:concept/three-layers",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/layer-institution",
+   "p": "lab:partOf",
+   "o": "lab:concept/three-layers",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/leading-indicator",
+   "p": "lab:contrastsWith",
+   "o": "lab:concept/lagging-indicator",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/leading-indicator",
+   "p": "lab:relatedTo",
+   "o": "lab:concept/layer-tech",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/lagging-indicator",
+   "p": "lab:relatedTo",
+   "o": "lab:concept/layer-institution",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:indicator/public-factoring-record",
+   "p": "lab:partOf",
+   "o": "lab:concept/layer-tech",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:indicator/public-factoring-record",
+   "p": "lab:evaluatedBy",
+   "o": "lab:concept/verification-grade",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:indicator/qubit-estimate",
+   "p": "lab:partOf",
+   "o": "lab:concept/layer-tech",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:indicator/qubit-estimate",
+   "p": "lab:evaluatedBy",
+   "o": "lab:concept/verification-grade",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:indicator/lattice-attack-result",
+   "p": "lab:partOf",
+   "o": "lab:concept/layer-tech",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:indicator/lattice-attack-result",
+   "p": "lab:evaluatedBy",
+   "o": "lab:concept/verification-grade",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:indicator/browser-hybrid-default",
+   "p": "lab:partOf",
+   "o": "lab:concept/layer-gateway",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:indicator/browser-hybrid-default",
+   "p": "lab:evaluatedBy",
+   "o": "lab:concept/verification-grade",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:indicator/exchange-wallet-migration",
+   "p": "lab:partOf",
+   "o": "lab:concept/layer-gateway",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:indicator/exchange-wallet-migration",
+   "p": "lab:evaluatedBy",
+   "o": "lab:concept/verification-grade",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:indicator/bitcoin-bip-status",
+   "p": "lab:partOf",
+   "o": "lab:concept/layer-gateway",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:indicator/bitcoin-bip-status",
+   "p": "lab:evaluatedBy",
+   "o": "lab:concept/verification-grade",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:indicator/nist-federal-deadline",
+   "p": "lab:partOf",
+   "o": "lab:concept/layer-institution",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:indicator/nist-federal-deadline",
+   "p": "lab:evaluatedBy",
+   "o": "lab:concept/verification-grade",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:indicator/damage-statistics",
+   "p": "lab:partOf",
+   "o": "lab:concept/layer-institution",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:indicator/damage-statistics",
+   "p": "lab:evaluatedBy",
+   "o": "lab:concept/verification-grade",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:indicator/korea-kpqc-pilot",
+   "p": "lab:partOf",
+   "o": "lab:concept/layer-institution",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:indicator/korea-kpqc-pilot",
+   "p": "lab:evaluatedBy",
+   "o": "lab:concept/verification-grade",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/three-layers",
+   "p": "lab:demonstratedBy",
+   "o": "lab:sim/layer-gauges",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/scenario-planning",
+   "p": "lab:demonstratedBy",
+   "o": "lab:sim/layer-gauges",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/scenario-orderly-transition",
+   "p": "lab:partOf",
+   "o": "lab:method/scenario-planning",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/scenario-orderly-transition",
+   "p": "lab:measuredBy",
+   "o": "lab:indicator/nist-federal-deadline",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/scenario-orderly-transition",
+   "p": "lab:measuredBy",
+   "o": "lab:indicator/browser-hybrid-default",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/scenario-surprise-acceleration",
+   "p": "lab:partOf",
+   "o": "lab:method/scenario-planning",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/scenario-surprise-acceleration",
+   "p": "lab:measuredBy",
+   "o": "lab:indicator/qubit-estimate",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/scenario-surprise-acceleration",
+   "p": "lab:measuredBy",
+   "o": "lab:indicator/lattice-attack-result",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/scenario-late-transition",
+   "p": "lab:partOf",
+   "o": "lab:method/scenario-planning",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/scenario-late-transition",
+   "p": "lab:measuredBy",
+   "o": "lab:indicator/exchange-wallet-migration",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/scenario-late-transition",
+   "p": "lab:measuredBy",
+   "o": "lab:indicator/bitcoin-bip-status",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/scenario-late-transition",
+   "p": "lab:measuredBy",
+   "o": "lab:indicator/damage-statistics",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:factoring-records",
+   "p": "lab:broader",
+   "o": "crypt:area/cryptanalysis-ai",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:factoring-records",
+   "p": "lab:measuredBy",
+   "o": "lab:indicator/public-factoring-record",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:mosca-inequality",
+   "p": "lab:broader",
+   "o": "crypt:area/lattice-pqc",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:mosca-inequality",
+   "p": "lab:measuredBy",
+   "o": "lab:indicator/qubit-estimate",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:lattice-lwe",
+   "p": "lab:broader",
+   "o": "crypt:area/lattice-pqc",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:lattice-lwe",
+   "p": "lab:measuredBy",
+   "o": "lab:indicator/lattice-attack-result",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:hybrid-kex",
+   "p": "lab:broader",
+   "o": "crypt:area/lattice-pqc",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:hybrid-kex",
+   "p": "lab:measuredBy",
+   "o": "lab:indicator/browser-hybrid-default",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:pqc-standards",
+   "p": "lab:broader",
+   "o": "crypt:area/lattice-pqc",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:pqc-standards",
+   "p": "lab:measuredBy",
+   "o": "lab:indicator/nist-federal-deadline",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:pqc-standards",
+   "p": "lab:measuredBy",
+   "o": "lab:indicator/korea-kpqc-pilot",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "fin:bitcoin",
+   "p": "lab:measuredBy",
+   "o": "lab:indicator/bitcoin-bip-status",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crime:post-quantum-risk",
+   "p": "lab:measuredBy",
+   "o": "lab:indicator/qubit-estimate",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crime:post-quantum-risk",
+   "p": "lab:measuredBy",
+   "o": "lab:indicator/exchange-wallet-migration",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crime:post-quantum-risk",
+   "p": "lab:demonstratedBy",
+   "o": "lab:sim/layer-gauges",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/nsa-pp-26-4956-accelerate",
+   "p": "lab:supports",
+   "o": "lab:indicator/nist-federal-deadline",
+   "anchor": "#main",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:claim/nsa-pp-26-4956-accelerate",
+   "p": "lab:assertedIn",
+   "o": "lab:work/nsa2026pp264956",
+   "anchor": "#main",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:claim/ic3-2025-losses",
+   "p": "lab:supports",
+   "o": "lab:indicator/damage-statistics",
+   "anchor": "#main",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:claim/ic3-2025-losses",
+   "p": "lab:assertedIn",
+   "o": "lab:work/ic3report",
+   "anchor": "#main",
+   "confidence": "medium"
+  }
+ ]
+}

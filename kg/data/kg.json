@@ -1,0 +1,794 @@
+{
+ "version": "1.0",
+ "page": "data",
+ "nodes": [
+  {
+   "id": "lab:concept/real-vs-mock-values",
+   "type": "Concept",
+   "label": {
+    "ko": "실제 값과 모의값의 구분",
+    "en": "Real values versus mock values"
+   },
+   "page": "data",
+   "anchor": "#main",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "실험마다 실제 출처가 있는 값과 설명용 가상 수치(모의값)를 나눠 적는 원칙."
+   },
+   "family": "series",
+   "match": [],
+   "domain": [
+    "data",
+    "stats"
+   ]
+  },
+  {
+   "id": "lab:concept/in-browser-reproducibility",
+   "type": "Method",
+   "label": {
+    "ko": "브라우저 안 재현",
+    "en": "In-browser reproducibility"
+   },
+   "page": "data",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "실험은 외부 라이브러리 없이 assets/lk.js 한 파일로 브라우저 안에서 돌고, scripts/build.py로 content/*.md에서 모든 HTML을 다시 만든다."
+   },
+   "family": "series",
+   "match": [],
+   "domain": [
+    "data"
+   ]
+  },
+  {
+   "id": "lab:dataset/chapter-kg",
+   "type": "Dataset",
+   "label": {
+    "ko": "편별 지식 색인 data/kg.json",
+    "en": "Per-chapter knowledge index"
+   },
+   "page": "data",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "편별 지식 색인을 담은 데이터 파일."
+   },
+   "family": "series",
+   "match": [],
+   "domain": [
+    "data"
+   ]
+  },
+  {
+   "id": "lab:dataset/backbone-crypt",
+   "type": "Dataset",
+   "label": {
+    "ko": "암호학 분야 팩 초안 data/backbone_crypt.json",
+    "en": "Cryptography domain pack draft"
+   },
+   "page": "data",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "암호학 분야 팩 초안 파일."
+   },
+   "family": "series",
+   "match": [],
+   "domain": [
+    "data",
+    "crime"
+   ]
+  },
+  {
+   "id": "crypt:password-hashing",
+   "type": "Concept",
+   "label": {
+    "ko": "비밀번호 해싱",
+    "en": "Password hashing"
+   },
+   "page": "data",
+   "anchor": "#main",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "해시 방식별 GPU 속도로 비밀번호를 다 맞춰 보는 시간을 어림하는 1장 주제."
+   },
+   "family": "passwords",
+   "match": [],
+   "domain": [
+    "crime",
+    "data"
+   ]
+  },
+  {
+   "id": "crypt:slow-hash",
+   "type": "Concept",
+   "label": {
+    "ko": "느린 해시",
+    "en": "Slow hash"
+   },
+   "page": "data",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "bcrypt 비용을 1 올리면 계산이 2배가 되어 비용 12는 비용 5의 1/128 속도가 되는 해시."
+   },
+   "family": "passwords",
+   "match": [],
+   "domain": [
+    "crime",
+    "econ"
+   ]
+  },
+  {
+   "id": "crypt:salt",
+   "type": "Concept",
+   "label": {
+    "ko": "솔트",
+    "en": "Salt"
+   },
+   "page": "data",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "1장 산점도에서 회원 16명의 해시 좌표를 흩어 놓는 값."
+   },
+   "family": "passwords",
+   "match": [],
+   "domain": [
+    "crime",
+    "data"
+   ]
+  },
+  {
+   "id": "lab:concept/birthday-problem",
+   "type": "Concept",
+   "label": {
+    "ko": "생일 문제",
+    "en": "Birthday problem"
+   },
+   "page": "data",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "뽑을 수 있는 소수가 줄 때 겹칠 확률을 1−e^(−M²/2P)로 근사하는 문제."
+   },
+   "family": "math",
+   "match": [],
+   "domain": [
+    "math",
+    "stats"
+   ]
+  },
+  {
+   "id": "crypt:factoring-records",
+   "type": "Concept",
+   "label": {
+    "ko": "인수분해 기록",
+    "en": "Factoring records"
+   },
+   "page": "data",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "RSA-250(829비트)·RSA-260(862비트)·RSA-896(896비트) 같은 공개 인수분해 기록."
+   },
+   "family": "cryptanalysis-ai",
+   "match": [],
+   "domain": [
+    "math",
+    "crime"
+   ]
+  },
+  {
+   "id": "crypt:pqc-standards",
+   "type": "Concept",
+   "label": {
+    "ko": "양자내성 표준",
+    "en": "Post-quantum standards"
+   },
+   "page": "data",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "FIPS 204(ML-DSA)·FIPS 205(SLH-DSA)처럼 서명 크기가 기존보다 훨씬 큰 양자내성 표준."
+   },
+   "family": "lattice-pqc",
+   "match": [],
+   "domain": [
+    "crime",
+    "math"
+   ]
+  },
+  {
+   "id": "crime:expected-utility-crime",
+   "type": "Concept",
+   "label": {
+    "ko": "범죄의 기대효용",
+    "en": "Expected utility of crime"
+   },
+   "page": "data",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "13장 베커 계산서의 π·g·p·f·c 기본값으로 기대이익을 계산한다(모의값)."
+   },
+   "family": "crime",
+   "match": [],
+   "domain": [
+    "crime",
+    "econ"
+   ]
+  },
+  {
+   "id": "lab:concept/information-bits",
+   "type": "Concept",
+   "label": {
+    "ko": "정보량(비트)",
+    "en": "Information in bits"
+   },
+   "page": "data",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "한국 인구 약 5,170만 명을 기준으로 나를 특정하는 데 필요한 비트를 계산한다."
+   },
+   "family": "crime",
+   "match": [],
+   "domain": [
+    "stats",
+    "math"
+   ]
+  },
+  {
+   "id": "lab:concept/amplification-loop",
+   "type": "Concept",
+   "label": {
+    "ko": "증폭 고리",
+    "en": "Amplification loop"
+   },
+   "page": "data",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "14장에서 증폭 계수(모의값)를 바꿔 위험이 번지는 정도를 보는 고리."
+   },
+   "family": "series",
+   "match": [],
+   "domain": [
+    "crime",
+    "econ"
+   ]
+  },
+  {
+   "id": "lab:sim/salt-scatter",
+   "type": "Simulation",
+   "label": {
+    "ko": "솔트 산점도",
+    "en": "Salt scatter plot"
+   },
+   "page": "data",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "회원 16명과 비밀번호를 간이 해시 함수(FNV)로 좌표로 만든 모의 실험."
+   },
+   "family": "passwords",
+   "match": [],
+   "domain": [
+    "crime",
+    "data"
+   ]
+  },
+  {
+   "id": "lab:sim/crack-time-calculator",
+   "type": "Simulation",
+   "label": {
+    "ko": "다 푸는 시간 계산기",
+    "en": "Crack-time calculator"
+   },
+   "page": "data",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "RTX 5090 MD5 219.5 GH/s 등 측정 보도 값과 Argon2id 모형값으로 공격 시간을 계산하는 실험."
+   },
+   "family": "passwords",
+   "match": [],
+   "domain": [
+    "crime",
+    "data"
+   ]
+  },
+  {
+   "id": "lab:sim/phone-hash",
+   "type": "Simulation",
+   "label": {
+    "ko": "전화번호 해시",
+    "en": "Hashed phone numbers"
+   },
+   "page": "data",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "010 뒤 8자리 1억 개 후보를 모두 해시해 보는 데 걸리는 시간 계산."
+   },
+   "family": "crime",
+   "match": [],
+   "domain": [
+    "crime",
+    "data"
+   ]
+  },
+  {
+   "id": "lab:sim/bits-calculator",
+   "type": "Simulation",
+   "label": {
+    "ko": "몇 비트 계산기",
+    "en": "How-many-bits calculator"
+   },
+   "page": "data",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "인구 근사값으로 나를 특정하는 정보량을 계산하는 4장 실험."
+   },
+   "family": "crime",
+   "match": [],
+   "domain": [
+    "stats"
+   ]
+  },
+  {
+   "id": "lab:sim/overlap-probability",
+   "type": "Simulation",
+   "label": {
+    "ko": "겹침 확률",
+    "en": "Collision probability"
+   },
+   "page": "data",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "생일 문제 근사식으로 소수가 겹칠 확률을 보는 5장 실험(모의값)."
+   },
+   "family": "math",
+   "match": [],
+   "domain": [
+    "math",
+    "stats"
+   ]
+  },
+  {
+   "id": "lab:sim/factoring-bars",
+   "type": "Simulation",
+   "label": {
+    "ko": "인수분해 기록 막대",
+    "en": "Factoring record bars"
+   },
+   "page": "data",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "공개 인수분해 기록 비트 수를 막대로 비교하는 7장 실험."
+   },
+   "family": "cryptanalysis-ai",
+   "match": [],
+   "domain": [
+    "math"
+   ]
+  },
+  {
+   "id": "lab:sim/signature-fee",
+   "type": "Simulation",
+   "label": {
+    "ko": "서명 수수료",
+    "en": "Signature fee simulator"
+   },
+   "page": "data",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "서명 크기와 수수료 비례 관계로 블록 공간 비용을 보는 9장 실험."
+   },
+   "family": "fin",
+   "match": [],
+   "domain": [
+    "fin",
+    "econ"
+   ]
+  },
+  {
+   "id": "lab:sim/qubit-bars",
+   "type": "Simulation",
+   "label": {
+    "ko": "큐비트 막대",
+    "en": "Qubit estimate bars"
+   },
+   "page": "data",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "RSA-2048 해독에 필요한 큐비트 추정치 2,000만(2019)·100만 미만(2025) 등을 비교하는 10장 실험."
+   },
+   "family": "cryptanalysis-ai",
+   "match": [],
+   "domain": [
+    "crime",
+    "math"
+   ]
+  },
+  {
+   "id": "lab:sim/becker-ledger",
+   "type": "Simulation",
+   "label": {
+    "ko": "베커 계산서",
+    "en": "Becker ledger"
+   },
+   "page": "data",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "π·g·p·f·c 기본값을 바꿔 범죄 기대이익을 보는 13장 실험."
+   },
+   "family": "crime",
+   "match": [],
+   "domain": [
+    "crime",
+    "econ"
+   ]
+  },
+  {
+   "id": "lab:sim/amplification-loop",
+   "type": "Simulation",
+   "label": {
+    "ko": "증폭 고리 실험",
+    "en": "Amplification loop simulator"
+   },
+   "page": "data",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "증폭 계수를 바꾸며 위험이 번지는 정도를 보는 14장 실험."
+   },
+   "family": "series",
+   "match": [],
+   "domain": [
+    "crime",
+    "econ"
+   ]
+  },
+  {
+   "id": "lab:claim/signature-sizes",
+   "type": "Claim",
+   "label": {
+    "ko": "슨노르 64바이트, ML-DSA-44 2,420바이트, SLH-DSA-128s 7,856바이트",
+    "en": "Schnorr 64 B, ML-DSA-44 2,420 B, SLH-DSA-128s 7,856 B"
+   },
+   "page": "data",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "lattice-pqc",
+   "match": [],
+   "domain": [
+    "crime",
+    "fin"
+   ],
+   "source": [
+    {
+     "ref": "bip340",
+     "loc": ""
+    },
+    {
+     "ref": "fips204",
+     "loc": ""
+    },
+    {
+     "ref": "fips205",
+     "loc": ""
+    }
+   ]
+  },
+  {
+   "id": "lab:work/bip340",
+   "type": "Work",
+   "label": {
+    "ko": "BIP-340",
+    "en": "BIP-340"
+   },
+   "page": "data",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": []
+  },
+  {
+   "id": "lab:work/fips204",
+   "type": "Work",
+   "label": {
+    "ko": "FIPS 204",
+    "en": "FIPS 204"
+   },
+   "page": "data",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": []
+  },
+  {
+   "id": "lab:work/fips205",
+   "type": "Work",
+   "label": {
+    "ko": "FIPS 205",
+    "en": "FIPS 205"
+   },
+   "page": "data",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": []
+  }
+ ],
+ "edges": [
+  {
+   "s": "crypt:salt",
+   "p": "lab:demonstratedBy",
+   "o": "lab:sim/salt-scatter",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:slow-hash",
+   "p": "lab:demonstratedBy",
+   "o": "lab:sim/crack-time-calculator",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:password-hashing",
+   "p": "lab:demonstratedBy",
+   "o": "lab:sim/phone-hash",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/information-bits",
+   "p": "lab:demonstratedBy",
+   "o": "lab:sim/bits-calculator",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/birthday-problem",
+   "p": "lab:demonstratedBy",
+   "o": "lab:sim/overlap-probability",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:factoring-records",
+   "p": "lab:demonstratedBy",
+   "o": "lab:sim/factoring-bars",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:pqc-standards",
+   "p": "lab:demonstratedBy",
+   "o": "lab:sim/signature-fee",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crime:expected-utility-crime",
+   "p": "lab:demonstratedBy",
+   "o": "lab:sim/becker-ledger",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/amplification-loop",
+   "p": "lab:demonstratedBy",
+   "o": "lab:sim/amplification-loop",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:slow-hash",
+   "p": "lab:partOf",
+   "o": "crypt:password-hashing",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:salt",
+   "p": "lab:partOf",
+   "o": "crypt:password-hashing",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/signature-sizes",
+   "p": "lab:supports",
+   "o": "crypt:pqc-standards",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/signature-sizes",
+   "p": "lab:assertedIn",
+   "o": "lab:work/bip340",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/signature-sizes",
+   "p": "lab:assertedIn",
+   "o": "lab:work/fips204",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/signature-sizes",
+   "p": "lab:assertedIn",
+   "o": "lab:work/fips205",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:sim/qubit-bars",
+   "p": "lab:relatedTo",
+   "o": "crypt:factoring-records",
+   "anchor": "#main",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/real-vs-mock-values",
+   "p": "lab:partOf",
+   "o": "lab:concept/in-browser-reproducibility",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:dataset/chapter-kg",
+   "p": "lab:partOf",
+   "o": "lab:concept/in-browser-reproducibility",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:dataset/backbone-crypt",
+   "p": "lab:partOf",
+   "o": "lab:concept/in-browser-reproducibility",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:sim/becker-ledger",
+   "p": "lab:evaluatedBy",
+   "o": "lab:concept/real-vs-mock-values",
+   "anchor": "#main",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:sim/amplification-loop",
+   "p": "lab:evaluatedBy",
+   "o": "lab:concept/real-vs-mock-values",
+   "anchor": "#main",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:sim/crack-time-calculator",
+   "p": "lab:evaluatedBy",
+   "o": "lab:concept/real-vs-mock-values",
+   "anchor": "#main",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/in-browser-reproducibility",
+   "p": "lab:broader",
+   "o": "lab:topic/reproducibility",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/information-bits",
+   "p": "lab:broader",
+   "o": "lab:topic/information-theory",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/birthday-problem",
+   "p": "lab:broader",
+   "o": "lab:topic/probability-statistics",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:dataset/chapter-kg",
+   "p": "lab:relatedTo",
+   "o": "lab:dataset/backbone-crypt",
+   "anchor": "#main",
+   "confidence": "high"
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+[
+ {
+  "id": "bip340",
+  "type": "report",
+  "title": "BIP-340",
+  "lab": {
+   "work": "lab:work/bip340",
+   "role": "data",
+   "supports": [
+    "lab:claim/signature-sizes"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": false,
+    "year": false,
+    "container": false,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "페이지 참고문헌 목록에서 옮김 (외부 대조 안 함)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "fips204",
+  "type": "report",
+  "title": "FIPS 204",
+  "lab": {
+   "work": "lab:work/fips204",
+   "role": "data",
+   "supports": [
+    "lab:claim/signature-sizes"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": false,
+    "year": false,
+    "container": false,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "페이지 참고문헌 목록에서 옮김 (외부 대조 안 함)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "fips205",
+  "type": "report",
+  "title": "FIPS 205",
+  "lab": {
+   "work": "lab:work/fips205",
+   "role": "data",
+   "supports": [
+    "lab:claim/signature-sizes"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": false,
+    "year": false,
+    "container": false,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "페이지 참고문헌 목록에서 옮김 (외부 대조 안 함)",
+   "checkedSource": "page"
+  }
+ }
+]

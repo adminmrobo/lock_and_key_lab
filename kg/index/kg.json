@@ -1,0 +1,1071 @@
+{
+ "version": "1.0",
+ "page": "index",
+ "nodes": [
+  {
+   "id": "lab:concept/lock-and-key",
+   "type": "Concept",
+   "label": {
+    "ko": "자물쇠와 열쇠(시리즈 주제)",
+    "en": "Locks and keys (series theme)"
+   },
+   "page": "index",
+   "anchor": "#main",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "자물쇠는 전문가가 바꾸지만 열쇠를 누구에게 건넬지는 매번 사람이 정한다는 시리즈의 결론을 담은 주제."
+   },
+   "family": "series",
+   "match": [],
+   "domain": [
+    "crime",
+    "econ"
+   ]
+  },
+  {
+   "id": "lab:concept/three-meanings-of-amho",
+   "type": "Concept",
+   "label": {
+    "ko": "“암호”라는 말의 세 얼굴",
+    "en": "Three meanings of \"amho\""
+   },
+   "page": "index",
+   "anchor": "#main",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "한국어 “암호”는 비밀번호·암호 기술·암호화폐 세 가지를 함께 가리킨다."
+   },
+   "family": "series",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "lab:concept/risk-three-layers",
+   "type": "Concept",
+   "label": {
+    "ko": "위험의 세 층",
+    "en": "Three layers of risk"
+   },
+   "page": "index",
+   "anchor": "#layers",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "1차 기술, 2차 신원과 관문, 3차 제도와 시장으로 위험이 흔들리는 대상을 나눈 틀."
+   },
+   "family": "series",
+   "match": [],
+   "domain": [
+    "crime",
+    "econ"
+   ]
+  },
+  {
+   "id": "lab:concept/layer1-technology",
+   "type": "Concept",
+   "label": {
+    "ko": "1차 기술",
+    "en": "Layer 1: technology"
+   },
+   "page": "index",
+   "anchor": "#layers",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "알고리즘·키·계산 자원이 흔들리는 위험으로, 드물지만 되돌릴 수 없다."
+   },
+   "family": "series",
+   "match": [],
+   "domain": [
+    "crime",
+    "math"
+   ]
+  },
+  {
+   "id": "lab:concept/layer2-identity-gateway",
+   "type": "Concept",
+   "label": {
+    "ko": "2차 신원과 관문",
+    "en": "Layer 2: identity and gateways"
+   },
+   "page": "index",
+   "anchor": "#layers",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "로그인·지갑·인증서·거래소가 흔들리는 위험으로, 잦고 지금 일어난다."
+   },
+   "family": "series",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "lab:concept/layer3-institutions-market",
+   "type": "Concept",
+   "label": {
+    "ko": "3차 제도와 시장",
+    "en": "Layer 3: institutions and markets"
+   },
+   "page": "index",
+   "anchor": "#layers",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "표준·법·가격·신뢰가 흔들리는 위험으로, 뉴스 하나로 번진다."
+   },
+   "family": "series",
+   "match": [],
+   "domain": [
+    "crime",
+    "econ",
+    "fin"
+   ]
+  },
+  {
+   "id": "lab:concept/amplification-loop",
+   "type": "Concept",
+   "label": {
+    "ko": "증폭 고리",
+    "en": "Amplification loop"
+   },
+   "page": "index",
+   "anchor": "#layers",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "1차 뉴스가 3차 반응을 낳고 그것이 2차 사기의 미끼가 되는 고리."
+   },
+   "family": "series",
+   "match": [],
+   "domain": [
+    "crime",
+    "econ"
+   ]
+  },
+  {
+   "id": "lab:concept/four-tools",
+   "type": "Concept",
+   "label": {
+    "ko": "네 가지 도구",
+    "en": "Four analytical tools"
+   },
+   "page": "index",
+   "anchor": "#layers",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "공간좌표·거래비용과 희소성·베이지안·위상수학으로 시리즈 전체를 읽는 분석 도구 묶음."
+   },
+   "family": "series",
+   "match": [],
+   "domain": [
+    "math",
+    "econ",
+    "stats"
+   ]
+  },
+  {
+   "id": "geom:coordinates",
+   "type": "Concept",
+   "label": {
+    "ko": "공간좌표",
+    "en": "Spatial coordinates"
+   },
+   "page": "index",
+   "anchor": "#layers",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "열쇠는 거대한 공간 속 한 점이고, 공격은 그 공간을 좁히는 일이다."
+   },
+   "family": "geom",
+   "match": [],
+   "domain": [
+    "geom",
+    "math"
+   ]
+  },
+  {
+   "id": "econ:transaction-costs",
+   "type": "Concept",
+   "label": {
+    "ko": "거래비용(신규 제안)",
+    "en": "Transaction costs"
+   },
+   "page": "index",
+   "anchor": "#layers",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "방어는 공격 비용을 올리는 일이고, 범죄자는 가장 싼 길을 고른다."
+   },
+   "family": "econ",
+   "match": [],
+   "domain": [
+    "econ",
+    "crime"
+   ]
+  },
+  {
+   "id": "econ:scarcity",
+   "type": "Concept",
+   "label": {
+    "ko": "희소성",
+    "en": "Scarcity"
+   },
+   "page": "index",
+   "anchor": "#chapters",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "소수처럼 비율은 낮아도 개수는 필요보다 훨씬 많을 수 있는 자원의 성질(5장)."
+   },
+   "family": "econ",
+   "match": [],
+   "domain": [
+    "econ",
+    "math"
+   ]
+  },
+  {
+   "id": "stats:bayes-theorem",
+   "type": "Concept",
+   "label": {
+    "ko": "베이즈 정리",
+    "en": "Bayes theorem"
+   },
+   "page": "index",
+   "anchor": "#layers",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "새 소식 하나로 판단을 뒤집지 말고 증거마다 믿음을 조금씩 고친다."
+   },
+   "family": "stats",
+   "match": [],
+   "domain": [
+    "stats"
+   ]
+  },
+  {
+   "id": "geom:continuity-topology",
+   "type": "Concept",
+   "label": {
+    "ko": "연속과 위상",
+    "en": "Continuity and topology"
+   },
+   "page": "index",
+   "anchor": "#layers",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "무엇이 무엇과 이어져 있는지가 약한 곳을 정한다(비유 포함, 8장 해시 3D·7장 토러스)."
+   },
+   "family": "geom",
+   "match": [],
+   "domain": [
+    "geom",
+    "math"
+   ]
+  },
+  {
+   "id": "econ:information-asymmetry",
+   "type": "Concept",
+   "label": {
+    "ko": "정보 비대칭",
+    "en": "Information asymmetry"
+   },
+   "page": "index",
+   "anchor": "#chapters",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "전문가와 투자자 사이 정보 차이가 공포 매도를 키운다(서장)."
+   },
+   "family": "econ",
+   "match": [],
+   "domain": [
+    "econ"
+   ]
+  },
+  {
+   "id": "crypt:password-hashing",
+   "type": "Concept",
+   "label": {
+    "ko": "비밀번호 해싱",
+    "en": "Password hashing"
+   },
+   "page": "index",
+   "anchor": "#chapters",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "느린 해시로 비밀번호를 저장하는 방식(1장)."
+   },
+   "family": "passwords",
+   "match": [],
+   "domain": [
+    "crime",
+    "data"
+   ]
+  },
+  {
+   "id": "crime:area/crime-games",
+   "type": "Concept",
+   "label": {
+    "ko": "범죄 게임(검사 게임)",
+    "en": "Crime games (inspection game)"
+   },
+   "page": "index",
+   "anchor": "#chapters",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "감시 비용과 위반 유인의 균형(2장)."
+   },
+   "family": "crime",
+   "match": [],
+   "domain": [
+    "crime",
+    "econ"
+   ]
+  },
+  {
+   "id": "crime:identity-verification",
+   "type": "Concept",
+   "label": {
+    "ko": "본인 확인",
+    "en": "Identity verification"
+   },
+   "page": "index",
+   "anchor": "#chapters",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "아는 것·가진 것·나 자체 세 요소로 나를 증명하는 관문(3장)."
+   },
+   "family": "crime",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "crime:reidentification",
+   "type": "Concept",
+   "label": {
+    "ko": "재식별",
+    "en": "Re-identification"
+   },
+   "page": "index",
+   "anchor": "#chapters",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "흩어진 정보 조각으로 익명 데이터를 실제 사람에 다시 연결하는 일(4장)."
+   },
+   "family": "crime",
+   "match": [],
+   "domain": [
+    "crime",
+    "stats"
+   ]
+  },
+  {
+   "id": "math:primes",
+   "type": "Concept",
+   "label": {
+    "ko": "소수",
+    "en": "Prime numbers"
+   },
+   "page": "index",
+   "anchor": "#chapters",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "RSA의 재료가 되는 수로, 희소하지만 넘쳐난다(5장)."
+   },
+   "family": "math",
+   "match": [],
+   "domain": [
+    "math"
+   ]
+  },
+  {
+   "id": "crypt:diffie-hellman",
+   "type": "Concept",
+   "label": {
+    "ko": "디피·헬먼",
+    "en": "Diffie-Hellman"
+   },
+   "page": "index",
+   "anchor": "#chapters",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "열쇠를 미리 나눠 갖지 않은 두 사람이 공개 통로로 같은 비밀을 만드는 방법(6장)."
+   },
+   "family": "public-key",
+   "match": [],
+   "domain": [
+    "math",
+    "crime"
+   ]
+  },
+  {
+   "id": "crypt:lattice-lwe",
+   "type": "Concept",
+   "label": {
+    "ko": "격자·LWE",
+    "en": "Lattices and LWE"
+   },
+   "page": "index",
+   "anchor": "#chapters",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "양자컴퓨터가 아직 실용적으로 못 여는 세 번째 수학 자물쇠(7장)."
+   },
+   "family": "lattice-pqc",
+   "match": [],
+   "domain": [
+    "math",
+    "crime"
+   ]
+  },
+  {
+   "id": "crypt:digital-signatures",
+   "type": "Concept",
+   "label": {
+    "ko": "전자서명",
+    "en": "Digital signatures"
+   },
+   "page": "index",
+   "anchor": "#chapters",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "비트코인에서 소유를 증명하는 도장(8장)."
+   },
+   "family": "public-key",
+   "match": [],
+   "domain": [
+    "math",
+    "crime",
+    "fin"
+   ]
+  },
+  {
+   "id": "fin:blockchain-consensus",
+   "type": "Concept",
+   "label": {
+    "ko": "블록체인 합의",
+    "en": "Blockchain consensus"
+   },
+   "page": "index",
+   "anchor": "#chapters",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "명령할 주체 없이 합의로 바꾸는 시스템의 업그레이드 비용과 관문 위험(9장)."
+   },
+   "family": "fin",
+   "match": [],
+   "domain": [
+    "fin",
+    "econ"
+   ]
+  },
+  {
+   "id": "crypt:mosca-inequality",
+   "type": "Concept",
+   "label": {
+    "ko": "모스카 부등식",
+    "en": "Mosca inequality"
+   },
+   "page": "index",
+   "anchor": "#chapters",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "x+y>z이면 비밀 유지 기간이 끝나기 전에 풀릴 수 있다(10장)."
+   },
+   "family": "lattice-pqc",
+   "match": [],
+   "domain": [
+    "crime",
+    "math"
+   ]
+  },
+  {
+   "id": "crypt:ai-cryptanalysis",
+   "type": "Concept",
+   "label": {
+    "ko": "AI 암호 분석",
+    "en": "AI cryptanalysis"
+   },
+   "page": "index",
+   "anchor": "#chapters",
+   "level": 4,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "AI가 암호를 계산 대행·수학 탐색·검증으로 다루는 일(11장)."
+   },
+   "family": "cryptanalysis-ai",
+   "match": [],
+   "domain": [
+    "ai",
+    "crime",
+    "math"
+   ]
+  },
+  {
+   "id": "crypt:pqc-standards",
+   "type": "Concept",
+   "label": {
+    "ko": "양자내성 표준",
+    "en": "Post-quantum standards"
+   },
+   "page": "index",
+   "anchor": "#chapters",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "누가 언제까지 무엇으로 바꾸라고 하는가를 정한 표준과 마감(12장)."
+   },
+   "family": "lattice-pqc",
+   "match": [],
+   "domain": [
+    "crime",
+    "math"
+   ]
+  },
+  {
+   "id": "crime:expected-utility-crime",
+   "type": "Concept",
+   "label": {
+    "ko": "범죄의 기대효용",
+    "en": "Expected utility of crime"
+   },
+   "page": "index",
+   "anchor": "#chapters",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "범죄자는 자물쇠를 깨기보다 열쇠를 훔치는 싼 길을 고른다(13장, 베커 모형)."
+   },
+   "family": "crime",
+   "match": [],
+   "domain": [
+    "crime",
+    "econ"
+   ]
+  },
+  {
+   "id": "econ:narrative-economics",
+   "type": "Concept",
+   "label": {
+    "ko": "서사 경제학(신규 제안)",
+    "en": "Narrative economics"
+   },
+   "page": "index",
+   "anchor": "#chapters",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "기술 사건이 공포 이야기로 시장과 제도에 번지는 과정(14장)."
+   },
+   "family": "econ",
+   "match": [],
+   "domain": [
+    "econ",
+    "fin"
+   ]
+  },
+  {
+   "id": "crypt:crypto-agility",
+   "type": "Concept",
+   "label": {
+    "ko": "암호 민첩성",
+    "en": "Crypto agility"
+   },
+   "page": "index",
+   "anchor": "#chapters",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "자물쇠는 바뀌어도 열쇠는 사람이 쥔다는 종장의 결론으로, 바꿀 수 있게 설계하는 일."
+   },
+   "family": "lattice-pqc",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "s": "econ:information-asymmetry",
+   "p": "lab:partOf",
+   "o": "lab:concept/lock-and-key",
+   "anchor": "#chapters",
+   "confidence": "high"
+  },
+  {
+   "s": "econ:information-asymmetry",
+   "p": "lab:partOf",
+   "o": "lab:concept/layer3-institutions-market",
+   "anchor": "#chapters",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:password-hashing",
+   "p": "lab:partOf",
+   "o": "lab:concept/lock-and-key",
+   "anchor": "#chapters",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:password-hashing",
+   "p": "lab:partOf",
+   "o": "lab:concept/layer2-identity-gateway",
+   "anchor": "#chapters",
+   "confidence": "high"
+  },
+  {
+   "s": "crime:area/crime-games",
+   "p": "lab:partOf",
+   "o": "lab:concept/lock-and-key",
+   "anchor": "#chapters",
+   "confidence": "high"
+  },
+  {
+   "s": "crime:area/crime-games",
+   "p": "lab:partOf",
+   "o": "lab:concept/layer2-identity-gateway",
+   "anchor": "#chapters",
+   "confidence": "high"
+  },
+  {
+   "s": "crime:identity-verification",
+   "p": "lab:partOf",
+   "o": "lab:concept/lock-and-key",
+   "anchor": "#chapters",
+   "confidence": "high"
+  },
+  {
+   "s": "crime:identity-verification",
+   "p": "lab:partOf",
+   "o": "lab:concept/layer2-identity-gateway",
+   "anchor": "#chapters",
+   "confidence": "high"
+  },
+  {
+   "s": "crime:reidentification",
+   "p": "lab:partOf",
+   "o": "lab:concept/lock-and-key",
+   "anchor": "#chapters",
+   "confidence": "high"
+  },
+  {
+   "s": "crime:reidentification",
+   "p": "lab:partOf",
+   "o": "lab:concept/layer2-identity-gateway",
+   "anchor": "#chapters",
+   "confidence": "high"
+  },
+  {
+   "s": "math:primes",
+   "p": "lab:partOf",
+   "o": "lab:concept/lock-and-key",
+   "anchor": "#chapters",
+   "confidence": "high"
+  },
+  {
+   "s": "math:primes",
+   "p": "lab:partOf",
+   "o": "lab:concept/layer1-technology",
+   "anchor": "#chapters",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:diffie-hellman",
+   "p": "lab:partOf",
+   "o": "lab:concept/lock-and-key",
+   "anchor": "#chapters",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:diffie-hellman",
+   "p": "lab:partOf",
+   "o": "lab:concept/layer1-technology",
+   "anchor": "#chapters",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:lattice-lwe",
+   "p": "lab:partOf",
+   "o": "lab:concept/lock-and-key",
+   "anchor": "#chapters",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:lattice-lwe",
+   "p": "lab:partOf",
+   "o": "lab:concept/layer1-technology",
+   "anchor": "#chapters",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:digital-signatures",
+   "p": "lab:partOf",
+   "o": "lab:concept/lock-and-key",
+   "anchor": "#chapters",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:digital-signatures",
+   "p": "lab:partOf",
+   "o": "lab:concept/layer1-technology",
+   "anchor": "#chapters",
+   "confidence": "high"
+  },
+  {
+   "s": "fin:blockchain-consensus",
+   "p": "lab:partOf",
+   "o": "lab:concept/lock-and-key",
+   "anchor": "#chapters",
+   "confidence": "high"
+  },
+  {
+   "s": "fin:blockchain-consensus",
+   "p": "lab:partOf",
+   "o": "lab:concept/layer3-institutions-market",
+   "anchor": "#chapters",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:mosca-inequality",
+   "p": "lab:partOf",
+   "o": "lab:concept/lock-and-key",
+   "anchor": "#chapters",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:mosca-inequality",
+   "p": "lab:partOf",
+   "o": "lab:concept/layer1-technology",
+   "anchor": "#chapters",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:ai-cryptanalysis",
+   "p": "lab:partOf",
+   "o": "lab:concept/lock-and-key",
+   "anchor": "#chapters",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:ai-cryptanalysis",
+   "p": "lab:partOf",
+   "o": "lab:concept/layer1-technology",
+   "anchor": "#chapters",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:pqc-standards",
+   "p": "lab:partOf",
+   "o": "lab:concept/lock-and-key",
+   "anchor": "#chapters",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:pqc-standards",
+   "p": "lab:partOf",
+   "o": "lab:concept/layer3-institutions-market",
+   "anchor": "#chapters",
+   "confidence": "high"
+  },
+  {
+   "s": "crime:expected-utility-crime",
+   "p": "lab:partOf",
+   "o": "lab:concept/lock-and-key",
+   "anchor": "#chapters",
+   "confidence": "high"
+  },
+  {
+   "s": "crime:expected-utility-crime",
+   "p": "lab:partOf",
+   "o": "lab:concept/layer2-identity-gateway",
+   "anchor": "#chapters",
+   "confidence": "high"
+  },
+  {
+   "s": "econ:narrative-economics",
+   "p": "lab:partOf",
+   "o": "lab:concept/lock-and-key",
+   "anchor": "#chapters",
+   "confidence": "high"
+  },
+  {
+   "s": "econ:narrative-economics",
+   "p": "lab:partOf",
+   "o": "lab:concept/layer3-institutions-market",
+   "anchor": "#chapters",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:crypto-agility",
+   "p": "lab:partOf",
+   "o": "lab:concept/lock-and-key",
+   "anchor": "#chapters",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:crypto-agility",
+   "p": "lab:partOf",
+   "o": "lab:concept/layer3-institutions-market",
+   "anchor": "#chapters",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/layer1-technology",
+   "p": "lab:partOf",
+   "o": "lab:concept/risk-three-layers",
+   "anchor": "#layers",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/layer2-identity-gateway",
+   "p": "lab:partOf",
+   "o": "lab:concept/risk-three-layers",
+   "anchor": "#layers",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/layer3-institutions-market",
+   "p": "lab:partOf",
+   "o": "lab:concept/risk-three-layers",
+   "anchor": "#layers",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/risk-three-layers",
+   "p": "lab:partOf",
+   "o": "lab:concept/lock-and-key",
+   "anchor": "#layers",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/three-meanings-of-amho",
+   "p": "lab:partOf",
+   "o": "lab:concept/lock-and-key",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/four-tools",
+   "p": "lab:partOf",
+   "o": "lab:concept/lock-and-key",
+   "anchor": "#layers",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/amplification-loop",
+   "p": "lab:partOf",
+   "o": "lab:concept/risk-three-layers",
+   "anchor": "#layers",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/layer1-technology",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/amplification-loop",
+   "anchor": "#layers",
+   "confidence": "medium"
+  },
+  {
+   "s": "econ:narrative-economics",
+   "p": "lab:relatedTo",
+   "o": "lab:concept/amplification-loop",
+   "anchor": "#chapters",
+   "confidence": "high"
+  },
+  {
+   "s": "geom:coordinates",
+   "p": "lab:partOf",
+   "o": "lab:concept/four-tools",
+   "anchor": "#layers",
+   "confidence": "high"
+  },
+  {
+   "s": "econ:transaction-costs",
+   "p": "lab:partOf",
+   "o": "lab:concept/four-tools",
+   "anchor": "#layers",
+   "confidence": "high"
+  },
+  {
+   "s": "stats:bayes-theorem",
+   "p": "lab:partOf",
+   "o": "lab:concept/four-tools",
+   "anchor": "#layers",
+   "confidence": "high"
+  },
+  {
+   "s": "geom:continuity-topology",
+   "p": "lab:partOf",
+   "o": "lab:concept/four-tools",
+   "anchor": "#layers",
+   "confidence": "high"
+  },
+  {
+   "s": "econ:scarcity",
+   "p": "lab:partOf",
+   "o": "lab:concept/four-tools",
+   "anchor": "#layers",
+   "confidence": "high"
+  },
+  {
+   "s": "econ:scarcity",
+   "p": "lab:prerequisiteOf",
+   "o": "math:primes",
+   "anchor": "#chapters",
+   "confidence": "medium"
+  },
+  {
+   "s": "stats:bayes-theorem",
+   "p": "lab:prerequisiteOf",
+   "o": "crime:reidentification",
+   "anchor": "#chapters",
+   "confidence": "high"
+  },
+  {
+   "s": "econ:transaction-costs",
+   "p": "lab:prerequisiteOf",
+   "o": "fin:blockchain-consensus",
+   "anchor": "#chapters",
+   "confidence": "high"
+  },
+  {
+   "s": "econ:transaction-costs",
+   "p": "lab:prerequisiteOf",
+   "o": "crime:expected-utility-crime",
+   "anchor": "#chapters",
+   "confidence": "high"
+  },
+  {
+   "s": "math:primes",
+   "p": "lab:prerequisiteOf",
+   "o": "crypt:diffie-hellman",
+   "anchor": "#chapters",
+   "confidence": "medium"
+  },
+  {
+   "s": "crypt:digital-signatures",
+   "p": "lab:prerequisiteOf",
+   "o": "fin:blockchain-consensus",
+   "anchor": "#chapters",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:mosca-inequality",
+   "p": "lab:prerequisiteOf",
+   "o": "crypt:pqc-standards",
+   "anchor": "#chapters",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:password-hashing",
+   "p": "lab:contrastsWith",
+   "o": "crime:identity-verification",
+   "anchor": "#chapters",
+   "confidence": "medium"
+  },
+  {
+   "s": "stats:bayes-theorem",
+   "p": "lab:broader",
+   "o": "lab:topic/probability-statistics",
+   "anchor": "#layers",
+   "confidence": "high"
+  },
+  {
+   "s": "crime:reidentification",
+   "p": "lab:broader",
+   "o": "lab:topic/privacy",
+   "anchor": "#chapters",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:ai-cryptanalysis",
+   "p": "lab:broader",
+   "o": "lab:topic/ai-safety",
+   "anchor": "#chapters",
+   "confidence": "medium"
+  }
+ ]
+}

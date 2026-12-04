@@ -1,0 +1,36 @@
+{
+ "title": "통합 작업본",
+ "number": "workbook",
+ "series": "자물쇠와 열쇠 연구실",
+ "about": [
+  "lab:concept/single-manuscript-source",
+  "lab:method/chapter-workflow",
+  "lab:concept/fact-check-grade",
+  "crypt:pqc-standards"
+ ],
+ "basedOn": [],
+ "educationalLevel": "입문",
+ "creator": [
+  {
+   "name": "안상선",
+   "role": "author"
+  }
+ ],
+ "contributor": [
+  {
+   "name": "AI 보조 제작",
+   "role": "assistant"
+  }
+ ],
+ "date": "2026-12-05",
+ "version": "1.1",
+ "language": [
+  "ko"
+ ],
+ "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+ "url": "https://adminmrobo.github.io/lock_and_key_lab/workbook.html",
+ "registry": "KG_00_registry 0.2",
+ "learningResourceType": "interactive explainer",
+ "seeAlso": "",
+ "suggestedCitation": "안상선 (2026). 통합 작업본. 자물쇠와 열쇠 연구실 workbook, v1.1."
+}

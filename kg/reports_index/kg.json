@@ -1,0 +1,465 @@
+{
+ "version": "1.0",
+ "page": "reports_index",
+ "nodes": [
+  {
+   "id": "lab:method/report-verification",
+   "type": "Method",
+   "label": {
+    "ko": "리포트 검증",
+    "en": "Report verification"
+   },
+   "page": "reports_index",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "출간 뒤 나오는 사건·논문을 편별로 대조해 쌓아 가고, 1차 문서로 확인된 것만 책 원고에 옮기는 절차."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime",
+    "stats"
+   ]
+  },
+  {
+   "id": "crypt:rumor-verification",
+   "type": "Concept",
+   "label": {
+    "ko": "루머 검증",
+    "en": "Rumor verification"
+   },
+   "page": "reports_index",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "\"암호가 깨졌다\"는 소식이 사실인지 근거로 확인하는 일."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime",
+    "stats"
+   ]
+  },
+  {
+   "id": "crypt:area/cryptanalysis-ai",
+   "type": "Area",
+   "label": {
+    "ko": "암호 분석과 AI",
+    "en": "Cryptanalysis and AI"
+   },
+   "page": "reports_index",
+   "anchor": "#main",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "family": "crypt",
+   "match": []
+  },
+  {
+   "id": "lab:method/two-source-check",
+   "type": "Method",
+   "label": {
+    "ko": "출처 두 개 대조",
+    "en": "Two-source cross-check"
+   },
+   "page": "reports_index",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "사실마다 출처 두 개를 대조한다."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime",
+    "stats"
+   ]
+  },
+  {
+   "id": "lab:concept/verification-grade",
+   "type": "Concept",
+   "label": {
+    "ko": "확인 등급(A~D)",
+    "en": "Verification grade (A–D)"
+   },
+   "page": "reports_index",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "대조한 사실마다 붙이는 근거의 등급."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime",
+    "stats"
+   ]
+  },
+  {
+   "id": "lab:method/number-context",
+   "type": "Method",
+   "label": {
+    "ko": "기준일·집계 주체·분모 함께 적기",
+    "en": "Report date, compiler and denominator with every number"
+   },
+   "page": "reports_index",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "수치는 기준일·집계 주체·분모와 함께 적는다."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime",
+    "stats"
+   ]
+  },
+  {
+   "id": "lab:concept/primary-document",
+   "type": "Concept",
+   "label": {
+    "ko": "1차 문서",
+    "en": "Primary document"
+   },
+   "page": "reports_index",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "원문 자료로, 1차 문서가 없으면 숫자를 쓰지 않는다."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime",
+    "stats"
+   ]
+  },
+  {
+   "id": "lab:concept/no-attack-procedure",
+   "type": "Concept",
+   "label": {
+    "ko": "공격 절차를 쓰지 않는 원칙",
+    "en": "No-attack-procedure rule"
+   },
+   "page": "reports_index",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "리포트는 공격이 왜 통하는가까지만 다루고 절차는 쓰지 않는다."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "lab:term/book-manuscript",
+   "type": "Term",
+   "label": {
+    "ko": "책 원고",
+    "en": "Book manuscript"
+   },
+   "page": "reports_index",
+   "anchor": "#main",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "웹 연재의 원본으로, 1차 문서로 확인된 것만 옮겨 적는다."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "lab:question/report-001",
+   "type": "Question",
+   "label": {
+    "ko": "No.001 2026년 12월 첫 주: 무엇이 사실이었나",
+    "en": "No.001 First week of December 2026: what was true?"
+   },
+   "page": "reports_index",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "low",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "서장·11장·12장·14장과 대조할 첫 리포트(준비 중)."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "crime:post-quantum-risk",
+   "type": "Concept",
+   "label": {
+    "ko": "양자 이후 위험",
+    "en": "Post-quantum risk"
+   },
+   "page": "reports_index",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "양자컴퓨터가 공개키 암호를 위협하는 위험."
+   },
+   "family": "crime",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "lab:term/nsa-advisory-1202",
+   "type": "Term",
+   "label": {
+    "ko": "12월 2일 NSA 권고",
+    "en": "NSA advisory of 2 December"
+   },
+   "page": "reports_index",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "medium",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "첫 리포트가 대조할 항목으로, 보도로 확인(B)된 상태."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "lab:term/eight-company-statement",
+   "type": "Term",
+   "label": {
+    "ko": "8개사 성명",
+    "en": "Joint statement of eight companies"
+   },
+   "page": "reports_index",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "medium",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "첫 리포트가 대조할 항목으로, 보도로 확인(B)된 상태."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "lab:question/original-pdf-check",
+   "type": "Question",
+   "label": {
+    "ko": "원문 PDF 대조",
+    "en": "Checking against the original PDF"
+   },
+   "page": "reports_index",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "low",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "NSA 권고·8개사 성명의 원문 PDF와 대조하는 일이 남아 있다."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "lab:question/market-figures-1203",
+   "type": "Question",
+   "label": {
+    "ko": "12월 3일 시장 수치 확인",
+    "en": "Checking market figures of 3 December"
+   },
+   "page": "reports_index",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "low",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "12월 3일 시장 수치의 확인이 남아 있다."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime",
+    "fin"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "s": "lab:method/report-verification",
+   "p": "lab:broader",
+   "o": "crypt:rumor-verification",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:rumor-verification",
+   "p": "lab:broader",
+   "o": "crypt:area/cryptanalysis-ai",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/two-source-check",
+   "p": "lab:partOf",
+   "o": "lab:method/report-verification",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/verification-grade",
+   "p": "lab:partOf",
+   "o": "lab:method/report-verification",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/number-context",
+   "p": "lab:partOf",
+   "o": "lab:method/report-verification",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/primary-document",
+   "p": "lab:partOf",
+   "o": "lab:method/report-verification",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/no-attack-procedure",
+   "p": "lab:partOf",
+   "o": "lab:method/report-verification",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/primary-document",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:term/book-manuscript",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/report-verification",
+   "p": "lab:raises",
+   "o": "lab:question/report-001",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:question/report-001",
+   "p": "lab:relatedTo",
+   "o": "crime:post-quantum-risk",
+   "anchor": "#main",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:term/nsa-advisory-1202",
+   "p": "lab:partOf",
+   "o": "lab:question/report-001",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:term/nsa-advisory-1202",
+   "p": "lab:evaluatedBy",
+   "o": "lab:concept/verification-grade",
+   "anchor": "#main",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:term/eight-company-statement",
+   "p": "lab:partOf",
+   "o": "lab:question/report-001",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:term/eight-company-statement",
+   "p": "lab:evaluatedBy",
+   "o": "lab:concept/verification-grade",
+   "anchor": "#main",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:question/report-001",
+   "p": "lab:raises",
+   "o": "lab:question/original-pdf-check",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:question/report-001",
+   "p": "lab:raises",
+   "o": "lab:question/market-figures-1203",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:question/original-pdf-check",
+   "p": "lab:evaluatedBy",
+   "o": "lab:concept/primary-document",
+   "anchor": "#main",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:question/market-figures-1203",
+   "p": "lab:evaluatedBy",
+   "o": "lab:method/number-context",
+   "anchor": "#main",
+   "confidence": "medium"
+  }
+ ]
+}

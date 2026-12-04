@@ -1,0 +1,104 @@
+[
+ {
+  "id": "nistir8547",
+  "type": "report",
+  "title": "IR 8547 최종판",
+  "container-title": "NIST",
+  "lab": {
+   "work": "lab:work/nistir8547",
+   "role": "primary",
+   "supports": [
+    "lab:claim/ir8547-deprecates-rsa3072"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": false,
+    "year": false,
+    "container": true,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "페이지 참고문헌 목록에서 옮김 (외부 대조 안 함)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "bip361",
+  "type": "report",
+  "title": "BIP-361",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "lab": {
+   "work": "lab:work/bip361",
+   "role": "primary",
+   "supports": [
+    "lab:claim/bip361-dates"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": false,
+    "year": true,
+    "container": false,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "페이지 참고문헌 목록에서 옮김 (외부 대조 안 함)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "pipcqa",
+  "type": "report",
+  "title": "개인정보위 질의응답",
+  "container-title": "개인정보보호위원회",
+  "lab": {
+   "work": "lab:work/pipcqa",
+   "role": "background",
+   "supports": [
+    "lab:claim/password-encryption-basis"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": false,
+    "year": false,
+    "container": true,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "페이지 참고문헌 목록에서 옮김 (외부 대조 안 함)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "whitehouseeo14412",
+  "type": "report",
+  "title": "백악관 원문 (eo-14412)",
+  "container-title": "백악관",
+  "lab": {
+   "work": "lab:work/whitehouseeo14412",
+   "role": "primary",
+   "supports": [
+    "lab:claim/eo-number-14412"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": false,
+    "year": false,
+    "container": true,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "페이지 참고문헌 목록에서 옮김 (외부 대조 안 함)",
+   "checkedSource": "page"
+  }
+ }
+]

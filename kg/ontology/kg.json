@@ -1,0 +1,1114 @@
+{
+ "version": "1.0",
+ "page": "ontology",
+ "nodes": [
+  {
+   "id": "lab:concept/crypt-domain-pack",
+   "type": "Concept",
+   "label": {
+    "ko": "분야 팩 crypt",
+    "en": "Cryptography domain pack (crypt)"
+   },
+   "page": "ontology",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "ahnboat 온톨로지에 없던 암호학 분야를 메우려고 만든 새 분야 팩 초안으로, 영역 7개·주제 36개·다리 간선 8개로 이루어진다."
+   },
+   "family": "crypt",
+   "altLabel": {
+    "ko": [
+     "암호학 분야 팩"
+    ]
+   },
+   "match": [],
+   "domain": [
+    "crime",
+    "math"
+   ]
+  },
+  {
+   "id": "lab:concept/bridge-edge",
+   "type": "Concept",
+   "label": {
+    "ko": "다리 간선",
+    "en": "Bridge edge"
+   },
+   "page": "ontology",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "암호학 주제를 수학·경제·통계·범죄·금융 등 다른 분야의 기존 노드와 잇는 간선."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime",
+    "math",
+    "econ"
+   ]
+  },
+  {
+   "id": "lab:sim/crypt-field-3d",
+   "type": "Simulation",
+   "label": {
+    "ko": "3D 분야 지도: 영역 × 처음 나오는 편 × 다루는 편 수",
+    "en": "3D domain map: area × first chapter × chapter count"
+   },
+   "page": "ontology",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime",
+    "math"
+   ]
+  },
+  {
+   "id": "crypt:area/passwords",
+   "type": "Area",
+   "label": {
+    "ko": "비밀번호와 저장",
+    "en": "Passwords and storage"
+   },
+   "page": "ontology",
+   "anchor": "#main",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "family": "crypt",
+   "match": []
+  },
+  {
+   "id": "crypt:area/hash",
+   "type": "Area",
+   "label": {
+    "ko": "해시 함수",
+    "en": "Hash functions"
+   },
+   "page": "ontology",
+   "anchor": "#main",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "family": "crypt",
+   "match": []
+  },
+  {
+   "id": "crypt:area/authentication",
+   "type": "Area",
+   "label": {
+    "ko": "인증과 신원",
+    "en": "Authentication and identity"
+   },
+   "page": "ontology",
+   "anchor": "#main",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "family": "crypt",
+   "match": []
+  },
+  {
+   "id": "crypt:area/symmetric",
+   "type": "Area",
+   "label": {
+    "ko": "고전·대칭 암호",
+    "en": "Classical and symmetric ciphers"
+   },
+   "page": "ontology",
+   "anchor": "#main",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "family": "crypt",
+   "match": []
+  },
+  {
+   "id": "crypt:area/public-key",
+   "type": "Area",
+   "label": {
+    "ko": "공개키와 서명",
+    "en": "Public-key cryptography and signatures"
+   },
+   "page": "ontology",
+   "anchor": "#main",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "family": "crypt",
+   "match": []
+  },
+  {
+   "id": "crypt:area/lattice-pqc",
+   "type": "Area",
+   "label": {
+    "ko": "격자와 양자내성",
+    "en": "Lattices and post-quantum cryptography"
+   },
+   "page": "ontology",
+   "anchor": "#main",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "family": "crypt",
+   "match": []
+  },
+  {
+   "id": "crypt:area/cryptanalysis-ai",
+   "type": "Area",
+   "label": {
+    "ko": "암호 분석과 AI",
+    "en": "Cryptanalysis and AI"
+   },
+   "page": "ontology",
+   "anchor": "#main",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "family": "crypt",
+   "match": []
+  },
+  {
+   "id": "crypt:password-hashing",
+   "type": "Concept",
+   "label": {
+    "ko": "비밀번호 해싱",
+    "en": "Password hashing"
+   },
+   "page": "ontology",
+   "anchor": "#main",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "느린 해시로 비밀번호를 저장하는 방식."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "crypt:salt",
+   "type": "Concept",
+   "label": {
+    "ko": "솔트",
+    "en": "Salt"
+   },
+   "page": "ontology",
+   "anchor": "#main",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "사람마다 다르게 붙이는 무작위 값."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "crypt:one-wayness",
+   "type": "Concept",
+   "label": {
+    "ko": "일방향성",
+    "en": "One-wayness"
+   },
+   "page": "ontology",
+   "anchor": "#main",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "해시 출력에서 입력을 되돌려 찾기 어렵다는 성질."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime",
+    "math"
+   ]
+  },
+  {
+   "id": "crypt:avalanche-effect",
+   "type": "Concept",
+   "label": {
+    "ko": "눈사태 효과",
+    "en": "Avalanche effect"
+   },
+   "page": "ontology",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "입력 한 글자만 바뀌어도 출력이 완전히 달라지는 성질."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime",
+    "math"
+   ]
+  },
+  {
+   "id": "crypt:auth-factors",
+   "type": "Concept",
+   "label": {
+    "ko": "인증 세 요소",
+    "en": "Authentication factors"
+   },
+   "page": "ontology",
+   "anchor": "#main",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "아는 것·가진 것·나 자체로 나를 증명하는 세 요소."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "crypt:passkey",
+   "type": "Concept",
+   "label": {
+    "ko": "패스키·WebAuthn",
+    "en": "Passkey (WebAuthn)"
+   },
+   "page": "ontology",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "기기 안 비밀 키로 서명하고 서버에는 공개키만 두는 로그인 방식."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "crypt:one-time-pad",
+   "type": "Concept",
+   "label": {
+    "ko": "일회용 패드와 완전 비밀",
+    "en": "One-time pad and perfect secrecy"
+   },
+   "page": "ontology",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "메시지만큼 긴 무작위 열쇠를 한 번만 쓰는 암호."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime",
+    "math"
+   ]
+  },
+  {
+   "id": "crypt:aes",
+   "type": "Concept",
+   "label": {
+    "ko": "AES",
+    "en": "AES"
+   },
+   "page": "ontology",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "잠그는 열쇠와 여는 열쇠가 같은 대칭키 암호의 대표."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime",
+    "math"
+   ]
+  },
+  {
+   "id": "crypt:rsa",
+   "type": "Concept",
+   "label": {
+    "ko": "RSA",
+    "en": "RSA"
+   },
+   "page": "ontology",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "큰 수의 인수분해가 어렵다는 데 기댄 공개키 암호."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime",
+    "math"
+   ]
+  },
+  {
+   "id": "crypt:elliptic-curve",
+   "type": "Concept",
+   "label": {
+    "ko": "타원곡선 암호",
+    "en": "Elliptic-curve cryptography"
+   },
+   "page": "ontology",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "타원곡선 위 점의 덧셈과 이산로그 문제에 기댄 공개키 암호."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime",
+    "math",
+    "geom"
+   ]
+  },
+  {
+   "id": "crypt:digital-signatures",
+   "type": "Concept",
+   "label": {
+    "ko": "전자서명",
+    "en": "Digital signatures"
+   },
+   "page": "ontology",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "비밀 키로 서명하고 공개키로 누구나 확인하는 도장."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime",
+    "math"
+   ]
+  },
+  {
+   "id": "crypt:lattice-lwe",
+   "type": "Concept",
+   "label": {
+    "ko": "격자 문제·LWE",
+    "en": "Lattice problems and LWE"
+   },
+   "page": "ontology",
+   "anchor": "#main",
+   "level": 4,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "일부러 작은 오차를 섞은 일차식 묶음에서 비밀을 찾는 어려운 문제."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime",
+    "math"
+   ]
+  },
+  {
+   "id": "crypt:pqc-standards",
+   "type": "Concept",
+   "label": {
+    "ko": "ML-KEM·ML-DSA·SLH-DSA·KpqC",
+    "en": "PQC standards (ML-KEM, ML-DSA, SLH-DSA, KpqC)"
+   },
+   "page": "ontology",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "양자컴퓨터로도 풀기 어렵도록 설계한 공개키 암호의 표준들."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime",
+    "math"
+   ]
+  },
+  {
+   "id": "crypt:mosca-inequality",
+   "type": "Concept",
+   "label": {
+    "ko": "모스카 부등식",
+    "en": "Mosca inequality"
+   },
+   "page": "ontology",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "비밀 유지 기간 x와 전환 기간 y의 합이 양자 도래까지 남은 기간 z보다 크면 위험하다는 부등식."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime",
+    "math"
+   ]
+  },
+  {
+   "id": "crypt:shor-grover",
+   "type": "Concept",
+   "label": {
+    "ko": "쇼어·그로버",
+    "en": "Shor and Grover algorithms"
+   },
+   "page": "ontology",
+   "anchor": "#main",
+   "level": 4,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "양자컴퓨터로 인수분해를 빠르게 하거나 탐색을 제곱근만큼 줄이는 알고리즘."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime",
+    "math"
+   ]
+  },
+  {
+   "id": "crypt:ai-cryptanalysis",
+   "type": "Concept",
+   "label": {
+    "ko": "AI 수학 탐색",
+    "en": "AI-assisted mathematical search"
+   },
+   "page": "ontology",
+   "anchor": "#main",
+   "level": 4,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "AI가 가설을 세우고 코드로 시험하며 암호 수학의 발견을 찾는 일."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "ai",
+    "llm",
+    "math"
+   ]
+  },
+  {
+   "id": "crypt:rumor-verification",
+   "type": "Concept",
+   "label": {
+    "ko": "루머 검증",
+    "en": "Rumor verification"
+   },
+   "page": "ontology",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "\"암호가 깨졌다\"는 소식을 이론적 공격과 실용적 공격으로 나눠 확인하는 일."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime",
+    "stats"
+   ]
+  },
+  {
+   "id": "crypt:hndl",
+   "type": "Concept",
+   "label": {
+    "ko": "지금 훔치고 나중에 푼다",
+    "en": "Harvest now, decrypt later"
+   },
+   "page": "ontology",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "지금 암호문을 저장해 두었다가 양자컴퓨터가 나오면 푸는 위협."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "crypt:key-space",
+   "type": "Term",
+   "label": {
+    "ko": "키 공간",
+    "en": "Key space"
+   },
+   "page": "ontology",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "medium",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "가능한 열쇠 전체의 수로, 희소재의 풍부한 공급에 비유된다."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime",
+    "math"
+   ]
+  },
+  {
+   "id": "math:primes",
+   "type": "Concept",
+   "label": {
+    "ko": "소수",
+    "en": "Prime numbers"
+   },
+   "page": "ontology",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "1과 자기 자신으로만 나누어지는 2 이상의 수."
+   },
+   "family": "math",
+   "match": [],
+   "domain": [
+    "math"
+   ]
+  },
+  {
+   "id": "econ:scarcity",
+   "type": "Concept",
+   "label": {
+    "ko": "희소성",
+    "en": "Scarcity"
+   },
+   "page": "ontology",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "공짜가 아니라는 뜻으로, 모자람(부족)과 다르다."
+   },
+   "family": "econ",
+   "match": [],
+   "domain": [
+    "econ"
+   ]
+  },
+  {
+   "id": "stats:bayes-theorem",
+   "type": "Concept",
+   "label": {
+    "ko": "베이즈 정리",
+    "en": "Bayes theorem"
+   },
+   "page": "ontology",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "새 증거가 나올 때마다 믿음의 정도를 고치는 규칙."
+   },
+   "family": "stats",
+   "match": [],
+   "domain": [
+    "stats"
+   ]
+  },
+  {
+   "id": "crime:reidentification",
+   "type": "Concept",
+   "label": {
+    "ko": "재식별",
+    "en": "Re-identification"
+   },
+   "page": "ontology",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "익명 처리된 기록을 실제 사람에게 다시 연결하는 일."
+   },
+   "family": "crime",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "crime:post-quantum-risk",
+   "type": "Concept",
+   "label": {
+    "ko": "양자 이후 위험",
+    "en": "Post-quantum risk"
+   },
+   "page": "ontology",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "양자컴퓨터가 공개키 암호를 위협하는 위험."
+   },
+   "family": "crime",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "fin:bitcoin",
+   "type": "Concept",
+   "label": {
+    "ko": "비트코인",
+    "en": "Bitcoin"
+   },
+   "page": "ontology",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "서명으로 소유를 증명하는 암호자산."
+   },
+   "family": "fin",
+   "match": [],
+   "domain": [
+    "fin",
+    "crime"
+   ]
+  },
+  {
+   "id": "crime:expected-utility-crime",
+   "type": "Concept",
+   "label": {
+    "ko": "범죄의 기대효용",
+    "en": "Expected utility of crime"
+   },
+   "page": "ontology",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "범죄 1건의 기대이익을 성공 확률·이득·검거 확률·처벌·준비 비용으로 따지는 관점."
+   },
+   "family": "crime",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "geom:continuity-topology",
+   "type": "Concept",
+   "label": {
+    "ko": "연속과 위상",
+    "en": "Continuity and topology"
+   },
+   "page": "ontology",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "가까운 입력을 가까운 출력으로 보내는 성질과 그것을 다루는 위상."
+   },
+   "family": "geom",
+   "match": [],
+   "domain": [
+    "geom"
+   ]
+  },
+  {
+   "id": "econ:transaction-costs",
+   "type": "Concept",
+   "label": {
+    "ko": "거래비용",
+    "en": "Transaction costs"
+   },
+   "page": "ontology",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "상대를 찾고, 협상하고, 약속을 지키게 하는 데 드는 비용(신규 제안 노드)."
+   },
+   "family": "econ",
+   "match": [],
+   "domain": [
+    "econ"
+   ]
+  },
+  {
+   "id": "fin:blockchain-consensus",
+   "type": "Concept",
+   "label": {
+    "ko": "블록체인 합의",
+    "en": "Blockchain consensus"
+   },
+   "page": "ontology",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "탈중앙 장부에서 기록을 하나로 합의하는 방식."
+   },
+   "family": "fin",
+   "match": [],
+   "domain": [
+    "fin",
+    "crime"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "s": "crypt:area/passwords",
+   "p": "lab:partOf",
+   "o": "lab:concept/crypt-domain-pack",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:area/hash",
+   "p": "lab:partOf",
+   "o": "lab:concept/crypt-domain-pack",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:area/authentication",
+   "p": "lab:partOf",
+   "o": "lab:concept/crypt-domain-pack",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:area/symmetric",
+   "p": "lab:partOf",
+   "o": "lab:concept/crypt-domain-pack",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:area/public-key",
+   "p": "lab:partOf",
+   "o": "lab:concept/crypt-domain-pack",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:area/lattice-pqc",
+   "p": "lab:partOf",
+   "o": "lab:concept/crypt-domain-pack",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:area/cryptanalysis-ai",
+   "p": "lab:partOf",
+   "o": "lab:concept/crypt-domain-pack",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/bridge-edge",
+   "p": "lab:partOf",
+   "o": "lab:concept/crypt-domain-pack",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/crypt-domain-pack",
+   "p": "lab:demonstratedBy",
+   "o": "lab:sim/crypt-field-3d",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:password-hashing",
+   "p": "lab:broader",
+   "o": "crypt:area/passwords",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:salt",
+   "p": "lab:broader",
+   "o": "crypt:area/passwords",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:one-wayness",
+   "p": "lab:broader",
+   "o": "crypt:area/hash",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:avalanche-effect",
+   "p": "lab:broader",
+   "o": "crypt:area/hash",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:auth-factors",
+   "p": "lab:broader",
+   "o": "crypt:area/authentication",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:passkey",
+   "p": "lab:broader",
+   "o": "crypt:area/authentication",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:one-time-pad",
+   "p": "lab:broader",
+   "o": "crypt:area/symmetric",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:aes",
+   "p": "lab:broader",
+   "o": "crypt:area/symmetric",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:rsa",
+   "p": "lab:broader",
+   "o": "crypt:area/public-key",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:elliptic-curve",
+   "p": "lab:broader",
+   "o": "crypt:area/public-key",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:digital-signatures",
+   "p": "lab:broader",
+   "o": "crypt:area/public-key",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:lattice-lwe",
+   "p": "lab:broader",
+   "o": "crypt:area/lattice-pqc",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:pqc-standards",
+   "p": "lab:broader",
+   "o": "crypt:area/lattice-pqc",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:mosca-inequality",
+   "p": "lab:broader",
+   "o": "crypt:area/lattice-pqc",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:shor-grover",
+   "p": "lab:broader",
+   "o": "crypt:area/cryptanalysis-ai",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:ai-cryptanalysis",
+   "p": "lab:broader",
+   "o": "crypt:area/cryptanalysis-ai",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:rumor-verification",
+   "p": "lab:broader",
+   "o": "crypt:area/cryptanalysis-ai",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:hndl",
+   "p": "lab:broader",
+   "o": "crypt:area/cryptanalysis-ai",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:key-space",
+   "p": "lab:broader",
+   "o": "crypt:area/symmetric",
+   "anchor": "#main",
+   "confidence": "medium"
+  },
+  {
+   "s": "math:primes",
+   "p": "lab:prerequisiteOf",
+   "o": "crypt:rsa",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "econ:scarcity",
+   "p": "lab:analogyOf",
+   "o": "crypt:key-space",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "stats:bayes-theorem",
+   "p": "lab:prerequisiteOf",
+   "o": "crime:reidentification",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:pqc-standards",
+   "p": "lab:equivalentTo",
+   "o": "crime:post-quantum-risk",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:digital-signatures",
+   "p": "lab:prerequisiteOf",
+   "o": "fin:bitcoin",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:password-hashing",
+   "p": "lab:relatedTo",
+   "o": "crime:expected-utility-crime",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "geom:continuity-topology",
+   "p": "lab:analogyOf",
+   "o": "crypt:avalanche-effect",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "econ:transaction-costs",
+   "p": "lab:relatedTo",
+   "o": "fin:blockchain-consensus",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crime:reidentification",
+   "p": "lab:broader",
+   "o": "lab:topic/privacy",
+   "anchor": "#main",
+   "confidence": "medium"
+  },
+  {
+   "s": "crypt:ai-cryptanalysis",
+   "p": "lab:broader",
+   "o": "lab:topic/pretrained-lm",
+   "anchor": "#main",
+   "confidence": "medium"
+  }
+ ]
+}

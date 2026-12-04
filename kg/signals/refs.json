@@ -1,0 +1,75 @@
+[
+ {
+  "id": "nsa2026pp264956",
+  "type": "report",
+  "title": "NSA 권고 PP-26-4956",
+  "author": [
+   {
+    "literal": "NSA"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026,
+     12,
+     2
+    ]
+   ]
+  },
+  "number": "PP-26-4956",
+  "lab": {
+   "work": "lab:work/nsa2026pp264956",
+   "role": "data",
+   "supports": [
+    "lab:claim/nsa-pp-26-4956-accelerate"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": false,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "페이지 갱신 기록·계기판에 문서 번호와 날짜만 적힘. 페이지 표시 확인 등급 B(보도), 원문 대조 안 함",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "ic3report",
+  "type": "report",
+  "title": "피해 통계(IC3)",
+  "author": [
+   {
+    "literal": "IC3"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "lab": {
+   "work": "lab:work/ic3report",
+   "role": "data",
+   "supports": [
+    "lab:claim/ic3-2025-losses"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": false,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "계기판에 기관명과 \"2026 발표\"만 적힘. 페이지 표시 확인 등급 B, 원문 대조 안 함",
+   "checkedSource": "page"
+  }
+ }
+]

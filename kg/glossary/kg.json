@@ -1,0 +1,1184 @@
+{
+ "version": "1.0",
+ "page": "glossary",
+ "nodes": [
+  {
+   "id": "crypt:area/passwords",
+   "type": "Area",
+   "label": {
+    "ko": "비밀번호와 저장",
+    "en": "Passwords and storage"
+   },
+   "page": "glossary",
+   "anchor": "#main",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "family": "crypt",
+   "match": []
+  },
+  {
+   "id": "crypt:area/hash",
+   "type": "Area",
+   "label": {
+    "ko": "해시 함수",
+    "en": "Hash functions"
+   },
+   "page": "glossary",
+   "anchor": "#main",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "family": "crypt",
+   "match": []
+  },
+  {
+   "id": "crypt:area/authentication",
+   "type": "Area",
+   "label": {
+    "ko": "인증과 신원",
+    "en": "Authentication and identity"
+   },
+   "page": "glossary",
+   "anchor": "#main",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "family": "crypt",
+   "match": []
+  },
+  {
+   "id": "crypt:area/symmetric",
+   "type": "Area",
+   "label": {
+    "ko": "고전·대칭 암호",
+    "en": "Classical and symmetric ciphers"
+   },
+   "page": "glossary",
+   "anchor": "#main",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "family": "crypt",
+   "match": []
+  },
+  {
+   "id": "crypt:area/lattice-pqc",
+   "type": "Area",
+   "label": {
+    "ko": "격자와 양자내성",
+    "en": "Lattices and post-quantum cryptography"
+   },
+   "page": "glossary",
+   "anchor": "#main",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "family": "crypt",
+   "match": []
+  },
+  {
+   "id": "crypt:area/cryptanalysis-ai",
+   "type": "Area",
+   "label": {
+    "ko": "암호 분석과 AI",
+    "en": "Cryptanalysis and AI"
+   },
+   "page": "glossary",
+   "anchor": "#main",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "family": "crypt",
+   "match": []
+  },
+  {
+   "id": "crypt:salt",
+   "type": "Concept",
+   "label": {
+    "ko": "솔트",
+    "en": "Salt"
+   },
+   "page": "glossary",
+   "anchor": "#main",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "사람마다 다르게 붙이는 무작위 값으로, 숨기는 값이 아니다."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "crypt:slow-hash",
+   "type": "Concept",
+   "label": {
+    "ko": "느린 해시",
+    "en": "Slow hash"
+   },
+   "page": "glossary",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "일부러 계산을 되풀이하거나 메모리를 많이 쓰게 만든 비밀번호 해싱 방식(bcrypt·Argon2)."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "crypt:credential-stuffing",
+   "type": "Concept",
+   "label": {
+    "ko": "크리덴셜 스터핑",
+    "en": "Credential stuffing"
+   },
+   "page": "glossary",
+   "anchor": "#main",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "다른 곳에서 털린 아이디·비밀번호를 그대로 넣어 보는 공격."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "crypt:avalanche-effect",
+   "type": "Concept",
+   "label": {
+    "ko": "눈사태 효과",
+    "en": "Avalanche effect"
+   },
+   "page": "glossary",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "입력 한 글자만 바뀌어도 출력이 완전히 달라지는 성질."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime",
+    "math"
+   ]
+  },
+  {
+   "id": "crypt:collision-resistance",
+   "type": "Concept",
+   "label": {
+    "ko": "충돌 저항성",
+    "en": "Collision resistance"
+   },
+   "page": "glossary",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "같은 출력을 내는 두 입력을 찾기 어렵다는 성질."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime",
+    "math"
+   ]
+  },
+  {
+   "id": "crypt:auth-factors",
+   "type": "Concept",
+   "label": {
+    "ko": "인증 3요소",
+    "en": "Three authentication factors"
+   },
+   "page": "glossary",
+   "anchor": "#main",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "아는 것·가진 것·나 자체."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "crypt:totp",
+   "type": "Concept",
+   "label": {
+    "ko": "TOTP",
+    "en": "TOTP"
+   },
+   "page": "glossary",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "현재 시각을 30초 단위로 자른 수로 만드는 OTP(RFC 6238)."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "crypt:passkey",
+   "type": "Concept",
+   "label": {
+    "ko": "패스키",
+    "en": "Passkey"
+   },
+   "page": "glossary",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "기기 안 비밀 키로 서명하고 서버에는 공개키만 두는 로그인 방식."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "crypt:one-time-pad",
+   "type": "Concept",
+   "label": {
+    "ko": "일회용 패드(OTP)",
+    "en": "One-time pad"
+   },
+   "page": "glossary",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "메시지만큼 긴 무작위 열쇠를 한 번만 쓰는 암호."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime",
+    "math"
+   ]
+  },
+  {
+   "id": "crypt:lattice-lwe",
+   "type": "Concept",
+   "label": {
+    "ko": "LWE",
+    "en": "Learning with errors"
+   },
+   "page": "glossary",
+   "anchor": "#main",
+   "level": 4,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "일부러 작은 오차를 섞은 일차식 묶음에서 비밀을 찾는 문제(Regev 2009)."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime",
+    "math"
+   ]
+  },
+  {
+   "id": "crypt:mosca-inequality",
+   "type": "Concept",
+   "label": {
+    "ko": "모스카 부등식",
+    "en": "Mosca inequality"
+   },
+   "page": "glossary",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "x(비밀 유지 기간) + y(전환 기간) > z(CRQC까지 남은 기간)이면 위험."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime",
+    "math"
+   ]
+  },
+  {
+   "id": "crypt:hndl",
+   "type": "Concept",
+   "label": {
+    "ko": "HNDL",
+    "en": "Harvest now, decrypt later"
+   },
+   "page": "glossary",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "지금 훔치고 나중에 푼다(Harvest Now, Decrypt Later)."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "crypt:crypto-agility",
+   "type": "Concept",
+   "label": {
+    "ko": "암호 민첩성",
+    "en": "Crypto agility"
+   },
+   "page": "glossary",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "코드 전체를 고치지 않고 설정·모듈 교체로 알고리즘을 바꿀 수 있게 하는 설계."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "lab:concept/hash",
+   "type": "Concept",
+   "label": {
+    "ko": "해시",
+    "en": "Hash"
+   },
+   "page": "glossary",
+   "anchor": "#main",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "입력을 고정 길이의 지문으로 바꾸는 되돌릴 수 없는 함수."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime",
+    "math"
+   ]
+  },
+  {
+   "id": "lab:concept/encryption",
+   "type": "Concept",
+   "label": {
+    "ko": "암호화",
+    "en": "Encryption"
+   },
+   "page": "glossary",
+   "anchor": "#main",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "열쇠로 되돌릴 수 있게 메시지를 잠그는 일."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime",
+    "math"
+   ]
+  },
+  {
+   "id": "lab:term/one-time-password",
+   "type": "Term",
+   "label": {
+    "ko": "일회용 비밀번호(OTP)",
+    "en": "One-time password"
+   },
+   "page": "glossary",
+   "anchor": "#main",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "한 번 쓰고 버리는 인증 숫자로, 6장의 일회용 패드와 다른 물건."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "lab:concept/physical-qubit",
+   "type": "Concept",
+   "label": {
+    "ko": "물리 큐비트",
+    "en": "Physical qubit"
+   },
+   "page": "glossary",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "실제 장비 위의 큐비트로, 잡음이 많다."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "lab:concept/logical-qubit",
+   "type": "Concept",
+   "label": {
+    "ko": "논리 큐비트",
+    "en": "Logical qubit"
+   },
+   "page": "glossary",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "물리 큐비트 수백 개를 묶어 오류를 고친 큐비트 하나."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "lab:concept/theoretical-attack",
+   "type": "Concept",
+   "label": {
+    "ko": "이론적 공격",
+    "en": "Theoretical attack"
+   },
+   "page": "glossary",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "점근적으로는 기존보다 빠르지만 실제 크기에서는 실행 불가능한 공격."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime",
+    "math"
+   ]
+  },
+  {
+   "id": "lab:concept/practical-attack",
+   "type": "Concept",
+   "label": {
+    "ko": "실용적 공격",
+    "en": "Practical attack"
+   },
+   "page": "glossary",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "실제 장비와 시간으로 해낼 수 있는 공격."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "lab:concept/pseudonymous-information",
+   "type": "Concept",
+   "label": {
+    "ko": "가명정보",
+    "en": "Pseudonymised information"
+   },
+   "page": "glossary",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "추가 정보 없이는 특정 개인을 알아볼 수 없게 처리한 정보로, 여전히 개인정보다."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "lab:concept/anonymous-information",
+   "type": "Concept",
+   "label": {
+    "ko": "익명정보",
+    "en": "Anonymous information"
+   },
+   "page": "glossary",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "다른 정보를 써도 알아볼 수 없는 상태의 정보."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "lab:concept/deprecated",
+   "type": "Concept",
+   "label": {
+    "ko": "중단 권고(deprecated)",
+    "en": "Deprecated"
+   },
+   "page": "glossary",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "쓸 수는 있지만 위험을 감수하는 단계(2030년 이후)."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "lab:concept/disallowed",
+   "type": "Concept",
+   "label": {
+    "ko": "금지(disallowed)",
+    "en": "Disallowed"
+   },
+   "page": "glossary",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "표준·지침상 쓸 수 없는 단계(2035년 이후)."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "stats:k-anonymity",
+   "type": "Concept",
+   "label": {
+    "ko": "k-익명성",
+    "en": "k-anonymity"
+   },
+   "page": "glossary",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "모든 동치류가 k명 이상이 되게 만드는 기준(Sweeney 2002)."
+   },
+   "family": "stats",
+   "altLabel": {
+    "ko": [
+     "k-익명성(신규 제안)"
+    ]
+   },
+   "match": [],
+   "domain": [
+    "stats",
+    "crime"
+   ]
+  },
+  {
+   "id": "crime:expected-utility-crime",
+   "type": "Theory",
+   "label": {
+    "ko": "베커 모형",
+    "en": "Becker model"
+   },
+   "page": "glossary",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "범죄 1건의 기대이익 = π·g − p·f − c로 범죄 선택을 설명하는 모형(1968)."
+   },
+   "family": "crime",
+   "altLabel": {
+    "ko": [
+     "범죄의 기대효용"
+    ]
+   },
+   "match": [],
+   "domain": [
+    "crime",
+    "econ"
+   ]
+  },
+  {
+   "id": "lab:claim/glossary-sweeney2002",
+   "type": "Claim",
+   "label": {
+    "ko": "k-익명성은 모든 동치류가 k명 이상이 되게 만드는 기준이다.",
+    "en": "k-anonymity requires every equivalence class to have at least k people."
+   },
+   "page": "glossary",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "crypt",
+   "source": [
+    {
+     "ref": "sweeney2002",
+     "loc": ""
+    }
+   ],
+   "match": [],
+   "domain": [
+    "stats"
+   ]
+  },
+  {
+   "id": "lab:work/sweeney2002",
+   "type": "Work",
+   "label": {
+    "ko": "Sweeney (2002)",
+    "en": "Sweeney (2002)"
+   },
+   "page": "glossary",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "family": "ref",
+   "match": []
+  },
+  {
+   "id": "lab:claim/glossary-regev2009",
+   "type": "Claim",
+   "label": {
+    "ko": "LWE는 일부러 작은 오차를 섞은 일차식 묶음에서 비밀을 찾는 문제다.",
+    "en": "LWE asks to find a secret from linear equations with small deliberate errors."
+   },
+   "page": "glossary",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "crypt",
+   "source": [
+    {
+     "ref": "regev2009",
+     "loc": ""
+    }
+   ],
+   "match": [],
+   "domain": [
+    "crime",
+    "math"
+   ]
+  },
+  {
+   "id": "lab:work/regev2009",
+   "type": "Work",
+   "label": {
+    "ko": "Regev (2009)",
+    "en": "Regev (2009)"
+   },
+   "page": "glossary",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "family": "ref",
+   "match": []
+  },
+  {
+   "id": "lab:claim/glossary-shannon1949",
+   "type": "Claim",
+   "label": {
+    "ko": "완전 비밀은 암호문을 봐도 평문에 대한 지식이 전혀 늘지 않는 상태다.",
+    "en": "Perfect secrecy: the ciphertext adds no knowledge about the plaintext."
+   },
+   "page": "glossary",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "crypt",
+   "source": [
+    {
+     "ref": "섀넌1949",
+     "loc": ""
+    }
+   ],
+   "match": [],
+   "domain": [
+    "crime",
+    "math"
+   ]
+  },
+  {
+   "id": "lab:work/섀넌1949",
+   "type": "Work",
+   "label": {
+    "ko": "섀넌 (1949)",
+    "en": "섀넌 (1949)"
+   },
+   "page": "glossary",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "family": "ref",
+   "match": []
+  },
+  {
+   "id": "lab:claim/glossary-becker1968",
+   "type": "Claim",
+   "label": {
+    "ko": "범죄 1건의 기대이익은 π·g − p·f − c로 나타낸다.",
+    "en": "Expected gain of one crime is π·g − p·f − c."
+   },
+   "page": "glossary",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "crypt",
+   "source": [
+    {
+     "ref": "becker1968",
+     "loc": ""
+    }
+   ],
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "lab:work/becker1968",
+   "type": "Work",
+   "label": {
+    "ko": "베커 (1968)",
+    "en": "베커 (1968)"
+   },
+   "page": "glossary",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "family": "ref",
+   "match": []
+  }
+ ],
+ "edges": [
+  {
+   "s": "crypt:salt",
+   "p": "lab:broader",
+   "o": "crypt:area/passwords",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:slow-hash",
+   "p": "lab:broader",
+   "o": "crypt:area/passwords",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:credential-stuffing",
+   "p": "lab:broader",
+   "o": "crypt:area/passwords",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:avalanche-effect",
+   "p": "lab:broader",
+   "o": "crypt:area/hash",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:collision-resistance",
+   "p": "lab:broader",
+   "o": "crypt:area/hash",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:auth-factors",
+   "p": "lab:broader",
+   "o": "crypt:area/authentication",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:totp",
+   "p": "lab:broader",
+   "o": "crypt:area/authentication",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:passkey",
+   "p": "lab:broader",
+   "o": "crypt:area/authentication",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:one-time-pad",
+   "p": "lab:broader",
+   "o": "crypt:area/symmetric",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:lattice-lwe",
+   "p": "lab:broader",
+   "o": "crypt:area/lattice-pqc",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:mosca-inequality",
+   "p": "lab:broader",
+   "o": "crypt:area/lattice-pqc",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:hndl",
+   "p": "lab:broader",
+   "o": "crypt:area/cryptanalysis-ai",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:crypto-agility",
+   "p": "lab:broader",
+   "o": "crypt:area/lattice-pqc",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/hash",
+   "p": "lab:broader",
+   "o": "crypt:area/hash",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/encryption",
+   "p": "lab:broader",
+   "o": "crypt:area/symmetric",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:term/one-time-password",
+   "p": "lab:broader",
+   "o": "crypt:area/authentication",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/physical-qubit",
+   "p": "lab:broader",
+   "o": "crypt:area/cryptanalysis-ai",
+   "anchor": "#main",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/logical-qubit",
+   "p": "lab:broader",
+   "o": "crypt:area/cryptanalysis-ai",
+   "anchor": "#main",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/theoretical-attack",
+   "p": "lab:broader",
+   "o": "crypt:area/cryptanalysis-ai",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/practical-attack",
+   "p": "lab:broader",
+   "o": "crypt:area/cryptanalysis-ai",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/pseudonymous-information",
+   "p": "lab:broader",
+   "o": "lab:topic/privacy",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/anonymous-information",
+   "p": "lab:broader",
+   "o": "lab:topic/privacy",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/deprecated",
+   "p": "lab:broader",
+   "o": "crypt:area/lattice-pqc",
+   "anchor": "#main",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/disallowed",
+   "p": "lab:broader",
+   "o": "crypt:area/lattice-pqc",
+   "anchor": "#main",
+   "confidence": "medium"
+  },
+  {
+   "s": "stats:k-anonymity",
+   "p": "lab:broader",
+   "o": "lab:topic/privacy",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/encryption",
+   "p": "lab:contrastsWith",
+   "o": "lab:concept/hash",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:term/one-time-password",
+   "p": "lab:contrastsWith",
+   "o": "crypt:one-time-pad",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/physical-qubit",
+   "p": "lab:contrastsWith",
+   "o": "lab:concept/logical-qubit",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/physical-qubit",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/logical-qubit",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/theoretical-attack",
+   "p": "lab:contrastsWith",
+   "o": "lab:concept/practical-attack",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/pseudonymous-information",
+   "p": "lab:contrastsWith",
+   "o": "lab:concept/anonymous-information",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/deprecated",
+   "p": "lab:contrastsWith",
+   "o": "lab:concept/disallowed",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/deprecated",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/disallowed",
+   "anchor": "#main",
+   "confidence": "medium"
+  },
+  {
+   "s": "crypt:avalanche-effect",
+   "p": "lab:partOf",
+   "o": "lab:concept/hash",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:collision-resistance",
+   "p": "lab:partOf",
+   "o": "lab:concept/hash",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/hash",
+   "p": "lab:prerequisiteOf",
+   "o": "crypt:slow-hash",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:totp",
+   "p": "lab:partOf",
+   "o": "lab:term/one-time-password",
+   "anchor": "#main",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/logical-qubit",
+   "p": "lab:prerequisiteOf",
+   "o": "crypt:mosca-inequality",
+   "anchor": "#main",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:claim/glossary-sweeney2002",
+   "p": "lab:supports",
+   "o": "stats:k-anonymity",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/glossary-sweeney2002",
+   "p": "lab:assertedIn",
+   "o": "lab:work/sweeney2002",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/glossary-regev2009",
+   "p": "lab:supports",
+   "o": "crypt:lattice-lwe",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/glossary-regev2009",
+   "p": "lab:assertedIn",
+   "o": "lab:work/regev2009",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/glossary-shannon1949",
+   "p": "lab:supports",
+   "o": "crypt:one-time-pad",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/glossary-shannon1949",
+   "p": "lab:assertedIn",
+   "o": "lab:work/섀넌1949",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/glossary-becker1968",
+   "p": "lab:supports",
+   "o": "crime:expected-utility-crime",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/glossary-becker1968",
+   "p": "lab:assertedIn",
+   "o": "lab:work/becker1968",
+   "anchor": "#main",
+   "confidence": "high"
+  }
+ ]
+}

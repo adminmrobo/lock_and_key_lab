@@ -1,0 +1,1147 @@
+{
+ "version": "1.0",
+ "page": "practice_index",
+ "nodes": [
+  {
+   "id": "crypt:area/passwords",
+   "type": "Area",
+   "label": {
+    "ko": "비밀번호와 저장",
+    "en": "Passwords and storage"
+   },
+   "page": "practice_index",
+   "anchor": "#main",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "family": "crypt",
+   "match": []
+  },
+  {
+   "id": "crypt:area/hash",
+   "type": "Area",
+   "label": {
+    "ko": "해시 함수",
+    "en": "Hash functions"
+   },
+   "page": "practice_index",
+   "anchor": "#main",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "family": "crypt",
+   "match": []
+  },
+  {
+   "id": "crypt:area/public-key",
+   "type": "Area",
+   "label": {
+    "ko": "공개키와 서명",
+    "en": "Public-key cryptography and signatures"
+   },
+   "page": "practice_index",
+   "anchor": "#main",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "family": "crypt",
+   "match": []
+  },
+  {
+   "id": "crypt:area/lattice-pqc",
+   "type": "Area",
+   "label": {
+    "ko": "격자와 양자내성",
+    "en": "Lattices and post-quantum cryptography"
+   },
+   "page": "practice_index",
+   "anchor": "#main",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "family": "crypt",
+   "match": []
+  },
+  {
+   "id": "crypt:area/cryptanalysis-ai",
+   "type": "Area",
+   "label": {
+    "ko": "암호 분석과 AI",
+    "en": "Cryptanalysis and AI"
+   },
+   "page": "practice_index",
+   "anchor": "#main",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "family": "crypt",
+   "match": []
+  },
+  {
+   "id": "math:area/math-number-theory",
+   "type": "Area",
+   "label": {
+    "ko": "수론",
+    "en": "Number theory"
+   },
+   "page": "practice_index",
+   "anchor": "#main",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "family": "math",
+   "match": []
+  },
+  {
+   "id": "lab:sim/m1-risk-layer",
+   "type": "Simulation",
+   "label": {
+    "ko": "미션 1. 이 기사는 몇 차 위험인가",
+    "en": "Mission 1: which layer of risk is this headline?"
+   },
+   "page": "practice_index",
+   "anchor": "#main",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "lab:sim/m2-hash-compare",
+   "type": "Simulation",
+   "label": {
+    "ko": "미션 2. 한 글자 바꿔 해시 비교",
+    "en": "Mission 2: change one letter and compare hashes"
+   },
+   "page": "practice_index",
+   "anchor": "#main",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime",
+    "math"
+   ]
+  },
+  {
+   "id": "lab:sim/m3-impersonation-sms",
+   "type": "Simulation",
+   "label": {
+    "ko": "미션 3. 사칭 문자 판별",
+    "en": "Mission 3: spotting impersonation texts"
+   },
+   "page": "practice_index",
+   "anchor": "#main",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "lab:sim/m4-crack-time",
+   "type": "Simulation",
+   "label": {
+    "ko": "미션 4. 내 비밀번호를 다 맞춰 보는 데 걸리는 시간",
+    "en": "Mission 4: time to try every password"
+   },
+   "page": "practice_index",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime",
+    "math"
+   ]
+  },
+  {
+   "id": "lab:sim/m5-mosca",
+   "type": "Simulation",
+   "label": {
+    "ko": "미션 5. 모스카 판정",
+    "en": "Mission 5: Mosca check"
+   },
+   "page": "practice_index",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime",
+    "math"
+   ]
+  },
+  {
+   "id": "lab:sim/m6-becker",
+   "type": "Simulation",
+   "label": {
+    "ko": "미션 6. 범죄자의 계산서 뒤집기",
+    "en": "Mission 6: turning the criminal's ledger"
+   },
+   "page": "practice_index",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime",
+    "econ"
+   ]
+  },
+  {
+   "id": "lab:sim/m7-shared-prime",
+   "type": "Simulation",
+   "label": {
+    "ko": "미션 7. 공유 소수 찾기(장난감 수)",
+    "en": "Mission 7: finding a shared prime (toy numbers)"
+   },
+   "page": "practice_index",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime",
+    "math"
+   ]
+  },
+  {
+   "id": "lab:sim/m8-inventory-90day",
+   "type": "Simulation",
+   "label": {
+    "ko": "미션 8. 암호 인벤토리와 90일 계획",
+    "en": "Mission 8: crypto inventory and 90-day plan"
+   },
+   "page": "practice_index",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "lab:sim/m9-bcrypt-argon2id",
+   "type": "Simulation",
+   "label": {
+    "ko": "미션 9. bcrypt에서 Argon2id로 옮기기(개발자)",
+    "en": "Mission 9: migrating from bcrypt to Argon2id (developers)"
+   },
+   "page": "practice_index",
+   "anchor": "#main",
+   "level": 4,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "lab:concept/three-layers",
+   "type": "Framework",
+   "label": {
+    "ko": "세 층",
+    "en": "Three layers"
+   },
+   "page": "practice_index",
+   "anchor": "#main",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "기사 제목을 1차 기술, 2차 신원과 관문, 3차 제도와 시장으로 나누는 틀."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime",
+    "econ"
+   ]
+  },
+  {
+   "id": "crypt:avalanche-effect",
+   "type": "Concept",
+   "label": {
+    "ko": "눈사태 효과",
+    "en": "Avalanche effect"
+   },
+   "page": "practice_index",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "입력 한 글자만 바꿔도 SHA-256 출력 256비트 중 절반 가까이가 달라지는 성질."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime",
+    "math"
+   ]
+  },
+  {
+   "id": "lab:concept/fast-hash",
+   "type": "Concept",
+   "label": {
+    "ko": "빠른 해시(MD5·SHA-256)",
+    "en": "Fast hash (MD5, SHA-256)"
+   },
+   "page": "practice_index",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "계산이 빨라 초당 맞춰 보는 횟수가 많은 해시로, 비밀번호 저장에는 약하다."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime",
+    "math"
+   ]
+  },
+  {
+   "id": "lab:concept/impersonation-sms",
+   "type": "Concept",
+   "label": {
+    "ko": "사칭 문자",
+    "en": "Impersonation text message"
+   },
+   "page": "practice_index",
+   "anchor": "#main",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "공포·링크·이동 요구로 정보 입력이나 송금을 유도하는 문자로, 끊고 공식 경로로 확인해야 한다."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "crypt:password-hashing",
+   "type": "Concept",
+   "label": {
+    "ko": "비밀번호 해싱",
+    "en": "Password hashing"
+   },
+   "page": "practice_index",
+   "anchor": "#main",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "같은 비밀번호도 서비스의 저장 방식에 따라 풀리는 시간이 몇 배 차이 나는 저장 방식."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "crypt:slow-hash",
+   "type": "Concept",
+   "label": {
+    "ko": "느린 해시(bcrypt·Argon2id)",
+    "en": "Slow hash (bcrypt, Argon2id)"
+   },
+   "page": "practice_index",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "계산을 되풀이하거나 메모리를 많이 써서 맞춰 보는 속도를 늦춘 해시."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "crypt:mosca-inequality",
+   "type": "Concept",
+   "label": {
+    "ko": "모스카 부등식",
+    "en": "Mosca inequality"
+   },
+   "page": "practice_index",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "x + y > z이면 비밀 유지 기간이 끝나기 전에 풀릴 수 있다는 판정식."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime",
+    "math"
+   ]
+  },
+  {
+   "id": "crypt:hndl",
+   "type": "Concept",
+   "label": {
+    "ko": "지금 훔치고 나중에 푼다",
+    "en": "Harvest now, decrypt later"
+   },
+   "page": "practice_index",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "지금 오가는 암호문을 저장해 두었다가 나중에 푸는 위협."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "crime:expected-utility-crime",
+   "type": "Theory",
+   "label": {
+    "ko": "베커 계산서",
+    "en": "Becker ledger"
+   },
+   "page": "practice_index",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "기대이익 = π·g − p·f − c로 범죄 선택을 따지는 계산."
+   },
+   "family": "crime",
+   "match": [],
+   "domain": [
+    "crime",
+    "econ"
+   ]
+  },
+  {
+   "id": "lab:concept/euclidean-gcd",
+   "type": "Method",
+   "label": {
+    "ko": "최대공약수(유클리드 호제법)",
+    "en": "Greatest common divisor (Euclidean algorithm)"
+   },
+   "page": "practice_index",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "두 수를 모두 나누는 가장 큰 수를 빠르게 구하는 방법으로, 소수를 공유한 두 키를 한꺼번에 푼다."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "math"
+   ]
+  },
+  {
+   "id": "math:primes",
+   "type": "Concept",
+   "label": {
+    "ko": "소수",
+    "en": "Prime numbers"
+   },
+   "page": "practice_index",
+   "anchor": "#main",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "1과 자기 자신으로만 나누어지는 2 이상의 수."
+   },
+   "family": "math",
+   "match": [],
+   "domain": [
+    "math"
+   ]
+  },
+  {
+   "id": "crypt:key-generation",
+   "type": "Concept",
+   "label": {
+    "ko": "난수와 키 생성 실패",
+    "en": "Key generation failure"
+   },
+   "page": "practice_index",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "두 키가 소수 하나를 공유하게 만드는 키 생성 실패."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime",
+    "math"
+   ]
+  },
+  {
+   "id": "lab:concept/crypto-inventory",
+   "type": "Concept",
+   "label": {
+    "ko": "암호 인벤토리",
+    "en": "Crypto inventory"
+   },
+   "page": "practice_index",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "시스템·알고리즘·키 길이·데이터 수명·교체 난이도·외부 노출을 적는 조직의 암호 목록."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime",
+    "biz"
+   ]
+  },
+  {
+   "id": "lab:concept/ninety-day-plan",
+   "type": "Concept",
+   "label": {
+    "ko": "조직용 90일 계획",
+    "en": "90-day organisational plan"
+   },
+   "page": "practice_index",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "30일 인벤토리 · 60일 우선순위 · 90일 하이브리드 시범으로 나눈 전환 계획."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime",
+    "biz"
+   ]
+  },
+  {
+   "id": "crypt:crypto-agility",
+   "type": "Concept",
+   "label": {
+    "ko": "암호 민첩성",
+    "en": "Crypto agility"
+   },
+   "page": "practice_index",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "바뀌는 자물쇠를 따라갈 수 있게 설계하는 습관."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "crypt:hybrid-kex",
+   "type": "Concept",
+   "label": {
+    "ko": "하이브리드 시범",
+    "en": "Hybrid key exchange pilot"
+   },
+   "page": "practice_index",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "기존 방식과 양자내성 방식을 함께 쓰는 키 교환을 시범 적용하는 단계."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "lab:method/rehash-on-login",
+   "type": "Method",
+   "label": {
+    "ko": "다음 로그인 때 다시 해시",
+    "en": "Rehash on next login"
+   },
+   "page": "practice_index",
+   "anchor": "#main",
+   "level": 4,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "원래 비밀번호를 모르니 한꺼번에 다시 해시할 수 없어, 다음 로그인 때 확인에 성공하면 새 방식으로 옮긴다."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "lab:method/bcrypt",
+   "type": "Method",
+   "label": {
+    "ko": "bcrypt",
+    "en": "bcrypt"
+   },
+   "page": "practice_index",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "비용 계수를 1 올릴 때마다 계산이 두 배가 되는 느린 해시."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "lab:method/argon2id",
+   "type": "Method",
+   "label": {
+    "ko": "Argon2id",
+    "en": "Argon2id"
+   },
+   "page": "practice_index",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "메모리와 반복 횟수를 매개변수로 정하는 느린 해시로, 솔트·매개변수는 해시 문자열 안에 들어간다."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "crypt:pepper",
+   "type": "Concept",
+   "label": {
+    "ko": "페퍼(비밀 키)",
+    "en": "Pepper (secret key)"
+   },
+   "page": "practice_index",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "DB가 아니라 키 저장소·HSM에 두고, 교체할 수 있게 키 번호를 함께 저장하는 비밀값."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "crypt:salt",
+   "type": "Concept",
+   "label": {
+    "ko": "솔트",
+    "en": "Salt"
+   },
+   "page": "practice_index",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "해시할 때 자동으로 새로 생성되는 무작위 값."
+   },
+   "family": "crypt",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "lab:claim/argon2id-params",
+   "type": "Claim",
+   "label": {
+    "ko": "Argon2id 매개변수는 IETF 비밀번호 저장 초안·RFC 9106의 최신 권고를 확인하고 서버 사양에 맞춰 정한다.",
+    "en": "Argon2id parameters should follow the latest IETF password-storage draft and RFC 9106, matched to server specs."
+   },
+   "page": "practice_index",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "crypt",
+   "source": [
+    {
+     "ref": "rfc9106",
+     "loc": ""
+    },
+    {
+     "ref": "ietf-password-storage-draft",
+     "loc": ""
+    }
+   ],
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "lab:work/rfc9106",
+   "type": "Work",
+   "label": {
+    "ko": "RFC 9106",
+    "en": "RFC 9106"
+   },
+   "page": "practice_index",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "family": "ref",
+   "match": []
+  },
+  {
+   "id": "lab:work/ietf-password-storage-draft",
+   "type": "Work",
+   "label": {
+    "ko": "IETF 비밀번호 저장 초안",
+    "en": "IETF password storage draft"
+   },
+   "page": "practice_index",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "family": "ref",
+   "match": []
+  }
+ ],
+ "edges": [
+  {
+   "s": "lab:concept/three-layers",
+   "p": "lab:demonstratedBy",
+   "o": "lab:sim/m1-risk-layer",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:avalanche-effect",
+   "p": "lab:broader",
+   "o": "crypt:area/hash",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:avalanche-effect",
+   "p": "lab:demonstratedBy",
+   "o": "lab:sim/m2-hash-compare",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/fast-hash",
+   "p": "lab:broader",
+   "o": "crypt:area/hash",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/fast-hash",
+   "p": "lab:demonstratedBy",
+   "o": "lab:sim/m2-hash-compare",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/fast-hash",
+   "p": "lab:demonstratedBy",
+   "o": "lab:sim/m4-crack-time",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/impersonation-sms",
+   "p": "lab:demonstratedBy",
+   "o": "lab:sim/m3-impersonation-sms",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:password-hashing",
+   "p": "lab:broader",
+   "o": "crypt:area/passwords",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:password-hashing",
+   "p": "lab:demonstratedBy",
+   "o": "lab:sim/m4-crack-time",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:slow-hash",
+   "p": "lab:broader",
+   "o": "crypt:area/passwords",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:slow-hash",
+   "p": "lab:demonstratedBy",
+   "o": "lab:sim/m4-crack-time",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:mosca-inequality",
+   "p": "lab:broader",
+   "o": "crypt:area/lattice-pqc",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:mosca-inequality",
+   "p": "lab:demonstratedBy",
+   "o": "lab:sim/m5-mosca",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:hndl",
+   "p": "lab:broader",
+   "o": "crypt:area/cryptanalysis-ai",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:hndl",
+   "p": "lab:demonstratedBy",
+   "o": "lab:sim/m5-mosca",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crime:expected-utility-crime",
+   "p": "lab:demonstratedBy",
+   "o": "lab:sim/m6-becker",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/euclidean-gcd",
+   "p": "lab:broader",
+   "o": "math:area/math-number-theory",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/euclidean-gcd",
+   "p": "lab:demonstratedBy",
+   "o": "lab:sim/m7-shared-prime",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "math:primes",
+   "p": "lab:broader",
+   "o": "math:area/math-number-theory",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "math:primes",
+   "p": "lab:demonstratedBy",
+   "o": "lab:sim/m7-shared-prime",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:key-generation",
+   "p": "lab:broader",
+   "o": "crypt:area/public-key",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:key-generation",
+   "p": "lab:demonstratedBy",
+   "o": "lab:sim/m7-shared-prime",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/crypto-inventory",
+   "p": "lab:broader",
+   "o": "crypt:crypto-agility",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/crypto-inventory",
+   "p": "lab:demonstratedBy",
+   "o": "lab:sim/m8-inventory-90day",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/ninety-day-plan",
+   "p": "lab:broader",
+   "o": "crypt:crypto-agility",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/ninety-day-plan",
+   "p": "lab:demonstratedBy",
+   "o": "lab:sim/m8-inventory-90day",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:crypto-agility",
+   "p": "lab:broader",
+   "o": "crypt:area/lattice-pqc",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:hybrid-kex",
+   "p": "lab:broader",
+   "o": "crypt:area/lattice-pqc",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/rehash-on-login",
+   "p": "lab:broader",
+   "o": "crypt:password-hashing",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/rehash-on-login",
+   "p": "lab:demonstratedBy",
+   "o": "lab:sim/m9-bcrypt-argon2id",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/bcrypt",
+   "p": "lab:broader",
+   "o": "crypt:slow-hash",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/bcrypt",
+   "p": "lab:demonstratedBy",
+   "o": "lab:sim/m9-bcrypt-argon2id",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/argon2id",
+   "p": "lab:broader",
+   "o": "crypt:slow-hash",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/argon2id",
+   "p": "lab:demonstratedBy",
+   "o": "lab:sim/m9-bcrypt-argon2id",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:pepper",
+   "p": "lab:broader",
+   "o": "crypt:area/passwords",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:pepper",
+   "p": "lab:demonstratedBy",
+   "o": "lab:sim/m9-bcrypt-argon2id",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:salt",
+   "p": "lab:broader",
+   "o": "crypt:area/passwords",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:salt",
+   "p": "lab:demonstratedBy",
+   "o": "lab:sim/m9-bcrypt-argon2id",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/fast-hash",
+   "p": "lab:contrastsWith",
+   "o": "crypt:slow-hash",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/bcrypt",
+   "p": "lab:supersededBy",
+   "o": "lab:method/argon2id",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/crypto-inventory",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/ninety-day-plan",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:hybrid-kex",
+   "p": "lab:partOf",
+   "o": "lab:concept/ninety-day-plan",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "math:primes",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/euclidean-gcd",
+   "anchor": "#main",
+   "confidence": "medium"
+  },
+  {
+   "s": "crypt:hndl",
+   "p": "lab:prerequisiteOf",
+   "o": "crypt:mosca-inequality",
+   "anchor": "#main",
+   "confidence": "medium"
+  },
+  {
+   "s": "crypt:password-hashing",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:method/rehash-on-login",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/argon2id-params",
+   "p": "lab:supports",
+   "o": "lab:method/argon2id",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/argon2id-params",
+   "p": "lab:assertedIn",
+   "o": "lab:work/rfc9106",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/argon2id-params",
+   "p": "lab:assertedIn",
+   "o": "lab:work/ietf-password-storage-draft",
+   "anchor": "#main",
+   "confidence": "high"
+  }
+ ]
+}

@@ -1,0 +1,1039 @@
+{
+ "version": "1.0",
+ "page": "references",
+ "nodes": [
+  {
+   "id": "crypt:salt",
+   "type": "Concept",
+   "label": {
+    "ko": "솔트",
+    "en": "Salt"
+   },
+   "page": "references",
+   "anchor": "#r-ch01",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "사람마다 다른 무작위 값으로, 1979년부터 비밀번호 저장에 쓰였다."
+   },
+   "family": "passwords",
+   "match": [],
+   "domain": [
+    "crime",
+    "data"
+   ]
+  },
+  {
+   "id": "crypt:guessing-dictionary",
+   "type": "Concept",
+   "label": {
+    "ko": "추측 공격과 사전",
+    "en": "Guessing attacks and dictionaries"
+   },
+   "page": "references",
+   "anchor": "#r-ch01",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "사람이 고른 비밀번호처럼 후보가 적은 열쇠를 사전으로 맞춰 보는 공격."
+   },
+   "family": "passwords",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "crime:reidentification",
+   "type": "Concept",
+   "label": {
+    "ko": "재식별",
+    "en": "Re-identification"
+   },
+   "page": "references",
+   "anchor": "#r-ch02",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "우편번호·성별·생년월일 같은 조각으로 익명 데이터를 실제 사람에 다시 연결하는 일."
+   },
+   "family": "crime",
+   "match": [],
+   "domain": [
+    "crime",
+    "stats"
+   ]
+  },
+  {
+   "id": "crypt:totp",
+   "type": "Concept",
+   "label": {
+    "ko": "TOTP",
+    "en": "Time-based one-time password"
+   },
+   "page": "references",
+   "anchor": "#r-ch03",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "30초 시간 단위로 만드는 일회용 비밀번호."
+   },
+   "family": "authentication",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "crypt:key-generation",
+   "type": "Concept",
+   "label": {
+    "ko": "난수와 키 생성",
+    "en": "Randomness and key generation"
+   },
+   "page": "references",
+   "anchor": "#r-ch05",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "난수 부족으로 키가 겹치는 실제 사고의 원인."
+   },
+   "family": "public-key",
+   "match": [],
+   "domain": [
+    "math",
+    "crime"
+   ]
+  },
+  {
+   "id": "crypt:shor-grover",
+   "type": "Concept",
+   "label": {
+    "ko": "쇼어·그로버",
+    "en": "Shor and Grover algorithms"
+   },
+   "page": "references",
+   "anchor": "#r-ch10",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "RSA-2048 해독에 필요한 큐비트 추정의 바탕이 되는 양자 알고리즘."
+   },
+   "family": "cryptanalysis-ai",
+   "match": [],
+   "domain": [
+    "math",
+    "crime"
+   ]
+  },
+  {
+   "id": "crypt:mosca-inequality",
+   "type": "Concept",
+   "label": {
+    "ko": "모스카 부등식",
+    "en": "Mosca inequality"
+   },
+   "page": "references",
+   "anchor": "#r-ch10",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "데이터 비밀 유지 기간과 전환 기간의 합이 양자 도래 시점보다 길면 위험하다는 판정식."
+   },
+   "family": "lattice-pqc",
+   "match": [],
+   "domain": [
+    "crime",
+    "math"
+   ]
+  },
+  {
+   "id": "crypt:pqc-standards",
+   "type": "Concept",
+   "label": {
+    "ko": "양자내성 표준",
+    "en": "Post-quantum standards"
+   },
+   "page": "references",
+   "anchor": "#r-ch12",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "FIPS 203·204·205와 IR 8547·행정명령 14412가 정한 전환 표준과 마감."
+   },
+   "family": "lattice-pqc",
+   "match": [],
+   "domain": [
+    "crime",
+    "math"
+   ]
+  },
+  {
+   "id": "crime:expected-utility-crime",
+   "type": "Concept",
+   "label": {
+    "ko": "범죄의 기대효용",
+    "en": "Expected utility of crime"
+   },
+   "page": "references",
+   "anchor": "#r-ch13",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "베커 모형으로 범죄자의 기대이익을 계산하는 틀."
+   },
+   "family": "crime",
+   "match": [],
+   "domain": [
+    "crime",
+    "econ"
+   ]
+  },
+  {
+   "id": "econ:narrative-economics",
+   "type": "Concept",
+   "label": {
+    "ko": "서사 경제학(신규 제안)",
+    "en": "Narrative economics"
+   },
+   "page": "references",
+   "anchor": "#r-ch14",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "이야기의 확산이 경제 현상을 움직인다는 실러의 관점."
+   },
+   "family": "econ",
+   "match": [],
+   "domain": [
+    "econ",
+    "fin"
+   ]
+  },
+  {
+   "id": "lab:work/morris1979password",
+   "type": "Work",
+   "label": {
+    "ko": "Password Security",
+    "en": "Password Security"
+   },
+   "page": "references",
+   "anchor": "#r-ch01",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": []
+  },
+  {
+   "id": "lab:claim/morris-86-percent",
+   "type": "Claim",
+   "label": {
+    "ko": "모리스·톰프슨 1979: 86%·솔트 12비트",
+    "en": "Morris & Thompson 1979: 86 percent, 12-bit salt"
+   },
+   "page": "references",
+   "anchor": "#r-ch01",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "series",
+   "match": [],
+   "domain": [
+    "crime"
+   ],
+   "source": [
+    {
+     "ref": "morris1979password",
+     "loc": ""
+    }
+   ]
+  },
+  {
+   "id": "lab:work/nist80063b4",
+   "type": "Work",
+   "label": {
+    "ko": "NIST SP 800-63B-4",
+    "en": "NIST SP 800-63B-4"
+   },
+   "page": "references",
+   "anchor": "#r-ch01",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": []
+  },
+  {
+   "id": "lab:claim/nist-15-chars",
+   "type": "Claim",
+   "label": {
+    "ko": "NIST: 15자·솔트 32비트·조합 규칙 금지",
+    "en": "NIST: 15 characters, 32-bit salt, no composition rules"
+   },
+   "page": "references",
+   "anchor": "#r-ch01",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "series",
+   "match": [],
+   "domain": [
+    "crime"
+   ],
+   "source": [
+    {
+     "ref": "nist80063b4",
+     "loc": ""
+    }
+   ]
+  },
+  {
+   "id": "lab:work/rfc9106",
+   "type": "Work",
+   "label": {
+    "ko": "RFC 9106",
+    "en": "RFC 9106"
+   },
+   "page": "references",
+   "anchor": "#r-ch01",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": []
+  },
+  {
+   "id": "lab:work/bonneau2012",
+   "type": "Work",
+   "label": {
+    "ko": "Bonneau 2012",
+    "en": "Bonneau 2012"
+   },
+   "page": "references",
+   "anchor": "#r-ch01",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": []
+  },
+  {
+   "id": "lab:claim/human-passwords-10-bits",
+   "type": "Claim",
+   "label": {
+    "ko": "사람이 고른 비밀번호는 10비트 미만",
+    "en": "Human-chosen passwords carry under 10 bits"
+   },
+   "page": "references",
+   "anchor": "#r-ch01",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "series",
+   "match": [],
+   "domain": [
+    "crime"
+   ],
+   "source": [
+    {
+     "ref": "bonneau2012",
+     "loc": ""
+    }
+   ]
+  },
+  {
+   "id": "lab:work/sweeneysimple",
+   "type": "Work",
+   "label": {
+    "ko": "CMU 원문 요약(Sweeney)",
+    "en": "CMU 원문 요약(Sweeney)"
+   },
+   "page": "references",
+   "anchor": "#r-ch02",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": []
+  },
+  {
+   "id": "lab:claim/zip-gender-dob-87",
+   "type": "Claim",
+   "label": {
+    "ko": "우편번호·성별·생년월일로 87%",
+    "en": "ZIP code, gender and birth date identify 87 percent"
+   },
+   "page": "references",
+   "anchor": "#r-ch02",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "series",
+   "match": [],
+   "domain": [
+    "crime"
+   ],
+   "source": [
+    {
+     "ref": "sweeneysimple",
+     "loc": ""
+    }
+   ]
+  },
+  {
+   "id": "lab:work/rfc6238",
+   "type": "Work",
+   "label": {
+    "ko": "RFC 6238",
+    "en": "RFC 6238"
+   },
+   "page": "references",
+   "anchor": "#r-ch03",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": []
+  },
+  {
+   "id": "lab:claim/totp-30s",
+   "type": "Claim",
+   "label": {
+    "ko": "TOTP 30초 시간 단위",
+    "en": "TOTP uses a 30-second time step"
+   },
+   "page": "references",
+   "anchor": "#r-ch03",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "series",
+   "match": [],
+   "domain": [
+    "crime"
+   ],
+   "source": [
+    {
+     "ref": "rfc6238",
+     "loc": ""
+    }
+   ]
+  },
+  {
+   "id": "lab:work/arxiv231007298",
+   "type": "Work",
+   "label": {
+    "ko": "arXiv:2310.07298",
+    "en": "arXiv:2310.07298"
+   },
+   "page": "references",
+   "anchor": "#r-ch04",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": []
+  },
+  {
+   "id": "lab:claim/llm-inference-cost",
+   "type": "Claim",
+   "label": {
+    "ko": "LLM 추론 85%/95%, 비용 100배·시간 240배 절감",
+    "en": "LLM inference 85/95 percent, 100x cheaper and 240x faster"
+   },
+   "page": "references",
+   "anchor": "#r-ch04",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "series",
+   "match": [],
+   "domain": [
+    "crime"
+   ],
+   "source": [
+    {
+     "ref": "arxiv231007298",
+     "loc": ""
+    }
+   ]
+  },
+  {
+   "id": "lab:work/heninger2012",
+   "type": "Work",
+   "label": {
+    "ko": "Heninger 외 2012 논문 PDF",
+    "en": "Heninger 외 2012 논문 PDF"
+   },
+   "page": "references",
+   "anchor": "#r-ch05",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": []
+  },
+  {
+   "id": "lab:claim/shared-primes-tls-ssh",
+   "type": "Claim",
+   "label": {
+    "ko": "TLS 0.50%·SSH 0.03% 비밀 키 계산",
+    "en": "Private keys computed for 0.50% TLS and 0.03% SSH hosts"
+   },
+   "page": "references",
+   "anchor": "#r-ch05",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "series",
+   "match": [],
+   "domain": [
+    "crime"
+   ],
+   "source": [
+    {
+     "ref": "heninger2012",
+     "loc": ""
+    }
+   ]
+  },
+  {
+   "id": "lab:work/gidney2019",
+   "type": "Work",
+   "label": {
+    "ko": "Gidney·Ekerå, arXiv:1905.09749",
+    "en": "Gidney·Ekerå, arXiv:1905.09749"
+   },
+   "page": "references",
+   "anchor": "#r-ch10",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": []
+  },
+  {
+   "id": "lab:claim/rsa2048-20m-qubits",
+   "type": "Claim",
+   "label": {
+    "ko": "RSA-2048: 2,000만 큐비트 8시간",
+    "en": "RSA-2048 with 20 million qubits in 8 hours"
+   },
+   "page": "references",
+   "anchor": "#r-ch10",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "series",
+   "match": [],
+   "domain": [
+    "crime"
+   ],
+   "source": [
+    {
+     "ref": "gidney2019",
+     "loc": ""
+    }
+   ]
+  },
+  {
+   "id": "lab:work/gidney2025",
+   "type": "Work",
+   "label": {
+    "ko": "Gidney 2025, arXiv:2505.15917",
+    "en": "Gidney 2025, arXiv:2505.15917"
+   },
+   "page": "references",
+   "anchor": "#r-ch10",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": []
+  },
+  {
+   "id": "lab:claim/rsa2048-under-1m-qubits",
+   "type": "Claim",
+   "label": {
+    "ko": "RSA-2048: 100만 미만 큐비트, 일주일 미만",
+    "en": "RSA-2048 with under one million qubits in under a week"
+   },
+   "page": "references",
+   "anchor": "#r-ch10",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "series",
+   "match": [],
+   "domain": [
+    "crime"
+   ],
+   "source": [
+    {
+     "ref": "gidney2025",
+     "loc": ""
+    }
+   ]
+  },
+  {
+   "id": "lab:work/mosca2015",
+   "type": "Work",
+   "label": {
+    "ko": "IACR ePrint 2015/1075",
+    "en": "IACR ePrint 2015/1075"
+   },
+   "page": "references",
+   "anchor": "#r-ch10",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": []
+  },
+  {
+   "id": "lab:claim/mosca-inequality-source",
+   "type": "Claim",
+   "label": {
+    "ko": "모스카 부등식의 출처",
+    "en": "Source of the Mosca inequality"
+   },
+   "page": "references",
+   "anchor": "#r-ch10",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "series",
+   "match": [],
+   "domain": [
+    "crime"
+   ],
+   "source": [
+    {
+     "ref": "mosca2015",
+     "loc": ""
+    }
+   ]
+  },
+  {
+   "id": "lab:work/whitehouseeo14412",
+   "type": "Work",
+   "label": {
+    "ko": "백악관 행정명령 14412",
+    "en": "백악관 행정명령 14412"
+   },
+   "page": "references",
+   "anchor": "#r-ch10",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": []
+  },
+  {
+   "id": "lab:claim/eo-kex-2030-sig-2031",
+   "type": "Claim",
+   "label": {
+    "ko": "키 교환 2030년 말, 서명 2031년 말",
+    "en": "Key exchange by end of 2030, signatures by end of 2031"
+   },
+   "page": "references",
+   "anchor": "#r-ch10",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "series",
+   "match": [],
+   "domain": [
+    "crime"
+   ],
+   "source": [
+    {
+     "ref": "whitehouseeo14412",
+     "loc": ""
+    }
+   ]
+  },
+  {
+   "id": "lab:work/nistir8547",
+   "type": "Work",
+   "label": {
+    "ko": "IR 8547 최종판",
+    "en": "IR 8547 최종판"
+   },
+   "page": "references",
+   "anchor": "#r-ch12",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": []
+  },
+  {
+   "id": "lab:claim/ir8547-2030-2035",
+   "type": "Claim",
+   "label": {
+    "ko": "IR 8547 최종판(2026-10-27): 2030 중단 권고·2035 금지",
+    "en": "IR 8547 final: deprecated 2030, disallowed 2035"
+   },
+   "page": "references",
+   "anchor": "#r-ch12",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "series",
+   "match": [],
+   "domain": [
+    "crime"
+   ],
+   "source": [
+    {
+     "ref": "nistir8547",
+     "loc": ""
+    }
+   ]
+  },
+  {
+   "id": "lab:work/fips203",
+   "type": "Work",
+   "label": {
+    "ko": "FIPS 203·204·205(2024.8)",
+    "en": "FIPS 203·204·205(2024.8)"
+   },
+   "page": "references",
+   "anchor": "#r-ch07",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": []
+  },
+  {
+   "id": "lab:work/herley2012",
+   "type": "Work",
+   "label": {
+    "ko": "Herley 2012",
+    "en": "Herley 2012"
+   },
+   "page": "references",
+   "anchor": "#r-ch13",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": []
+  },
+  {
+   "id": "lab:claim/herley-selection-effect",
+   "type": "Claim",
+   "label": {
+    "ko": "선별 효과",
+    "en": "Selection effect in scams"
+   },
+   "page": "references",
+   "anchor": "#r-ch13",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "series",
+   "match": [],
+   "domain": [
+    "crime"
+   ],
+   "source": [
+    {
+     "ref": "herley2012",
+     "loc": ""
+    }
+   ]
+  },
+  {
+   "id": "lab:work/shiller2017",
+   "type": "Work",
+   "label": {
+    "ko": "내러티브 경제학",
+    "en": "내러티브 경제학"
+   },
+   "page": "references",
+   "anchor": "#r-ch14",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": []
+  }
+ ],
+ "edges": [
+  {
+   "s": "lab:claim/morris-86-percent",
+   "p": "lab:supports",
+   "o": "crypt:salt",
+   "anchor": "#r-ch01",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/morris-86-percent",
+   "p": "lab:assertedIn",
+   "o": "lab:work/morris1979password",
+   "anchor": "#r-ch01",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/nist-15-chars",
+   "p": "lab:supports",
+   "o": "crypt:salt",
+   "anchor": "#r-ch01",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/nist-15-chars",
+   "p": "lab:assertedIn",
+   "o": "lab:work/nist80063b4",
+   "anchor": "#r-ch01",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/human-passwords-10-bits",
+   "p": "lab:supports",
+   "o": "crypt:guessing-dictionary",
+   "anchor": "#r-ch01",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/human-passwords-10-bits",
+   "p": "lab:assertedIn",
+   "o": "lab:work/bonneau2012",
+   "anchor": "#r-ch01",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/zip-gender-dob-87",
+   "p": "lab:supports",
+   "o": "crime:reidentification",
+   "anchor": "#r-ch02",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/zip-gender-dob-87",
+   "p": "lab:assertedIn",
+   "o": "lab:work/sweeneysimple",
+   "anchor": "#r-ch02",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/totp-30s",
+   "p": "lab:supports",
+   "o": "crypt:totp",
+   "anchor": "#r-ch03",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/totp-30s",
+   "p": "lab:assertedIn",
+   "o": "lab:work/rfc6238",
+   "anchor": "#r-ch03",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/llm-inference-cost",
+   "p": "lab:supports",
+   "o": "crime:reidentification",
+   "anchor": "#r-ch04",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/llm-inference-cost",
+   "p": "lab:assertedIn",
+   "o": "lab:work/arxiv231007298",
+   "anchor": "#r-ch04",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/shared-primes-tls-ssh",
+   "p": "lab:supports",
+   "o": "crypt:key-generation",
+   "anchor": "#r-ch05",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/shared-primes-tls-ssh",
+   "p": "lab:assertedIn",
+   "o": "lab:work/heninger2012",
+   "anchor": "#r-ch05",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/rsa2048-20m-qubits",
+   "p": "lab:supports",
+   "o": "crypt:shor-grover",
+   "anchor": "#r-ch10",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/rsa2048-20m-qubits",
+   "p": "lab:assertedIn",
+   "o": "lab:work/gidney2019",
+   "anchor": "#r-ch10",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/rsa2048-under-1m-qubits",
+   "p": "lab:supports",
+   "o": "crypt:shor-grover",
+   "anchor": "#r-ch10",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/rsa2048-under-1m-qubits",
+   "p": "lab:assertedIn",
+   "o": "lab:work/gidney2025",
+   "anchor": "#r-ch10",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/mosca-inequality-source",
+   "p": "lab:supports",
+   "o": "crypt:mosca-inequality",
+   "anchor": "#r-ch10",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/mosca-inequality-source",
+   "p": "lab:assertedIn",
+   "o": "lab:work/mosca2015",
+   "anchor": "#r-ch10",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/eo-kex-2030-sig-2031",
+   "p": "lab:supports",
+   "o": "crypt:pqc-standards",
+   "anchor": "#r-ch10",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/eo-kex-2030-sig-2031",
+   "p": "lab:assertedIn",
+   "o": "lab:work/whitehouseeo14412",
+   "anchor": "#r-ch10",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/ir8547-2030-2035",
+   "p": "lab:supports",
+   "o": "crypt:pqc-standards",
+   "anchor": "#r-ch12",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/ir8547-2030-2035",
+   "p": "lab:assertedIn",
+   "o": "lab:work/nistir8547",
+   "anchor": "#r-ch12",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/herley-selection-effect",
+   "p": "lab:supports",
+   "o": "crime:expected-utility-crime",
+   "anchor": "#r-ch13",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/herley-selection-effect",
+   "p": "lab:assertedIn",
+   "o": "lab:work/herley2012",
+   "anchor": "#r-ch13",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:salt",
+   "p": "lab:explainedIn",
+   "o": "lab:work/rfc9106",
+   "anchor": "#r-ch01",
+   "confidence": "medium"
+  },
+  {
+   "s": "crypt:pqc-standards",
+   "p": "lab:explainedIn",
+   "o": "lab:work/fips203",
+   "anchor": "#r-ch07",
+   "confidence": "high"
+  },
+  {
+   "s": "econ:narrative-economics",
+   "p": "lab:explainedIn",
+   "o": "lab:work/shiller2017",
+   "anchor": "#r-ch14",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:shor-grover",
+   "p": "lab:prerequisiteOf",
+   "o": "crypt:mosca-inequality",
+   "anchor": "#r-ch10",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:mosca-inequality",
+   "p": "lab:prerequisiteOf",
+   "o": "crypt:pqc-standards",
+   "anchor": "#r-ch12",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:guessing-dictionary",
+   "p": "lab:addressedBy",
+   "o": "crypt:salt",
+   "anchor": "#r-ch01",
+   "confidence": "medium"
+  },
+  {
+   "s": "econ:narrative-economics",
+   "p": "lab:relatedTo",
+   "o": "crime:expected-utility-crime",
+   "anchor": "#r-ch14",
+   "confidence": "medium"
+  },
+  {
+   "s": "crime:reidentification",
+   "p": "lab:broader",
+   "o": "lab:topic/privacy",
+   "anchor": "#r-ch02",
+   "confidence": "high"
+  }
+ ]
+}

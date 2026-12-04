@@ -1,0 +1,1255 @@
+{
+ "version": "1.0",
+ "page": "teach",
+ "nodes": [
+  {
+   "id": "lab:method/fifty-minute-lesson",
+   "type": "Method",
+   "label": {
+    "ko": "50분 수업 구성",
+    "en": "50-minute lesson plan"
+   },
+   "page": "teach",
+   "anchor": "#main",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "도입 5분 → 실험 25분 → 대결 토론 10분 → 퀴즈·정리 10분으로 편마다 한 차시를 짜는 수업 흐름."
+   },
+   "family": "series",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "lab:concept/risk-three-layers",
+   "type": "Concept",
+   "label": {
+    "ko": "위험의 세 층",
+    "en": "Three layers of risk"
+   },
+   "page": "teach",
+   "anchor": "#main",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "편마다 1차 기술·2차 신원과 관문·3차 제도와 시장 중 어느 층을 다루는지 표시하는 틀."
+   },
+   "family": "series",
+   "match": [],
+   "domain": [
+    "crime",
+    "econ"
+   ]
+  },
+  {
+   "id": "crypt:plaintext-storage",
+   "type": "Limitation",
+   "label": {
+    "ko": "평문 저장",
+    "en": "Plaintext storage"
+   },
+   "page": "teach",
+   "anchor": "#main",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "비밀번호를 되돌릴 수 있는 형태로 갖고 있어 “비밀번호 찾기”로 원래 비밀번호를 보여 줄 수 있는 저장 방식."
+   },
+   "family": "passwords",
+   "match": [],
+   "domain": [
+    "crime",
+    "data"
+   ]
+  },
+  {
+   "id": "crypt:password-hashing",
+   "type": "Concept",
+   "label": {
+    "ko": "비밀번호 해싱",
+    "en": "Password hashing"
+   },
+   "page": "teach",
+   "anchor": "#main",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "되돌리는 열쇠가 없는 지문(해시)으로 비밀번호를 저장하는 방식."
+   },
+   "family": "passwords",
+   "match": [],
+   "domain": [
+    "crime",
+    "data"
+   ]
+  },
+  {
+   "id": "crypt:salt",
+   "type": "Concept",
+   "label": {
+    "ko": "솔트",
+    "en": "Salt"
+   },
+   "page": "teach",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "사람마다 계산을 따로 하게 만들어 미리 만든 답안지를 무력화하는 값으로, 비밀로 숨길 필요는 없다."
+   },
+   "family": "passwords",
+   "match": [],
+   "domain": [
+    "crime",
+    "data"
+   ]
+  },
+  {
+   "id": "lab:concept/rainbow-table",
+   "type": "Limitation",
+   "label": {
+    "ko": "레인보우 테이블",
+    "en": "Rainbow table"
+   },
+   "page": "teach",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "미리 계산해 둔 답안지로 해시를 되돌려 맞춰 보는 방법."
+   },
+   "family": "passwords",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "crypt:slow-hash",
+   "type": "Concept",
+   "label": {
+    "ko": "느린 해시",
+    "en": "Slow hash"
+   },
+   "page": "teach",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "로그인 한 번에는 티가 안 나지만 수십억 번 맞춰 보는 공격자에게만 큰 비용이 되도록 일부러 느리게 만든 해시."
+   },
+   "family": "passwords",
+   "match": [],
+   "domain": [
+    "crime",
+    "econ"
+   ]
+  },
+  {
+   "id": "crypt:credential-stuffing",
+   "type": "Limitation",
+   "label": {
+    "ko": "크리덴셜 스터핑",
+    "en": "Credential stuffing"
+   },
+   "page": "teach",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "다른 곳에서 털린 원문 비밀번호를 그대로 넣는 공격으로, 서비스의 느린 해시가 소용없다."
+   },
+   "family": "passwords",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "lab:concept/separation-of-duties",
+   "type": "Concept",
+   "label": {
+    "ko": "직무 분리",
+    "en": "Separation of duties"
+   },
+   "page": "teach",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "한 사람이 처음부터 끝까지 할 수 없게 해 매수·공모가 필요하도록 범죄 비용을 올리는 통제."
+   },
+   "family": "crime",
+   "match": [],
+   "domain": [
+    "crime",
+    "econ"
+   ]
+  },
+  {
+   "id": "lab:concept/chinese-wall",
+   "type": "Concept",
+   "label": {
+    "ko": "차이니스 월",
+    "en": "Chinese wall model"
+   },
+   "page": "teach",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "이미 본 자료에 따라 같은 충돌 집합의 다른 회사 자료가 막히는 접근 통제 모형."
+   },
+   "family": "crime",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "lab:concept/pseudonymization",
+   "type": "Concept",
+   "label": {
+    "ko": "가명정보",
+    "en": "Pseudonymized data"
+   },
+   "page": "teach",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "추가 정보가 있으면 다시 알아볼 수 있어 여전히 개인정보로 보호되는 정보(익명정보와 대비)."
+   },
+   "family": "crime",
+   "match": [],
+   "domain": [
+    "crime",
+    "data"
+   ]
+  },
+  {
+   "id": "stats:k-anonymity",
+   "type": "Concept",
+   "label": {
+    "ko": "k-익명성(신규 제안)",
+    "en": "k-anonymity"
+   },
+   "page": "teach",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "같은 속성 묶음(동치류)에 몇 명이 있는지로 특정 위험을 재는 기준으로, k=1이면 그 한 사람을 가리킨다."
+   },
+   "family": "stats",
+   "match": [],
+   "domain": [
+    "stats",
+    "crime"
+   ]
+  },
+  {
+   "id": "crypt:auth-factors",
+   "type": "Concept",
+   "label": {
+    "ko": "인증 세 요소",
+    "en": "Three authentication factors"
+   },
+   "page": "teach",
+   "anchor": "#main",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "아는 것·가진 것·나 자체로 본인을 증명하며, 생체는 유출되면 바꿀 수 없다."
+   },
+   "family": "authentication",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "crypt:totp",
+   "type": "Concept",
+   "label": {
+    "ko": "TOTP",
+    "en": "Time-based one-time password"
+   },
+   "page": "teach",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "같은 비밀 키와 30초 시각 구간으로 휴대폰과 서버가 같은 숫자를 만드는 일회용 비밀번호."
+   },
+   "family": "authentication",
+   "match": [],
+   "domain": [
+    "crime",
+    "math"
+   ]
+  },
+  {
+   "id": "crypt:passkey",
+   "type": "Concept",
+   "label": {
+    "ko": "패스키(WebAuthn)",
+    "en": "Passkey (WebAuthn)"
+   },
+   "page": "teach",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "서명이 진짜 사이트 주소와 묶여 있고 서버에는 공개키만 있어 피싱에 강한 로그인."
+   },
+   "family": "authentication",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "lab:concept/far-frr",
+   "type": "Concept",
+   "label": {
+    "ko": "FAR과 FRR",
+    "en": "False acceptance and false rejection rates"
+   },
+   "page": "teach",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "생체 인증 기준을 엄격하게 하면 남을 받아들이는 비율은 줄고 나를 거부하는 비율은 느는 맞교환 관계."
+   },
+   "family": "authentication",
+   "match": [],
+   "domain": [
+    "crime",
+    "stats"
+   ]
+  },
+  {
+   "id": "lab:concept/information-bits",
+   "type": "Concept",
+   "label": {
+    "ko": "정보량(비트)",
+    "en": "Information in bits"
+   },
+   "page": "teach",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "후보가 절반으로 줄 때마다 1비트를 얻으며, 정보량은 log₂(1/p)로 잰다."
+   },
+   "family": "crime",
+   "match": [],
+   "domain": [
+    "stats",
+    "math"
+   ]
+  },
+  {
+   "id": "stats:bayes-theorem",
+   "type": "Concept",
+   "label": {
+    "ko": "베이즈 정리",
+    "en": "Bayes theorem"
+   },
+   "page": "teach",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "단서마다 “이 사람일 확률”을 고쳐 조각 정보가 후보를 줄이는 과정을 설명한다."
+   },
+   "family": "stats",
+   "match": [],
+   "domain": [
+    "stats"
+   ]
+  },
+  {
+   "id": "crime:reidentification",
+   "type": "Concept",
+   "label": {
+    "ko": "재식별",
+    "en": "Re-identification"
+   },
+   "page": "teach",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "흩어진 정보 조각으로 실제 사람을 찾는 일."
+   },
+   "family": "crime",
+   "match": [],
+   "domain": [
+    "crime",
+    "stats"
+   ]
+  },
+  {
+   "id": "crime:synthetic-identity",
+   "type": "Concept",
+   "label": {
+    "ko": "합성 신원",
+    "en": "Synthetic identity"
+   },
+   "page": "teach",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "흩어진 정보 조각으로 존재하지 않는 사람을 만드는 일."
+   },
+   "family": "crime",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "math:primes",
+   "type": "Concept",
+   "label": {
+    "ko": "소수",
+    "en": "Prime numbers"
+   },
+   "page": "teach",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "1024비트 근처에서 비율은 약 710분의 1이지만 개수는 약 10^305개인, 희소하지만 부족하지 않은 수."
+   },
+   "family": "math",
+   "match": [],
+   "domain": [
+    "math"
+   ]
+  },
+  {
+   "id": "crypt:key-generation",
+   "type": "Concept",
+   "label": {
+    "ko": "난수와 키 생성",
+    "en": "Randomness and key generation"
+   },
+   "page": "teach",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "부팅 직후 난수가 부족하거나 소수를 특정 구조로 만들면 키가 겹치거나 약해진다(공유 소수 사건·ROCA)."
+   },
+   "family": "public-key",
+   "match": [],
+   "domain": [
+    "math",
+    "crime"
+   ]
+  },
+  {
+   "id": "crypt:one-time-pad",
+   "type": "Concept",
+   "label": {
+    "ko": "일회용 패드와 완전 비밀",
+    "en": "One-time pad and perfect secrecy"
+   },
+   "page": "teach",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "열쇠를 한 번만 쓰면 완전 비밀이 되지만 재사용하면 해독으로 이어진다."
+   },
+   "family": "symmetric",
+   "match": [],
+   "domain": [
+    "math",
+    "crime"
+   ]
+  },
+  {
+   "id": "crypt:key-distribution",
+   "type": "Concept",
+   "label": {
+    "ko": "키 배달 문제",
+    "en": "Key distribution problem"
+   },
+   "page": "teach",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "1,000명이 서로 대칭키를 나누려면 n(n−1)/2 ≈ 50만 개의 열쇠가 필요하다."
+   },
+   "family": "symmetric",
+   "match": [],
+   "domain": [
+    "math",
+    "econ"
+   ]
+  },
+  {
+   "id": "crypt:diffie-hellman",
+   "type": "Concept",
+   "label": {
+    "ko": "디피·헬먼",
+    "en": "Diffie-Hellman"
+   },
+   "page": "teach",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "미리 열쇠를 나누지 않고 공개 통로로 같은 비밀을 만드는 방법."
+   },
+   "family": "public-key",
+   "match": [],
+   "domain": [
+    "math",
+    "crime"
+   ]
+  },
+  {
+   "id": "crypt:rsa",
+   "type": "Concept",
+   "label": {
+    "ko": "RSA",
+    "en": "RSA"
+   },
+   "page": "teach",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "공개된 곱 n을 이루는 두 소수가 뒷문(트랩도어)이 되는 공개키 암호."
+   },
+   "family": "public-key",
+   "match": [],
+   "domain": [
+    "math",
+    "crime"
+   ]
+  },
+  {
+   "id": "crypt:digital-signatures",
+   "type": "Concept",
+   "label": {
+    "ko": "전자서명",
+    "en": "Digital signatures"
+   },
+   "page": "teach",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "비밀 키로 만들고 누구나 공개키로 확인하는 서명으로, 비트코인 소유를 증명한다."
+   },
+   "family": "public-key",
+   "match": [],
+   "domain": [
+    "math",
+    "crime",
+    "fin"
+   ]
+  },
+  {
+   "id": "crypt:elliptic-curve",
+   "type": "Concept",
+   "label": {
+    "ko": "타원곡선 암호",
+    "en": "Elliptic-curve cryptography"
+   },
+   "page": "teach",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "점 P를 k번 더한 Q에서 k를 찾기 어렵다는 타원곡선 이산로그 문제에 기댄 암호."
+   },
+   "family": "public-key",
+   "match": [],
+   "domain": [
+    "math",
+    "crime"
+   ]
+  },
+  {
+   "id": "crypt:lattice-lwe",
+   "type": "Concept",
+   "label": {
+    "ko": "격자·LWE",
+    "en": "Lattices and LWE"
+   },
+   "page": "teach",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "짧고 반듯한 좋은 기준 벡터가 비밀 키가 되고, 공개되는 나쁜 기저로는 가까운 점 찾기가 어려운 암호."
+   },
+   "family": "lattice-pqc",
+   "match": [],
+   "domain": [
+    "math",
+    "crime"
+   ]
+  },
+  {
+   "id": "crypt:hash-chain",
+   "type": "Concept",
+   "label": {
+    "ko": "해시 사슬",
+    "en": "Hash chain"
+   },
+   "page": "teach",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "각 블록이 앞 블록의 해시를 품어 중간 기록을 바꾸면 그 뒤 모든 지문이 어긋나는 장부."
+   },
+   "family": "hash",
+   "match": [],
+   "domain": [
+    "crime",
+    "fin"
+   ]
+  },
+  {
+   "id": "lab:concept/brain-wallet",
+   "type": "Limitation",
+   "label": {
+    "ko": "브레인 월렛",
+    "en": "Brain wallet"
+   },
+   "page": "teach",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "사람이 고른 문장으로 만든 지갑 키로, 후보가 적어 사전으로 맞춰 볼 수 있어 빨리 털린다."
+   },
+   "family": "passwords",
+   "match": [],
+   "domain": [
+    "crime",
+    "fin"
+   ]
+  },
+  {
+   "id": "econ:transaction-costs",
+   "type": "Concept",
+   "label": {
+    "ko": "거래비용(신규 제안)",
+    "en": "Transaction costs"
+   },
+   "page": "teach",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "명령할 주체가 없는 시스템이 합의로 바꿀 때 드는 조정·검증·네트워킹 비용."
+   },
+   "family": "econ",
+   "match": [],
+   "domain": [
+    "econ",
+    "fin"
+   ]
+  },
+  {
+   "id": "crypt:shor-grover",
+   "type": "Concept",
+   "label": {
+    "ko": "쇼어·그로버",
+    "en": "Shor and Grover algorithms"
+   },
+   "page": "teach",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "쇼어는 주기 구조가 있는 인수분해·이산로그를 풀고, 대칭키·해시는 그로버의 제곱근 가속만 받는다."
+   },
+   "family": "cryptanalysis-ai",
+   "match": [],
+   "domain": [
+    "math",
+    "crime"
+   ]
+  },
+  {
+   "id": "crypt:mosca-inequality",
+   "type": "Concept",
+   "label": {
+    "ko": "모스카 부등식",
+    "en": "Mosca inequality"
+   },
+   "page": "teach",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "x+y>z이면 비밀 유지 기간이 끝나기 전에 풀릴 수 있다는 판정식."
+   },
+   "family": "lattice-pqc",
+   "match": [],
+   "domain": [
+    "crime",
+    "math"
+   ]
+  },
+  {
+   "id": "crypt:hndl",
+   "type": "Concept",
+   "label": {
+    "ko": "지금 훔치고 나중에 푼다",
+    "en": "Harvest now, decrypt later"
+   },
+   "page": "teach",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "오늘 가로챈 암호문을 나중에 풀 수 있어 키 교환을 서명보다 먼저 바꾸는 이유."
+   },
+   "family": "cryptanalysis-ai",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "crypt:rumor-verification",
+   "type": "Method",
+   "label": {
+    "ko": "루머 검증",
+    "en": "Rumor verification"
+   },
+   "page": "teach",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "공개 → 재현 → 독립 검토 → 표준기관 권고 네 단계로 암호 소문을 확인하는 절차."
+   },
+   "family": "cryptanalysis-ai",
+   "match": [],
+   "domain": [
+    "crime",
+    "stats"
+   ]
+  },
+  {
+   "id": "crypt:hybrid-kex",
+   "type": "Concept",
+   "label": {
+    "ko": "하이브리드 키 교환",
+    "en": "Hybrid key exchange"
+   },
+   "page": "teach",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "기존 방식과 양자내성 방식으로 만든 비밀을 함께 써 둘 다 깨져야 뚫리게 하는 키 교환."
+   },
+   "family": "lattice-pqc",
+   "match": [],
+   "domain": [
+    "crime",
+    "math"
+   ]
+  },
+  {
+   "id": "crypt:pqc-standards",
+   "type": "Concept",
+   "label": {
+    "ko": "양자내성 표준",
+    "en": "Post-quantum standards"
+   },
+   "page": "teach",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "NIST 표준(SLH-DSA 등)과 한국형 4종(SMAUG-T·NTRU+·HAETAE·AIMer)처럼 양자 이후를 대비한 알고리즘 표준."
+   },
+   "family": "lattice-pqc",
+   "match": [],
+   "domain": [
+    "crime",
+    "math"
+   ]
+  },
+  {
+   "id": "crime:expected-utility-crime",
+   "type": "Concept",
+   "label": {
+    "ko": "범죄의 기대효용",
+    "en": "Expected utility of crime"
+   },
+   "page": "teach",
+   "anchor": "#main",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "베커 모형의 π·g − p·f − c로 범죄자의 기대이익을 계산하며, 개인은 확인 절차로 성공 확률 π를 낮출 수 있다."
+   },
+   "family": "crime",
+   "match": [],
+   "domain": [
+    "crime",
+    "econ"
+   ]
+  },
+  {
+   "id": "lab:concept/amplification-loop",
+   "type": "Concept",
+   "label": {
+    "ko": "증폭 고리",
+    "en": "Amplification loop"
+   },
+   "page": "teach",
+   "anchor": "#main",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "기술 사건이 공포 이야기로 번지고 사칭 사기의 미끼가 되는 고리로, 사실 확인·관문 강화·마감 공지가 계수를 1 아래로 낮춘다."
+   },
+   "family": "series",
+   "match": [],
+   "domain": [
+    "crime",
+    "econ"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "s": "crypt:plaintext-storage",
+   "p": "lab:addressedBy",
+   "o": "crypt:password-hashing",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:password-hashing",
+   "p": "lab:hasLimitation",
+   "o": "lab:concept/rainbow-table",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/rainbow-table",
+   "p": "lab:addressedBy",
+   "o": "crypt:salt",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:slow-hash",
+   "p": "lab:partOf",
+   "o": "crypt:password-hashing",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:password-hashing",
+   "p": "lab:hasLimitation",
+   "o": "crypt:credential-stuffing",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:credential-stuffing",
+   "p": "lab:addressedBy",
+   "o": "crypt:passkey",
+   "anchor": "#main",
+   "confidence": "medium"
+  },
+  {
+   "s": "crypt:slow-hash",
+   "p": "lab:relatedTo",
+   "o": "crime:expected-utility-crime",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/separation-of-duties",
+   "p": "lab:relatedTo",
+   "o": "crime:expected-utility-crime",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/chinese-wall",
+   "p": "lab:contrastsWith",
+   "o": "lab:concept/separation-of-duties",
+   "anchor": "#main",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/pseudonymization",
+   "p": "lab:hasLimitation",
+   "o": "crime:reidentification",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crime:reidentification",
+   "p": "lab:evaluatedBy",
+   "o": "stats:k-anonymity",
+   "anchor": "#main",
+   "confidence": "medium"
+  },
+  {
+   "s": "crypt:totp",
+   "p": "lab:partOf",
+   "o": "crypt:auth-factors",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:passkey",
+   "p": "lab:partOf",
+   "o": "crypt:auth-factors",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/far-frr",
+   "p": "lab:partOf",
+   "o": "crypt:auth-factors",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:digital-signatures",
+   "p": "lab:prerequisiteOf",
+   "o": "crypt:passkey",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/information-bits",
+   "p": "lab:prerequisiteOf",
+   "o": "crime:reidentification",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "stats:bayes-theorem",
+   "p": "lab:prerequisiteOf",
+   "o": "crime:reidentification",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crime:reidentification",
+   "p": "lab:contrastsWith",
+   "o": "crime:synthetic-identity",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "math:primes",
+   "p": "lab:prerequisiteOf",
+   "o": "crypt:rsa",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:rsa",
+   "p": "lab:hasLimitation",
+   "o": "crypt:key-generation",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:one-time-pad",
+   "p": "lab:hasLimitation",
+   "o": "crypt:key-distribution",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:key-distribution",
+   "p": "lab:addressedBy",
+   "o": "crypt:diffie-hellman",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:diffie-hellman",
+   "p": "lab:prerequisiteOf",
+   "o": "crypt:rsa",
+   "anchor": "#main",
+   "confidence": "medium"
+  },
+  {
+   "s": "crypt:rsa",
+   "p": "lab:prerequisiteOf",
+   "o": "crypt:digital-signatures",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:elliptic-curve",
+   "p": "lab:contrastsWith",
+   "o": "crypt:lattice-lwe",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:digital-signatures",
+   "p": "lab:prerequisiteOf",
+   "o": "crypt:hash-chain",
+   "anchor": "#main",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/brain-wallet",
+   "p": "lab:relatedTo",
+   "o": "crypt:credential-stuffing",
+   "anchor": "#main",
+   "confidence": "medium"
+  },
+  {
+   "s": "crypt:password-hashing",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/brain-wallet",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "econ:transaction-costs",
+   "p": "lab:prerequisiteOf",
+   "o": "crypt:pqc-standards",
+   "anchor": "#main",
+   "confidence": "medium"
+  },
+  {
+   "s": "crypt:shor-grover",
+   "p": "lab:prerequisiteOf",
+   "o": "crypt:hndl",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:rsa",
+   "p": "lab:hasLimitation",
+   "o": "crypt:shor-grover",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:elliptic-curve",
+   "p": "lab:hasLimitation",
+   "o": "crypt:shor-grover",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:hndl",
+   "p": "lab:addressedBy",
+   "o": "crypt:hybrid-kex",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:mosca-inequality",
+   "p": "lab:prerequisiteOf",
+   "o": "crypt:hndl",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:lattice-lwe",
+   "p": "lab:partOf",
+   "o": "crypt:pqc-standards",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:hybrid-kex",
+   "p": "lab:partOf",
+   "o": "crypt:pqc-standards",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crime:synthetic-identity",
+   "p": "lab:relatedTo",
+   "o": "lab:concept/amplification-loop",
+   "anchor": "#main",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/amplification-loop",
+   "p": "lab:addressedBy",
+   "o": "crypt:rumor-verification",
+   "anchor": "#main",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:method/fifty-minute-lesson",
+   "p": "lab:relatedTo",
+   "o": "lab:concept/risk-three-layers",
+   "anchor": "#main",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/amplification-loop",
+   "p": "lab:partOf",
+   "o": "lab:concept/risk-three-layers",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/pseudonymization",
+   "p": "lab:broader",
+   "o": "lab:topic/privacy",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "stats:k-anonymity",
+   "p": "lab:broader",
+   "o": "lab:topic/privacy",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crime:reidentification",
+   "p": "lab:broader",
+   "o": "lab:topic/privacy",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "stats:bayes-theorem",
+   "p": "lab:broader",
+   "o": "lab:topic/probability-statistics",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/information-bits",
+   "p": "lab:broader",
+   "o": "lab:topic/information-theory",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "crypt:one-time-pad",
+   "p": "lab:broader",
+   "o": "lab:topic/information-theory",
+   "anchor": "#main",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/far-frr",
+   "p": "lab:broader",
+   "o": "lab:topic/precision-recall",
+   "anchor": "#main",
+   "confidence": "medium"
+  },
+  {
+   "s": "crypt:lattice-lwe",
+   "p": "lab:broader",
+   "o": "lab:topic/linear-algebra",
+   "anchor": "#main",
+   "confidence": "medium"
+  }
+ ]
+}

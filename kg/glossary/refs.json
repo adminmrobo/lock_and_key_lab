@@ -1,0 +1,436 @@
+[
+ {
+  "id": "sweeney2002",
+  "type": "article-journal",
+  "title": "",
+  "author": [
+   {
+    "family": "Sweeney"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2002
+    ]
+   ]
+  },
+  "lab": {
+   "work": "lab:work/sweeney2002",
+   "role": "background",
+   "supports": [
+    "lab:claim/glossary-sweeney2002"
+   ],
+   "locs": [],
+   "verified": {
+    "title": false,
+    "author": true,
+    "year": true,
+    "container": false,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "페이지 용어 사전에 저자·연도만 적힘 (제목·학술지 없음, 외부 대조 안 함); 문헌 유형은 일반 지식으로 지정",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "regev2009",
+  "type": "article-journal",
+  "title": "",
+  "author": [
+   {
+    "family": "Regev"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2009
+    ]
+   ]
+  },
+  "lab": {
+   "work": "lab:work/regev2009",
+   "role": "background",
+   "supports": [
+    "lab:claim/glossary-regev2009"
+   ],
+   "locs": [],
+   "verified": {
+    "title": false,
+    "author": true,
+    "year": true,
+    "container": false,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "페이지 용어 사전에 저자·연도만 적힘 (제목·학술지 없음, 외부 대조 안 함); 문헌 유형은 일반 지식으로 지정",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "섀넌1949",
+  "type": "article-journal",
+  "title": "",
+  "author": [
+   {
+    "family": "섀넌"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1949
+    ]
+   ]
+  },
+  "lab": {
+   "work": "lab:work/섀넌1949",
+   "role": "background",
+   "supports": [
+    "lab:claim/glossary-shannon1949"
+   ],
+   "locs": [],
+   "verified": {
+    "title": false,
+    "author": true,
+    "year": true,
+    "container": false,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "페이지 용어 사전에 저자·연도만 적힘 (제목·학술지 없음, 외부 대조 안 함); 문헌 유형은 일반 지식으로 지정",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "becker1968",
+  "type": "article-journal",
+  "title": "",
+  "author": [
+   {
+    "literal": "베커"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1968
+    ]
+   ]
+  },
+  "lab": {
+   "work": "lab:work/becker1968",
+   "role": "background",
+   "supports": [
+    "lab:claim/glossary-becker1968"
+   ],
+   "locs": [],
+   "verified": {
+    "title": false,
+    "author": true,
+    "year": true,
+    "container": false,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "페이지 용어 사전에 저자·연도만 적힘 (제목·학술지 없음, 외부 대조 안 함); 문헌 유형은 일반 지식으로 지정",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "coase1937",
+  "type": "article-journal",
+  "title": "",
+  "author": [
+   {
+    "family": "코스"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1937
+    ]
+   ]
+  },
+  "lab": {
+   "work": "lab:work/coase1937",
+   "role": "background",
+   "supports": [],
+   "locs": [],
+   "verified": {
+    "title": false,
+    "author": true,
+    "year": true,
+    "container": false,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "페이지 용어 사전에 저자·연도만 적힘 (제목·학술지 없음, 외부 대조 안 함); 문헌 유형은 일반 지식으로 지정",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "williamson1985",
+  "type": "book",
+  "title": "",
+  "author": [
+   {
+    "family": "윌리엄슨"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1985
+    ]
+   ]
+  },
+  "lab": {
+   "work": "lab:work/williamson1985",
+   "role": "background",
+   "supports": [],
+   "locs": [],
+   "verified": {
+    "title": false,
+    "author": true,
+    "year": true,
+    "container": false,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "페이지 용어 사전에 저자·연도만 적힘 (제목·학술지 없음, 외부 대조 안 함); 문헌 유형은 일반 지식으로 지정",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "anderson2001",
+  "type": "paper-conference",
+  "title": "",
+  "author": [
+   {
+    "family": "앤더슨"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2001
+    ]
+   ]
+  },
+  "lab": {
+   "work": "lab:work/anderson2001",
+   "role": "background",
+   "supports": [],
+   "locs": [],
+   "verified": {
+    "title": false,
+    "author": true,
+    "year": true,
+    "container": false,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "페이지 용어 사전에 저자·연도만 적힘 (제목·학술지 없음, 외부 대조 안 함); 문헌 유형은 일반 지식으로 지정",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "herley2012",
+  "type": "paper-conference",
+  "title": "",
+  "author": [
+   {
+    "family": "헐리"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2012
+    ]
+   ]
+  },
+  "lab": {
+   "work": "lab:work/herley2012",
+   "role": "background",
+   "supports": [],
+   "locs": [],
+   "verified": {
+    "title": false,
+    "author": true,
+    "year": true,
+    "container": false,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "페이지 용어 사전에 저자·연도만 적힘 (제목·학술지 없음, 외부 대조 안 함); 문헌 유형은 일반 지식으로 지정",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "catalini2020",
+  "type": "article-journal",
+  "title": "",
+  "author": [
+   {
+    "family": "카탈리니"
+   },
+   {
+    "family": "간스"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "lab": {
+   "work": "lab:work/catalini2020",
+   "role": "background",
+   "supports": [],
+   "locs": [],
+   "verified": {
+    "title": false,
+    "author": true,
+    "year": true,
+    "container": false,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "페이지 용어 사전에 저자·연도만 적힘 (제목·학술지 없음, 외부 대조 안 함); 문헌 유형은 일반 지식으로 지정",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "brewer1989",
+  "type": "paper-conference",
+  "title": "",
+  "author": [
+   {
+    "family": "Brewer"
+   },
+   {
+    "family": "Nash"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1989
+    ]
+   ]
+  },
+  "lab": {
+   "work": "lab:work/brewer1989",
+   "role": "background",
+   "supports": [],
+   "locs": [],
+   "verified": {
+    "title": false,
+    "author": true,
+    "year": true,
+    "container": false,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "페이지 용어 사전에 저자·연도만 적힘 (제목·학술지 없음, 외부 대조 안 함); 문헌 유형은 일반 지식으로 지정",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "saltzer1975",
+  "type": "article-journal",
+  "title": "",
+  "author": [
+   {
+    "family": "Saltzer"
+   },
+   {
+    "family": "Schroeder"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1975
+    ]
+   ]
+  },
+  "lab": {
+   "work": "lab:work/saltzer1975",
+   "role": "background",
+   "supports": [],
+   "locs": [],
+   "verified": {
+    "title": false,
+    "author": true,
+    "year": true,
+    "container": false,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "페이지 용어 사전에 저자·연도만 적힘 (제목·학술지 없음, 외부 대조 안 함); 문헌 유형은 일반 지식으로 지정",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "rfc4226",
+  "type": "report",
+  "title": "RFC 4226",
+  "author": [
+   {
+    "literal": "IETF"
+   }
+  ],
+  "number": "RFC 4226",
+  "lab": {
+   "work": "lab:work/rfc4226",
+   "role": "background",
+   "supports": [],
+   "locs": [],
+   "verified": {
+    "title": false,
+    "author": false,
+    "year": false,
+    "container": false,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "페이지에 문서 번호만 적힘 (연도·저자 없음, 외부 대조 안 함)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "rfc6238",
+  "type": "report",
+  "title": "RFC 6238",
+  "author": [
+   {
+    "literal": "IETF"
+   }
+  ],
+  "number": "RFC 6238",
+  "lab": {
+   "work": "lab:work/rfc6238",
+   "role": "background",
+   "supports": [],
+   "locs": [],
+   "verified": {
+    "title": false,
+    "author": false,
+    "year": false,
+    "container": false,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "페이지에 문서 번호만 적힘 (연도·저자 없음, 외부 대조 안 함)",
+   "checkedSource": "page"
+  }
+ }
+]

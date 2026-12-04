@@ -1,0 +1,59 @@
+[
+ {
+  "id": "rfc9106",
+  "type": "report",
+  "title": "RFC 9106",
+  "author": [
+   {
+    "literal": "IETF"
+   }
+  ],
+  "number": "RFC 9106",
+  "lab": {
+   "work": "lab:work/rfc9106",
+   "role": "background",
+   "supports": [
+    "lab:claim/argon2id-params"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": false,
+    "year": false,
+    "container": false,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "페이지 개발자 상자에 문서 번호만 적힘 (연도·저자 없음, 외부 대조 안 함)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "ietf-password-storage-draft",
+  "type": "report",
+  "title": "IETF 비밀번호 저장 초안",
+  "author": [
+   {
+    "literal": "IETF"
+   }
+  ],
+  "lab": {
+   "work": "lab:work/ietf-password-storage-draft",
+   "role": "background",
+   "supports": [
+    "lab:claim/argon2id-params"
+   ],
+   "locs": [],
+   "verified": {
+    "title": false,
+    "author": false,
+    "year": false,
+    "container": false,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "페이지 개발자 상자에 이름만 적힘 (번호·연도 없음, 외부 대조 안 함)",
+   "checkedSource": "page"
+  }
+ }
+]

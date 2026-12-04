@@ -1,0 +1,41 @@
+{
+ "title": "리포트 검증",
+ "number": "reports",
+ "series": "자물쇠와 열쇠 연구실",
+ "about": [
+  "lab:method/report-verification",
+  "lab:method/two-source-check",
+  "lab:concept/verification-grade",
+  "lab:question/report-001"
+ ],
+ "basedOn": [],
+ "educationalLevel": "입문",
+ "creator": [
+  {
+   "name": "안상선",
+   "role": "author"
+  }
+ ],
+ "contributor": [
+  {
+   "name": "AI 보조 제작",
+   "role": "assistant"
+  }
+ ],
+ "date": "2026-12-05",
+ "version": "1.1",
+ "language": [
+  "ko"
+ ],
+ "domain": [
+  "crime",
+  "math",
+  "econ"
+ ],
+ "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+ "url": "https://adminmrobo.github.io/lock_and_key_lab/reports/index.html",
+ "registry": "KG_00_registry 0.2",
+ "learningResourceType": "interactive explainer",
+ "seeAlso": "",
+ "suggestedCitation": "안상선 (2026). 리포트 검증. 자물쇠와 열쇠 연구실 reports, v1.1."
+}

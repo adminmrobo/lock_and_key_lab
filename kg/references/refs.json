@@ -1,0 +1,563 @@
+[
+ {
+  "id": "morris1979password",
+  "type": "article-journal",
+  "title": "Password Security",
+  "author": [
+   {
+    "family": "Morris"
+   },
+   {
+    "family": "Thompson"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1979
+    ]
+   ]
+  },
+  "container-title": "CACM",
+  "lab": {
+   "work": "lab:work/morris1979password",
+   "role": "primary",
+   "supports": [
+    "lab:claim/morris-86-percent"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": true,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "페이지 참고문헌 목록에서 옮김 (외부 대조 안 함)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "nist80063b4",
+  "type": "report",
+  "title": "NIST SP 800-63B-4",
+  "URL": "https://pages.nist.gov/800-63-4/sp800-63b/authenticators",
+  "lab": {
+   "work": "lab:work/nist80063b4",
+   "role": "primary",
+   "supports": [
+    "lab:claim/nist-15-chars"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": false,
+    "year": false,
+    "container": false,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "페이지 참고문헌 목록에서 옮김 (외부 대조 안 함)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "rfc9106",
+  "type": "report",
+  "title": "RFC 9106",
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  },
+  "URL": "https://www.rfc-editor.org/rfc/rfc9106",
+  "lab": {
+   "work": "lab:work/rfc9106",
+   "role": "background",
+   "supports": [],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": false,
+    "year": true,
+    "container": false,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "페이지 참고문헌 목록에서 옮김 (외부 대조 안 함)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "bonneau2012",
+  "type": "paper-conference",
+  "title": "Bonneau 2012",
+  "author": [
+   {
+    "family": "Bonneau"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2012
+    ]
+   ]
+  },
+  "container-title": "IEEE S&P",
+  "lab": {
+   "work": "lab:work/bonneau2012",
+   "role": "primary",
+   "supports": [
+    "lab:claim/human-passwords-10-bits"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": true,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "페이지 참고문헌 목록에서 옮김 (외부 대조 안 함)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "sweeneysimple",
+  "type": "article-journal",
+  "title": "CMU 원문 요약(Sweeney)",
+  "author": [
+   {
+    "family": "Sweeney"
+   }
+  ],
+  "URL": "https://kilthub.cmu.edu/articles/journal_contribution/Simple_Demographics_Often_Identify_People_Uniquely/6625769",
+  "lab": {
+   "work": "lab:work/sweeneysimple",
+   "role": "primary",
+   "supports": [
+    "lab:claim/zip-gender-dob-87"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": false,
+    "container": false,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "페이지 참고문헌 목록에서 옮김 (외부 대조 안 함)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "brewer1989chinese",
+  "type": "report",
+  "title": "Brewer·Nash 원문 PDF",
+  "author": [
+   {
+    "family": "Brewer"
+   },
+   {
+    "family": "Nash"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1989
+    ]
+   ]
+  },
+  "URL": "https://people.csail.mit.edu/alinush/6.858-fall-2014/papers/chinese-wall-sec-pol.pdf",
+  "lab": {
+   "work": "lab:work/brewer1989chinese",
+   "role": "background",
+   "supports": [],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": false,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "페이지 참고문헌 목록에서 옮김 (외부 대조 안 함)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "rfc6238",
+  "type": "report",
+  "title": "RFC 6238",
+  "URL": "https://www.rfc-editor.org/rfc/rfc6238",
+  "lab": {
+   "work": "lab:work/rfc6238",
+   "role": "primary",
+   "supports": [
+    "lab:claim/totp-30s"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": false,
+    "year": false,
+    "container": false,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "페이지 참고문헌 목록에서 옮김 (외부 대조 안 함)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "arxiv231007298",
+  "type": "article",
+  "title": "arXiv:2310.07298",
+  "URL": "https://arxiv.org/abs/2310.07298",
+  "lab": {
+   "work": "lab:work/arxiv231007298",
+   "role": "primary",
+   "supports": [
+    "lab:claim/llm-inference-cost"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": false,
+    "year": false,
+    "container": false,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "페이지 참고문헌 목록에서 옮김 (외부 대조 안 함)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "heninger2012",
+  "type": "paper-conference",
+  "title": "Heninger 외 2012 논문 PDF",
+  "author": [
+   {
+    "family": "Heninger"
+   },
+   {
+    "literal": "et al."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2012
+    ]
+   ]
+  },
+  "URL": "https://factorable.net/weakkeys12.conference.pdf",
+  "lab": {
+   "work": "lab:work/heninger2012",
+   "role": "primary",
+   "supports": [
+    "lab:claim/shared-primes-tls-ssh"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": false,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "페이지 참고문헌 목록에서 옮김 (외부 대조 안 함)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "nakamoto2008",
+  "type": "report",
+  "title": "비트코인 백서",
+  "author": [
+   {
+    "family": "Nakamoto"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2008
+    ]
+   ]
+  },
+  "lab": {
+   "work": "lab:work/nakamoto2008",
+   "role": "background",
+   "supports": [],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": false,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "페이지 참고문헌 목록에서 옮김 (외부 대조 안 함)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "gidney2019",
+  "type": "article",
+  "title": "Gidney·Ekerå, arXiv:1905.09749",
+  "author": [
+   {
+    "family": "Gidney"
+   },
+   {
+    "family": "Ekerå"
+   }
+  ],
+  "URL": "https://arxiv.org/abs/1905.09749",
+  "lab": {
+   "work": "lab:work/gidney2019",
+   "role": "primary",
+   "supports": [
+    "lab:claim/rsa2048-20m-qubits"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": false,
+    "container": false,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "페이지 참고문헌 목록에서 옮김 (외부 대조 안 함)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "gidney2025",
+  "type": "article",
+  "title": "Gidney 2025, arXiv:2505.15917",
+  "author": [
+   {
+    "family": "Gidney"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  },
+  "URL": "https://arxiv.org/abs/2505.15917",
+  "lab": {
+   "work": "lab:work/gidney2025",
+   "role": "primary",
+   "supports": [
+    "lab:claim/rsa2048-under-1m-qubits"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": false,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "페이지 참고문헌 목록에서 옮김 (외부 대조 안 함)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "mosca2015",
+  "type": "report",
+  "title": "IACR ePrint 2015/1075",
+  "URL": "https://ia.cr/2015/1075",
+  "lab": {
+   "work": "lab:work/mosca2015",
+   "role": "primary",
+   "supports": [
+    "lab:claim/mosca-inequality-source"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": false,
+    "year": false,
+    "container": false,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "페이지 참고문헌 목록에서 옮김 (외부 대조 안 함)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "whitehouseeo14412",
+  "type": "report",
+  "title": "백악관 행정명령 14412",
+  "container-title": "백악관",
+  "URL": "https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/",
+  "lab": {
+   "work": "lab:work/whitehouseeo14412",
+   "role": "primary",
+   "supports": [
+    "lab:claim/eo-kex-2030-sig-2031"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": false,
+    "year": false,
+    "container": true,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "페이지 참고문헌 목록에서 옮김 (외부 대조 안 함)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "nistir8547",
+  "type": "report",
+  "title": "IR 8547 최종판",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "container-title": "NIST",
+  "URL": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+  "lab": {
+   "work": "lab:work/nistir8547",
+   "role": "primary",
+   "supports": [
+    "lab:claim/ir8547-2030-2035"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": false,
+    "year": true,
+    "container": true,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "페이지 참고문헌 목록에서 옮김 (외부 대조 안 함)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "fips203",
+  "type": "report",
+  "title": "FIPS 203·204·205(2024.8)",
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  },
+  "container-title": "NIST 표준 문서",
+  "lab": {
+   "work": "lab:work/fips203",
+   "role": "background",
+   "supports": [],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": false,
+    "year": true,
+    "container": true,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "페이지 참고문헌 목록에서 옮김 (외부 대조 안 함)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "herley2012",
+  "type": "paper-conference",
+  "title": "Herley 2012",
+  "author": [
+   {
+    "family": "Herley"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2012
+    ]
+   ]
+  },
+  "lab": {
+   "work": "lab:work/herley2012",
+   "role": "primary",
+   "supports": [
+    "lab:claim/herley-selection-effect"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": false,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "페이지 참고문헌 목록에서 옮김 (외부 대조 안 함)",
+   "checkedSource": "page"
+  }
+ },
+ {
+  "id": "shiller2017",
+  "type": "article-journal",
+  "title": "내러티브 경제학",
+  "author": [
+   {
+    "family": "실러"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2017
+    ]
+   ]
+  },
+  "container-title": "AER",
+  "lab": {
+   "work": "lab:work/shiller2017",
+   "role": "background",
+   "supports": [],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": true,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "페이지 참고문헌 목록에서 옮김 (외부 대조 안 함)",
+   "checkedSource": "page"
+  }
+ }
+]
