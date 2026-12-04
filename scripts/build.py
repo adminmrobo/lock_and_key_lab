@@ -37,11 +37,26 @@ BOX = {  # 종류: (제목, 배경, 테두리)
     "warn": ("주의", "#fff8e6", "#b7791f"),
 }
 LAYER_COLOR = {"1": "#7a5bd1", "2": "#d6453d", "3": "#c98318"}
-md = markdown.Markdown(extensions=["tables", "sane_lists", "fenced_code"])
+md = markdown.Markdown(extensions=["tables", "sane_lists", "fenced_code", "md_in_html"])
 PROMPTS = []
 REFS = {}   # slug -> [(fact, name, url, grade)]
 WORDS = {}  # slug -> [(word, meaning)]
 KG = {}
+QUIZ = {}  # slug -> [(q, answer, ex)]
+WIDGETS = {}  # slug -> [title]
+CUR = [""]
+IMG = os.path.join(ROOT, "assets", "img")
+try:
+    ALTS = json.load(open(os.path.join(ROOT, "data", "images.json"), encoding="utf-8"))
+except Exception:
+    ALTS = {}
+
+
+def scene(key, pre=""):
+    if not os.path.exists(os.path.join(IMG, key + ".webp")):
+        return ""
+    alt = html.escape(ALTS.get(key, ""))
+    return f'<figure class="fig scene"><img src="{pre}assets/img/{key}.webp" alt="{alt}" width="1200" height="675" loading="lazy"><figcaption>{alt}</figcaption></figure>'
 
 
 def mdc(t):
@@ -69,6 +84,7 @@ def bubble(who, text, expr=None, pre=""):
 
 
 def quiz(q, opts, ex):
+    QUIZ.setdefault(CUR[0], []).append((q, opts[0], ex))
     rot = int(hashlib.md5(q.encode()).hexdigest(), 16) % len(opts)
     o = opts[rot:] + opts[:rot]
     a = (0 - rot) % len(opts)
@@ -77,6 +93,7 @@ def quiz(q, opts, ex):
 
 
 def widget(name, title, cfg, pre=""):
+    WIDGETS.setdefault(CUR[0], []).append(title)
     c = html.escape(json.dumps(cfg, ensure_ascii=False)) if cfg else "{}"
     return f'<div class="panel"><h4>{html.escape(title)}</h4><div data-w="{name}" data-c="{c}"></div></div>'
 
@@ -190,7 +207,7 @@ def head(title, desc, pre="", jsonld=None, path="", og="assets/lineup.webp"):
 <link rel="icon" href="data:,"><link rel="stylesheet" href="{pre}assets/lab.css"><link rel="stylesheet" href="{pre}assets/lk.css">{jl}</head><body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="top"><a class="brand" href="{pre}index.html">🔐 {SERIES}</a>
-<a href="{pre}index.html#chapters">목차</a><a href="{pre}practice/index.html">실전 연습장</a><a href="{pre}signals.html">위험 지표 현황판</a><a href="{pre}reports/index.html">리포트 검증</a><a href="{pre}ontology.html">온톨로지 지도</a><a href="{pre}glossary.html">용어 사전</a><a href="{pre}workbook.html">통합 작업본</a><a href="{pre}references.html">참고문헌</a><a href="{pre}data.html">모의 데이터</a></header>"""
+<a href="{pre}index.html#chapters">목차</a><a href="{pre}practice/index.html">실전 연습장</a><a href="{pre}signals.html">위험 지표 현황판</a><a href="{pre}reports/index.html">리포트 검증</a><a href="{pre}ontology.html">온톨로지 지도</a><a href="{pre}glossary.html">용어 사전</a><a href="{pre}teach.html">강의자 가이드</a><a href="{pre}workbook.html">통합 작업본</a><a href="{pre}references.html">참고문헌</a><a href="{pre}data.html">모의 데이터</a></header>"""
 
 
 def foot(pre=""):
@@ -218,6 +235,7 @@ def cast_block(pre=""):
 
 def chapter(slug, meta, body, idx, chs):
     no, title = meta["no"], meta["title"]
+    CUR[0] = slug
     three = L(meta, "three"); words = LL(meta, "words"); nums = LL(meta, "nums"); goals = L(meta, "goals")
     big = L(meta, "big"); kg = LL(meta, "kg"); src = LL(meta, "src"); disc = L(meta, "discuss")
     WORDS[slug] = words; REFS[slug] = src; KG[slug] = kg
@@ -238,13 +256,14 @@ def chapter(slug, meta, body, idx, chs):
             n += 1; lab, sid = f"단계 {n}", f"s{n}"
         short = re.sub(r'^(대결|아웃트로)\s*—\s*', '', re.sub(r'^[①-⑩]\s*', '', t))
         toc_items.append((sid, f"{lab} · {short[:16]}"))
+        ikey = f"{slug}_{sid}" if sid != "outro" else ""
         shtml.append(f'<section class="step" id="{sid}"><div class="lab">{lab}</div><h2>{html.escape(t)}</h2>'
-                     + (f'<span class="tag">{html.escape(tag)}</span>' if tag else "") + convert(rest, slug) + "</section>")
+                     + (f'<span class="tag">{html.escape(tag)}</span>' if tag else "") + (scene(ikey) if ikey else "") + convert(rest, slug) + "</section>")
     # 히어로
     numgrid = "".join(f'<div class="num"><b>{html.escape(a)}</b><span>{html.escape(b)}</span><small>{html.escape(c)}</small></div>' for a, b, c in nums)
     alt = meta.get("alt", "연구실 식구 단체 그림")
-    own = os.path.exists(os.path.join(ROOT, "assets", "covers", slug + ".webp"))
-    cov = f"assets/covers/{slug}.webp" if own else "assets/lineup.webp"
+    own = os.path.exists(os.path.join(IMG, f"cover_{slug}.webp"))
+    cov = f"assets/img/cover_{slug}.webp" if own else "assets/lineup.webp"
     capt = "" if own else '<figcaption class="mute">임시 표지(단체 그림). 이 편 장면 그림은 <a href="images/PROMPTS.md">그림 지시문</a>으로 제작 중입니다.</figcaption>' 
     hero = (f'<section class="hero"><div><div class="no">{html.escape(no)} {layer_badges(meta.get("layer", ""))}</div><h1>{html.escape(title)}</h1>'
             f'<p class="sub">{html.escape(meta.get("q", ""))}</p><div class="meta">위험 층: {html.escape(meta.get("layer", ""))} · 분석 도구: {html.escape(meta.get("tool", ""))}<br>'
@@ -258,7 +277,8 @@ def chapter(slug, meta, body, idx, chs):
     p_, c_, n_ = (big + ["", "", ""])[:3]
     bigb = (f'<section class="big"><h3>큰 그림 — 지금 어디쯤인가</h3><div class="bigrow"><div><small>앞에서</small>{html.escape(p_)}</div>'
             f'<div class="now"><small>이 편</small>{html.escape(c_)}</div><div><small>다음에</small>{html.escape(n_)}</div></div>'
-            '<p class="mute">여기서 한 번 멈춰도 괜찮아요. 위험의 세 층(1차 기술 · 2차 신원과 관문 · 3차 제도와 시장)은 <a href="index.html#layers">허브의 표</a>에 있습니다.</p></section>')
+            + (f'<aside class="box note" style="background:#f6f8fb;border-color:#1f3a6b"><div class="bt" style="color:#1f3a6b">어렵다면 이렇게 읽어도 됩니다</div><p>{html.escape(meta["skip"])}</p></aside>' if meta.get("skip") else "")
+            + '<p class="mute">여기서 한 번 멈춰도 괜찮아요. 위험의 세 층(1차 기술 · 2차 신원과 관문 · 3차 제도와 시장)은 <a href="index.html#layers">허브의 표</a>에 있습니다.</p></section>')
     why = f'<section class="why" id="why"><h2>왜 이 주제인가</h2>{convert(intro, slug)}</section>'
     # 정리
     wrap = (f'<section class="step" id="wrap"><div class="lab">정리</div><h2>이 편에서 가져갈 것</h2>'
@@ -325,6 +345,8 @@ def build():
     inner = convert(ibody, "index").replace("{{CARDS}}", '<div class="cards" id="chapters">' + "".join(cards) + "</div>").replace("{{CAST}}", cast_block())
     jl = {"@context": "https://schema.org", "@type": "CreativeWorkSeries", "name": SERIES, "alternativeHeadline": SUB, "inLanguage": "ko", "url": SITE,
           "author": {"@type": "Person", "name": "안상선", "url": AUTHOR_URL}, "hasPart": [{"@type": "LearningResource", "name": f'{m["no"]} {m["title"]}', "url": SITE + s + ".html"} for s, m, _ in chs]}
+    if os.path.exists(os.path.join(IMG, "cover_index.webp")):
+        inner = inner.replace('src="assets/lineup.webp"', 'src="assets/img/cover_index.webp"').replace('<figcaption class="mute">임시 표지(단체 그림). 시리즈 표지는 <a href="images/PROMPTS.md">그림 지시문</a>으로 제작 중입니다.</figcaption>', "")
     page("index.html", "목차", "비밀번호 저장에서 양자내성암호 전환까지 — 암호·인증·블록체인과 범죄의 계산을 비전공 독자 눈높이로 풀어 쓴 웹 연재", inner, "", jl)
     # 부속 페이지
     for name in ["workbook", "data", "signals", "ontology", "references_intro", "glossary_intro"]:
@@ -333,7 +355,10 @@ def build():
     simple("data.html", "모의 데이터와 재현 코드", open(os.path.join(ROOT, "content", "data.md"), encoding="utf-8").read())
     simple("signals.html", "위험 지표 현황판", open(os.path.join(ROOT, "content", "signals.md"), encoding="utf-8").read())
     simple("ontology.html", "온톨로지 지도", open(os.path.join(ROOT, "content", "ontology.md"), encoding="utf-8").read())
-    simple("practice/index.html", "실전 연습장", open(os.path.join(ROOT, "content", "practice.md"), encoding="utf-8").read(), pre="../")
+    ptxt = open(os.path.join(ROOT, "content", "practice.md"), encoding="utf-8").read()
+    if os.path.exists(os.path.join(IMG, "cover_practice.webp")):
+        ptxt = ptxt.replace('src="../assets/lineup.webp"', 'src="../assets/img/cover_practice.webp"')
+    simple("practice/index.html", "실전 연습장", ptxt, pre="../")
     simple("reports/index.html", "리포트 검증", open(os.path.join(ROOT, "content", "reports.md"), encoding="utf-8").read(), pre="../")
     # 용어 사전
     gl = open(os.path.join(ROOT, "content", "glossary.md"), encoding="utf-8").read()
@@ -356,6 +381,24 @@ def build():
     cnt = {g: sum(1 for v in REFS.values() for r in v if r[3].startswith(g)) for g in "ABCD"}
     stat = f'<p>전체 {sum(cnt.values())}건 · A {cnt["A"]} · B {cnt["B"]} · C {cnt["C"]} · D·미확보 {cnt["D"]}</p>'
     simple("references.html", "참고문헌과 출처", rf, stat + "".join(parts))
+    # 강의자용 가이드
+    T = ["# 강의자용 가이드", "", "편마다 **50분 수업** 한 차시를 기준으로 짰습니다. 도입 5분(왜 이 주제인가·3줄 요약) → 실험 25분(단계 실험 2~3개를 골라 직접 조작) → 대결 토론 10분 → 퀴즈·정리 10분. 실험은 모두 브라우저에서 돌아가고 설치가 필요 없습니다. 퀴즈 보기 순서는 화면에서 섞여 나오므로 아래 정답은 보기 번호가 아니라 정답 문장으로 적었습니다.", "",
+         "| 편 | 위험 층 | 핵심 질문 | 추천 실험 |", "|---|---|---|---|"]
+    for slug, meta, _ in chs:
+        T.append(f'| [{meta["no"]}]({slug}.html) | {meta.get("layer","")} | {meta.get("q","")} | {" · ".join(WIDGETS.get(slug, [])[:3]).replace("|", "/")} |')
+    for slug, meta, _ in chs:
+        T += ["", f'## {meta["no"]} {meta["title"]}', "", f'<p class="mute">진행 캐릭터: {meta.get("lead","")} · 분석 도구: {meta.get("tool","")}</p>', "", "**학습목표**", ""]
+        T += [f"{i}. {g}" for i, g in enumerate(L(meta, "goals"), 1)]
+        T += ["", "**수업 흐름(50분)**", "", "| 시간 | 활동 | 자료 |", "|---|---|---|",
+              f'| 0~5분 | 핵심 질문 던지기: “{meta.get("q","")}” | 히어로·3줄 요약 |',
+              f'| 5~30분 | 실험 조작 후 짝 토의 | {" · ".join(WIDGETS.get(slug, [])).replace("|", "/")} |',
+              "| 30~40분 | 대결: 찬성·반대 팀으로 나눠 주장 → 박사 판정과 비교 | 대결 상자 |",
+              "| 40~50분 | 퀴즈와 “오늘 할 일” 하나 정하기 | 단계 퀴즈 · 빨간 상자 |", "", "**토론 질문**", ""]
+        T += [f"{i}. {d}" for i, d in enumerate(L(meta, "discuss"), 1)]
+        T += ["", "<details markdown=\"1\"><summary>퀴즈 정답과 해설 펼치기</summary>", "", "| 질문 | 정답 | 해설 |", "|---|---|---|"]
+        T += [f"| {q} | {a} | {e} |".replace("\n", " ") for q, a, e in QUIZ.get(slug, [])]
+        T += ["", "</details>"]
+    simple("teach.html", "강의자용 가이드", "\n".join(T))
     # 지식 색인 모음(kg.json)
     allkg = {s: [{"id": a, "name": b, "def": c, "chapters": d.split()} for a, b, c, d in v] for s, v in KG.items()}
     os.makedirs(os.path.join(ROOT, "data"), exist_ok=True)
@@ -365,7 +408,7 @@ def build():
         f.write("# 그림 지시문 모음 — 16비트 RPG 픽셀아트, 흰 배경(낮의 연구실)\n\n"
                 "- 공통 스타일: 16-bit RPG pixel art, clean white background, bright daylight lab, crisp pixel edges, no text, no logos, no real brands, no real people.\n"
                 "- 캐릭터: 연구실 정본(박사·조수 하루·인턴 시아·인턴 모아·주판봇·초파리 연구원·X1~X3 실루엣)을 참고 그림으로 함께 올린다. X1~X3는 얼굴 없는 어두운 실루엣.\n"
-                "- 비율: 표지 1600×900(16:9). WebP로 변환해 `assets/covers/{편}.webp`에 저장하면 빌더가 임시 표지 대신 쓴다.\n"
+                "- 실제 요청은 GPT 작업 꾸러미(jobs.jsonl, 127장)로 보낸다. 받은 그림은 WebP로 바꿔 `assets/img/<키>.webp`에 두면 빌더가 표지(cover_chNN)와 단계 그림(chNN_sN, chNN_duel)을 자동으로 넣는다. 그림 설명은 `data/images.json`.\n"
                 "- 금지: 실제 거래소·지갑 화면, 실제 주소·번호, 공격 도구 화면.\n"
                 "- 지금은 모든 편에 단체 그림(`assets/lineup.webp`)을 임시 표지로 쓴다.\n\n")
         for slug, title, p in PROMPTS:

@@ -2,7 +2,7 @@
 
 - 공통 스타일: 16-bit RPG pixel art, clean white background, bright daylight lab, crisp pixel edges, no text, no logos, no real brands, no real people.
 - 캐릭터: 연구실 정본(박사·조수 하루·인턴 시아·인턴 모아·주판봇·초파리 연구원·X1~X3 실루엣)을 참고 그림으로 함께 올린다. X1~X3는 얼굴 없는 어두운 실루엣.
-- 비율: 표지 1600×900(16:9). WebP로 변환해 `assets/covers/{편}.webp`에 저장하면 빌더가 임시 표지 대신 쓴다.
+- 실제 요청은 GPT 작업 꾸러미(jobs.jsonl, 127장)로 보낸다. 받은 그림은 WebP로 바꿔 `assets/img/<키>.webp`에 두면 빌더가 표지(cover_chNN)와 단계 그림(chNN_sN, chNN_duel)을 자동으로 넣는다. 그림 설명은 `data/images.json`.
 - 금지: 실제 거래소·지갑 화면, 실제 주소·번호, 공격 도구 화면.
 - 지금은 모든 편에 단체 그림(`assets/lineup.webp`)을 임시 표지로 쓴다.
 
